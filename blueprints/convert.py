@@ -232,7 +232,7 @@ def build(designs_dir, out, report):
         full = os.path.join(F, p + ".mcfunction"); os.makedirs(os.path.dirname(full), exist_ok=True)
         open(full, "w").write(body.strip("\n") + "\n")
     os.makedirs(out, exist_ok=True)
-    json.dump({"pack": {"pack_format": 121, "description": "Blueprints: ghost projections (/trigger build)"}},
+    json.dump({"pack": {"description": "Blueprints: ghost projections (/trigger build)", "min_format": 121, "max_format": 121}},
               open(os.path.join(out, "pack.mcmeta"), "w"))
     tags = os.path.join(out, "data", "minecraft", "tags", "function"); os.makedirs(tags, exist_ok=True)
     json.dump({"values": ["bp:load"]}, open(os.path.join(tags, "load.json"), "w"))
