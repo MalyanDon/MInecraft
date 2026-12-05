@@ -1,8 +1,7 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Blueprints self-test #3 (block-state string fix): pick + place + materials as a test armor stand, results in bp:dbg
-execute in minecraft:the_end run forceload add 1848 -2312 2008 -2152
-sleep 5
-function bp:dbg/selftest
-sleep 8
-data get storage bp:dbg r
+# Blueprints: clean up the self-test projections, then probe the 26.3 block_state format with properties
+function bp:dbg/cleanup
+function bp:dbg/probe
+sleep 2
+data get storage bp:dbg

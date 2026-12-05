@@ -516,6 +516,24 @@ scoreboard players set @s build 101
 function bp:menu/act
 data modify storage bp:dbg r.step set value "after_menu_place"
 """)
+    fn("dbg/probe", """
+data remove storage bp:dbg p
+execute in minecraft:the_end positioned 1928 150 -2232 run summon minecraft:block_display ~ ~ ~ {Tags:["bp.probe","bp.p1"],block_state:{id:"minecraft:repeater",Properties:{facing:"west",delay:"3"}}}
+execute in minecraft:the_end positioned 1928 150 -2232 run summon minecraft:block_display ~ ~ ~ {Tags:["bp.probe","bp.p2"],block_state:{id:"minecraft:repeater",properties:{facing:"west",delay:"3"}}}
+execute in minecraft:the_end positioned 1928 150 -2232 run summon minecraft:block_display ~ ~ ~ {Tags:["bp.probe","bp.p3"],block_state:"minecraft:repeater"}
+data modify storage bp:dbg p.p1 set from entity @e[type=minecraft:block_display,tag=bp.p1,limit=1] block_state
+data modify storage bp:dbg p.p2 set from entity @e[type=minecraft:block_display,tag=bp.p2,limit=1] block_state
+data modify storage bp:dbg p.p3 set from entity @e[type=minecraft:block_display,tag=bp.p3,limit=1] block_state
+kill @e[type=minecraft:block_display,tag=bp.probe]
+""")
+    fn("dbg/cleanup", """
+# removes self-test projections left above the Stormtalon arena
+execute in minecraft:the_end positioned 1928 140 -2232 run kill @e[type=minecraft:block_display,tag=bp.g,distance=..80]
+execute in minecraft:the_end positioned 1928 140 -2232 run kill @e[type=minecraft:marker,tag=bp.a,distance=..80]
+execute in minecraft:the_end positioned 1928 140 -2232 run kill @e[type=minecraft:armor_stand,tag=bp.dbg,distance=..80]
+execute store result storage bp:dbg c.anchors_left int 1 if entity @e[type=minecraft:marker,tag=bp.a]
+execute store result storage bp:dbg c.ghosts_left int 1 if entity @e[type=minecraft:block_display,tag=bp.g]
+""")
     fn("dbg/later", """
 execute as @e[type=minecraft:marker,tag=bp.a] if score @s bp.design matches 1.. store result storage bp:dbg r.anchor_next int 1 run scoreboard players get @s bp.next
 execute as @e[type=minecraft:marker,tag=bp.a] store result storage bp:dbg r.anchor_design int 1 run scoreboard players get @s bp.design
