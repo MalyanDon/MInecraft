@@ -292,9 +292,10 @@ execute in moon:moon as @e[type=minecraft:firework_rocket,distance=0..] at @s ru
 jdump("moon/predicate/gliding.json", {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:flags": {"is_fall_flying": True}}})
 jdump("moon/predicate/on_ground.json", {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:flags": {"is_on_ground": True}}})
 # an elytra loses its glider component only while it is being used on the Moon, and gets it back on landing / leaving
-jdump("moon/item_modifier/noglide.json", [{"function": "minecraft:set_components", "components": {"!minecraft:glider": {}}},
-                                          {"function": "minecraft:set_custom_data", "tag": "{moon:{noglide:1b}}"}])
-jdump("moon/item_modifier/reglide.json", [{"function": "minecraft:set_components", "components": {"minecraft:glider": {}, "!minecraft:custom_data": {}}}])
+jdump("moon/item_modifier/noglide.json", {"function": "minecraft:sequence", "functions": [
+    {"function": "minecraft:set_components", "components": {"!minecraft:glider": {}}},
+    {"function": "minecraft:set_custom_data", "tag": "{moon:{noglide:1b}}"}]})
+jdump("moon/item_modifier/reglide.json", {"function": "minecraft:set_components", "components": {"minecraft:glider": {}, "!minecraft:custom_data": {}}})
 fn("vacuum/noglide", """
 item modify entity @s armor.chest moon:noglide
 title @s actionbar {text:"No air to glide on.",color:"gray",italic:true}
