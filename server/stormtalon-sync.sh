@@ -78,7 +78,8 @@ rp=$(sha1sum release/Stormtalon_ResourcePack.zip | cut -d' ' -f1)
 if [ "$rp" != "$(cat "$STATE_DIR/rp_source_sha1" 2>/dev/null)" ] && [ -n "${GLOWINK_BASE_DIR:-}" ]; then
   tmp=$(mktemp -d); cp -r "$GLOWINK_BASE_DIR"/. "$tmp/"; rm -rf "$tmp/assets/stormtalon"
   unzip -q -o release/Stormtalon_ResourcePack.zip 'assets/stormtalon/*' -d "$tmp"
-  out="$RP_WEB_DIR/glowink-armor-rp-st-$(date +%Y%m%d-%H%M).zip"
+  n=$(ls -1 "$RP_WEB_DIR" | sed -n 's/^glowink-armor-rp-v\([0-9][0-9]*\)\.zip$/\1/p' | sort -n | tail -1)
+  out="$RP_WEB_DIR/glowink-armor-rp-v$(( ${n:-5} + 1 )).zip"   # next glowink-armor-rp-vN.zip, the name serve.py already serves
   (cd "$tmp" && zip -qr "$out" .); rm -rf "$tmp"
   echo "$rp" > "$STATE_DIR/rp_source_sha1"
   say "## New merged resource pack ready (NOT live yet): $(basename "$out"), sha1 $(sha1sum "$out" | cut -d' ' -f1)"
