@@ -240,6 +240,11 @@ def build(designs_dir, out, report):
     json.dump({"values": ["bp:load"]}, open(os.path.join(tags, "load.json"), "w"))
     json.dump({"values": ["bp:tick"]}, open(os.path.join(tags, "tick.json"), "w"))
     write_core(fn, designs)
+    pd = os.path.join(out, "data", "bp", "predicate", "key"); os.makedirs(pd, exist_ok=True)
+    for k in ("forward", "backward", "left", "right", "jump", "sneak", "sprint"):
+        json.dump({"type": "minecraft:entity_properties", "entity": "this",
+                   "predicate": {"minecraft:type_specific/player": {"input": {k: True}}}},
+                  open(os.path.join(pd, k + ".json"), "w"), indent=1)
     rep = [f"Blueprints: {len(designs)} design(s)"]
     for d in designs:
         n = write_design(fn, d)
@@ -321,6 +326,7 @@ scoreboard objectives add bp.mode dummy
 scoreboard objectives add bp.layer dummy
 scoreboard objectives add bp.height dummy
 scoreboard objectives add bp.next dummy
+scoreboard objectives add bp.cd dummy
 scoreboard players set #zero bp 0
 kill @e[type=minecraft:block_display,tag=bp.g]
 execute as @e[type=minecraft:marker,tag=bp.a] at @s run function bp:proj/show
@@ -349,6 +355,7 @@ execute as @a[scores={build=1..}] at @s run function bp:menu/act
 execute if entity @e[type=minecraft:block_display,tag=bp.g,limit=1] as @a at @s as @e[type=minecraft:block_display,tag=bp.g,distance=..40,limit=24,sort=random] run function bp:check
 execute if score #m bp matches 10 as @e[type=minecraft:marker,tag=bp.a] run function bp:progress
 execute as @e[type=minecraft:marker,tag=bp.a,scores={bp.next=0..}] at @s run function bp:spawn_tick
+execute as @a if items entity @s weapon.mainhand minecraft:stick[minecraft:custom_data~{bp:{wand:1b}}] at @s run function bp:wand/tick
 """)
     # ---------------- menu
     B = lambda label, n, color="green", hover="": (f"{{text:\"[{label}]\",color:\"{color}\",click_event:{{action:\"run_command\",command:\"/trigger build set {n}\"}}"
@@ -370,6 +377,7 @@ execute if score @s build matches 111 run function bp:proj/layer {{n:-1}}
 execute if score @s build matches 112 run function bp:proj/materials
 execute if score @s build matches 113 run function bp:proj/remove
 execute if score @s build matches 116 run function bp:proj/refresh
+execute if score @s build matches 117 run function bp:wand/give
 execute if score @s build matches 1000.. run function bp:pick
 execute unless score @s build matches 1 unless score @s build matches 1000.. run function bp:menu/show
 scoreboard players set @s build 0
@@ -379,7 +387,7 @@ scoreboard players enable @s build
 tellraw @s {{text:"\\n===== BLUEPRINTS =====",color:"gold",bold:true}}
 tellraw @s {{text:"Designs (click one):",color:"gray"}}
 function bp:list
-tellraw @s [{B("Place here", 101, "green", "Put the selected design in front of you")},{S},{B("Remove", 113, "red", "Delete your projection")},{S},{B("Materials", 112, "yellow")},{S},{B("Refresh", 116, "gray", "Re-show ghosts")}]
+tellraw @s [{B("Place here", 101, "green", "Put the selected design in front of you")},{S},{B("Remove", 113, "red", "Delete your projection")},{S},{B("Materials", 112, "yellow")},{S},{B("Refresh", 116, "gray", "Re-show ghosts")},{S},{B("Get Wand", 117, "gold", "Hold it: W/A/S/D move the ghost, Space up, Shift down, Ctrl rotate")}]
 tellraw @s [{{text:"Move ",color:"gray"}},{B("X+", 102, "aqua")},{B("X-", 103, "aqua")},{S},{B("Z+", 104, "aqua")},{B("Z-", 105, "aqua")},{S},{B("Up", 106, "aqua")},{B("Down", 107, "aqua")},{S},{B("Rotate", 108, "light_purple")}]
 tellraw @s [{{text:"Layers ",color:"gray"}},{B("Mode: all / one / up to", 109, "aqua", "Cycle the layer mode")},{S},{B("Layer +", 110, "aqua")},{B("Layer -", 111, "aqua")}]
 """)
@@ -387,6 +395,50 @@ tellraw @s [{{text:"Layers ",color:"gray"}},{B("Mode: all / one / up to", 109, "
 scoreboard players operation @s bp.sel = @s build
 $tellraw @s [{text:"Selected: ",color:"gray"},{text:"$(name)",color:"aqua"},{text:" - click [Place here]",color:"gray"}]
 execute if score @s bp.own matches 1.. run tellraw @s {text:"(placing it will replace your current projection)",color:"dark_gray"}
+""")
+    fn("wand/tick", """# as + at a player holding the Blueprint Wand (the wand's own modifiers stop walking and jumping)
+execute if score #m bp matches 0 run title @s actionbar [{text:"Wand: ",color:"gold"},{text:"W A S D",color:"aqua"},{text:" move  ",color:"gray"},{text:"Space",color:"aqua"},{text:" up  ",color:"gray"},{text:"Shift",color:"aqua"},{text:" down  ",color:"gray"},{text:"Ctrl",color:"aqua"},{text:" rotate",color:"gray"}]
+execute if score #m bp matches 10 run title @s actionbar [{text:"Wand: ",color:"gold"},{text:"W A S D",color:"aqua"},{text:" move  ",color:"gray"},{text:"Space",color:"aqua"},{text:" up  ",color:"gray"},{text:"Shift",color:"aqua"},{text:" down  ",color:"gray"},{text:"Ctrl",color:"aqua"},{text:" rotate",color:"gray"}]
+execute if score @s bp.cd matches 1.. run return run scoreboard players remove @s bp.cd 1
+execute unless score @s bp.own matches 1.. run return 0
+scoreboard players set #wr bp 0
+execute if entity @s[y_rotation=45..135] run scoreboard players set #wr bp 1
+execute if entity @s[y_rotation=135..225] run scoreboard players set #wr bp 2
+execute if entity @s[y_rotation=-180..-135] run scoreboard players set #wr bp 2
+execute if entity @s[y_rotation=-135..-45] run scoreboard players set #wr bp 3
+execute if score #wr bp matches 0 if predicate bp:key/forward run function bp:wand/go {x:0,y:0,z:1}
+execute if score #wr bp matches 0 if predicate bp:key/right run function bp:wand/go {x:-1,y:0,z:0}
+execute if score #wr bp matches 0 if predicate bp:key/backward run function bp:wand/go {x:0,y:0,z:-1}
+execute if score #wr bp matches 0 if predicate bp:key/left run function bp:wand/go {x:1,y:0,z:0}
+execute if score #wr bp matches 1 if predicate bp:key/forward run function bp:wand/go {x:-1,y:0,z:0}
+execute if score #wr bp matches 1 if predicate bp:key/right run function bp:wand/go {x:0,y:0,z:-1}
+execute if score #wr bp matches 1 if predicate bp:key/backward run function bp:wand/go {x:1,y:0,z:0}
+execute if score #wr bp matches 1 if predicate bp:key/left run function bp:wand/go {x:0,y:0,z:1}
+execute if score #wr bp matches 2 if predicate bp:key/forward run function bp:wand/go {x:0,y:0,z:-1}
+execute if score #wr bp matches 2 if predicate bp:key/right run function bp:wand/go {x:1,y:0,z:0}
+execute if score #wr bp matches 2 if predicate bp:key/backward run function bp:wand/go {x:0,y:0,z:1}
+execute if score #wr bp matches 2 if predicate bp:key/left run function bp:wand/go {x:-1,y:0,z:0}
+execute if score #wr bp matches 3 if predicate bp:key/forward run function bp:wand/go {x:1,y:0,z:0}
+execute if score #wr bp matches 3 if predicate bp:key/right run function bp:wand/go {x:0,y:0,z:1}
+execute if score #wr bp matches 3 if predicate bp:key/backward run function bp:wand/go {x:-1,y:0,z:0}
+execute if score #wr bp matches 3 if predicate bp:key/left run function bp:wand/go {x:0,y:0,z:-1}
+execute if predicate bp:key/jump run function bp:wand/go {x:0,y:1,z:0}
+execute if predicate bp:key/sneak run function bp:wand/go {x:0,y:-1,z:0}
+execute if predicate bp:key/sprint run function bp:wand/rotate""")
+    fn("wand/go", """
+$function bp:proj/move {x:$(x),y:$(y),z:$(z)}
+scoreboard players set @s bp.cd 3
+playsound minecraft:ui.button.click master @s ~ ~ ~ 0.3 1.6
+""")
+    fn("wand/rotate", """
+function bp:proj/rotate
+scoreboard players set @s bp.cd 8
+playsound minecraft:ui.button.click master @s ~ ~ ~ 0.3 1.2
+""")
+    fn("wand/give", """
+clear @s minecraft:stick[minecraft:custom_data~{bp:{wand:1b}}]
+give @s minecraft:stick[minecraft:custom_data={bp:{wand:1b}},minecraft:item_name={text:"Blueprint Wand",color:"gold"},minecraft:enchantment_glint_override=true,minecraft:max_stack_size=1,minecraft:lore=[{text:"Hold: W/A/S/D move the ghost",color:"gray",italic:false},{text:"Space up, Shift down, Ctrl rotate",color:"gray",italic:false},{text:"You stand still while holding it",color:"dark_gray",italic:false}],minecraft:attribute_modifiers=[{type:"minecraft:movement_speed",id:"bp:wand_still",amount:-1,operation:"add_multiplied_total",slot:"mainhand"},{type:"minecraft:jump_strength",id:"bp:wand_nojump",amount:-1,operation:"add_multiplied_total",slot:"mainhand"}],minecraft:tooltip_display={hidden_components:["minecraft:attribute_modifiers"]}]
+tellraw @s {text:"Blueprint Wand given. Hold it to move your projection with W/A/S/D.",color:"gold"}
 """)
     # ---------------- projection = an anchor marker; the player's bp.own points at its bp.pid
     own = "execute as @e[type=minecraft:marker,tag=bp.a] if score @s bp.pid = #pid bp"

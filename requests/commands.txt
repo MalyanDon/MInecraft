@@ -1,11 +1,7 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Full check: installed packs, Blueprints every-button self-test, boss state, Moon status
-datapack list enabled
+# Blueprint Wand deploy check: Blueprints self-test again (wand functions must load)
 function bp:dbg/selftest
 sleep 10
 data get storage bp:dbg r
 function bp:dbg/cleanup
-function stormtalon:dbg/status
-function moon:test/status
-list
