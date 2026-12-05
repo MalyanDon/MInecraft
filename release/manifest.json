@@ -4,9 +4,9 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 4,
-    "sha1": "9f7af1678c21bfa2be22117da5e4facd8aa60061",
-    "needs_restart": false,
-    "notes": "v2: vacuum rules - no elytra gliding, fireworks fizzle, fire goes out (water already evaporates)"
+    "version": 5,
+    "sha1": "acad9cad8b40a47a11385360115a59a6df7c9a9f",
+    "needs_restart": true,
+    "notes": "v5 Stage A: own lunar clock (20 min day / 20 min night), temperature 127C/-173C/17C shelter, spacesuit, solar flares, moonquakes. NEEDS scratch test + restart."
   }
 }

@@ -31,18 +31,29 @@ jdump("minecraft/tags/function/load.json", {"values": ["moon:load"]})
 jdump("minecraft/tags/function/tick.json", {"values": ["moon:tick"]})
 
 # =====================================================================================================  WORLD
+# Lunar day: its own clock (overworld sleeping never skips it). 48000 ticks = 20 min scorching day + 20 min freezing night.
+LUNAR = 48000
+jdump("moon/world_clock/lunar.json", {})
+def kf(pairs): return [{"ticks": t, "value": v} for t, v in pairs]
+jdump("moon/timeline/lunar_day.json", {"clock": "moon:lunar", "period_ticks": LUNAR, "tracks": {
+    # no atmosphere: black sky all the time, the Sun just moves across it (0 = noon at tick 12000)
+    "minecraft:visual/sun_angle": {"ease": {"cubic_bezier": [0.362, 0.241, 0.638, 0.759]}, "keyframes": kf([(12000, 360.0), (12000, 0.0)])},
+    "minecraft:gameplay/sky_light_level": {"keyframes": kf([(266, 1.0), (23734, 1.0), (27340, 0.2), (44660, 0.2)]), "modifier": "multiply"},
+    "minecraft:visual/sky_light_factor": {"keyframes": kf([(1460, 1.0), (22540, 1.0), (26280, 0.22), (45720, 0.22)]), "modifier": "multiply"},
+    "minecraft:visual/sky_light_color": {"keyframes": kf([(1460, "#ffffff"), (22540, "#ffffff"), (26280, "#8a8aff"), (45720, "#8a8aff")]), "modifier": "multiply"},
+}})
+jdump("moon/tags/timeline/lunar.json", {"values": ["#minecraft:universal", "moon:lunar_day"]})
 jdump("moon/dimension_type/moon.json", {
-    "ambient_light": 0.06, "coordinate_scale": 1.0, "default_clock": "minecraft:the_end", "has_ceiling": False,
-    "has_ender_dragon_fight": False, "has_fixed_time": True, "has_skylight": True, "height": 384,
+    "ambient_light": 0.06, "coordinate_scale": 1.0, "default_clock": "moon:lunar", "has_ceiling": False,
+    "has_ender_dragon_fight": False, "has_skylight": True, "height": 384,
     "infiniburn": "#minecraft:infiniburn_overworld", "logical_height": 384, "min_y": -64,
     "monster_spawn_block_light_limit": 0, "monster_spawn_light_level": 0,
-    "timelines": "#minecraft:universal",
+    "timelines": "#moon:lunar",
     "attributes": {
         "minecraft:visual/sky_color": "#000000", "minecraft:visual/fog_color": "#07070d",
         "minecraft:visual/star_brightness": 1.0, "minecraft:visual/star_angle": 20.0,
-        "minecraft:visual/sun_angle": 300.0, "minecraft:visual/moon_angle": 205.0, "minecraft:visual/moon_phase": "full_moon",
-        "minecraft:visual/sky_light_factor": 1.0, "minecraft:gameplay/sky_light_level": 1.0,
-        "minecraft:visual/cloud_height": 2000.0,
+        "minecraft:visual/moon_angle": 205.0, "minecraft:visual/moon_phase": "full_moon",
+                "minecraft:visual/cloud_height": 2000.0,
         "minecraft:visual/ambient_light_color": "#30303a", "minecraft:visual/sky_light_color": "#d8d8e8",
         "minecraft:gameplay/water_evaporates": True, "minecraft:gameplay/respawn_anchor_works": False,
         "minecraft:gameplay/bed_rule": {"can_set_spawn": "always", "can_sleep": "never", "destroy_on_use": False},
@@ -167,7 +178,7 @@ recipe("oxygen_canister", {"type": "minecraft:crafting_shapeless", "category": "
            "minecraft:lore": [{"text": "+5 minutes of oxygen", "color": "gray", "italic": False}]}}})
 
 jdump("moon/advancement/recipes.json", {"criteria": {"tick": {"trigger": "minecraft:tick"}},
-      "rewards": {"recipes": ["moon:space_helmet", "moon:oxygen_canister"]}})
+      "rewards": {"recipes": ["moon:space_helmet", "moon:oxygen_canister", "moon:suit_chest", "moon:suit_legs", "moon:suit_boots"]}})
 
 # =====================================================================================================  ROCKET DESIGN
 # coordinates: x/z around the rocket axis, y from the launch pad (y=0). "front" (ladder, door, fuel barrel) is -z.
@@ -255,6 +266,8 @@ FUEL_AT = loc(fx, fy, fz)
 fn("load", """
 scoreboard objectives add moon dummy
 scoreboard objectives add moon.o2 dummy
+scoreboard objectives add moon.heat dummy
+scoreboard objectives add moon.envt dummy
 scoreboard objectives add moon.sn dummy
 scoreboard objectives add moon.id dummy
 scoreboard objectives add moon.seen dummy
@@ -317,6 +330,8 @@ fill ~-6 ~-3 ~-6 ~6 ~3 ~6 minecraft:air replace #minecraft:fire
 jdump("moon/predicate/sneaking.json", {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:flags": {"is_sneaking": True}}})
 fn("second", """
 scoreboard players enable @a moon.launch
+function moon:temp/clock
+function moon:event/second
 execute as @a at @s unless dimension moon:moon run function moon:vacuum/reglide
 execute as @a[predicate=moon:on_ground] at @s if dimension moon:moon run function moon:vacuum/reglide
 execute as @a at @s if dimension moon:moon run function moon:vacuum/fire
@@ -326,6 +341,7 @@ execute in moon:moon as @e[distance=0..,type=!minecraft:player,type=!minecraft:i
 """)
 fn("on_moon", """
 execute unless entity @s[tag=moon.phys] run function moon:physics_on
+execute if entity @s[gamemode=!creative,gamemode=!spectator] run function moon:temp/tick
 execute if entity @s[gamemode=!creative,gamemode=!spectator] run function moon:oxygen
 execute unless score @s moon.seen matches 1 run function moon:first_visit
 """)
@@ -363,9 +379,11 @@ fn("suffocate", """
 damage @s 2 minecraft:drown
 title @s actionbar {text:"NO OXYGEN! Wear a Space Helmet and carry Oxygen Canisters",color:"red",bold:true}
 """)
+STATUS = [("..-60", '{text:" FREEZING",color:"aqua",bold:true}'), ("-59..59", '{text:" ok",color:"dark_gray"}'), ("60..", '{text:" OVERHEATING",color:"red",bold:true}')]
 bars = "\n".join(
-    f"execute if score @s moon.o2 matches {lo}..{hi} run title @s actionbar [{{text:\"O\\u2082 \",color:\"aqua\"}},{{text:\"{'|' * n}\",color:\"{c}\"}},{{text:\"{'|' * (20 - n)}\",color:\"dark_gray\"}},{{text:\" \",color:\"gray\"}},{{score:{{name:\"@s\",objective:\"moon.o2\"}},color:\"white\"}},{{text:\"s\",color:\"gray\"}}]"
-    for n, lo, hi, c in [(n, n * 15 if n else 1, n * 15 + 14 if n < 20 else 99999, "green" if n > 6 else ("yellow" if n > 2 else "red")) for n in range(0, 21)])
+    f"execute if score @s moon.o2 matches {lo}..{hi} if score @s moon.heat matches {hr} run title @s actionbar [{{text:\"O\\u2082 \",color:\"aqua\"}},{{text:\"{'|' * n}\",color:\"{c}\"}},{{text:\"{'|' * (20 - n)}\",color:\"dark_gray\"}},{{text:\" \",color:\"gray\"}},{{score:{{name:\"@s\",objective:\"moon.o2\"}},color:\"white\"}},{{text:\"s   \",color:\"gray\"}},{{score:{{name:\"@s\",objective:\"moon.envt\"}},color:\"yellow\"}},{{text:\"\\u00b0C\",color:\"yellow\"}},{st}]"
+    for n, lo, hi, c in [(n, n * 15 if n else 1, n * 15 + 14 if n < 20 else 99999, "green" if n > 6 else ("yellow" if n > 2 else "red")) for n in range(0, 21)]
+    for hr, st in STATUS)
 fn("o2_bar", bars)
 fn("first_visit", """
 scoreboard players set @s moon.seen 1
@@ -712,3 +730,111 @@ for path, body in FILES.items():
 mats = {}
 for v in list(R.values()) + list(PAD.values()): mats[v[0]] = mats.get(v[0], 0) + 1
 print(f"moon: {len(FILES)} functions; rocket {len(R)} blocks + pad {len(PAD)}; materials: " + ", ".join(f"{n} x{c}" for n, c in sorted(mats.items(), key=lambda kv: -kv[1])))
+
+
+# =====================================================================================================  STAGE A: SURVIVAL
+# Real Moon: about 127 C in sunlight, about -173 C at night, while pits/caves stay about 17 C (NASA LRO / Diviner).
+# Sky-exposed = the full swing; any roof (cave, pit, base, even glass) = 17 C shelter.
+jdump("moon/predicate/sky.json", {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:location": {"can_see_sky": True}}})
+fn("temp/clock", f"""
+execute store result score #lt moon run time of clock moon:lunar query time
+scoreboard players set #c48k moon {LUNAR}
+scoreboard players operation #lt moon %= #c48k moon
+scoreboard players set #day moon 0
+execute if score #lt moon matches 500..23500 run scoreboard players set #day moon 1
+execute if score #day moon matches 1 unless score #wasday moon matches 1 run function moon:event/sunrise
+execute if score #day moon matches 0 if score #wasday moon matches 1 run function moon:event/sunset
+scoreboard players operation #wasday moon = #day moon
+""")
+SUIT = "*[minecraft:custom_data~{moon:{suit:1b}}]"
+fn("temp/tick", f"""
+# as a survival player on the Moon, once a second
+scoreboard players set @s moon.envt 17
+execute if predicate moon:sky if score #day moon matches 1 run scoreboard players set @s moon.envt 127
+execute if predicate moon:sky if score #day moon matches 0 run scoreboard players set @s moon.envt -173
+# spacesuit pieces (helmet + chest + legs + boots): each one slows heating/freezing, the full suit stops it
+scoreboard players set #pc moon 0
+execute if items entity @s armor.head *[minecraft:custom_data~{{moon:{{helmet:1b}}}}] run scoreboard players add #pc moon 1
+execute if items entity @s armor.chest {SUIT} run scoreboard players add #pc moon 1
+execute if items entity @s armor.legs {SUIT} run scoreboard players add #pc moon 1
+execute if items entity @s armor.feet {SUIT} run scoreboard players add #pc moon 1
+scoreboard players set #rate moon 5
+scoreboard players operation #rate moon -= #pc moon
+execute if score #pc moon matches 4 run scoreboard players set #rate moon 0
+execute unless score @s moon.heat matches -2147483648.. run scoreboard players set @s moon.heat 0
+execute if score @s moon.envt matches 100.. run scoreboard players operation @s moon.heat += #rate moon
+execute if score @s moon.envt matches ..-100 run scoreboard players operation @s moon.heat -= #rate moon
+execute if score @s moon.envt matches -99..99 run function moon:temp/recover
+execute if score #rate moon matches 0 run function moon:temp/recover
+execute if score @s moon.heat matches 121.. run scoreboard players set @s moon.heat 120
+execute if score @s moon.heat matches ..-121 run scoreboard players set @s moon.heat -120
+execute if score @s moon.heat matches 100.. run damage @s 2 minecraft:on_fire
+execute if score @s moon.heat matches ..-100 run function moon:temp/freeze
+execute if score #flare moon matches 1..30 if predicate moon:sky run function moon:event/flare_hit
+""")
+fn("temp/recover", """
+execute if score @s moon.heat matches 3.. run scoreboard players remove @s moon.heat 3
+execute if score @s moon.heat matches ..-3 run scoreboard players add @s moon.heat 3
+execute if score @s moon.heat matches -2..2 run scoreboard players set @s moon.heat 0
+""")
+fn("temp/freeze", """
+damage @s 2 minecraft:freeze
+effect give @s minecraft:slowness 2 1 true
+effect give @s minecraft:mining_fatigue 2 0 true
+""")
+
+# ---- spacesuit (white, iron-grade armour; the helmet is the existing Space Helmet)
+def suit_piece(slot, item, name, armor, model):
+    return {"id": f"minecraft:{item}", "count": 1, "components": {
+        "minecraft:item_name": {"text": name, "color": "aqua"}, "minecraft:rarity": "rare",
+        "minecraft:dyed_color": 15790320, "minecraft:custom_data": {"moon": {"suit": True}},
+        "minecraft:lore": [{"text": "Insulated: full suit + helmet = no heat or frost", "color": "gray", "italic": False}],
+        "minecraft:attribute_modifiers": [{"type": "minecraft:armor", "id": f"moon:suit_{slot}", "amount": armor, "operation": "add_value", "slot": slot}],
+        "minecraft:tooltip_display": {"hidden_components": ["minecraft:dyed_color"]}}}
+recipe("suit_chest", {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["WIW", "WCW", "WIW"],
+       "key": {"W": "minecraft:white_wool", "I": "minecraft:iron_ingot", "C": "minecraft:command_block"},
+       "result": suit_piece("chest", "leather_chestplate", "Spacesuit Torso", 6, "chest")})
+recipe("suit_legs", {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["WIW", "W W", "M M"],
+       "key": {"W": "minecraft:white_wool", "I": "minecraft:iron_ingot", "M": "minecraft:phantom_membrane"},
+       "result": suit_piece("legs", "leather_leggings", "Spacesuit Leggings", 5, "legs")})
+recipe("suit_boots", {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["M M", "I I"],
+       "key": {"M": "minecraft:phantom_membrane", "I": "minecraft:iron_ingot"},
+       "result": suit_piece("feet", "leather_boots", "Spacesuit Boots", 2, "feet")})
+
+# ---- events: sunrise/sunset radio, solar flares (only a roof saves you), moonquakes
+RADIO = '{text:"[Selene radio] ",color:"dark_aqua"}'
+ON_MOON = "execute as @a at @s if dimension moon:moon run"
+fn("event/sunrise", f"""{ON_MOON} tellraw @s [{RADIO},{{text:"Lunar sunrise. Surface heading to 127\\u00b0C. Suit up or stay under a roof.",color:"gold"}}]
+{ON_MOON} playsound minecraft:block.beacon.activate master @s ~ ~ ~ 0.5 0.6""")
+fn("event/sunset", f"""{ON_MOON} tellraw @s [{RADIO},{{text:"Lunar sunset. Surface dropping to -173\\u00b0C. Find shelter or keep your suit sealed.",color:"aqua"}}]
+{ON_MOON} playsound minecraft:block.beacon.deactivate master @s ~ ~ ~ 0.5 0.6""")
+fn("event/second", """
+# solar flare: 30 s warning, then 30 s of radiation for anyone under open sky (suits don't stop it)
+execute if score #flare moon matches 1.. run scoreboard players remove #flare moon 1
+execute if score #day moon matches 1 unless score #flare moon matches 1.. if predicate {type:"minecraft:random_chance",chance:0.0011} run function moon:event/flare_warn
+execute if score #flare moon matches 30 run function moon:event/flare_start
+execute if score #flare moon matches 1 run function moon:event/flare_end
+# moonquake: shallow quakes shake for a while (Apollo seismometers recorded ones lasting over 10 minutes)
+execute if score #quake moon matches 1.. run scoreboard players remove #quake moon 1
+execute unless score #quake moon matches 1.. if predicate {type:"minecraft:random_chance",chance:0.0008} run function moon:event/quake_start
+execute if score #quake moon matches 1.. as @a at @s if dimension moon:moon run function moon:event/quake_fx
+""")
+fn("event/flare_warn", f"""scoreboard players set #flare moon 60
+{ON_MOON} tellraw @s [{RADIO},{{text:"SOLAR FLARE detected! Radiation hits in 30 seconds. Get under a roof or underground NOW.",color:"red",bold:true}}]
+{ON_MOON} playsound minecraft:block.note_block.bit master @s ~ ~ ~ 1 0.5""")
+fn("event/flare_start", f"""{ON_MOON} tellraw @s [{RADIO},{{text:"Flare impact. Stay covered for 30 seconds.",color:"red"}}]
+{ON_MOON} playsound minecraft:entity.elder_guardian.curse master @s ~ ~ ~ 0.6 1.4""")
+fn("event/flare_end", f"""{ON_MOON} tellraw @s [{RADIO},{{text:"Flare has passed. Surface is safe again.",color:"green"}}]""")
+fn("event/flare_hit", """
+damage @s 1 minecraft:wither
+particle minecraft:end_rod ~ ~2 ~ 0.6 1 0.6 0.02 6
+title @s actionbar {text:"RADIATION - get under a roof!",color:"red",bold:true}
+""")
+fn("event/quake_start", f"""execute store result score #quake moon run random value 15..40
+{ON_MOON} tellraw @s [{RADIO},{{text:"Moonquake! Watch your footing.",color:"yellow"}}]
+{ON_MOON} effect give @s minecraft:nausea 6 0 true""")
+fn("event/quake_fx", """
+playsound minecraft:block.deepslate.break ambient @s ~ ~-1 ~ 1 0.5
+particle minecraft:falling_dust{block_state:"minecraft:light_gray_concrete_powder"} ~ ~3 ~ 6 2 6 0 30
+effect give @s minecraft:slowness 2 0 true
+""")

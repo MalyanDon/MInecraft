@@ -82,6 +82,11 @@ if [ -n "$mwant" ] && [ "$mwant" != "$mhave" ]; then
   mrst=$(python3 -c "import json;print(json.load(open('release/manifest.json'))['moon'].get('needs_restart',False))")
   if [ "$mexp" != "$mgot" ]; then
     say "## Moon v$mwant NOT installed: sha1 mismatch (expected $mexp, got $mgot)"
+  elif [ "$mrst" = "True" ]; then
+    if [ "$(cat "$STATE_DIR/moon_waiting" 2>/dev/null)" != "$mwant" ]; then
+      say "## Moon v$mwant is waiting for Grok: it changes the dimension/terrain, so it must be tested on scratch and installed with a restart (not auto-installed)."
+      echo "$mwant" > "$STATE_DIR/moon_waiting"; CHANGED=1
+    fi
   else
     ts=$(date +%Y%m%d-%H%M%S)
     [ -f "$WORLD_DIR/datapacks/Moon_Datapack.zip" ] && cp "$WORLD_DIR/datapacks/Moon_Datapack.zip" "$BACKUP_DIR/Moon_Datapack-$ts.zip"
