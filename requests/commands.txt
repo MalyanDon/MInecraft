@@ -1,6 +1,6 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Blueprint Wand deploy check: Blueprints self-test again (wand functions must load)
+# Materials fix deploy check: Blueprints self-test
 function bp:dbg/selftest
 sleep 10
 data get storage bp:dbg r

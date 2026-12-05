@@ -292,6 +292,7 @@ def write_design(fn, d):
         st = f"{n // 64} st + {n % 64}" if n >= 64 else str(n)
         ml.append(f"tellraw @s [{{text:\" {n:>5}  \",color:\"yellow\"}},{{translate:\"{('block' if it in BLOCKS else 'item')}.minecraft.{it}\",color:\"white\"}},{{text:\"  ({st})\",color:\"dark_gray\"}}]")
     if len(mats) > 40: ml.append(f"tellraw @s {{text:\" ...and {len(mats) - 40} more kinds\",color:\"gray\"}}")
+    ml.append('tellraw @s [{text:"(open chat with T to scroll) ",color:"dark_gray"},{text:"[Menu]",color:"gold",click_event:{action:"run_command",command:"/trigger build set 1"}}]')
     fn(f"{P}/materials", "\n".join(ml))
     fn(f"{P}/info", f"""
 scoreboard players set @s bp.cells {len(d.blocks)}
@@ -379,7 +380,7 @@ execute if score @s build matches 113 run function bp:proj/remove
 execute if score @s build matches 116 run function bp:proj/refresh
 execute if score @s build matches 117 run function bp:wand/give
 execute if score @s build matches 1000.. run function bp:pick
-execute unless score @s build matches 1 unless score @s build matches 1000.. run function bp:menu/show
+execute unless score @s build matches 1 unless score @s build matches 112 run function bp:menu/controls
 scoreboard players set @s build 0
 scoreboard players enable @s build
 """)
@@ -387,9 +388,12 @@ scoreboard players enable @s build
 tellraw @s {{text:"\\n===== BLUEPRINTS =====",color:"gold",bold:true}}
 tellraw @s {{text:"Designs (click one):",color:"gray"}}
 function bp:list
+function bp:menu/controls
+""")
+    fn("menu/controls", f"""
 tellraw @s [{B("Place here", 101, "green", "Put the selected design in front of you")},{S},{B("Remove", 113, "red", "Delete your projection")},{S},{B("Materials", 112, "yellow")},{S},{B("Refresh", 116, "gray", "Re-show ghosts")},{S},{B("Get Wand", 117, "gold", "Hold it: W/A/S/D move the ghost, Space up, Shift down, Ctrl rotate")}]
 tellraw @s [{{text:"Move ",color:"gray"}},{B("X+", 102, "aqua")},{B("X-", 103, "aqua")},{S},{B("Z+", 104, "aqua")},{B("Z-", 105, "aqua")},{S},{B("Up", 106, "aqua")},{B("Down", 107, "aqua")},{S},{B("Rotate", 108, "light_purple")}]
-tellraw @s [{{text:"Layers ",color:"gray"}},{B("Mode: all / one / up to", 109, "aqua", "Cycle the layer mode")},{S},{B("Layer +", 110, "aqua")},{B("Layer -", 111, "aqua")}]
+tellraw @s [{{text:"Layers ",color:"gray"}},{B("Mode: all / one / up to", 109, "aqua", "Cycle the layer mode")},{S},{B("Layer +", 110, "aqua")},{B("Layer -", 111, "aqua")},{S},{B("All designs", 1, "gold", "Show the design list again")}]
 """)
     fn("picked", """
 scoreboard players operation @s bp.sel = @s build
@@ -526,8 +530,17 @@ ${own} run scoreboard players add @s bp.layer $(n)
 """)
     fn("proj/refresh", f"execute unless function bp:proj/mine run return 0\n{own} at @s run function bp:proj/show")
     fn("proj/materials", f"""
+execute unless score @s bp.own matches 1.. unless score @s bp.sel matches 1.. run return run tellraw @s {{text:"Pick a design first (click one in the list).",color:"red"}}
+execute unless score @s bp.own matches 1.. run return run function bp:proj/materials_sel
 execute unless function bp:proj/mine run return 0
 {own} store result storage bp:c d int 1 run scoreboard players get @s bp.design
+data modify storage bp:c f set value "materials"
+function bp:call with storage bp:c
+""")
+    fn("proj/materials_sel", """
+scoreboard players operation #d bp = @s bp.sel
+execute unless function bp:valid_design run return run tellraw @s {text:"That design no longer exists.",color:"red"}
+execute store result storage bp:c d int 1 run scoreboard players get @s bp.sel
 data modify storage bp:c f set value "materials"
 function bp:call with storage bp:c
 """)
