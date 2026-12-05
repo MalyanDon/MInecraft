@@ -1,7 +1,8 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Blueprints (retry): clean up the self-test projections, then probe the 26.3 block_state format with properties
+# Blueprints self-test #4 (id/properties block_state), then remove the test projection
+function bp:dbg/selftest
+sleep 8
+data get storage bp:dbg r
 function bp:dbg/cleanup
-function bp:dbg/probe
-sleep 2
-data get storage bp:dbg
+data get storage bp:dbg c

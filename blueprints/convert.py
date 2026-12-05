@@ -206,9 +206,10 @@ class Design:
 
 # ---------------------------------------------------------------- datapack
 def snbt_str(s): return json.dumps(s)
-def block_state_str(short, pr):
-    # 26.x display entities take block_state as a block-state string (the old {Name:..,Properties:..} map is rejected)
-    return "minecraft:%s%s" % (short, ("[" + ",".join(f"{k}={v}" for k, v in sorted(pr.items())) + "]") if pr else "")
+def block_state_snbt(short, pr):
+    # 26.x display block_state: "minecraft:x" or {id:"minecraft:x",properties:{k:"v"}} (the old Name/Properties map is rejected)
+    if not pr: return '"minecraft:%s"' % short
+    return '{id:"minecraft:%s",properties:{%s}}' % (short, ",".join(f'{k}:"{v}"' for k, v in sorted(pr.items())))
 
 
 def world_off(d, x, y, z, k):
@@ -261,9 +262,9 @@ def write_design(fn, d):
             for (cx, cy, cz) in b["cells"]:
                 wx, wy, wz = world_off(d, cx, cy, cz, k); xs.append(wx); zs.append(wz)
             x0, z0 = min(xs), min(zs); sx, sz = max(xs) - x0 + 1, max(zs) - z0 + 1
-            bs = block_state_str(b['short'], pr)
+            bs = block_state_snbt(b['short'], pr)
             lines.append(f"execute if score #r bp matches {k} positioned ~{x0} ~{b['y']} ~{z0} run function bp:g "
-                         f"{{s:\"{bs}\",x:{sx - 0.08:.2f},z:{sz - 0.08:.2f},b:{bi},c:{len(b['cells'])}}}")
+                         f"{{s:'{bs}',x:{sx - 0.08:.2f},z:{sz - 0.08:.2f},b:{bi},c:{len(b['cells'])}}}")
         # check function for this ghost: 2 = complete, 1 = a wrong block is in the way, 0 = still missing
         ck = ["scoreboard players set #st bp 1", "scoreboard players set #wr bp 0"]
         for (cx, cy, cz) in b["cells"]:
@@ -568,7 +569,7 @@ execute if score #r bp matches 2 positioned ~0.5 ~ ~0.5 rotated 180 0 run return
 execute if score #r bp matches 3 positioned ~0.5 ~ ~0.5 rotated -90 0 run return run function bp:check_box with storage bp:c
 """)
     fn("g", """
-$summon minecraft:block_display ~ ~ ~ {Tags:["bp.g","bp.nb"],block_state:"$(s)",Glowing:1b,glow_color_override:5636095,brightness:{sky:15,block:15},view_range:0.6f,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0.04f,0.04f,0.04f],scale:[$(x)f,0.92f,$(z)f]}}
+$summon minecraft:block_display ~ ~ ~ {Tags:["bp.g","bp.nb"],block_state:$(s),Glowing:1b,glow_color_override:5636095,brightness:{sky:15,block:15},view_range:0.6f,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0.04f,0.04f,0.04f],scale:[$(x)f,0.92f,$(z)f]}}
 $scoreboard players set @e[type=minecraft:block_display,tag=bp.nb] bp.box $(b)
 $scoreboard players set @e[type=minecraft:block_display,tag=bp.nb] bp.cells $(c)
 tag @e[type=minecraft:block_display,tag=bp.nb] remove bp.nb

@@ -6,7 +6,7 @@
   "manual_packs": [
     {
       "file": "Moon_Datapack.zip",
-      "sha1": "a171f5dc8954bb6d57f8dd2dbd617fa4543d0b7f",
+      "sha1": "e1c902508a0bdbf51b60815392cac7e373d21105",
       "note": "NOT auto-installed: adds a new dimension, so it needs a scratch-server test and then a restart of main (done by Grok)."
     }
   ]
