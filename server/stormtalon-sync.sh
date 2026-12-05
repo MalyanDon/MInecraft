@@ -73,6 +73,30 @@ if [ "$want" != "$have" ]; then
   fi
 fi
 
+# ---------------- Blueprints: designs/ -> Blueprints_Datapack.zip (projection only) ----------------
+bph=$(cat blueprints/convert.py blueprints/mcdata_26.3.json $(find designs -type f | sort) 2>/dev/null | sha1sum | cut -d' ' -f1)
+if [ "$bph" != "$(cat "$STATE_DIR/blueprints_sha1" 2>/dev/null)" ]; then
+  tmp=$(mktemp -d)
+  if python3 blueprints/convert.py designs "$tmp/dp" --report "$tmp/report.txt" > /dev/null 2>"$tmp/err.txt"; then
+    (cd "$tmp/dp" && zip -qr "$tmp/Blueprints_Datapack.zip" .)
+    ts=$(date +%Y%m%d-%H%M%S)
+    [ -f "$WORLD_DIR/datapacks/Blueprints_Datapack.zip" ] && cp "$WORLD_DIR/datapacks/Blueprints_Datapack.zip" "$BACKUP_DIR/Blueprints_Datapack-$ts.zip"
+    cp "$tmp/Blueprints_Datapack.zip" "$WORLD_DIR/datapacks/Blueprints_Datapack.zip.new"
+    mv "$WORLD_DIR/datapacks/Blueprints_Datapack.zip.new" "$WORLD_DIR/datapacks/Blueprints_Datapack.zip"
+    off=$(stat -c %s "$LOG")
+    say "## Blueprints rebuilt from designs/"; say '```'; cat "$tmp/report.txt" >> "$REPORT"; say '```'
+    mc "reload" >> "$REPORT"; sleep 8
+    say "### log after /reload"; say '```'
+    tail -c +"$((off + 1))" "$LOG" | grep -iE "bp:|blueprint|error|exception|failed to load" | tail -n 60 >> "$REPORT" || true
+    say '```'
+    echo "$bph" > "$STATE_DIR/blueprints_sha1"
+  else
+    say "## Blueprints converter FAILED (nothing installed)"; say '```'; tail -n 30 "$tmp/err.txt" >> "$REPORT"; say '```'
+    echo "$bph" > "$STATE_DIR/blueprints_sha1"
+  fi
+  rm -rf "$tmp"; CHANGED=1
+fi
+
 # ---------------- resource pack (prepared only; going live needs a restart) ----------------
 rp=$(sha1sum release/Stormtalon_ResourcePack.zip | cut -d' ' -f1)
 if [ "$rp" != "$(cat "$STATE_DIR/rp_source_sha1" 2>/dev/null)" ] && [ -n "${GLOWINK_BASE_DIR:-}" ]; then
@@ -91,7 +115,7 @@ fi
 req=$(sha1sum requests/commands.txt | cut -d' ' -f1)
 if [ "$req" != "$(cat "$STATE_DIR/requests_sha1" 2>/dev/null)" ]; then
   echo "$req" > "$STATE_DIR/requests_sha1"
-  ALLOW='^(function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|data get storage stormtalon:[a-z0-9_.]+( []a-z0-9_.[]+)?|execute in minecraft:the_end (positioned -?[0-9.]+ -?[0-9.]+ -?[0-9.]+ )?run function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|execute in minecraft:the_end run forceload (add|remove) 1848 -2312 2008 -2152|list|reload)$'
+  ALLOW='^(function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|data get storage stormtalon:[a-z0-9_.]+( []a-z0-9_.[]+)?|execute in minecraft:the_end (positioned -?[0-9.]+ -?[0-9.]+ -?[0-9.]+ )?run function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|execute in minecraft:the_end run forceload (add|remove) 1848 -2312 2008 -2152|function bp:load|list|reload)$'
   off=$(stat -c %s "$LOG")
   say "## Commands from requests/commands.txt"
   while IFS= read -r line || [ -n "$line" ]; do
