@@ -3,11 +3,10 @@
   "datapack_sha1": "550bd52924169a462549fe85d1913ebd3d90c433",
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
-  "manual_packs": [
-    {
-      "file": "Moon_Datapack.zip",
-      "sha1": "e1c902508a0bdbf51b60815392cac7e373d21105",
-      "note": "NOT auto-installed: adds a new dimension, so it needs a scratch-server test and then a restart of main (done by Grok)."
-    }
-  ]
+  "moon": {
+    "version": 2,
+    "sha1": "3f3c801b7c37b311ecc4c5f3d1b5e34ddc4cf0ec",
+    "needs_restart": false,
+    "notes": "v2: vacuum rules - no elytra gliding, fireworks fizzle, fire goes out (water already evaporates)"
+  }
 }

@@ -285,10 +285,40 @@ execute as @a[scores={moon.launch=1..}] at @s run function moon:rocket/trigger
 execute as @a[predicate=moon:sneaking] at @s if block ~ ~-0.2 ~ minecraft:beacon if block ~ ~-9.2 ~ minecraft:lodestone run function moon:rocket/sneak
 execute as @a[scores={moon.sn=1..},predicate=!moon:sneaking] run scoreboard players set @s moon.sn 0
 execute if score #flight moon matches 1.. run function moon:flight/tick
+# vacuum: no gliding, no firework boosts
+execute as @a[predicate=moon:gliding] at @s if dimension moon:moon run function moon:vacuum/noglide
+execute in moon:moon as @e[type=minecraft:firework_rocket,distance=0..] at @s run function moon:vacuum/fizzle
+""")
+jdump("moon/predicate/gliding.json", {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:flags": {"is_fall_flying": True}}})
+jdump("moon/predicate/on_ground.json", {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:flags": {"is_on_ground": True}}})
+# an elytra loses its glider component only while it is being used on the Moon, and gets it back on landing / leaving
+jdump("moon/item_modifier/noglide.json", [{"function": "minecraft:set_components", "components": {"!minecraft:glider": {}}},
+                                          {"function": "minecraft:set_custom_data", "tag": "{moon:{noglide:1b}}"}])
+jdump("moon/item_modifier/reglide.json", [{"function": "minecraft:set_components", "components": {"minecraft:glider": {}, "!minecraft:custom_data": {}}}])
+fn("vacuum/noglide", """
+item modify entity @s armor.chest moon:noglide
+title @s actionbar {text:"No air to glide on.",color:"gray",italic:true}
+playsound minecraft:block.fire.extinguish player @s ~ ~ ~ 0.4 1.6
+""")
+fn("vacuum/fizzle", """
+particle minecraft:smoke ~ ~ ~ 0.1 0.1 0.1 0.02 6
+kill @s
+""")
+fn("vacuum/reglide", """
+execute if items entity @s armor.chest *[minecraft:custom_data~{moon:{noglide:1b}}] run item modify entity @s armor.chest moon:reglide
+execute if items entity @s weapon.mainhand *[minecraft:custom_data~{moon:{noglide:1b}}] run item modify entity @s weapon.mainhand moon:reglide
+execute if items entity @s weapon.offhand *[minecraft:custom_data~{moon:{noglide:1b}}] run item modify entity @s weapon.offhand moon:reglide
+""")
+fn("vacuum/fire", """
+# no oxygen, no flames (water already evaporates here, like in the Nether)
+fill ~-6 ~-3 ~-6 ~6 ~3 ~6 minecraft:air replace #minecraft:fire
 """)
 jdump("moon/predicate/sneaking.json", {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:flags": {"is_sneaking": True}}})
 fn("second", """
 scoreboard players enable @a moon.launch
+execute as @a at @s unless dimension moon:moon run function moon:vacuum/reglide
+execute as @a[predicate=moon:on_ground] at @s if dimension moon:moon run function moon:vacuum/reglide
+execute as @a at @s if dimension moon:moon run function moon:vacuum/fire
 execute as @a at @s if dimension moon:moon run function moon:on_moon
 execute as @e[tag=moon.phys] at @s unless dimension moon:moon run function moon:physics_off
 execute in moon:moon as @e[distance=0..,type=!minecraft:player,type=!minecraft:item,type=!minecraft:block_display,type=!minecraft:item_display,type=!minecraft:text_display,type=!minecraft:marker,type=!minecraft:armor_stand,type=!minecraft:interaction,tag=!moon.phys] run function moon:physics_on

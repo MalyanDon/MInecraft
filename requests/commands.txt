@@ -1,7 +1,5 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
-# Only Stormtalon/Blueprints commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Materials fix deploy check: Blueprints self-test
-function bp:dbg/selftest
-sleep 10
-data get storage bp:dbg r
-function bp:dbg/cleanup
+# Only Stormtalon/Blueprints/Moon commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
+# Moon v2 (vacuum rules) deploy check
+sleep 15
+function moon:test/status

@@ -73,6 +73,32 @@ if [ "$want" != "$have" ]; then
   fi
 fi
 
+# ---------------- Moon datapack (functions go live on /reload; new terrain/structures need Grok's restart) ----------------
+mwant=$(python3 -c "import json;print(json.load(open('release/manifest.json')).get('moon',{}).get('version',''))")
+mhave=$(cat "$STATE_DIR/moon_installed_version" 2>/dev/null || echo none)
+if [ -n "$mwant" ] && [ "$mwant" != "$mhave" ]; then
+  mexp=$(python3 -c "import json;print(json.load(open('release/manifest.json'))['moon']['sha1'])")
+  mgot=$(sha1sum release/Moon_Datapack.zip | cut -d' ' -f1)
+  mrst=$(python3 -c "import json;print(json.load(open('release/manifest.json'))['moon'].get('needs_restart',False))")
+  if [ "$mexp" != "$mgot" ]; then
+    say "## Moon v$mwant NOT installed: sha1 mismatch (expected $mexp, got $mgot)"
+  else
+    ts=$(date +%Y%m%d-%H%M%S)
+    [ -f "$WORLD_DIR/datapacks/Moon_Datapack.zip" ] && cp "$WORLD_DIR/datapacks/Moon_Datapack.zip" "$BACKUP_DIR/Moon_Datapack-$ts.zip"
+    cp release/Moon_Datapack.zip "$WORLD_DIR/datapacks/Moon_Datapack.zip.new"
+    mv "$WORLD_DIR/datapacks/Moon_Datapack.zip.new" "$WORLD_DIR/datapacks/Moon_Datapack.zip"
+    off=$(stat -c %s "$LOG")
+    say "## Installed Moon v$mwant (sha1 $mgot), previous one backed up as Moon_Datapack-$ts.zip"
+    [ "$mrst" = "True" ] && say "**This Moon version changes terrain/structures: it needs a server restart (Grok) when nobody is online.**"
+    say '```'; mc "reload" >> "$REPORT"; say '```'
+    sleep 8
+    say "### log after /reload"; say '```'
+    tail -c +"$((off + 1))" "$LOG" | grep -iE "moon|error|exception|failed to load" | grep -v "mr_sit_anywhere" | tail -n 60 >> "$REPORT" || true
+    say '```'
+    echo "$mwant" > "$STATE_DIR/moon_installed_version"; CHANGED=1
+  fi
+fi
+
 # ---------------- Blueprints: designs/ -> Blueprints_Datapack.zip (projection only) ----------------
 bph=$(cat blueprints/convert.py blueprints/mcdata_26.3.json $(find designs -type f | sort) 2>/dev/null | sha1sum | cut -d' ' -f1)
 if [ "$bph" != "$(cat "$STATE_DIR/blueprints_sha1" 2>/dev/null)" ]; then
