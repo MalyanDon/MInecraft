@@ -4,9 +4,9 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 5,
-    "sha1": "acad9cad8b40a47a11385360115a59a6df7c9a9f",
-    "needs_restart": true,
-    "notes": "v5 Stage A: own lunar clock (20 min day / 20 min night), temperature 127C/-173C/17C shelter, spacesuit, solar flares, moonquakes. NEEDS scratch test + restart."
+    "version": 6,
+    "sha1": "371fe3bb14297e7d80704dd350cf4769bc35f058",
+    "needs_restart": false,
+    "notes": "v6 Stage A (v5 + guard: temperature/flares stay off until the restart creates the lunar clock). Full Stage A needs Grok's scratch test + restart."
   }
 }

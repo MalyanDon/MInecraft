@@ -1,5 +1,5 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Moon v4 (item modifiers use "type") deploy check
+# Moon v6 guard check
 sleep 15
 function moon:test/status

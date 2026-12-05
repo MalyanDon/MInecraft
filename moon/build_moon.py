@@ -737,7 +737,9 @@ print(f"moon: {len(FILES)} functions; rocket {len(R)} blocks + pad {len(PAD)}; m
 # Sky-exposed = the full swing; any roof (cave, pit, base, even glass) = 17 C shelter.
 jdump("moon/predicate/sky.json", {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:location": {"can_see_sky": True}}})
 fn("temp/clock", f"""
-execute store result score #lt moon run time of clock moon:lunar query time
+scoreboard players set #clockok moon 0
+execute store success score #clockok moon store result score #lt moon run time of clock moon:lunar query time
+execute unless score #clockok moon matches 1 run return 0
 scoreboard players set #c48k moon {LUNAR}
 scoreboard players operation #lt moon %= #c48k moon
 scoreboard players set #day moon 0
@@ -748,7 +750,8 @@ scoreboard players operation #wasday moon = #day moon
 """)
 SUIT = "*[minecraft:custom_data~{moon:{suit:1b}}]"
 fn("temp/tick", f"""
-# as a survival player on the Moon, once a second
+# as a survival player on the Moon, once a second (off until the lunar clock exists, i.e. after the restart)
+execute unless score #clockok moon matches 1 run return run scoreboard players set @s moon.heat 0
 scoreboard players set @s moon.envt 17
 execute if predicate moon:sky if score #day moon matches 1 run scoreboard players set @s moon.envt 127
 execute if predicate moon:sky if score #day moon matches 0 run scoreboard players set @s moon.envt -173
@@ -811,7 +814,7 @@ fn("event/sunset", f"""{ON_MOON} tellraw @s [{RADIO},{{text:"Lunar sunset. Surfa
 fn("event/second", """
 # solar flare: 30 s warning, then 30 s of radiation for anyone under open sky (suits don't stop it)
 execute if score #flare moon matches 1.. run scoreboard players remove #flare moon 1
-execute if score #day moon matches 1 unless score #flare moon matches 1.. if predicate {type:"minecraft:random_chance",chance:0.0011} run function moon:event/flare_warn
+execute if score #clockok moon matches 1 if score #day moon matches 1 unless score #flare moon matches 1.. if predicate {type:"minecraft:random_chance",chance:0.0011} run function moon:event/flare_warn
 execute if score #flare moon matches 30 run function moon:event/flare_start
 execute if score #flare moon matches 1 run function moon:event/flare_end
 # moonquake: shallow quakes shake for a while (Apollo seismometers recorded ones lasting over 10 minutes)
