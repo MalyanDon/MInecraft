@@ -1,12 +1,12 @@
 {
-  "version": 7,
-  "datapack_sha1": "9289d85bf682326e899cdc970d5d2da50cb24440",
+  "version": 8,
+  "datapack_sha1": "653a7026ef475f5e7bc2dcfcda8cf996449b3590",
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
-  "notes": "v7: boss stays inside the arena; crystal timer 20 s",
+  "notes": "v8: Elixir recipe in the recipe book",
   "manual_packs": [
     {
       "file": "Moon_Datapack.zip",
-      "sha1": "6bc466bd1692c300fc60e4e490948f50abc9c811",
+      "sha1": "86c24ab4fcfa1b6be39d700b93b708b9b8fb6979",
       "note": "NOT auto-installed: adds a new dimension, so it needs a scratch-server test and then a restart of main (done by Grok)."
     }
   ]

@@ -144,27 +144,30 @@ for name, R, D, sp, sep, salt in (("crater_small", 6, 4, 8, 3, 61119), ("crater_
           "structures": [{"structure": f"moon:{name}", "weight": 1}]})
 
 # =====================================================================================================  ITEMS
-HELMET = ('minecraft:glass[minecraft:equippable={slot:"head",swappable:true},minecraft:max_stack_size=1,'
+HELMET = ('minecraft:structure_block[minecraft:item_model="minecraft:glass",minecraft:equippable={slot:"head",swappable:true},minecraft:max_stack_size=1,'
           'minecraft:item_name={text:"Space Helmet",color:"aqua"},minecraft:rarity="rare",minecraft:custom_data={moon:{helmet:1b}},'
           'minecraft:lore=[{text:"Lets you breathe on the Moon",color:"gray",italic:false},{text:"Uses Oxygen Canisters from your inventory",color:"gray",italic:false}]]')
-CANISTER = ('minecraft:clay_ball[minecraft:item_model="minecraft:glass_bottle",minecraft:max_stack_size=16,'
+CANISTER = ('minecraft:command_block[minecraft:item_model="minecraft:glass_bottle",minecraft:max_stack_size=16,'
             'minecraft:item_name={text:"Oxygen Canister",color:"aqua"},minecraft:custom_data={moon:{o2:1b}},'
             'minecraft:lore=[{text:"+5 minutes of oxygen",color:"gray",italic:false}]]')
 def recipe(name, obj): jdump(f"moon/recipe/{name}.json", obj)
 recipe("space_helmet", {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["IGI", "G G", "TGT"],
        "key": {"I": "minecraft:iron_ingot", "G": "minecraft:glass", "T": "minecraft:tinted_glass"},
-       "result": {"id": "minecraft:glass", "count": 1, "components": {
-           "minecraft:equippable": {"slot": "head", "swappable": True}, "minecraft:max_stack_size": 1,
+       "result": {"id": "minecraft:structure_block", "count": 1, "components": {
+           "minecraft:item_model": "minecraft:glass", "minecraft:equippable": {"slot": "head", "swappable": True}, "minecraft:max_stack_size": 1,
            "minecraft:item_name": {"text": "Space Helmet", "color": "aqua"}, "minecraft:rarity": "rare",
            "minecraft:custom_data": {"moon": {"helmet": True}},
            "minecraft:lore": [{"text": "Lets you breathe on the Moon", "color": "gray", "italic": False},
                               {"text": "Uses Oxygen Canisters from your inventory", "color": "gray", "italic": False}]}}})
 recipe("oxygen_canister", {"type": "minecraft:crafting_shapeless", "category": "misc",
        "ingredients": ["minecraft:glass_bottle", "#minecraft:leaves", "#minecraft:leaves", "minecraft:kelp"],
-       "result": {"id": "minecraft:clay_ball", "count": 2, "components": {
+       "result": {"id": "minecraft:command_block", "count": 2, "components": {
            "minecraft:item_model": "minecraft:glass_bottle", "minecraft:max_stack_size": 16,
            "minecraft:item_name": {"text": "Oxygen Canister", "color": "aqua"}, "minecraft:custom_data": {"moon": {"o2": True}},
            "minecraft:lore": [{"text": "+5 minutes of oxygen", "color": "gray", "italic": False}]}}})
+
+jdump("moon/advancement/recipes.json", {"criteria": {"tick": {"trigger": "minecraft:tick"}},
+      "rewards": {"recipes": ["moon:space_helmet", "moon:oxygen_canister"]}})
 
 # =====================================================================================================  ROCKET DESIGN
 # coordinates: x/z around the rocket axis, y from the launch pad (y=0). "front" (ladder, door, fuel barrel) is -z.
@@ -260,6 +263,18 @@ scoreboard players set #c20 moon 20
 scoreboard players set #c10 moon 10
 scoreboard players set #c3 moon 3
 execute unless score #ids moon matches 1.. run scoreboard players set #ids moon 0
+# a restart/reload in the middle of a flight: cancel it cleanly
+execute if score #flight moon matches 1.. run function moon:flight/abort
+""")
+fn("flight/abort", """
+execute as @a[tag=moon.pass] run ride @s dismount
+effect give @a[tag=moon.pass] minecraft:slow_falling 20 0 true
+kill @e[tag=moon.fly]
+kill @e[tag=moon.rk]
+kill @e[type=minecraft:marker,tag=moon.land]
+tellraw @a[tag=moon.pass] {text:"[Rocket] The flight was interrupted (server restart). The rocket did not survive - rebuild it from your blueprint.",color:"red"}
+tag @a remove moon.pass
+scoreboard players set #flight moon 0
 """)
 fn("tick", """
 scoreboard players add #clock moon 1
@@ -267,7 +282,7 @@ scoreboard players operation #m moon = #clock moon
 scoreboard players operation #m moon %= #c20 moon
 execute if score #m moon matches 0 run function moon:second
 execute as @a[scores={moon.launch=1..}] at @s run function moon:rocket/trigger
-execute as @a[predicate=moon:sneaking] at @s if block ~ ~-0.2 ~ minecraft:beacon run function moon:rocket/sneak
+execute as @a[predicate=moon:sneaking] at @s if block ~ ~-0.2 ~ minecraft:beacon if block ~ ~-9.2 ~ minecraft:lodestone run function moon:rocket/sneak
 execute as @a[scores={moon.sn=1..},predicate=!moon:sneaking] run scoreboard players set @s moon.sn 0
 execute if score #flight moon matches 1.. run function moon:flight/tick
 """)
@@ -275,7 +290,7 @@ jdump("moon/predicate/sneaking.json", {"type": "minecraft:entity_properties", "e
 fn("second", """
 scoreboard players enable @a moon.launch
 execute as @a at @s if dimension moon:moon run function moon:on_moon
-execute as @a at @s unless dimension moon:moon if entity @s[tag=moon.phys] run function moon:physics_off
+execute as @e[tag=moon.phys] at @s unless dimension moon:moon run function moon:physics_off
 execute in moon:moon as @e[distance=0..,type=!minecraft:player,type=!minecraft:item,type=!minecraft:block_display,type=!minecraft:item_display,type=!minecraft:text_display,type=!minecraft:marker,type=!minecraft:armor_stand,type=!minecraft:interaction,tag=!moon.phys] run function moon:physics_on
 """)
 fn("on_moon", """
@@ -300,15 +315,15 @@ attribute @s minecraft:fall_damage_multiplier modifier remove moon:fall_mult
 fn("oxygen", f"""
 # O2 in seconds. Helmet: up to 300, refilled by canisters. No helmet: 15 s of held breath, then suffocation.
 execute unless score @s moon.o2 matches -2147483648.. run scoreboard players set @s moon.o2 15
-execute if items entity @s armor.head minecraft:glass[minecraft:custom_data~{{moon:{{helmet:1b}}}}] if score @s moon.o2 matches ..30 if items entity @s container.* minecraft:clay_ball[minecraft:custom_data~{{moon:{{o2:1b}}}}] run function moon:use_canister
-execute unless items entity @s armor.head minecraft:glass[minecraft:custom_data~{{moon:{{helmet:1b}}}}] if score @s moon.o2 matches 16.. run scoreboard players set @s moon.o2 15
+execute if items entity @s armor.head minecraft:structure_block[minecraft:custom_data~{{moon:{{helmet:1b}}}}] if score @s moon.o2 matches ..30 if items entity @s container.* minecraft:command_block[minecraft:custom_data~{{moon:{{o2:1b}}}}] run function moon:use_canister
+execute unless items entity @s armor.head minecraft:structure_block[minecraft:custom_data~{{moon:{{helmet:1b}}}}] if score @s moon.o2 matches 16.. run scoreboard players set @s moon.o2 15
 scoreboard players remove @s moon.o2 1
 execute if score @s moon.o2 matches ..0 run function moon:suffocate
 execute if score @s moon.o2 matches ..-1 run scoreboard players set @s moon.o2 0
 function moon:o2_bar
 """)
 fn("use_canister", """
-clear @s minecraft:clay_ball[minecraft:custom_data~{moon:{o2:1b}}] 1
+clear @s minecraft:command_block[minecraft:custom_data~{moon:{o2:1b}}] 1
 scoreboard players add @s moon.o2 300
 execute if score @s moon.o2 matches 301.. run scoreboard players set @s moon.o2 300
 playsound minecraft:block.fire.extinguish player @s ~ ~ ~ 0.6 1.8
@@ -358,8 +373,14 @@ execute store result score #charges moon if items block {FUEL_AT} container.* mi
 """)
 fn("rocket/inspect", f"""
 execute if score #flight moon matches 1.. run return run tellraw @s {{text:"Another rocket is in flight right now. Try again in a moment.",color:"gray"}}
+execute unless function moon:rocket/ready run return 0
+execute if dimension moon:moon run return run dialog show @s moon:launch_earth
+dialog show @s moon:launch_moon
+""")
+fn("rocket/ready", f"""
+# as the player on the cockpit beacon: structure complete + fuel + a way home; explains what's missing otherwise
 execute align xyz positioned ~0.5 ~-1 ~0.5 run function moon:rocket/find_rot
-execute if score #k moon matches -1 run return run tellraw @s [{{text:"[Rocket] ",color:"gold"}},{{text:"Not ready: ",color:"red"}},{{score:{{name:"#best",objective:"moon"}},color:"yellow"}},{{text:" block(s) missing or wrong. Open /trigger build and place the \\"Moon Rocket\\" projection on your launch pad to see what's missing.",color:"gray"}}]
+execute if score #k moon matches -1 run return run function moon:rocket/msg_incomplete
 scoreboard players set #need moon 16
 execute if dimension moon:moon run scoreboard players set #need moon 8
 execute align xyz positioned ~0.5 ~-1 ~0.5 if score #k moon matches 0 rotated 0 0 run function moon:rocket/fuel_count
@@ -368,14 +389,25 @@ execute align xyz positioned ~0.5 ~-1 ~0.5 if score #k moon matches 2 rotated 18
 execute align xyz positioned ~0.5 ~-1 ~0.5 if score #k moon matches 3 rotated -90 0 run function moon:rocket/fuel_count
 execute if score #rods moon < #need moon run return run function moon:rocket/no_fuel
 execute if score #charges moon < #need moon run return run function moon:rocket/no_fuel
-execute if dimension moon:moon unless function moon:rocket/has_home run return run tellraw @s {{text:"This rocket was built on the Moon and has no launch pad on Earth to return to. Fly home in the rocket that brought you.",color:"red"}}
-execute if dimension moon:moon run return run dialog show @s moon:launch_earth
-dialog show @s moon:launch_moon
+execute if dimension moon:moon unless function moon:rocket/has_home run return run function moon:rocket/msg_nohome
+return 1
+""")
+fn("rocket/msg_incomplete", """
+tellraw @s [{text:"[Rocket] ",color:"gold"},{text:"Not ready: ",color:"red"},{score:{name:"#best",objective:"moon"},color:"yellow"},{text:" block(s) missing or wrong. Open /trigger build and place the \\"Moon Rocket\\" projection on your launch pad to see what's missing.",color:"gray"}]
+return 0
+""")
+fn("rocket/msg_nohome", """
+tellraw @s {text:"This rocket was built on the Moon and has no launch pad on Earth to return to. Fly home in the rocket that brought you.",color:"red"}
+return 0
 """)
 fn("rocket/has_home", f"""
 return run execute align xyz positioned ~0.5 ~-1 ~0.5 positioned ~ ~{-BEACON_Y} ~ if entity @e[type=minecraft:marker,tag=moon.pad,distance=..0.8]
 """)
 fn("rocket/no_fuel", """
+function moon:rocket/no_fuel_msg
+return 0
+""")
+fn("rocket/no_fuel_msg", """
 tellraw @s [{text:"[Rocket] ",color:"gold"},{text:"Rocket built! But the fuel barrel (by the ladder) needs ",color:"gray"},{score:{name:"#need",objective:"moon"},color:"yellow"},{text:" blaze rods and ",color:"gray"},{score:{name:"#need",objective:"moon"},color:"yellow"},{text:" fire charges. It has ",color:"gray"},{score:{name:"#rods",objective:"moon"},color:"yellow"},{text:" rods, ",color:"gray"},{score:{name:"#charges",objective:"moon"},color:"yellow"},{text:" charges.",color:"gray"}]
 """)
 def dialog(name, title, lines, yes):
@@ -397,8 +429,8 @@ fn("rocket/trigger", """
 scoreboard players set @s moon.launch 0
 execute if score #flight moon matches 1.. run return run tellraw @s {text:"Another rocket is in flight. Try again in a moment.",color:"gray"}
 execute unless block ~ ~-0.2 ~ minecraft:beacon run return run tellraw @s {text:"Stand on the cockpit beacon to launch.",color:"red"}
-execute align xyz positioned ~0.5 ~-1 ~0.5 run function moon:rocket/find_rot
-execute if score #k moon matches -1 run return run tellraw @s {text:"The rocket is no longer complete.",color:"red"}
+execute unless block ~ ~-9.2 ~ minecraft:lodestone run return run tellraw @s {text:"Stand on the cockpit beacon to launch.",color:"red"}
+execute unless function moon:rocket/ready run return 0
 execute align xyz positioned ~0.5 ~-1 ~0.5 run function moon:launch/begin
 """)
 
@@ -451,6 +483,7 @@ tag @e[type=minecraft:armor_stand,tag=moon.newseat] remove moon.newseat
 """)
 fn("flight/tick", f"""
 scoreboard players add #flight moon 1
+execute if score #flight moon matches 700.. run return run function moon:flight/abort
 execute as @a[tag=moon.pass] unless predicate moon:riding run ride @s mount @e[type=minecraft:armor_stand,tag=moon.seat,limit=1,sort=nearest]
 execute as @e[type=minecraft:marker,tag=moon.ctl,limit=1] at @s run function moon:flight/step
 """)

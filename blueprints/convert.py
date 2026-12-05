@@ -271,12 +271,10 @@ def write_design(fn, d):
             ck.append(f"execute unless block ^{lx} ^{ly} ^{lz} #minecraft:replaceable unless block ^{lx} ^{ly} ^{lz} minecraft:{b['short']} run scoreboard players set #wr bp 1")
         ck += ["execute if score #wr bp matches 1 run return 1", "execute if score #st bp matches 0 run return 0", "return 2"]
         fn(f"{P}/c/{bi}", "\n".join(ck))
-    for y, lines in cells_by_layer.items():
-        fn(f"{P}/l/{y}", "\n".join(lines))
+    for y in range(d.H):
+        fn(f"{P}/l/{y}", "\n".join(cells_by_layer.get(y, [])) or "return 0")
+        fn(f"{P}/has/{y}", "return 1")
     # show modes
-    fn(f"{P}/all", "\n".join(f"function bp:{P}/l/{y}" for y in sorted(cells_by_layer)))
-    fn(f"{P}/upto", "\n".join(f"execute if score #L bp matches {y}.. run function bp:{P}/l/{y}" for y in sorted(cells_by_layer)))
-    fn(f"{P}/one", "\n".join(f"execute if score #L bp matches {y} run function bp:{P}/l/{y}" for y in sorted(cells_by_layer)))
     # info + materials
     mats = {}
     for (short, pr) in d.blocks.values():
@@ -320,8 +318,23 @@ scoreboard objectives add bp.rot dummy
 scoreboard objectives add bp.mode dummy
 scoreboard objectives add bp.layer dummy
 scoreboard objectives add bp.height dummy
+scoreboard objectives add bp.next dummy
 scoreboard players set #zero bp 0
 """)
+    fn("spawn_tick", """
+# as + at an anchor that still has layers to show: one layer this tick
+scoreboard players operation #r bp = @s bp.rot
+scoreboard players operation #pid bp = @s bp.pid
+execute store result storage bp:c d int 1 run scoreboard players get @s bp.design
+execute store result storage bp:c y int 1 run scoreboard players get @s bp.next
+function bp:spawn_layer with storage bp:c
+execute as @e[type=minecraft:block_display,tag=bp.g] unless score @s bp.pid matches 1.. run scoreboard players operation @s bp.pid = #pid bp
+scoreboard players add @s bp.next 1
+execute if score @s bp.mode matches 1 run scoreboard players set @s bp.next -1
+execute if score @s bp.mode matches 2 if score @s bp.next > @s bp.layer run scoreboard players set @s bp.next -1
+execute if score @s bp.next > @s bp.height run scoreboard players set @s bp.next -1
+""")
+    fn("spawn_layer", "$execute if function bp:d/$(d)/has/$(y) run function bp:d/$(d)/l/$(y)")
     fn("tick", """
 scoreboard players add #clock bp 1
 scoreboard players operation #m bp = #clock bp
@@ -331,6 +344,7 @@ execute if score #m bp matches 0 run scoreboard players enable @a build
 execute as @a[scores={build=1..}] at @s run function bp:menu/act
 execute if entity @e[type=minecraft:block_display,tag=bp.g,limit=1] as @a at @s as @e[type=minecraft:block_display,tag=bp.g,distance=..40,limit=24,sort=random] run function bp:check
 execute if score #m bp matches 10 as @e[type=minecraft:marker,tag=bp.a] run function bp:progress
+execute as @e[type=minecraft:marker,tag=bp.a,scores={bp.next=0..}] at @s run function bp:spawn_tick
 """)
     # ---------------- menu
     B = lambda label, n, color="green", hover="": (f"{{text:\"[{label}]\",color:\"{color}\",click_event:{{action:\"run_command\",command:\"/trigger build set {n}\"}}"
@@ -374,11 +388,12 @@ execute if score @s bp.own matches 1.. run tellraw @s {text:"(placing it will re
     own = "execute as @e[type=minecraft:marker,tag=bp.a] if score @s bp.pid = #pid bp"
     fn("proj/mine", """
 # sets #pid to the player's projection; fails if they have none
-execute unless score @s bp.own matches 1.. run return run tellraw @s {text:"You have no projection yet: pick a design and click [Place here].",color:"red"}
+execute unless score @s bp.own matches 1.. run return run function bp:proj/none
 scoreboard players operation #pid bp = @s bp.own
 execute unless function bp:proj/exists run return run function bp:proj/lost
 return 1
 """)
+    fn("proj/none", "tellraw @s {text:\"You have no projection yet: pick a design and click [Place here].\",color:\"red\"}\nreturn 0")
     fn("proj/exists", "return run execute as @e[type=minecraft:marker,tag=bp.a] if score @s bp.pid = #pid bp")
     fn("proj/lost", "scoreboard players reset @s bp.own\ntellraw @s {text:\"Your projection is gone (removed or unloaded).\",color:\"red\"}\nreturn 0")
     fn("proj/place", f"""
@@ -417,11 +432,9 @@ execute as @e[type=minecraft:block_display,tag=bp.g] if score @s bp.pid = #pid b
 scoreboard players operation #r bp = @s bp.rot
 scoreboard players operation #L bp = @s bp.layer
 execute store result storage bp:c d int 1 run scoreboard players get @s bp.design
-execute if score @s bp.mode matches 0 run data modify storage bp:c f set value "all"
-execute if score @s bp.mode matches 1 run data modify storage bp:c f set value "one"
-execute if score @s bp.mode matches 2 run data modify storage bp:c f set value "upto"
-function bp:call with storage bp:c
-execute as @e[type=minecraft:block_display,tag=bp.g] unless score @s bp.pid matches 1.. run scoreboard players operation @s bp.pid = #pid bp
+# ghosts are spawned one layer per tick by bp:spawn_tick (huge designs would hit the per-tick command limit)
+scoreboard players set @s bp.next 0
+execute if score @s bp.mode matches 1 run scoreboard players operation @s bp.next = @s bp.layer
 """)
     fn("proj/move", f"""
 execute unless function bp:proj/mine run return 0
@@ -506,6 +519,7 @@ scoreboard players set #pct bp 100
 scoreboard players operation #pct bp *= #done bp
 scoreboard players operation #pct bp /= @s bp.cells
 execute if score @s bp.mode matches 1.. run scoreboard players set #pct bp -1
+execute if score @s bp.next matches 0.. run scoreboard players set #pct bp -2
 scoreboard players operation #lay bp = @s bp.layer
 scoreboard players add #lay bp 1
 scoreboard players operation #hgt bp = @s bp.height
@@ -514,7 +528,8 @@ execute as @a if score @s bp.own = #pid bp run function bp:progress_show
 """)
     fn("progress_show", """
 execute if score #pct bp matches 0.. run title @s actionbar [{text:"Blueprint ",color:"gold"},{score:{name:"#pct",objective:"bp"},color:"yellow"},{text:"% built",color:"yellow"}]
-execute unless score #pct bp matches 0.. run title @s actionbar [{text:"Blueprint layer ",color:"gold"},{score:{name:"#lay",objective:"bp"},color:"yellow"},{text:"/",color:"gray"},{score:{name:"#hgt",objective:"bp"},color:"yellow"}]
+execute if score #pct bp matches -2 run title @s actionbar {text:"Blueprint: projecting layers...",color:"gold"}
+execute if score #pct bp matches -1 run title @s actionbar [{text:"Blueprint layer ",color:"gold"},{score:{name:"#lay",objective:"bp"},color:"yellow"},{text:"/",color:"gray"},{score:{name:"#hgt",objective:"bp"},color:"yellow"}]
 """)
 
 
