@@ -535,14 +535,30 @@ execute in minecraft:the_end positioned 1928 140 -2232 run kill @e[type=minecraf
 execute store result storage bp:dbg c.anchors_left int 1 if entity @e[type=minecraft:marker,tag=bp.a]
 execute store result storage bp:dbg c.ghosts_left int 1 if entity @e[type=minecraft:block_display,tag=bp.g]
 """)
-    fn("dbg/later", """
-execute as @e[type=minecraft:marker,tag=bp.a] if score @s bp.design matches 1.. store result storage bp:dbg r.anchor_next int 1 run scoreboard players get @s bp.next
-execute as @e[type=minecraft:marker,tag=bp.a] store result storage bp:dbg r.anchor_design int 1 run scoreboard players get @s bp.design
-execute store result storage bp:dbg r.ghosts int 1 if entity @e[type=minecraft:block_display,tag=bp.g]
+    own_s = "execute as @e[type=minecraft:marker,tag=bp.a] if score @s bp.pid = #pid bp"
+    fn("dbg/later", f"""
+# 3 s after placing: full ghost count, then exercise every button as the test stand
+execute as @e[type=minecraft:armor_stand,tag=bp.dbg,limit=1] run scoreboard players operation #pid bp = @s bp.own
+scoreboard players set #cnt bp 0\nexecute as @e[type=minecraft:block_display,tag=bp.g] if score @s bp.pid = #pid bp run scoreboard players add #cnt bp 1\nexecute store result storage bp:dbg r.ghosts_full int 1 run scoreboard players get #cnt bp
 data modify storage bp:dbg r.ghost_state set from entity @e[type=minecraft:block_display,tag=bp.g,limit=1,sort=random] block_state
+{own_s} store result storage bp:dbg r.x0 double 1 run data get entity @s Pos[0]
+execute as @e[type=minecraft:armor_stand,tag=bp.dbg,limit=1] at @s run function bp:proj/move {{x:1,y:0,z:0}}
+{own_s} store result storage bp:dbg r.x1 double 1 run data get entity @s Pos[0]
+execute as @e[type=minecraft:armor_stand,tag=bp.dbg,limit=1] at @s run function bp:proj/rotate
+{own_s} store result storage bp:dbg r.rot int 1 run scoreboard players get @s bp.rot
+execute as @e[type=minecraft:armor_stand,tag=bp.dbg,limit=1] at @s run function bp:proj/mode
+{own_s} store result storage bp:dbg r.mode int 1 run scoreboard players get @s bp.mode
+execute as @e[type=minecraft:armor_stand,tag=bp.dbg,limit=1] at @s run function bp:proj/layer {{n:1}}
+{own_s} store result storage bp:dbg r.layer int 1 run scoreboard players get @s bp.layer
+execute store result storage bp:dbg r.materials_ok int 1 as @e[type=minecraft:armor_stand,tag=bp.dbg,limit=1] at @s run function bp:proj/mine
+schedule function bp:dbg/later2 2s
+""")
+    fn("dbg/later2", """
+execute as @e[type=minecraft:armor_stand,tag=bp.dbg,limit=1] run scoreboard players operation #pid bp = @s bp.own
+scoreboard players set #cnt bp 0\nexecute as @e[type=minecraft:block_display,tag=bp.g] if score @s bp.pid = #pid bp run scoreboard players add #cnt bp 1\nexecute store result storage bp:dbg r.ghosts_one_layer int 1 run scoreboard players get #cnt bp
 execute as @e[type=minecraft:armor_stand,tag=bp.dbg] run function bp:proj/remove
+scoreboard players set #cnt bp 0\nexecute as @e[type=minecraft:block_display,tag=bp.g] if score @s bp.pid = #pid bp run scoreboard players add #cnt bp 1\nexecute store result storage bp:dbg r.ghosts_after_remove int 1 run scoreboard players get #cnt bp
 kill @e[type=minecraft:armor_stand,tag=bp.dbg]
-execute store result storage bp:dbg r.ghosts_after int 1 if entity @e[type=minecraft:block_display,tag=bp.g]
 data modify storage bp:dbg r.step set value "done"
 """)
     # ---------------- ghost checking (as a ghost)
