@@ -1,160 +1,5 @@
 # Stormtalon server report
-time: 2026-12-05 16:51:01 UTC  (22:21 IST)
-## Installed datapack v8 (sha1 653a7026ef475f5e7bc2dcfcda8cf996449b3590), previous one backed up as Stormtalon_Datapack-20261205-165105.zip
-```
-[16:51:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
-	at knot//net.minecraft.server.packs.AbstractPackMetadataResources.getMetadataSection(AbstractPackMetadataResources.java:26)
-	at knot//net.minecraft.server.packs.repository.Pack.readPackMetadata(Pack.java:58)
-	at knot//net.minecraft.server.packs.repository.Pack.readMetaAndCreate(Pack.java:43)
-	at knot//net.minecraft.server.packs.repository.FolderRepositorySource.lambda$loadPacks$0(FolderRepositorySource.java:63)
-	at knot//net.minecraft.server.packs.repository.FolderRepositorySource.discoverPacks(FolderRepositorySource.java:94)
-	at knot//net.minecraft.server.packs.repository.FolderRepositorySource.loadPacks(FolderRepositorySource.java:59)
-	at knot//net.minecraft.server.packs.repository.PackRepository.discoverAvailable(PackRepository.java:43)
-	at knot//net.minecraft.server.packs.repository.PackRepository.reload(PackRepository.java:36)
-	at knot//net.minecraft.server.commands.ReloadCommand.discoverNewPacks(ReloadCommand.java:30)
-	at knot//net.minecraft.server.commands.ReloadCommand.lambda$register$0(ReloadCommand.java:51)
-	at knot//com.mojang.brigadier.context.ContextChain.runExecutable$mixinextras$wrapped$10(ContextChain.java:73)
-	at knot//com.mojang.brigadier.context.ContextChain.mixinextras$bridge$runExecutable$mixinextras$wrapped$10$11(ContextChain.java)
-	at knot//com.mojang.brigadier.context.ContextChain.wrapMethod$bjc000$fabric-entity-events-v1$onRunExecutable(ContextChain.java:1057)
-	at knot//com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java)
-	at knot//net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29)
-	at knot//net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13)
-	at knot//net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.execute$mixinextras$wrapped$8(CommandQueueEntry.java:8)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.mixinextras$bridge$execute$mixinextras$wrapped$8$9(CommandQueueEntry.java)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.wrapMethod$bjb000$fabric-entity-events-v1$onExecute(CommandQueueEntry.java:549)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java)
-	at knot//net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:106)
-	at knot//net.minecraft.commands.Commands.executeCommandInContext(Commands.java:438)
-	at knot//net.minecraft.commands.Commands.performCommand(Commands.java:370)
-	at knot//net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:356)
-	at knot//net.minecraft.server.dedicated.DedicatedServer.handleConsoleInputs(DedicatedServer.java:412)
-	at knot//net.minecraft.server.dedicated.DedicatedServer.tickConnection(DedicatedServer.java:402)
-	at knot//net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1127)
-	at knot//net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:980)
-	at knot//net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:278)
-	at knot//net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1013)
-	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
-	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-[16:51:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModNioPackResources.getMetadataSection(ModNioPackResources.java:286)
-	at knot//net.minecraft.server.packs.repository.Pack.readPackMetadata(Pack.java:58)
-	at knot//net.minecraft.server.packs.repository.Pack.readMetaAndCreate(Pack.java:43)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.registerModPack(ModResourcePackCreator.java:122)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.loadPacks(ModResourcePackCreator.java:106)
-	at knot//net.minecraft.server.packs.repository.PackRepository.discoverAvailable(PackRepository.java:43)
-	at knot//net.minecraft.server.packs.repository.PackRepository.reload(PackRepository.java:36)
-	at knot//net.minecraft.server.commands.ReloadCommand.discoverNewPacks(ReloadCommand.java:30)
-	at knot//net.minecraft.server.commands.ReloadCommand.lambda$register$0(ReloadCommand.java:51)
-	at knot//com.mojang.brigadier.context.ContextChain.runExecutable$mixinextras$wrapped$10(ContextChain.java:73)
-	at knot//com.mojang.brigadier.context.ContextChain.mixinextras$bridge$runExecutable$mixinextras$wrapped$10$11(ContextChain.java)
-	at knot//com.mojang.brigadier.context.ContextChain.wrapMethod$bjc000$fabric-entity-events-v1$onRunExecutable(ContextChain.java:1057)
-	at knot//com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java)
-	at knot//net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29)
-	at knot//net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13)
-	at knot//net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.execute$mixinextras$wrapped$8(CommandQueueEntry.java:8)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.mixinextras$bridge$execute$mixinextras$wrapped$8$9(CommandQueueEntry.java)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.wrapMethod$bjb000$fabric-entity-events-v1$onExecute(CommandQueueEntry.java:549)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java)
-	at knot//net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:106)
-	at knot//net.minecraft.commands.Commands.executeCommandInContext(Commands.java:438)
-	at knot//net.minecraft.commands.Commands.performCommand(Commands.java:370)
-	at knot//net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:356)
-	at knot//net.minecraft.server.dedicated.DedicatedServer.handleConsoleInputs(DedicatedServer.java:412)
-	at knot//net.minecraft.server.dedicated.DedicatedServer.tickConnection(DedicatedServer.java:402)
-	at knot//net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1127)
-	at knot//net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:980)
-	at knot//net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:278)
-	at knot//net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1013)
-	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
-	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-[16:51:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModNioPackResources.getMetadataSection(ModNioPackResources.java:286)
-	at knot//net.minecraft.server.packs.repository.Pack.readPackMetadata(Pack.java:58)
-	at knot//net.minecraft.server.packs.repository.Pack.readMetaAndCreate(Pack.java:43)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.registerModPack(ModResourcePackCreator.java:122)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.loadPacks(ModResourcePackCreator.java:106)
-	at knot//net.minecraft.server.packs.repository.PackRepository.discoverAvailable(PackRepository.java:43)
-	at knot//net.minecraft.server.packs.repository.PackRepository.reload(PackRepository.java:36)
-	at knot//net.minecraft.server.commands.ReloadCommand.discoverNewPacks(ReloadCommand.java:30)
-	at knot//net.minecraft.server.commands.ReloadCommand.lambda$register$0(ReloadCommand.java:51)
-	at knot//com.mojang.brigadier.context.ContextChain.runExecutable$mixinextras$wrapped$10(ContextChain.java:73)
-	at knot//com.mojang.brigadier.context.ContextChain.mixinextras$bridge$runExecutable$mixinextras$wrapped$10$11(ContextChain.java)
-	at knot//com.mojang.brigadier.context.ContextChain.wrapMethod$bjc000$fabric-entity-events-v1$onRunExecutable(ContextChain.java:1057)
-	at knot//com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java)
-	at knot//net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29)
-	at knot//net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13)
-	at knot//net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.execute$mixinextras$wrapped$8(CommandQueueEntry.java:8)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.mixinextras$bridge$execute$mixinextras$wrapped$8$9(CommandQueueEntry.java)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.wrapMethod$bjb000$fabric-entity-events-v1$onExecute(CommandQueueEntry.java:549)
-	at knot//net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java)
-	at knot//net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:106)
-	at knot//net.minecraft.commands.Commands.executeCommandInContext(Commands.java:438)
-	at knot//net.minecraft.commands.Commands.performCommand(Commands.java:370)
-	at knot//net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:356)
-	at knot//net.minecraft.server.dedicated.DedicatedServer.handleConsoleInputs(DedicatedServer.java:412)
-	at knot//net.minecraft.server.dedicated.DedicatedServer.tickConnection(DedicatedServer.java:402)
-	at knot//net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1127)
-	at knot//net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:980)
-	at knot//net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:278)
-	at knot//net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1013)
-	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
-	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-[16:51:05] [Server thread/INFO]: System chat: Reloading!
-[16:51:07] [Worker-Main-3/INFO]: Loaded 2055 advancements
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-```
-### log after /reload
-```
-[16:51:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.repository.PackRepository.reload(PackRepository.java:36)
-	at knot//net.minecraft.server.commands.ReloadCommand.discoverNewPacks(ReloadCommand.java:30)
-	at knot//net.minecraft.server.commands.ReloadCommand.lambda$register$0(ReloadCommand.java:51)
-[16:51:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.repository.PackRepository.reload(PackRepository.java:36)
-	at knot//net.minecraft.server.commands.ReloadCommand.discoverNewPacks(ReloadCommand.java:30)
-	at knot//net.minecraft.server.commands.ReloadCommand.lambda$register$0(ReloadCommand.java:51)
-[16:51:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.repository.PackRepository.reload(PackRepository.java:36)
-	at knot//net.minecraft.server.commands.ReloadCommand.discoverNewPacks(ReloadCommand.java:30)
-	at knot//net.minecraft.server.commands.ReloadCommand.lambda$register$0(ReloadCommand.java:51)
-[16:51:05] [Server thread/INFO]: System chat: Reloading!
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-```
+time: 2026-12-05 16:59:01 UTC  (22:29 IST)
 ## Blueprints rebuilt from designs/
 ```
 Blueprints: 38 design(s)
@@ -197,7 +42,7 @@ Blueprints: 38 design(s)
   [252104] Wither Skeleton Farm Nether: 31x23x48, 9267 blocks, 5224 ghosts  (Wither_Skeleton_Farm_Nether.litematic)
   [435498] Wither Skeleton Farm Overworld: 18x31x21, 902 blocks, 818 ghosts  (Wither_Skeleton_Farm_Overworld.litematic)
 ```
-[16:51:24] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[16:59:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -235,7 +80,7 @@ com.google.gson.JsonParseException: Pack declares support for version newer than
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[16:51:24] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[16:59:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -272,7 +117,7 @@ com.google.gson.JsonParseException: Pack declares support for version newer than
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[16:51:24] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[16:59:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -309,83 +154,94 @@ com.google.gson.JsonParseException: Multi-version packs cannot support minimum v
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[16:51:24] [Server thread/INFO]: System chat: Reloading!
-[16:51:26] [Worker-Main-3/INFO]: Loaded 2055 advancements
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[16:59:10] [Server thread/INFO]: System chat: Reloading!
+[16:59:13] [Worker-Main-4/INFO]: Loaded 2055 advancements
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 ### log after /reload
 ```
-[16:51:24] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[16:59:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:51:24] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[16:59:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:51:24] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[16:59:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-java.lang.IllegalStateException: not found
-	at knot//net.lionarius.skinrestorer.util.WebUtils.throwOnClientErrors(WebUtils.java:141)
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+```
+## Commands from requests/commands.txt
+> execute in minecraft:the_end run forceload add 1848 -2312 2008 -2152
+```
+[16:59:24] [Server thread/INFO]: System chat: Marked 121 chunks in minecraft:the_end from [115, -145] to [125, -135] to be force loaded
+```
+(waited 5 s)
+> REFUSED (not on the Stormtalon allowlist): function bp:dbg/selftest
+(waited 8 s)
+> REFUSED (not on the Stormtalon allowlist): data get storage bp:dbg r
+### log lines during these commands
+```
+[16:59:24] [Server thread/INFO]: System chat: Marked 121 chunks in minecraft:the_end from [115, -145] to [125, -135] to be force loaded
 ```
 ## Status
 ```
-[16:51:37] [Server thread/INFO]: System chat: There are 0 of a max of 10 players online: 
+[16:59:43] [Server thread/INFO]: System chat: There are 0 of a max of 10 players online: 
 installed datapack: v8
 ```
 ## Last stormtalon/error log lines
 ```
-[16:44:12] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[16:44:12] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[16:44:12] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[16:44:12] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[16:51:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[16:54:31] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:31] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:31] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:31] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:31] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:31] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:31] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:31] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:54:38] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
+[16:56:21] [Netty Epoll IO #3/INFO]: [STDERR]: io.netty.channel.unix.Errors$NativeIoException: recvAddress(..) failed with error(-104): Connection reset by peer
+[16:59:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:51:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[16:59:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:51:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[16:59:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[16:51:08] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[16:51:24] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:51:24] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:51:24] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[16:51:26] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-java.lang.IllegalStateException: not found
-	at knot//net.lionarius.skinrestorer.util.WebUtils.throwOnClientErrors(WebUtils.java:141)
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[16:59:13] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 ```
