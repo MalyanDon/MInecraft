@@ -1,8 +1,9 @@
 # Stormtalon server report
-time: 2026-12-05 18:24:01 UTC  (23:54 IST)
-## Installed Moon v4 (sha1 9f7af1678c21bfa2be22117da5e4facd8aa60061), previous one backed up as Moon_Datapack-20261205-182404.zip
+time: 2026-12-05 18:32:01 UTC  (00:02 IST)
+## Installed Moon v5 (sha1 acad9cad8b40a47a11385360115a59a6df7c9a9f), previous one backed up as Moon_Datapack-20261205-183204.zip
+**This Moon version changes terrain/structures: it needs a server restart (Grok) when nobody is online.**
 ```
-[18:24:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:32:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -40,7 +41,7 @@ com.google.gson.JsonParseException: Pack declares support for version newer than
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[18:24:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:32:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -77,7 +78,7 @@ com.google.gson.JsonParseException: Pack declares support for version newer than
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[18:24:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:32:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -114,65 +115,38 @@ com.google.gson.JsonParseException: Multi-version packs cannot support minimum v
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[18:24:04] [Server thread/INFO]: System chat: Reloading!
-[18:24:06] [Worker-Main-8/INFO]: Loaded 2056 advancements
-[18:24:07] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[18:24:07] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[18:24:07] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[18:24:07] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[18:24:07] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[18:24:07] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[18:24:07] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[18:24:07] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[18:32:04] [Server thread/INFO]: System chat: Reloading!
+[18:32:04] [Server thread/ERROR]: Couldn't load tag moon:lunar as it is missing following references: moon:lunar_day (from file/Moon_Datapack.zip)
+[18:32:06] [Worker-Main-9/INFO]: Loaded 2056 advancements
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 ```
 ### log after /reload
 ```
-[18:24:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:32:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:24:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:32:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:24:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:32:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-```
-## Commands from requests/commands.txt
-(waited 15 s)
-> function moon:test/status
-```
-[18:24:32] [Server thread/INFO]: System chat: Running function moon:test/status
-```
-### log lines during these commands
-```
-[18:24:17] [ForkJoinPool.commonPool-worker-4/INFO]: Loaded 261 translation keys
-[18:24:32] [Server thread/INFO]: System chat: Running function moon:test/status
+[18:32:04] [Server thread/ERROR]: Couldn't load tag moon:lunar as it is missing following references: moon:lunar_day (from file/Moon_Datapack.zip)
 ```
 ## Status
 ```
-[18:24:39] [Server thread/INFO]: System chat: There are 1 of a max of 10 players online: [AFK] Farmbot
+[18:32:16] [Server thread/INFO]: System chat: There are 1 of a max of 10 players online: [AFK] Farmbot
 installed datapack: v9
 ```
 ## Last stormtalon/error log lines
 ```
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:21:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:21:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:21:05] [Worker-Main-6/ERROR]: Registry loading errors:
-> Errors in registry minecraft:item_modifier:
->> Errors in element moon:noglide:
-java.lang.IllegalStateException: Failed to parse moon:noglide from pack file/Moon_Datapack.zip
-Caused by: java.lang.IllegalStateException: No key type in MapLike[{"function":"minecraft:sequence","functions":[{"function":"minecraft:set_components","components":{"!minecraft:glider":{}}},{"function":"minecraft:set_custom_data","tag":"{moon:{noglide:1b}}"}]}]
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
->> Errors in element moon:reglide:
-java.lang.IllegalStateException: Failed to parse moon:reglide from pack file/Moon_Datapack.zip
-Caused by: java.lang.IllegalStateException: No key type in MapLike[{"function":"minecraft:set_components","components":{"minecraft:glider":{},"!minecraft:custom_data":{}}}]
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 java.util.concurrent.CompletionException: net.minecraft.ReportedException: Registry Loading
 	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
 Caused by: net.minecraft.ReportedException: Registry Loading
@@ -195,4 +169,22 @@ com.google.gson.JsonParseException: Multi-version packs cannot support minimum v
 [18:24:07] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
 [18:24:07] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
 [18:24:07] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[18:32:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[18:32:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[18:32:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[18:32:04] [Server thread/ERROR]: Couldn't load tag moon:lunar as it is missing following references: moon:lunar_day (from file/Moon_Datapack.zip)
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[18:32:06] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 ```
