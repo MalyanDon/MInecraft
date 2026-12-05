@@ -1,12 +1,12 @@
 {
-  "version": 8,
-  "datapack_sha1": "653a7026ef475f5e7bc2dcfcda8cf996449b3590",
+  "version": 9,
+  "datapack_sha1": "550bd52924169a462549fe85d1913ebd3d90c433",
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
-  "notes": "v8: Elixir recipe in the recipe book",
+  "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "manual_packs": [
     {
       "file": "Moon_Datapack.zip",
-      "sha1": "86c24ab4fcfa1b6be39d700b93b708b9b8fb6979",
+      "sha1": "a171f5dc8954bb6d57f8dd2dbd617fa4543d0b7f",
       "note": "NOT auto-installed: adds a new dimension, so it needs a scratch-server test and then a restart of main (done by Grok)."
     }
   ]

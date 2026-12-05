@@ -219,7 +219,7 @@ def rot_props(props, k):
         else: out[key] = v
     return out
 def state(n, pr): return f"minecraft:{n}" + ("[" + ",".join(f"{a}={b}" for a, b in sorted(pr.items())) + "]" if pr else "")
-def bsnbt(n, pr): return "{Name:\"minecraft:%s\"%s}" % (n, (",Properties:{" + ",".join(f"{a}:\"{b}\"" for a, b in sorted(pr.items())) + "}") if pr else "")
+def bsnbt(n, pr): return "\"minecraft:%s%s\"" % (n, ("[" + ",".join(f"{a}={b}" for a, b in sorted(pr.items())) + "]") if pr else "")  # 26.x: block-state string
 def loc(x, y, z): return f"^{x} ^{y - BEACON_Y} ^{z}"   # local coords from the beacon block's centre (rotation set by the caller)
 YAW = {0: "0", 1: "90", 2: "180", 3: "-90"}
 

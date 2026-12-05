@@ -206,8 +206,9 @@ class Design:
 
 # ---------------------------------------------------------------- datapack
 def snbt_str(s): return json.dumps(s)
-def block_state_nbt(short, pr):
-    return "{Name:\"minecraft:%s\"%s}" % (short, (",Properties:{" + ",".join(f"{k}:{snbt_str(v)}" for k, v in sorted(pr.items())) + "}") if pr else "")
+def block_state_str(short, pr):
+    # 26.x display entities take block_state as a block-state string (the old {Name:..,Properties:..} map is rejected)
+    return "minecraft:%s%s" % (short, ("[" + ",".join(f"{k}={v}" for k, v in sorted(pr.items())) + "]") if pr else "")
 
 
 def world_off(d, x, y, z, k):
@@ -260,7 +261,7 @@ def write_design(fn, d):
             for (cx, cy, cz) in b["cells"]:
                 wx, wy, wz = world_off(d, cx, cy, cz, k); xs.append(wx); zs.append(wz)
             x0, z0 = min(xs), min(zs); sx, sz = max(xs) - x0 + 1, max(zs) - z0 + 1
-            bs = block_state_nbt(b['short'], pr).replace('"', "'")
+            bs = block_state_str(b['short'], pr)
             lines.append(f"execute if score #r bp matches {k} positioned ~{x0} ~{b['y']} ~{z0} run function bp:g "
                          f"{{s:\"{bs}\",x:{sx - 0.08:.2f},z:{sz - 0.08:.2f},b:{bi},c:{len(b['cells'])}}}")
         # check function for this ghost: 2 = complete, 1 = a wrong block is in the way, 0 = still missing
@@ -320,6 +321,8 @@ scoreboard objectives add bp.layer dummy
 scoreboard objectives add bp.height dummy
 scoreboard objectives add bp.next dummy
 scoreboard players set #zero bp 0
+kill @e[type=minecraft:block_display,tag=bp.g]
+execute as @e[type=minecraft:marker,tag=bp.a] at @s run function bp:proj/show
 """)
     fn("spawn_tick", """
 # as + at an anchor that still has layers to show: one layer this tick
@@ -394,7 +397,11 @@ execute unless function bp:proj/exists run return run function bp:proj/lost
 return 1
 """)
     fn("proj/none", "tellraw @s {text:\"You have no projection yet: pick a design and click [Place here].\",color:\"red\"}\nreturn 0")
-    fn("proj/exists", "return run execute as @e[type=minecraft:marker,tag=bp.a] if score @s bp.pid = #pid bp")
+    fn("proj/exists", """
+scoreboard players set #ex bp 0
+execute as @e[type=minecraft:marker,tag=bp.a] if score @s bp.pid = #pid bp run scoreboard players set #ex bp 1
+return run scoreboard players get #ex bp
+""")
     fn("proj/lost", "scoreboard players reset @s bp.own\ntellraw @s {text:\"Your projection is gone (removed or unloaded).\",color:\"red\"}\nreturn 0")
     fn("proj/place", f"""
 execute unless score @s bp.sel matches 1.. run return run tellraw @s {{text:"Pick a design first.",color:"red"}}
@@ -513,6 +520,7 @@ data modify storage bp:dbg r.step set value "after_menu_place"
 execute as @e[type=minecraft:marker,tag=bp.a] if score @s bp.design matches 1.. store result storage bp:dbg r.anchor_next int 1 run scoreboard players get @s bp.next
 execute as @e[type=minecraft:marker,tag=bp.a] store result storage bp:dbg r.anchor_design int 1 run scoreboard players get @s bp.design
 execute store result storage bp:dbg r.ghosts int 1 if entity @e[type=minecraft:block_display,tag=bp.g]
+data modify storage bp:dbg r.ghost_state set from entity @e[type=minecraft:block_display,tag=bp.g,limit=1,sort=random] block_state
 execute as @e[type=minecraft:armor_stand,tag=bp.dbg] run function bp:proj/remove
 kill @e[type=minecraft:armor_stand,tag=bp.dbg]
 execute store result storage bp:dbg r.ghosts_after int 1 if entity @e[type=minecraft:block_display,tag=bp.g]
@@ -542,7 +550,7 @@ execute if score #r bp matches 2 positioned ~0.5 ~ ~0.5 rotated 180 0 run return
 execute if score #r bp matches 3 positioned ~0.5 ~ ~0.5 rotated -90 0 run return run function bp:check_box with storage bp:c
 """)
     fn("g", """
-$summon minecraft:block_display ~ ~ ~ {Tags:["bp.g","bp.nb"],block_state:$(s),Glowing:1b,glow_color_override:5636095,brightness:{sky:15,block:15},view_range:0.6f,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0.04f,0.04f,0.04f],scale:[$(x)f,0.92f,$(z)f]}}
+$summon minecraft:block_display ~ ~ ~ {Tags:["bp.g","bp.nb"],block_state:"$(s)",Glowing:1b,glow_color_override:5636095,brightness:{sky:15,block:15},view_range:0.6f,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0.04f,0.04f,0.04f],scale:[$(x)f,0.92f,$(z)f]}}
 $scoreboard players set @e[type=minecraft:block_display,tag=bp.nb] bp.box $(b)
 $scoreboard players set @e[type=minecraft:block_display,tag=bp.nb] bp.cells $(c)
 tag @e[type=minecraft:block_display,tag=bp.nb] remove bp.nb
