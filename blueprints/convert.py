@@ -260,20 +260,15 @@ def write_design(fn, d):
             for (cx, cy, cz) in b["cells"]:
                 wx, wy, wz = world_off(d, cx, cy, cz, k); xs.append(wx); zs.append(wz)
             x0, z0 = min(xs), min(zs); sx, sz = max(xs) - x0 + 1, max(zs) - z0 + 1
-            lines.append(f"execute if score #r bp matches {k} run summon minecraft:block_display ~{x0} ~{b['y']} ~{z0} "
-                         f"{{Tags:[\"bp.g\",\"bp.nb\"],block_state:{block_state_nbt(b['short'], pr)},Glowing:1b,glow_color_override:5636095,"
-                         f"brightness:{{sky:15,block:15}},view_range:0.6f,transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],"
-                         f"translation:[0.04f,0.04f,0.04f],scale:[{sx - 0.08:.2f}f,0.92f,{sz - 0.08:.2f}f]}}}}")
-        lines.append(f"scoreboard players set @e[type=minecraft:block_display,tag=bp.nb] bp.box {bi}")
-        lines.append(f"scoreboard players set @e[type=minecraft:block_display,tag=bp.nb] bp.cells {len(b['cells'])}")
-        lines.append("tag @e[type=minecraft:block_display,tag=bp.nb] remove bp.nb")
+            bs = block_state_nbt(b['short'], pr).replace('"', "'")
+            lines.append(f"execute if score #r bp matches {k} positioned ~{x0} ~{b['y']} ~{z0} run function bp:g "
+                         f"{{s:\"{bs}\",x:{sx - 0.08:.2f},z:{sz - 0.08:.2f},b:{bi},c:{len(b['cells'])}}}")
         # check function for this ghost: 2 = complete, 1 = a wrong block is in the way, 0 = still missing
         ck = ["scoreboard players set #st bp 1", "scoreboard players set #wr bp 0"]
-        for k in range(4):
-            for (cx, cy, cz) in b["cells"]:
-                wx, wy, wz = world_off(d, cx, cy, cz, k)
-                ck.append(f"execute if score #r bp matches {k} unless block ~{wx} ~{wy} ~{wz} minecraft:{b['short']} run scoreboard players set #st bp 0")
-                ck.append(f"execute if score #r bp matches {k} unless block ~{wx} ~{wy} ~{wz} #minecraft:replaceable unless block ~{wx} ~{wy} ~{wz} minecraft:{b['short']} run scoreboard players set #wr bp 1")
+        for (cx, cy, cz) in b["cells"]:
+            lx, ly, lz = cx - d.W // 2, cy, cz + 2          # ^left ^up ^forward, run from the anchor block's centre
+            ck.append(f"execute unless block ^{lx} ^{ly} ^{lz} minecraft:{b['short']} run scoreboard players set #st bp 0")
+            ck.append(f"execute unless block ^{lx} ^{ly} ^{lz} #minecraft:replaceable unless block ^{lx} ^{ly} ^{lz} minecraft:{b['short']} run scoreboard players set #wr bp 1")
         ck += ["execute if score #wr bp matches 1 run return 1", "execute if score #st bp matches 0 run return 0", "return 2"]
         fn(f"{P}/c/{bi}", "\n".join(ck))
     for y, lines in cells_by_layer.items():
@@ -485,9 +480,21 @@ execute if score #res bp matches 0 run data merge entity @s {glow_color_override
     fn("check_at", """
 scoreboard players operation #r bp = @s bp.rot
 execute store result storage bp:c d int 1 run scoreboard players get @s bp.design
-execute store result score #res bp run function bp:check_box with storage bp:c
+execute store result score #res bp run function bp:check_rot
 """)
     fn("check_box", "$return run function bp:d/$(d)/c/$(b)")
+    fn("check_rot", """
+execute if score #r bp matches 0 positioned ~0.5 ~ ~0.5 rotated 0 0 run return run function bp:check_box with storage bp:c
+execute if score #r bp matches 1 positioned ~0.5 ~ ~0.5 rotated 90 0 run return run function bp:check_box with storage bp:c
+execute if score #r bp matches 2 positioned ~0.5 ~ ~0.5 rotated 180 0 run return run function bp:check_box with storage bp:c
+execute if score #r bp matches 3 positioned ~0.5 ~ ~0.5 rotated -90 0 run return run function bp:check_box with storage bp:c
+""")
+    fn("g", """
+$summon minecraft:block_display ~ ~ ~ {Tags:["bp.g","bp.nb"],block_state:$(s),Glowing:1b,glow_color_override:5636095,brightness:{sky:15,block:15},view_range:0.6f,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0.04f,0.04f,0.04f],scale:[$(x)f,0.92f,$(z)f]}}
+$scoreboard players set @e[type=minecraft:block_display,tag=bp.nb] bp.box $(b)
+$scoreboard players set @e[type=minecraft:block_display,tag=bp.nb] bp.cells $(c)
+tag @e[type=minecraft:block_display,tag=bp.nb] remove bp.nb
+""")
     # ---------------- progress (as an anchor, every second)
     fn("progress", """
 scoreboard players operation #pid bp = @s bp.pid
