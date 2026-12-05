@@ -1,5 +1,5 @@
 # Stormtalon server report
-time: 2026-12-05 17:24:01 UTC  (22:54 IST)
+time: 2026-12-05 17:32:01 UTC  (23:02 IST)
 ## Blueprints rebuilt from designs/
 ```
 Blueprints: 38 design(s)
@@ -42,7 +42,7 @@ Blueprints: 38 design(s)
   [252104] Wither Skeleton Farm Nether: 31x23x48, 9267 blocks, 5224 ghosts  (Wither_Skeleton_Farm_Nether.litematic)
   [435498] Wither Skeleton Farm Overworld: 18x31x21, 902 blocks, 818 ghosts  (Wither_Skeleton_Farm_Overworld.litematic)
 ```
-[17:24:13] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[17:32:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -80,7 +80,7 @@ com.google.gson.JsonParseException: Pack declares support for version newer than
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[17:24:13] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[17:32:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -117,7 +117,7 @@ com.google.gson.JsonParseException: Pack declares support for version newer than
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[17:24:13] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[17:32:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -154,99 +154,63 @@ com.google.gson.JsonParseException: Multi-version packs cannot support minimum v
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[17:24:13] [Server thread/INFO]: System chat: Reloading!
-[17:24:15] [Worker-Main-8/INFO]: Loaded 2055 advancements
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[17:32:10] [Server thread/INFO]: System chat: Reloading!
+[17:32:12] [Worker-Main-9/INFO]: Loaded 2055 advancements
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 ### log after /reload
 ```
-[17:24:13] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[17:32:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:24:13] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[17:32:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:24:13] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[17:32:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 ```
 ## Commands from requests/commands.txt
-> REFUSED (not on the Stormtalon allowlist): datapack list enabled
 > function bp:dbg/selftest
 ```
-[17:24:29] [ForkJoinPool.commonPool-worker-9/INFO]: Loaded 261 translation keys
-[17:24:29] [Server thread/INFO]: System chat: Running function bp:dbg/selftest
-[17:24:29] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 16340ms or 326 ticks behind
+[17:32:23] [Server thread/INFO]: System chat: Running function bp:dbg/selftest
 ```
 (waited 10 s)
 > data get storage bp:dbg r
 ```
-[17:24:41] [Server thread/INFO]: System chat: Storage bp:dbg has the following contents: {x0: 1928.0d, ghosts_one_layer: 95, rot: 1, ghosts_full: 1843, valid: 1, sel: 725791, step: "done", stand: 1, anchors_before: 1, layer: 1, x1: 1929.0d, ghost_state: "minecraft:target", mine: 1, own: 10, mode: 1, ghosts_after_remove: 0, anchors: 2, materials_ok: 1}
+[17:32:37] [Server thread/INFO]: System chat: Storage bp:dbg has the following contents: {x0: 1928.0d, ghosts_one_layer: 95, rot: 1, ghosts_full: 1843, valid: 1, sel: 725791, step: "done", stand: 1, anchors_before: 1, layer: 1, x1: 1929.0d, ghost_state: {id: "minecraft:redstone_wire", properties: {west: "none", south: "side", power: "10", east: "none", north: "side"}}, mine: 1, own: 12, mode: 1, ghosts_after_remove: 0, anchors: 2, materials_ok: 1}
 ```
 > function bp:dbg/cleanup
 ```
-[17:24:45] [Server thread/INFO]: System chat: Running function bp:dbg/cleanup
-```
-> function stormtalon:dbg/status
-```
-[17:24:49] [Server thread/INFO]: System chat: Running function stormtalon:dbg/status
-```
-> function moon:test/status
-```
-[17:24:53] [Server thread/INFO]: System chat: Unknown function moon:test/status
-```
-> list
-```
-[17:24:57] [Server thread/INFO]: System chat: There are 0 of a max of 10 players online: 
+[17:32:41] [Server thread/INFO]: System chat: Running function bp:dbg/cleanup
 ```
 ### log lines during these commands
 ```
-[17:24:29] [ForkJoinPool.commonPool-worker-9/INFO]: Loaded 261 translation keys
-[17:24:29] [Server thread/INFO]: System chat: Running function bp:dbg/selftest
-[17:24:41] [Server thread/INFO]: System chat: Storage bp:dbg has the following contents: {x0: 1928.0d, ghosts_one_layer: 95, rot: 1, ghosts_full: 1843, valid: 1, sel: 725791, step: "done", stand: 1, anchors_before: 1, layer: 1, x1: 1929.0d, ghost_state: "minecraft:target", mine: 1, own: 10, mode: 1, ghosts_after_remove: 0, anchors: 2, materials_ok: 1}
-[17:24:45] [Server thread/INFO]: System chat: Running function bp:dbg/cleanup
-[17:24:49] [Server thread/INFO]: System chat: Running function stormtalon:dbg/status
-[17:24:53] [Server thread/INFO]: System chat: Unknown function moon:test/status
-[17:24:57] [Server thread/INFO]: System chat: There are 0 of a max of 10 players online: 
+[17:32:23] [Server thread/INFO]: System chat: Running function bp:dbg/selftest
+[17:32:37] [Server thread/INFO]: System chat: Storage bp:dbg has the following contents: {x0: 1928.0d, ghosts_one_layer: 95, rot: 1, ghosts_full: 1843, valid: 1, sel: 725791, step: "done", stand: 1, anchors_before: 1, layer: 1, x1: 1929.0d, ghost_state: {id: "minecraft:redstone_wire", properties: {west: "none", south: "side", power: "10", east: "none", north: "side"}}, mine: 1, own: 12, mode: 1, ghosts_after_remove: 0, anchors: 2, materials_ok: 1}
+[17:32:41] [Server thread/INFO]: System chat: Running function bp:dbg/cleanup
 ```
 ## Status
 ```
-[17:25:04] [Server thread/INFO]: System chat: There are 0 of a max of 10 players online: 
+[17:32:48] [Server thread/INFO]: System chat: There are 0 of a max of 10 players online: 
 installed datapack: v9
 ```
 ## Last stormtalon/error log lines
 ```
-[17:10:22] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
-[17:10:22] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
-[17:10:22] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
-[17:10:22] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
-[17:10:22] [Server thread/WARN]: [net.minecraft.world.entity.EntityType] Serialization errors:
-[17:16:13] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:16:13] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:16:13] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:16:16] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[17:16:16] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[17:16:16] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
 [17:16:16] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
 [17:16:16] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
 [17:16:16] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
@@ -270,4 +234,21 @@ com.google.gson.JsonParseException: Multi-version packs cannot support minimum v
 [17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
 [17:24:15] [Worker-Main-8/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 [17:24:49] [Server thread/INFO]: System chat: Running function stormtalon:dbg/status
+[17:32:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[17:32:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[17:32:10] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[17:32:12] [Worker-Main-9/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 ```
