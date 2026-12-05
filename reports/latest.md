@@ -1,8 +1,8 @@
 # Stormtalon server report
-time: 2026-12-05 18:18:01 UTC  (23:48 IST)
-## Installed Moon v2 (sha1 3f3c801b7c37b311ecc4c5f3d1b5e34ddc4cf0ec), previous one backed up as Moon_Datapack-20261205-181804.zip
+time: 2026-12-05 18:21:01 UTC  (23:51 IST)
+## Installed Moon v3 (sha1 ae602f05c7e938a3ca7b7cbf4d5be5b852c10ec6), previous one backed up as Moon_Datapack-20261205-182104.zip
 ```
-[18:18:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:21:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -40,7 +40,7 @@ com.google.gson.JsonParseException: Pack declares support for version newer than
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[18:18:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:21:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -77,7 +77,7 @@ com.google.gson.JsonParseException: Pack declares support for version newer than
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[18:18:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:21:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
@@ -114,8 +114,8 @@ com.google.gson.JsonParseException: Multi-version packs cannot support minimum v
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[18:18:04] [Server thread/INFO]: System chat: Reloading!
-[18:18:06] [Worker-Main-6/ERROR]: Registry loading errors:
+[18:21:04] [Server thread/INFO]: System chat: Reloading!
+[18:21:05] [Worker-Main-6/ERROR]: Registry loading errors:
 > Errors in registry minecraft:item_modifier:
 >> Errors in element moon:noglide:
 java.lang.IllegalStateException: Failed to parse moon:noglide from pack file/Moon_Datapack.zip
@@ -139,7 +139,7 @@ java.lang.IllegalStateException: Failed to parse moon:noglide from pack file/Moo
 	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
 	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
 	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
-Caused by: java.lang.IllegalStateException: Not a JSON object: [{"function":"minecraft:set_components","components":{"!minecraft:glider":{}}},{"function":"minecraft:set_custom_data","tag":"{moon:{noglide:1b}}"}]
+Caused by: java.lang.IllegalStateException: No key type in MapLike[{"function":"minecraft:sequence","functions":[{"function":"minecraft:set_components","components":{"!minecraft:glider":{}}},{"function":"minecraft:set_custom_data","tag":"{moon:{noglide:1b}}"}]}]
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//com.mojang.serialization.DataResult.getOrThrow(DataResult.java:81)
 	at knot//net.minecraft.resources.RegistryLoadTask$PendingRegistration.loadFromResource(RegistryLoadTask.java:109)
@@ -166,13 +166,13 @@ java.lang.IllegalStateException: Failed to parse moon:reglide from pack file/Moo
 	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
 	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
 	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
-Caused by: java.lang.IllegalStateException: Not a JSON object: [{"function":"minecraft:set_components","components":{"minecraft:glider":{},"!minecraft:custom_data":{}}}]
+Caused by: java.lang.IllegalStateException: No key type in MapLike[{"function":"minecraft:set_components","components":{"minecraft:glider":{},"!minecraft:custom_data":{}}}]
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 	at knot//com.mojang.serialization.DataResult.getOrThrow(DataResult.java:81)
 	at knot//net.minecraft.resources.RegistryLoadTask$PendingRegistration.loadFromResource(RegistryLoadTask.java:109)
 	... 19 more
 
-[18:18:06] [Server thread/WARN]: Failed to execute reload
+[18:21:06] [Server thread/WARN]: Failed to execute reload
 java.util.concurrent.CompletionException: net.minecraft.ReportedException: Registry Loading
 	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
 	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359)
@@ -197,20 +197,55 @@ Caused by: net.minecraft.ReportedException: Registry Loading
 Caused by: java.lang.IllegalStateException: Failed to load registries due to errors
 	at knot//net.minecraft.resources.RegistryDataLoader.createReportWithBriefInfo(RegistryDataLoader.java:313)
 	... 13 more
-[18:18:06] [Server thread/INFO]: System chat: Reload failed; keeping old data
-[18:18:06] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2260ms or 45 ticks behind
-[18:18:06] [Server thread/INFO]: Player Shini standing on air - force-sending blocks below
+[18:21:06] [Server thread/INFO]: System chat: Reload failed; keeping old data
+[18:21:06] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2168ms or 43 ticks behind
+[18:21:06] [Server thread/INFO]: Player Shini standing on air - force-sending blocks below
 ```
 ### log after /reload
 ```
-[18:18:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:21:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:18:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:21:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:18:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:21:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[18:21:05] [Worker-Main-6/ERROR]: Registry loading errors:
+> Errors in registry minecraft:item_modifier:
+>> Errors in element moon:noglide:
+java.lang.IllegalStateException: Failed to parse moon:noglide from pack file/Moon_Datapack.zip
+Caused by: java.lang.IllegalStateException: No key type in MapLike[{"function":"minecraft:sequence","functions":[{"function":"minecraft:set_components","components":{"!minecraft:glider":{}}},{"function":"minecraft:set_custom_data","tag":"{moon:{noglide:1b}}"}]}]
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+>> Errors in element moon:reglide:
+java.lang.IllegalStateException: Failed to parse moon:reglide from pack file/Moon_Datapack.zip
+Caused by: java.lang.IllegalStateException: No key type in MapLike[{"function":"minecraft:set_components","components":{"minecraft:glider":{},"!minecraft:custom_data":{}}}]
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+java.util.concurrent.CompletionException: net.minecraft.ReportedException: Registry Loading
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: net.minecraft.ReportedException: Registry Loading
+	at knot//net.minecraft.resources.RegistryDataLoader.logErrors(RegistryDataLoader.java:294)
+Caused by: java.lang.IllegalStateException: Failed to load registries due to errors
+```
+## Commands from requests/commands.txt
+(waited 15 s)
+> function moon:test/status
+```
+[18:21:31] [Server thread/INFO]: System chat: Running function moon:test/status
+```
+### log lines during these commands
+```
+[18:21:31] [Server thread/INFO]: System chat: Running function moon:test/status
+```
+## Status
+```
+[18:21:38] [Server thread/INFO]: System chat: There are 2 of a max of 10 players online: [AFK] Farmbot, Shini
+[18:21:39] [Server thread/INFO]: Player Shini standing on air - force-sending blocks below
+installed datapack: v9
+```
+## Last stormtalon/error log lines
+```
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 [18:18:06] [Worker-Main-6/ERROR]: Registry loading errors:
 > Errors in registry minecraft:item_modifier:
@@ -227,48 +262,24 @@ java.util.concurrent.CompletionException: net.minecraft.ReportedException: Regis
 Caused by: net.minecraft.ReportedException: Registry Loading
 	at knot//net.minecraft.resources.RegistryDataLoader.logErrors(RegistryDataLoader.java:294)
 Caused by: java.lang.IllegalStateException: Failed to load registries due to errors
-```
-## Status
-```
-[18:18:16] [Server thread/INFO]: System chat: There are 2 of a max of 10 players online: [AFK] Farmbot, Shini
-installed datapack: v9
-```
-## Last stormtalon/error log lines
-```
+[18:21:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:11:11] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:21:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:11:11] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[18:21:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:11:14] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[18:11:14] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[18:11:14] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[18:11:14] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[18:11:14] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[18:11:14] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[18:11:14] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[18:11:14] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[18:18:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:18:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:18:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:18:06] [Worker-Main-6/ERROR]: Registry loading errors:
+[18:21:05] [Worker-Main-6/ERROR]: Registry loading errors:
 > Errors in registry minecraft:item_modifier:
 >> Errors in element moon:noglide:
 java.lang.IllegalStateException: Failed to parse moon:noglide from pack file/Moon_Datapack.zip
-Caused by: java.lang.IllegalStateException: Not a JSON object: [{"function":"minecraft:set_components","components":{"!minecraft:glider":{}}},{"function":"minecraft:set_custom_data","tag":"{moon:{noglide:1b}}"}]
+Caused by: java.lang.IllegalStateException: No key type in MapLike[{"function":"minecraft:sequence","functions":[{"function":"minecraft:set_components","components":{"!minecraft:glider":{}}},{"function":"minecraft:set_custom_data","tag":"{moon:{noglide:1b}}"}]}]
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 >> Errors in element moon:reglide:
 java.lang.IllegalStateException: Failed to parse moon:reglide from pack file/Moon_Datapack.zip
-Caused by: java.lang.IllegalStateException: Not a JSON object: [{"function":"minecraft:set_components","components":{"minecraft:glider":{},"!minecraft:custom_data":{}}}]
+Caused by: java.lang.IllegalStateException: No key type in MapLike[{"function":"minecraft:set_components","components":{"minecraft:glider":{},"!minecraft:custom_data":{}}}]
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 java.util.concurrent.CompletionException: net.minecraft.ReportedException: Registry Loading
 	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
