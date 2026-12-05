@@ -479,6 +479,45 @@ execute as @e[type=minecraft:block_display,tag=bp.g] if score @s bp.pid = #pid b
 scoreboard players reset @s bp.own
 tellraw @s {{text:"Projection removed.",color:"gray"}}
 """)
+    # ---------------- self-test (run from the server console; results in storage bp:dbg)
+    first = designs[0].id if designs else 0
+    fn("dbg/selftest", """
+data remove storage bp:dbg r
+data modify storage bp:dbg r.step set value "start"
+execute store result storage bp:dbg r.anchors_before int 1 if entity @e[type=minecraft:marker,tag=bp.a]
+execute in minecraft:the_end positioned 1928 140 -2232 run summon minecraft:armor_stand ~ ~ ~ {Tags:["bp.dbg"],NoGravity:1b,Invisible:1b}
+execute store result storage bp:dbg r.stand int 1 if entity @e[type=minecraft:armor_stand,tag=bp.dbg]
+execute as @e[type=minecraft:armor_stand,tag=bp.dbg,limit=1] at @s run function bp:dbg/run
+schedule function bp:dbg/later 3s
+""")
+    fn("dbg/run", f"""
+data modify storage bp:dbg r.step set value "run"
+scoreboard players set @s build {first}
+function bp:menu/act
+execute store result storage bp:dbg r.sel int 1 run scoreboard players get @s bp.sel
+scoreboard players operation #d bp = @s bp.sel
+execute store result storage bp:dbg r.valid int 1 run function bp:valid_design
+data modify storage bp:dbg r.step set value "before_place"
+execute store result storage bp:dbg r.place_ret int 1 run function bp:proj/place
+data modify storage bp:dbg r.step set value "after_place"
+execute store result storage bp:dbg r.own int 1 run scoreboard players get @s bp.own
+execute store result storage bp:dbg r.anchors int 1 if entity @e[type=minecraft:marker,tag=bp.a]
+execute store result storage bp:dbg r.mine int 1 run function bp:proj/mine
+execute store result storage bp:dbg r.materials_ret int 1 run function bp:proj/materials
+data modify storage bp:dbg r.step set value "after_materials"
+scoreboard players set @s build 101
+function bp:menu/act
+data modify storage bp:dbg r.step set value "after_menu_place"
+""")
+    fn("dbg/later", """
+execute as @e[type=minecraft:marker,tag=bp.a] if score @s bp.design matches 1.. store result storage bp:dbg r.anchor_next int 1 run scoreboard players get @s bp.next
+execute as @e[type=minecraft:marker,tag=bp.a] store result storage bp:dbg r.anchor_design int 1 run scoreboard players get @s bp.design
+execute store result storage bp:dbg r.ghosts int 1 if entity @e[type=minecraft:block_display,tag=bp.g]
+execute as @e[type=minecraft:armor_stand,tag=bp.dbg] run function bp:proj/remove
+kill @e[type=minecraft:armor_stand,tag=bp.dbg]
+execute store result storage bp:dbg r.ghosts_after int 1 if entity @e[type=minecraft:block_display,tag=bp.g]
+data modify storage bp:dbg r.step set value "done"
+""")
     # ---------------- ghost checking (as a ghost)
     fn("check", """
 scoreboard players operation #pid bp = @s bp.pid

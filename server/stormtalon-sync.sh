@@ -115,7 +115,7 @@ fi
 req=$(sha1sum requests/commands.txt | cut -d' ' -f1)
 if [ "$req" != "$(cat "$STATE_DIR/requests_sha1" 2>/dev/null)" ]; then
   echo "$req" > "$STATE_DIR/requests_sha1"
-  ALLOW='^(function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|data get storage stormtalon:[a-z0-9_.]+( []a-z0-9_.[]+)?|execute in minecraft:the_end (positioned -?[0-9.]+ -?[0-9.]+ -?[0-9.]+ )?run function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|execute in minecraft:the_end run forceload (add|remove) 1848 -2312 2008 -2152|function bp:load|function moon:test/status|function moon:load|list|reload)$'
+  ALLOW='^(function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|data get storage stormtalon:[a-z0-9_.]+( []a-z0-9_.[]+)?|execute in minecraft:the_end (positioned -?[0-9.]+ -?[0-9.]+ -?[0-9.]+ )?run function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|execute in minecraft:the_end run forceload (add|remove) 1848 -2312 2008 -2152|function bp:load|function bp:dbg/selftest|data get storage bp:dbg( [a-z0-9_.]+)?|function moon:test/status|function moon:load|list|reload)$'
   off=$(stat -c %s "$LOG")
   say "## Commands from requests/commands.txt"
   while IFS= read -r line || [ -n "$line" ]; do
