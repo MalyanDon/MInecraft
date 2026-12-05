@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# Stormtalon auto-deploy for the Minecraft server. Runs every minute from cron (as the ubuntu user).
+#  - installs a new datapack when Claude pushes one to release/ (sha1 checked, old one backed up, then /reload)
+#  - prepares a merged resource pack when it changes (needs a server restart to go live: never restarts by itself)
+#  - runs Stormtalon-only test commands from requests/commands.txt (strict allowlist)
+#  - writes the results (status, new log lines, command output) to reports/latest.md and pushes them back
+# Manual: stormtalon-sync.sh rollback   -> restores the previous datapack and /reloads
+set -euo pipefail
+CONF="${STORMTALON_CONF:-/opt/minecraft/stormtalon-sync.conf}"
+# shellcheck source=/dev/null
+source "$CONF"
+: "${REPO_DIR:?}" "${WORLD_DIR:?}" "${SERVER_DIR:?}" "${BACKUP_DIR:?}" "${STATE_DIR:?}"
+export GIT_SSH_COMMAND="ssh -i ${DEPLOY_KEY:-$HOME/.ssh/stormtalon_deploy} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+LOG="$SERVER_DIR/logs/latest.log"
+mkdir -p "$STATE_DIR" "$BACKUP_DIR"
+exec 9>"$STATE_DIR/lock"; flock -n 9 || exit 0
+
+mc() {   # send one console command; prints its output when RCON is used
+  if [ "${CMD_METHOD:-rcon}" = rcon ]; then
+    mcrcon -H 127.0.0.1 -P "${RCON_PORT:-25575}" -p "$RCON_PASS" "$1" 2>&1 || true
+  elif [ "$CMD_METHOD" = tmux ]; then
+    tmux send-keys -t "$TMUX_TARGET" "$1" Enter; sleep 1
+  elif [ "$CMD_METHOD" = screen ]; then
+    screen -S "$SCREEN_NAME" -p 0 -X stuff "$1"$'\r'; sleep 1
+  else
+    "$CMD_METHOD" "$1"            # custom command/script given in the conf
+  fi
+}
+
+REPORT="$STATE_DIR/report.md"; : > "$REPORT"
+say() { echo "$*" >> "$REPORT"; }
+say "# Stormtalon server report"
+say "time: $(date -u '+%Y-%m-%d %H:%M:%S UTC')  ($(TZ=Asia/Kolkata date '+%H:%M IST'))"
+
+cd "$REPO_DIR"
+git fetch -q origin main
+git reset -q --hard origin/main
+CHANGED=0
+
+# ---------------- rollback (manual) ----------------
+if [ "${1:-}" = rollback ]; then
+  last=$(ls -1t "$BACKUP_DIR"/Stormtalon_Datapack-*.zip | head -1)
+  cp "$last" "$WORLD_DIR/datapacks/Stormtalon_Datapack.zip"; mc "reload"
+  echo "rolled back to $last"; exit 0
+fi
+
+# ---------------- datapack ----------------
+want=$(python3 -c "import json;print(json.load(open('release/manifest.json'))['version'])")
+have=$(cat "$STATE_DIR/installed_version" 2>/dev/null || echo none)
+if [ "$want" != "$have" ]; then
+  exp=$(python3 -c "import json;print(json.load(open('release/manifest.json'))['datapack_sha1'])")
+  got=$(sha1sum release/Stormtalon_Datapack.zip | cut -d' ' -f1)
+  if [ "$exp" != "$got" ]; then
+    say "## Datapack v$want NOT installed: sha1 mismatch (expected $exp, got $got)"
+  else
+    ts=$(date +%Y%m%d-%H%M%S)
+    [ -f "$WORLD_DIR/datapacks/Stormtalon_Datapack.zip" ] && cp "$WORLD_DIR/datapacks/Stormtalon_Datapack.zip" "$BACKUP_DIR/Stormtalon_Datapack-$ts.zip"
+    cp release/Stormtalon_Datapack.zip "$WORLD_DIR/datapacks/Stormtalon_Datapack.zip.new"
+    mv "$WORLD_DIR/datapacks/Stormtalon_Datapack.zip.new" "$WORLD_DIR/datapacks/Stormtalon_Datapack.zip"
+    off=$(stat -c %s "$LOG")
+    say "## Installed datapack v$want (sha1 $got), previous one backed up as Stormtalon_Datapack-$ts.zip"
+    say '```'; mc "reload" >> "$REPORT"; say '```'
+    sleep 8
+    say "### log after /reload"; say '```'
+    tail -c +"$((off + 1))" "$LOG" | grep -iE "stormtalon|error|exception|failed to load|reload" | tail -n 80 >> "$REPORT" || true
+    say '```'
+    echo "$want" > "$STATE_DIR/installed_version"; CHANGED=1
+  fi
+fi
+
+# ---------------- resource pack (prepared only; going live needs a restart) ----------------
+rp=$(sha1sum release/Stormtalon_ResourcePack.zip | cut -d' ' -f1)
+if [ "$rp" != "$(cat "$STATE_DIR/rp_source_sha1" 2>/dev/null)" ] && [ -n "${GLOWINK_BASE_DIR:-}" ]; then
+  tmp=$(mktemp -d); cp -r "$GLOWINK_BASE_DIR"/. "$tmp/"; rm -rf "$tmp/assets/stormtalon"
+  unzip -q -o release/Stormtalon_ResourcePack.zip 'assets/stormtalon/*' -d "$tmp"
+  out="$RP_WEB_DIR/glowink-stormtalon-$(date +%Y%m%d-%H%M).zip"
+  (cd "$tmp" && zip -qr "$out" .); rm -rf "$tmp"
+  echo "$rp" > "$STATE_DIR/rp_source_sha1"
+  say "## New merged resource pack ready (NOT live yet): $(basename "$out"), sha1 $(sha1sum "$out" | cut -d' ' -f1)"
+  say "To go live: put that file name + sha1 in server.properties (resource-pack / resource-pack-sha1) and restart when nobody is online."
+  CHANGED=1
+fi
+
+# ---------------- test commands (Stormtalon only) ----------------
+req=$(sha1sum requests/commands.txt | cut -d' ' -f1)
+if [ "$req" != "$(cat "$STATE_DIR/requests_sha1" 2>/dev/null)" ]; then
+  echo "$req" > "$STATE_DIR/requests_sha1"
+  ALLOW='^(function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|data get storage stormtalon:[a-z0-9_.]+( [a-z0-9_.\[\]]+)?|execute in minecraft:the_end (positioned -?[0-9.]+ -?[0-9.]+ -?[0-9.]+ )?run function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|execute in minecraft:the_end run forceload (add|remove) 1848 -2312 2008 -2152|list|reload)$'
+  off=$(stat -c %s "$LOG")
+  say "## Commands from requests/commands.txt"
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%$'\r'}"; [ -z "$line" ] && continue; [[ "$line" == \#* ]] && continue
+    if [[ "$line" == sleep\ [0-9]* ]]; then sleep "${line#sleep }"; say "(waited ${line#sleep } s)"; continue; fi
+    if [[ "$line" =~ $ALLOW ]]; then
+      say "> $line"; say '```'; mc "$line" >> "$REPORT"; say '```'
+    else
+      say "> REFUSED (not on the Stormtalon allowlist): $line"
+    fi
+  done < requests/commands.txt
+  sleep 3
+  say "### log lines during these commands"; say '```'
+  tail -c +"$((off + 1))" "$LOG" | grep -vE "Can't keep up" | tail -n 120 >> "$REPORT" || true
+  say '```'
+  CHANGED=1
+fi
+
+# ---------------- push the report back ----------------
+if [ "$CHANGED" = 1 ]; then
+  say "## Status"; say '```'; mc "list" >> "$REPORT"; say "installed datapack: v$(cat "$STATE_DIR/installed_version" 2>/dev/null)"; say '```'
+  say "## Last stormtalon/error log lines"; say '```'
+  grep -iE "stormtalon|error|exception" "$LOG" | tail -n 40 >> "$REPORT" || true
+  say '```'
+  cp "$REPORT" reports/latest.md
+  cp "$REPORT" "reports/$(date -u +%Y%m%d-%H%M%S).md"
+  ls -1t reports/2*.md 2>/dev/null | tail -n +31 | xargs -r git rm -q --ignore-unmatch
+  git add reports
+  git -c user.name="stormtalon-server" -c user.email="server@stormtalon.local" commit -qm "server report $(date -u +%H:%M)" || true
+  for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 3; done
+fi

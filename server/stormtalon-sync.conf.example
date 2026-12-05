@@ -1,0 +1,16 @@
+# copy to /opt/minecraft/stormtalon-sync.conf and fill in
+REPO_DIR=/opt/minecraft/stormtalon-deploy          # git clone of MalyanDon/MInecraft (over SSH with the deploy key)
+SERVER_DIR=/opt/minecraft/server                   # folder with server.properties and logs/
+WORLD_DIR=/opt/minecraft/server/world              # the world folder (has datapacks/)
+BACKUP_DIR=/opt/minecraft/backups/stormtalon-auto
+STATE_DIR=/opt/minecraft/stormtalon-sync-state
+DEPLOY_KEY=/home/ubuntu/.ssh/stormtalon_deploy
+# how to send console commands: rcon (recommended, needs mcrcon + enable-rcon=true), tmux, screen, or a path to your own script
+CMD_METHOD=rcon
+RCON_PORT=25575
+RCON_PASS=change-me
+TMUX_TARGET=minecraft
+SCREEN_NAME=minecraft
+# resource pack merge (glowink v5 contents WITHOUT assets/stormtalon) and where the web server serves files from
+GLOWINK_BASE_DIR=/opt/minecraft/glowink-base
+RP_WEB_DIR=/opt/minecraft/rp-web

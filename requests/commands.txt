@@ -1,0 +1,4 @@
+# Stormtalon test commands. Claude edits this file; the server runs each line once per change.
+# Only Stormtalon commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
+function stormtalon:dbg/status
+data get storage stormtalon:dbg s
