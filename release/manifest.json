@@ -2,5 +2,12 @@
   "version": 7,
   "datapack_sha1": "9289d85bf682326e899cdc970d5d2da50cb24440",
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
-  "notes": "v7: boss stays inside the arena; crystal timer 20 s"
+  "notes": "v7: boss stays inside the arena; crystal timer 20 s",
+  "manual_packs": [
+    {
+      "file": "Moon_Datapack.zip",
+      "sha1": "6bc466bd1692c300fc60e4e490948f50abc9c811",
+      "note": "NOT auto-installed: adds a new dimension, so it needs a scratch-server test and then a restart of main (done by Grok)."
+    }
+  ]
 }
