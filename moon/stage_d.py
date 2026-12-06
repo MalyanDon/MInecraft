@@ -376,23 +376,26 @@ execute if entity @s[gamemode=spectator] run return 0
 execute if entity @e[type=minecraft:marker,tag=moon.outpost,distance=..90] run return 0
 execute if function moon:outpost/inside run return 0
 execute store result score #dn moon.d if entity @e[tag=moon.mob,distance=..48]
-execute if score #dn moon.d matches 8.. run return 0
+execute if score #dn moon.d matches 12.. run return 0
 execute if predicate moon:sky run return run function moon:mob/nat_surface
 execute if entity @s[y=-64,dy=100] run function moon:mob/nat_cave
 """)
     fn("mob/nat_surface", """
-# open sky. Night: mite swarms, stalkers, drifters. Day: the odd drifter over the craters.
-execute if score #day moon matches 0 if predicate {type:"minecraft:random_chance",chance:0.025} run return run function moon:mob/try_surface {kind:"mite_swarm"}
-execute if score #day moon matches 0 if predicate {type:"minecraft:random_chance",chance:0.012} run return run function moon:mob/try_surface {kind:"stalker"}
-execute if score #day moon matches 0 if predicate {type:"minecraft:random_chance",chance:0.015} run return run function moon:mob/try_air {kind:"drifter"}
-execute if score #day moon matches 1 if predicate {type:"minecraft:random_chance",chance:0.004} run return run function moon:mob/try_air {kind:"drifter"}
-execute if predicate {type:"minecraft:random_chance",chance:0.004} run function moon:mob/try_surface {kind:"crawler"}
+# open sky, rolled once a second per player (as common as Overworld animals and night mobs)
+# night: mite swarms, stalkers, drifters, crawlers. Day: drifters, crawlers, mites. Any time: grazing mooncalf herds.
+execute if score #day moon matches 0 if predicate {type:"minecraft:random_chance",chance:0.08} run return run function moon:mob/try_surface {kind:"mite_swarm"}
+execute if score #day moon matches 0 if predicate {type:"minecraft:random_chance",chance:0.05} run return run function moon:mob/try_surface {kind:"stalker"}
+execute if score #day moon matches 0 if predicate {type:"minecraft:random_chance",chance:0.06} run return run function moon:mob/try_air {kind:"drifter"}
+execute if score #day moon matches 1 if predicate {type:"minecraft:random_chance",chance:0.06} run return run function moon:mob/try_air {kind:"drifter"}
+execute if score #day moon matches 1 if predicate {type:"minecraft:random_chance",chance:0.04} run return run function moon:mob/try_surface {kind:"mite_swarm"}
+execute if predicate {type:"minecraft:random_chance",chance:0.04} run return run function moon:mob/try_surface {kind:"mooncalf_herd"}
+execute if predicate {type:"minecraft:random_chance",chance:0.07} run function moon:mob/try_surface {kind:"crawler"}
 """)
     fn("mob/nat_cave", """
-# under a roof below y=36 (caves, lava tubes): crawlers, the odd mite pack, rare mooncalf herds deep down
-execute if predicate {type:"minecraft:random_chance",chance:0.02} run return run function moon:mob/try_cave {kind:"crawler"}
-execute if predicate {type:"minecraft:random_chance",chance:0.006} run return run function moon:mob/try_cave {kind:"mite_swarm"}
-execute if entity @s[y=-64,dy=84] if predicate {type:"minecraft:random_chance",chance:0.004} run function moon:mob/try_cave {kind:"mooncalf_herd"}
+# under a roof below y=36 (caves, lava tubes): crawlers, mite packs, mooncalf herds deep down
+execute if predicate {type:"minecraft:random_chance",chance:0.10} run return run function moon:mob/try_cave {kind:"crawler"}
+execute if predicate {type:"minecraft:random_chance",chance:0.05} run return run function moon:mob/try_cave {kind:"mite_swarm"}
+execute if entity @s[y=-64,dy=84] if predicate {type:"minecraft:random_chance",chance:0.03} run function moon:mob/try_cave {kind:"mooncalf_herd"}
 """)
     fn("mob/try_surface", """
 execute store result storage moon:mob dx int 1 run random value -24..24

@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 42,
-    "sha1": "0594ad51e6eea0b59908432434fed852e312a1de",
+    "version": 43,
+    "sha1": "d0282383a869f20b045626905559e882234978a2",
     "needs_restart": false,
-    "notes": "v42: wild spawn QA reports villagers/traders nearby"
+    "notes": "v43: Moon mobs spawn as often as Overworld animals (day and night), mooncalf herds graze on the surface, up to 12 mobs per player"
   },
   "restart": {
     "id": 1,

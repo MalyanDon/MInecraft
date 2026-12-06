@@ -1,16 +1,10 @@
-# Wild v5 natural-spawn check (cow-like frequency)
+# Moon natural-spawn check (v43): bot stands on open regolith at 2000,2000; count mobs at 20/60/150 s
 sleep 20
 player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_wildspawn
-sleep 120
-data get storage moon:dbg qa.ws
-sleep 120
-data get storage moon:dbg qa.ws
-sleep 120
-data get storage moon:dbg qa.ws
-function wild:test/status
-data get storage wild:dbg
+function moon:test/qa_moonspawn
+sleep 180
+data get storage moon:dbg qa.ms
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill

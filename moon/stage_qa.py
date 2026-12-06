@@ -330,6 +330,32 @@ execute store result storage moon:dbg qa.ws.total int 1 run scoreboard players g
 execute store result storage moon:dbg qa.ws.rate int 1 run scoreboard players get #rate wild
 data modify storage moon:dbg qa.ws.done set value 1b
 """)
+
+    # ------------------------------------------------------------------ G. Moon natural spawning: stand on open regolith, count
+    fn("test/qa_moonspawn", "\n".join(common) + f"""
+data remove storage moon:dbg qa.ms
+execute as {B} in moon:moon run tp @s 2000 200 2000
+effect give {B} minecraft:slow_falling 900 0 true
+schedule function moon:qa/ms_a 3s
+""")
+    fn("qa/ms_a", f"""
+execute as {B} at @s positioned over motion_blocking run tp @s ~ ~ ~
+function moon:test/sim_equip
+{tough}
+execute as {B} run data modify storage moon:dbg qa.ms.pos set from entity @s Pos
+execute store result storage moon:dbg qa.ms.day int 1 run scoreboard players get #day moon
+execute as {B} at @s store success storage moon:dbg qa.ms.open_sky byte 1 if predicate moon:sky
+schedule function moon:qa/ms_b 20s
+""")
+    def cnt(t):
+        return (f"execute as {B} at @s store result storage moon:dbg qa.ms.mobs_{t} int 1 if entity @e[tag=moon.mob,type=!minecraft:block_display,type=!minecraft:item_display,type=!minecraft:interaction,type=!minecraft:marker,distance=..48]\n"
+                + "\n".join(f"execute as {B} at @s store result storage moon:dbg qa.ms.k_{t}.{k} int 1 if entity @e[tag=moon.mob.{k},type=!minecraft:block_display,type=!minecraft:item_display,distance=..48]" for k in MOBS))
+    fn("qa/ms_b", cnt("20s") + "\nschedule function moon:qa/ms_c 40s")
+    fn("qa/ms_c", cnt("60s") + "\nschedule function moon:qa/ms_d 90s")
+    fn("qa/ms_d", cnt("150s") + f"""
+execute as {B} store result storage moon:dbg qa.ms.bot_deaths int 1 run scoreboard players get @s moon.simdth
+data modify storage moon:dbg qa.ms.done set value 1b
+""")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""
