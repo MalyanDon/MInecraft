@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 55,
-    "sha1": "f67a14552591375be22fd45b86932534fb2b14fa",
+    "version": 56,
+    "sha1": "865e36c4c09452d204fa72d13ab77cf6865f1ab2",
     "needs_restart": false,
-    "notes": "v55: show_home_now"
+    "notes": "v56: Moon creatures and bosses keep full gravity (adapted natives - no floating); Void Reaver barely knocks back"
   },
   "restart": {
     "id": 1,
