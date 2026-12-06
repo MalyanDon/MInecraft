@@ -50,6 +50,8 @@ function moon:manual/give
     FILES["mob/second"] = FILES["mob/second"].replace("if entity @a[distance=4..12,gamemode=!creative,gamemode=!spectator] if predicate {type:\"minecraft:random_chance\",chance:0.35} run function moon:mob/crawler/pounce",
         "if entity @a[distance=2..16,gamemode=!creative,gamemode=!spectator] if predicate {type:\"minecraft:random_chance\",chance:0.6} run function moon:mob/crawler/pounce")
     FILES["mob/crawler/pounce"] = FILES["mob/crawler/pounce"].replace("@p[distance=..12,", "@p[distance=..16,")
+    FILES["mob/second"] += ("execute as @e[type=minecraft:spider,tag=moon.mob.crawler] at @s facing entity @p[distance=3..16,gamemode=!creative,gamemode=!spectator] feet "
+                            "positioned ^ ^ ^1.4 if block ~ ~ ~ #minecraft:replaceable if block ~ ~1 ~ #minecraft:replaceable run tp @s ~ ~ ~ ~ ~\n")
     FILES["mob/second"] += (
         "execute as @e[type=minecraft:spider,tag=moon.mob.crawler] at @s if predicate {type:\"minecraft:random_chance\",chance:0.6} run damage @p[distance=..3,gamemode=!creative,gamemode=!spectator] 4 minecraft:mob_attack by @s\n"
         "execute as @e[type=minecraft:wither_skeleton,tag=moon.mob.sentinel] at @s if predicate {type:\"minecraft:random_chance\",chance:0.5} run damage @p[distance=..3,gamemode=!creative,gamemode=!spectator] 8 minecraft:mob_attack by @s\n")

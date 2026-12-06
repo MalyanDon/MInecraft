@@ -33,6 +33,10 @@ say "# Stormtalon server report"
 say "time: $(date -u '+%Y-%m-%d %H:%M:%S UTC')  ($(TZ=Asia/Kolkata date '+%H:%M IST'))"
 
 cd "$REPO_DIR"
+GITID=(-c user.name="stormtalon-server" -c user.email="server@stormtalon.local")
+# a rebase or merge left half-done by an earlier run would block every later push: clear it first
+git rebase --abort >/dev/null 2>&1 || true
+git merge --abort >/dev/null 2>&1 || true
 git fetch -q origin main
 git reset -q --hard origin/main
 CHANGED=0
@@ -257,7 +261,8 @@ if [ "$CHANGED" = 1 ]; then
   git -c user.name="stormtalon-server" -c user.email="server@stormtalon.local" commit -qm "server report $(date -u +%H:%M)" || true
   pushed=0
   for i in 1 2 3; do
-    if git pull -q --rebase origin main && git push -q origin HEAD:main; then pushed=1; break; fi
+    if git "${GITID[@]}" pull -q --rebase origin main && git push -q origin HEAD:main; then pushed=1; break; fi
+    git rebase --abort >/dev/null 2>&1 || true
     sleep 3
   done
   if [ "$pushed" != 1 ]; then

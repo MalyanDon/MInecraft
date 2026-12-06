@@ -1,4 +1,4 @@
-# QA run 4: Moon mobs (crawler daylight fix)
+# QA run 5: Moon mobs (crawler stalk fix)
 sleep 20
 player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
 sleep 5

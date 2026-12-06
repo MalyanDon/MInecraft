@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 39,
-    "sha1": "66b25fdcc34278d3b3efecf7a5f1fa998e29df58",
+    "version": 40,
+    "sha1": "8c7a5ef072893a78e62a5fbf90307ee409dcdf25",
     "needs_restart": false,
-    "notes": "v39: Moon Crawler stalks and pounces in daylight too"
+    "notes": "v40: Moon Crawler closes in on players in daylight"
   },
   "restart": {
     "id": 1,
