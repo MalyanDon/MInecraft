@@ -1,7 +1,7 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Moon v16: force one live screen update and read it back
+# Moon v17: fill the Outpost + SELENE-7 containers with loot and read some back
 sleep 30
-function moon:test/screens_live
+function moon:test/fill_loot
 sleep 6
-data get storage moon:dbg s3
+data get storage moon:dbg L

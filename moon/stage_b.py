@@ -298,6 +298,7 @@ fn("sat/place_here", f"""
 {SAT_PLACE}
 kill @e[type=minecraft:marker,tag=moon.sat,distance=..30]
 summon minecraft:marker ~ ~-1 ~ {{Tags:["moon.sat"]}}
+function moon:sat/loot
 """)
 
 # ===================================================================================  inside the Outpost: pressurised
@@ -729,6 +730,7 @@ fn("outpost/place_here", f"""
 kill @e[type=!minecraft:player,tag=moon.npc,distance=..80]
 kill @e[type=minecraft:marker,tag=moon.outpost,distance=..80]
 kill @e[type=!minecraft:player,tag=moon.decor,distance=..90]
+function moon:outpost/loot
 """ + "\n".join(summons) + "\n" + "\n".join(DECOR) + "\n")
 fn("test/screens_report", f"""
 execute in moon:moon run forceload add {OUT_X - 40} {OUT_Z - 15} {OUT_X + 40} {OUT_Z + 45}
@@ -754,4 +756,66 @@ execute in moon:moon positioned {OUT_X} 60 {OUT_Z} as @e[type=minecraft:text_dis
 execute in moon:moon positioned {OUT_X} 60 {OUT_Z} as @e[type=minecraft:text_display,tag=moon.scr_news,distance=..90,limit=1] run data modify storage moon:dbg s3.news set from entity @s text
 data modify storage moon:dbg s3.scr set from storage moon:scr
 execute in moon:moon run forceload remove {OUT_X - 40} {OUT_Z - 15} {OUT_X + 40} {OUT_Z + 45}
+""")
+
+# ===================================================================================  loot (filled with /loot insert right after placement)
+CAN_COMP = {"minecraft:item_model": "minecraft:glass_bottle", "minecraft:max_stack_size": 16,
+            "minecraft:item_name": {"text": "Oxygen Canister", "color": "aqua"}, "minecraft:custom_data": {"moon": {"o2": True}},
+            "minecraft:lore": [{"text": "+5 minutes of oxygen", "color": "gray", "italic": False}]}
+def E(item, w, lo=1, hi=1, comps=None):
+    e = {"type": "minecraft:item", "name": f"minecraft:{item}", "weight": w}
+    mods = []
+    if hi > 1: mods.append({"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}})
+    if comps: mods.append({"type": "minecraft:set_components", "components": comps})
+    if len(mods) == 1: e["modifier"] = mods[0]
+    elif mods: e["modifier"] = {"type": "minecraft:sequence", "modifiers": mods}
+    return e
+CAN = lambda w, lo, hi: E("command_block", w, lo, hi, CAN_COMP)
+def LT(name, lo, hi, entries, extra=None):
+    pools = [{"rolls": {"type": "minecraft:uniform", "min": lo, "max": hi}, "entries": entries}]
+    if extra: pools.append(extra)
+    jdump(f"moon/loot_table/chests/{name}.json", {"type": "minecraft:chest", "pools": pools})
+LT("satellite", 4, 7, [E("iron_ingot", 20, 2, 6), E("copper_ingot", 20, 4, 10), E("redstone", 18, 4, 12), E("gold_nugget", 18, 6, 18),
+   E("glowstone_dust", 10, 2, 8), E("daylight_detector", 8, 1, 2), E("phantom_membrane", 8, 1, 3), E("ender_pearl", 5, 1, 2),
+   E("spyglass", 4), E("diamond", 3, 1, 2), CAN(12, 1, 3)])
+LT("hangar", 3, 6, [E("blaze_rod", 20, 2, 6), E("fire_charge", 20, 2, 6), E("iron_ingot", 15, 2, 8), E("lantern", 8, 1, 3),
+   E("tnt", 4, 1, 3), E("chain", 8, 2, 6), E("rail", 8, 4, 12), CAN(12, 1, 2), E("diamond_pickaxe", 1)])
+LT("quarters", 3, 5, [E("bread", 15, 2, 6), E("baked_potato", 15, 3, 8), E("cooked_beef", 10, 2, 5), E("book", 8, 1, 3), E("paper", 8, 2, 8),
+   E("gold_ingot", 12, 1, 4), E("emerald", 8, 1, 3), E("name_tag", 4), E("golden_apple", 3), E("compass", 4), E("clock", 4),
+   E("music_disc_otherside", 1), E("music_disc_mellohi", 2), CAN(14, 1, 2)])
+LT("hydroponics", 3, 5, [E("wheat_seeds", 15, 4, 12), E("carrot", 12, 2, 8), E("potato", 12, 2, 8), E("beetroot_seeds", 10, 3, 9),
+   E("bone_meal", 15, 4, 12), E("moss_block", 6, 2, 6), E("azalea", 5, 1, 2), E("glow_berries", 6, 2, 6), E("melon_seeds", 4, 1, 4)])
+LT("cargo", 3, 6, [E("glass", 15, 8, 24), E("white_concrete", 15, 8, 24), E("quartz", 10, 8, 16), E("sea_lantern", 8, 2, 6),
+   E("scaffolding", 8, 6, 16), E("copper_block", 6, 1, 3), E("iron_block", 3, 1, 2), E("redstone", 8, 6, 16), CAN(8, 1, 3)])
+LT("medbay", 2, 4, [E("potion", 15, 1, 1, {"minecraft:potion_contents": {"potion": "minecraft:strong_healing"}}),
+   E("potion", 10, 1, 1, {"minecraft:potion_contents": {"potion": "minecraft:long_regeneration"}}),
+   E("potion", 8, 1, 1, {"minecraft:potion_contents": {"potion": "minecraft:long_fire_resistance"}}),
+   E("golden_apple", 6), E("golden_carrot", 10, 2, 6), E("honey_bottle", 8, 1, 3)])
+LT("kitchen", 2, 4, [E("bread", 15, 3, 8), E("cookie", 10, 4, 12), E("pumpkin_pie", 8, 1, 3), E("cooked_chicken", 10, 2, 5), E("baked_potato", 12, 3, 8)])
+# containers: existing template barrels (hangar crates, bunk lockers, kitchen) + chests set here; (design x,y,z, table, set-block or None)
+LOOT_SPOTS = ([(-46, 1, 4, "hangar", None), (-46, 1, 6, "hangar", None), (-45, 1, 7, "hangar", None), (-45, 3, 7, "hangar", None), (-47, 1, 2, "hangar", None)]
+              + [(x, -7, z, "quarters", None) for x in (-5, -1, 3, 7) for z in (28, 40)]
+              + [(8, 1, 33, "kitchen", None),
+                 (-9, 1, -37, "hydroponics", "barrel[facing=up]"), (-7, 1, 40, "medbay", "chest[facing=north]"),
+                 (-28, 1, 13, "cargo", "chest[facing=west]"), (-28, 1, 19, "cargo", "chest[facing=west]")])
+fn("outpost/loot", "\n".join(
+    (f"setblock {rel(x, y, z)} minecraft:{blk}\n" if blk else "") + f"loot insert {rel(x, y, z)} loot moon:chests/{t}"
+    for x, y, z, t, blk in LOOT_SPOTS))
+fn("sat/loot", "setblock ~ ~ ~ minecraft:chest[facing=east]\nloot insert ~ ~ ~ loot moon:chests/satellite")
+fn("test/fill_loot", f"""
+execute in moon:moon run forceload add {OUT_X + mn[0]} {OUT_Z + mn[2]} {OUT_X + max(p[0] for p in OUTPOST)} {OUT_Z + max(p[2] for p in OUTPOST)}
+execute in moon:moon run forceload add {SAT_X - 16} {SAT_Z - 16} {SAT_X + 16} {SAT_Z + 16}
+schedule function moon:test/fill_loot2 3s
+""")
+fn("test/fill_loot2", f"""
+execute in moon:moon positioned {OUT_X} 56 {OUT_Z} run function moon:outpost/loot
+execute in moon:moon positioned {SAT_X} 80 {SAT_Z} run function moon:sat/loot
+data remove storage moon:dbg L
+execute in moon:moon positioned {OUT_X} 56 {OUT_Z} store result storage moon:dbg L.hangar int 1 run data get block {rel(-46, 1, 4)} Items
+execute in moon:moon positioned {OUT_X} 56 {OUT_Z} store result storage moon:dbg L.locker int 1 run data get block {rel(-5, -7, 28)} Items
+execute in moon:moon positioned {OUT_X} 56 {OUT_Z} store result storage moon:dbg L.cargo int 1 run data get block {rel(-28, 1, 13)} Items
+execute in moon:moon positioned {SAT_X} 80 {SAT_Z} store result storage moon:dbg L.satellite int 1 run data get block ~ ~ ~ Items
+execute in moon:moon positioned {SAT_X} 80 {SAT_Z} run data modify storage moon:dbg L.sat_items set from block ~ ~ ~ Items
+execute in moon:moon run forceload remove {OUT_X + mn[0]} {OUT_Z + mn[2]} {OUT_X + max(p[0] for p in OUTPOST)} {OUT_Z + max(p[2] for p in OUTPOST)}
+execute in moon:moon run forceload remove {SAT_X - 16} {SAT_Z - 16} {SAT_X + 16} {SAT_Z + 16}
 """)
