@@ -8,5 +8,9 @@
     "sha1": "c20c8a967b66fa6ebe85c4fea630b84653133505",
     "needs_restart": false,
     "notes": "v7: Stage A functions actually included (temperature, suit, flares, quakes); clock command fixed to 'time of moon:lunar query time'. Same registries as v6: one restart activates Stage A."
+  },
+  "restart": {
+    "id": 1,
+    "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   }
 }
