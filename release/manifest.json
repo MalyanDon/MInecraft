@@ -4,13 +4,18 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 22,
-    "sha1": "7980a32ba870bf85e1c07d6a869f78a7ac3e712d",
+    "version": 23,
+    "sha1": "95b1a761de6225d7e95474fb0993b835d7a0c861",
     "needs_restart": false,
-    "notes": "v22: Stage D mobs (14, redesigned rigs) + Stage F bosses (5, redesigned rigs) wired in; monolith wake particle fix"
+    "notes": "v23 = v22 + same-tick mob count in self-test"
   },
   "restart": {
     "id": 1,
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
+  },
+  "wild": {
+    "version": 1,
+    "sha1": "33a9ac03f115ab777226639ead3cc8c376860567",
+    "notes": "Wild Earth v1: 12 big overworld animals (players only, never near villages)"
   }
 }

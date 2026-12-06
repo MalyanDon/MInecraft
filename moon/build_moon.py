@@ -895,6 +895,8 @@ execute in moon:moon run fill 2990 149 2990 3040 149 3040 minecraft:andesite
 execute in moon:moon run fill 2990 150 2990 3040 170 3015 minecraft:air
 execute in moon:moon run fill 2990 150 3016 3040 170 3040 minecraft:air
 execute in moon:moon positioned 3000 150 3000 run function moon:test/mobs_spawn_all
+function moon:test/mobs_report
+data modify storage moon:dbg z.mobs_now set from storage moon:dbg m
 execute in moon:moon positioned 3028 150 3028 rotated 0 0 run function moon:boss/test/summon_warden
 schedule function moon:test/full_check3 40t
 """)
