@@ -89,7 +89,7 @@ def outpost_blocks():
                 put(blk, x, 0, z, B("farmland", moisture=7))
                 crop = ["wheat", "carrots", "potatoes", "beetroots"][(x + 8) % 4]
                 put(blk, x, 1, z, B(crop, age=3 if crop == "beetroots" else 7))
-    for z in (-34, -26): put(blk, 0, 6, z, B("ochre_froglight")); put(blk, 0, 7, z, B("chain", axis="y"))
+    for z in (-34, -26): put(blk, 0, 6, z, B("ochre_froglight")); put(blk, 0, 7, z, B("iron_chain", axis="y"))
     for (x, z) in [(-6, -30), (6, -30)]: put(blk, x, 1, z, B("composter", level=3))
     # ---- trading hall: work stalls around the edge
     stalls = ["barrel", "smithing_table", "blast_furnace", "cartography_table", "brewing_stand", "fletching_table", "stonecutter", "loom"]
@@ -180,7 +180,7 @@ def satellite_blocks():
     for z in range(-8, -2):
         for i in (-1, 0, 1, 2):
             if (i + z) % 4: blk[(i, -2, z)] = B("daylight_detector", inverted=True)
-    blk[(5, 0, 0)] = B("lightning_rod", facing="east"); blk[(6, 1, 0)] = B("iron_bars"); blk[(-5, -1, 0)] = B("chain", axis="x")
+    blk[(5, 0, 0)] = B("lightning_rod", facing="east"); blk[(6, 1, 0)] = B("iron_bars"); blk[(-5, -1, 0)] = B("iron_chain", axis="x")
     for (x, z) in [(3, 2), (-3, -2), (2, -3), (-6, 1)]: blk[(x, -1, z)] = B("iron_trapdoor", facing="north", half="bottom", open="false")
     blk[(0, -1, 0)] = B("crying_obsidian")      # the core the player walks up to
     return blk
@@ -768,7 +768,7 @@ def E(item, w, lo=1, hi=1, comps=None):
     if hi > 1: mods.append({"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}})
     if comps: mods.append({"type": "minecraft:set_components", "components": comps})
     if len(mods) == 1: e["modifier"] = mods[0]
-    elif mods: e["modifier"] = {"type": "minecraft:sequence", "modifiers": mods}
+    elif mods: e["modifier"] = {"type": "minecraft:sequence", "functions": mods}
     return e
 CAN = lambda w, lo, hi: E("command_block", w, lo, hi, CAN_COMP)
 def LT(name, lo, hi, entries, extra=None):
@@ -779,7 +779,7 @@ LT("satellite", 4, 7, [E("iron_ingot", 20, 2, 6), E("copper_ingot", 20, 4, 10), 
    E("glowstone_dust", 10, 2, 8), E("daylight_detector", 8, 1, 2), E("phantom_membrane", 8, 1, 3), E("ender_pearl", 5, 1, 2),
    E("spyglass", 4), E("diamond", 3, 1, 2), CAN(12, 1, 3)])
 LT("hangar", 3, 6, [E("blaze_rod", 20, 2, 6), E("fire_charge", 20, 2, 6), E("iron_ingot", 15, 2, 8), E("lantern", 8, 1, 3),
-   E("tnt", 4, 1, 3), E("chain", 8, 2, 6), E("rail", 8, 4, 12), CAN(12, 1, 2), E("diamond_pickaxe", 1)])
+   E("tnt", 4, 1, 3), E("iron_chain", 8, 2, 6), E("rail", 8, 4, 12), CAN(12, 1, 2), E("diamond_pickaxe", 1)])
 LT("quarters", 3, 5, [E("bread", 15, 2, 6), E("baked_potato", 15, 3, 8), E("cooked_beef", 10, 2, 5), E("book", 8, 1, 3), E("paper", 8, 2, 8),
    E("gold_ingot", 12, 1, 4), E("emerald", 8, 1, 3), E("name_tag", 4), E("golden_apple", 3), E("compass", 4), E("clock", 4),
    E("music_disc_otherside", 1), E("music_disc_mellohi", 2), CAN(14, 1, 2)])
@@ -814,6 +814,30 @@ data remove storage moon:dbg L
 execute in moon:moon positioned {OUT_X} 56 {OUT_Z} store result storage moon:dbg L.hangar int 1 run data get block {rel(-46, 1, 4)} Items
 execute in moon:moon positioned {OUT_X} 56 {OUT_Z} store result storage moon:dbg L.locker int 1 run data get block {rel(-5, -7, 28)} Items
 execute in moon:moon positioned {OUT_X} 56 {OUT_Z} store result storage moon:dbg L.cargo int 1 run data get block {rel(-28, 1, 13)} Items
+execute in moon:moon positioned {SAT_X} 80 {SAT_Z} store result storage moon:dbg L.satellite int 1 run data get block ~ ~ ~ Items
+execute in moon:moon positioned {SAT_X} 80 {SAT_Z} run data modify storage moon:dbg L.sat_items set from block ~ ~ ~ Items
+execute in moon:moon run forceload remove {OUT_X + mn[0]} {OUT_Z + mn[2]} {OUT_X + max(p[0] for p in OUTPOST)} {OUT_Z + max(p[2] for p in OUTPOST)}
+execute in moon:moon run forceload remove {SAT_X - 16} {SAT_Z - 16} {SAT_X + 16} {SAT_Z + 16}
+""")
+fn("test/sat_fill", f"""
+execute in moon:moon run forceload add {SAT_X - 16} {SAT_Z - 16} {SAT_X + 16} {SAT_Z + 16}
+schedule function moon:test/sat_fill2 3s
+""")
+fn("test/sat_fill2", f"""
+execute in moon:moon positioned {SAT_X} 80 {SAT_Z} run function moon:sat/loot
+execute in moon:moon run forceload remove {SAT_X - 16} {SAT_Z - 16} {SAT_X + 16} {SAT_Z + 16}
+""")
+fn("test/loot_report", f"""
+execute in moon:moon run forceload add {OUT_X + mn[0]} {OUT_Z + mn[2]} {OUT_X + max(p[0] for p in OUTPOST)} {OUT_Z + max(p[2] for p in OUTPOST)}
+execute in moon:moon run forceload add {SAT_X - 16} {SAT_Z - 16} {SAT_X + 16} {SAT_Z + 16}
+schedule function moon:test/loot_report2 3s
+""")
+fn("test/loot_report2", f"""
+data remove storage moon:dbg L
+execute in moon:moon positioned {OUT_X} 56 {OUT_Z} store result storage moon:dbg L.hangar int 1 run data get block {rel(-46, 1, 4)} Items
+execute in moon:moon positioned {OUT_X} 56 {OUT_Z} store result storage moon:dbg L.locker int 1 run data get block {rel(-5, -7, 28)} Items
+execute in moon:moon positioned {OUT_X} 56 {OUT_Z} store result storage moon:dbg L.cargo int 1 run data get block {rel(-28, 1, 13)} Items
+execute in moon:moon positioned {OUT_X} 56 {OUT_Z} store result storage moon:dbg L.medbay int 1 run data get block {rel(-7, 1, 40)} Items
 execute in moon:moon positioned {SAT_X} 80 {SAT_Z} store result storage moon:dbg L.satellite int 1 run data get block ~ ~ ~ Items
 execute in moon:moon positioned {SAT_X} 80 {SAT_Z} run data modify storage moon:dbg L.sat_items set from block ~ ~ ~ Items
 execute in moon:moon run forceload remove {OUT_X + mn[0]} {OUT_Z + mn[2]} {OUT_X + max(p[0] for p in OUTPOST)} {OUT_Z + max(p[2] for p in OUTPOST)}

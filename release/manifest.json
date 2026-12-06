@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 17,
-    "sha1": "aac6e8cea242eb3596cb6a5c3b432dc2cc1d3241",
+    "version": 18,
+    "sha1": "412c502100939b587a6a25c77958d9e28ad769de",
     "needs_restart": false,
-    "notes": "v17: loot - SELENE-7 chest, hangar fuel crates, 8 bunk lockers, kitchen, hydroponics, med bay, cargo chests"
+    "notes": "v18: loot tables fixed for 26.3 (sequence.functions, iron_chain)"
   },
   "restart": {
     "id": 1,

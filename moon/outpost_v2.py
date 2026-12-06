@@ -149,7 +149,7 @@ def command_dome(s):
     for a in range(0, 360, 45):
         r = math.radians(a + 22)
         x, z = round(6 * math.cos(r)), round(6 * math.sin(r))
-        s.set(x, 13, z, B("chain", axis="y")); s.set(x, 12, z, B("chain", axis="y")); s.set(x, 11, z, B("pearlescent_froglight"))
+        s.set(x, 13, z, B("iron_chain", axis="y")); s.set(x, 12, z, B("iron_chain", axis="y")); s.set(x, 11, z, B("pearlescent_froglight"))
     for a in range(10, 360, 40):
         r = math.radians(a)
         x, z = round(14.5 * math.cos(r)), round(14.5 * math.sin(r))
@@ -203,7 +203,7 @@ def bazaar(s, cx, cz):
         s.set(bx + tx * 0, 2, bz + tz * 0, B(ws) if ws not in ("blast_furnace", "stonecutter") else B(ws, facing=FACE.get((-round(ox), -round(oz)), "north")))
         s.set(bx + tx, 2, bz + tz, B("decorated_pot")); s.set(bx - tx, 2, bz - tz, B("lantern"))
     # central chandelier and benches
-    for y in range(6, R - 1): s.set(cx, y, cz, B("chain", axis="y"))
+    for y in range(6, R - 1): s.set(cx, y, cz, B("iron_chain", axis="y"))
     s.set(cx, 5, cz, B("sea_lantern")); s.set(cx, 4, cz, B("lantern", hanging=True))
     for (dx, dz) in [(2, 0), (-2, 0), (0, 2), (0, -2)]: s.set(cx + dx, 1, cz + dz, B("smooth_quartz_slab", type="bottom"))
 
@@ -321,7 +321,7 @@ def comms_tower(s, cx, cz, H=24):
     for y in range(1, H):
         for (dx, dz) in [(-1, -1), (1, -1), (-1, 1), (1, 1)]: s.set(cx + dx, y, cz + dz, B("iron_bars"))
         if y % 4 == 0:
-            for (dx, dz) in [(0, -1), (0, 1), (-1, 0), (1, 0)]: s.set(cx + dx, y, cz + dz, B("chain", axis="x" if dz else "z"))
+            for (dx, dz) in [(0, -1), (0, 1), (-1, 0), (1, 0)]: s.set(cx + dx, y, cz + dz, B("iron_chain", axis="x" if dz else "z"))
     s.set(cx, H, cz, FRAME)
     # dish (bowl tilted toward Earth-ish, made of slabs)
     for x in range(-4, 5):
