@@ -1,4 +1,4 @@
-# Live check: is Shini seeing Wild animals? (now, after 45 s, after 90 s)
+# Live check 2 after Wild v6 (more biomes)
 sleep 10
 list
 function moon:test/qa_players

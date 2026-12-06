@@ -14,8 +14,8 @@
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 5,
-    "sha1": "a4539ec2763e820f094c7d358a01de98102a9e5c",
-    "notes": "v5: common like cows: 25%/s roll per player, up to 6 per player / 30 total; village buffer 48 (traders no longer block)"
+    "version": 6,
+    "sha1": "2deeecb0adaba82654f3061e5f670a35e179d302",
+    "notes": "v6: deserts always spawn (cobra/scorpion by day), badlands by day, bears in all forests, rhinos/lion prides in plains & meadows"
   }
 }

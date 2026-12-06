@@ -232,9 +232,13 @@ execute if biome ~ ~ ~ minecraft:old_growth_birch_forest run return run function
 execute if biome ~ ~ ~ minecraft:dark_forest run return run function wild:spawn/grizzly
 execute if biome ~ ~ ~ minecraft:desert run return run function wild:pick/desert
 execute if biome ~ ~ ~ #minecraft:is_badlands run return run function wild:pick/badlands
+execute if biome ~ ~ ~ #minecraft:is_forest run return run function wild:spawn/grizzly
+execute if biome ~ ~ ~ minecraft:plains run return run function wild:pick/plains
+execute if biome ~ ~ ~ minecraft:sunflower_plains run return run function wild:pick/plains
+execute if biome ~ ~ ~ minecraft:meadow run return run function wild:pick/plains
 """)
 fn("spawn_water", """
-execute if entity @e[tag=wild.animal,distance=..48] run return 0
+execute if entity @e[tag=wild.animal,distance=..24] run return 0
 execute if biome ~ ~ ~ #minecraft:is_deep_ocean unless block ~ ~-10 ~ minecraft:water run return 0
 execute if biome ~ ~ ~ #minecraft:is_deep_ocean positioned ~ ~-6 ~ run return run function wild:pick/deep_ocean
 execute if biome ~ ~ ~ #minecraft:is_ocean unless block ~ ~-6 ~ minecraft:water run return 0
@@ -258,9 +262,20 @@ return run function wild:spawn/cobra
 fn("pick/desert", """
 execute if score #night wild matches 1 run return run function wild:spawn/scorpion
 execute store result score #r wild run random value 1..100
-execute if score #r wild matches 1..50 run return run function wild:spawn/cobra
+execute if score #r wild matches 1..70 run return run function wild:spawn/cobra
+return run function wild:spawn/scorpion
 """)
-fn("pick/badlands", "execute if score #night wild matches 1 run return run function wild:spawn/scorpion")
+fn("pick/badlands", """
+execute if score #night wild matches 1 run return run function wild:spawn/scorpion
+execute store result score #r wild run random value 1..100
+execute if score #r wild matches 1..50 run return run function wild:spawn/cobra
+return run function wild:spawn/scorpion
+""")
+fn("pick/plains", """
+execute store result score #r wild run random value 1..100
+execute if score #r wild matches 1..45 run return run function wild:spawn/rhino
+execute if score #r wild matches 46..70 run return run function wild:spawn/pride
+""")
 fn("pick/deep_ocean", """
 execute if score #night wild matches 1 if predicate {type:"minecraft:random_chance",chance:0.35} run return run function wild:spawn/kraken
 return run function wild:spawn/shark
