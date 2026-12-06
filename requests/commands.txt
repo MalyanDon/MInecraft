@@ -1,9 +1,5 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon/Wild commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Moon v24: all five bosses spawn test; Wild Earth spawning ON
-sleep 20
-function moon:test/boss_all
-sleep 8
-data get storage moon:dbg bosses
-function wild:config/on
-data get storage wild:dbg
+# confirm Wild spawning state
+function wild:test/status
+data get storage wild:dbg s
