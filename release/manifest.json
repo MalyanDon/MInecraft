@@ -4,18 +4,18 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 41,
-    "sha1": "7655eeda4c62c39379d42de7a1def86c68a522d8",
+    "version": 42,
+    "sha1": "0594ad51e6eea0b59908432434fed852e312a1de",
     "needs_restart": false,
-    "notes": "v41: QA test for natural Wild Earth spawning"
+    "notes": "v42: wild spawn QA reports villagers/traders nearby"
   },
   "restart": {
     "id": 1,
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 4,
-    "sha1": "5de0046b8096b9c89ab96348c8fde025cb598c1a",
-    "notes": "v4: a bit more: ~6.7%/s per player, up to 4 per player, 20 in the world"
+    "version": 5,
+    "sha1": "a4539ec2763e820f094c7d358a01de98102a9e5c",
+    "notes": "v5: common like cows: 25%/s roll per player, up to 6 per player / 30 total; village buffer 48 (traders no longer block)"
   }
 }

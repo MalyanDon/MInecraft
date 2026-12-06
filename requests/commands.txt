@@ -1,4 +1,4 @@
-# Wild v4 natural-spawn check
+# Wild v5 natural-spawn check (cow-like frequency)
 sleep 20
 player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
 sleep 5

@@ -42,7 +42,7 @@ A = {
 BASES = sorted({a["base"] for a in A.values()})
 jdump("wild/tags/entity_type/bases.json", {"values": [f"minecraft:{b}" for b in BASES]})
 jdump("wild/tags/entity_type/farm.json", {"values": ["minecraft:" + x for x in ("cow", "sheep", "pig", "chicken", "horse", "donkey", "mule", "goat", "llama", "rabbit", "mooshroom", "camel")]})
-jdump("wild/tags/entity_type/guarded.json", {"values": ["minecraft:villager", "minecraft:iron_golem", "minecraft:wandering_trader"]})
+jdump("wild/tags/entity_type/guarded.json", {"values": ["minecraft:villager", "minecraft:iron_golem"]})
 
 # ---------------------------------------------------------------- loot items (vanilla bases + custom_data)
 def comp(name, color, key, lore, model=None, extra=None):
@@ -216,13 +216,13 @@ jdump("wild/tags/block/natural_ground.json", {"values": ["minecraft:" + b for b 
     "snow_block", "packed_mud", "clay")]})
 fn("spawn_here", f"""
 # never near villagers/golems/traders, other players, or farm-animal pens; only natural ground or open water
-execute if entity @e[type=#wild:guarded,distance=..64] run return 0
+execute if entity @e[type=#wild:guarded,distance=..48] run return 0
 execute if entity @a[distance=..20] run return 0
 execute store result score #farm wild if entity @e[type=#wild:farm,distance=..24]
 execute if score #farm wild matches 4.. run return 0
 execute if block ~ ~-1 ~ minecraft:water run return run function wild:spawn_water
 execute unless block ~ ~-1 ~ {LAND} run return 0
-execute if entity @e[tag=wild.animal,distance=..40] run return 0
+execute if entity @e[tag=wild.animal,distance=..16] run return 0
 execute if biome ~ ~ ~ #minecraft:is_savanna run return run function wild:pick/savanna
 execute if biome ~ ~ ~ #minecraft:is_jungle run return run function wild:pick/jungle
 execute if biome ~ ~ ~ minecraft:swamp run return run function wild:spawn/crocodile
@@ -287,8 +287,8 @@ scoreboard objectives add wild.hurt minecraft.custom:minecraft.damage_taken
 scoreboard objectives add wild.kills dummy
 execute unless data storage wild:config spawning run data modify storage wild:config spawning set value 1b
 execute unless data storage wild:config rate run data modify storage wild:config rate set value 100
-scoreboard players set #cap_player wild 4
-scoreboard players set #cap_total wild 20
+scoreboard players set #cap_player wild 6
+scoreboard players set #cap_total wild 30
 scoreboard players set #c20 wild 20
 """)
 fn("tick", """
@@ -347,8 +347,8 @@ execute as @a[scores={{wild.hurt=1..}},{ANY_SURV}] at @s if predicate wild:in_wa
 scoreboard players reset @a wild.hurt
 """)
 fn("spawn_roll", """
-# base chance ~6.7% per second per player, scaled by rate (about one animal every 20-40 s in a matching biome)
-execute store result score #roll wild run random value 1..1500
+# base chance 25% per second per player, scaled by rate (like cows/sheep: a new animal every ~10-20 s in a matching biome)
+execute store result score #roll wild run random value 1..400
 scoreboard players operation #lim wild = #rate wild
 execute if score #roll wild <= #lim wild run function wild:spawn_try
 """)
@@ -356,7 +356,7 @@ fn("life", f"""
 scoreboard players operation #cur wild.id = @s wild.id
 # despawn if nobody is near, or if it wandered close to a village
 execute unless entity @a[distance=..128] run return run function wild:despawn
-execute if entity @e[type=#wild:guarded,distance=..40] run return run function wild:despawn
+execute if entity @e[type=#wild:guarded,distance=..32] run return run function wild:despawn
 execute if entity @s[tag=wild.shark] run function wild:b/shark
 execute if entity @s[tag=wild.kraken] run function wild:b/kraken
 execute if entity @s[tag=wild.crocodile] run function wild:b/crocodile

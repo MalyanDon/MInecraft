@@ -308,11 +308,17 @@ execute as {B} at @s positioned over motion_blocking run tp @s ~ ~ ~
 execute as {B} run data modify storage moon:dbg qa.ws.pos set from entity @s Pos
 execute as {B} run data modify storage moon:dbg qa.ws.gamemode set from entity @s playerGameType
 data modify storage moon:dbg qa.ws.wild_config set from storage wild:config
-schedule function moon:qa/ws_n1 60s
+schedule function moon:qa/ws_n0 20s
+""")
+    fn("qa/ws_n0", f"""
+execute as {B} at @s store result storage moon:dbg qa.ws.animals_20s int 1 if entity @e[tag=wild.animal,distance=..100]
+schedule function moon:qa/ws_n1 40s
 """)
     fn("qa/ws_n1", f"""
 execute as {B} at @s store result storage moon:dbg qa.ws.animals_60s int 1 if entity @e[tag=wild.animal,distance=..100]
 execute store result storage moon:dbg qa.ws.animals_world_60s int 1 if entity @e[tag=wild.animal]
+execute as {B} at @s store result storage moon:dbg qa.ws.villagers_near int 1 if entity @e[type=#wild:guarded,distance=..80]
+execute as {B} at @s store result storage moon:dbg qa.ws.traders_near int 1 if entity @e[type=minecraft:wandering_trader,distance=..80]
 schedule function moon:qa/ws_n2 90s
 """)
     fn("qa/ws_n2", f"""
