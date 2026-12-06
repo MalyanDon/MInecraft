@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 33,
-    "sha1": "999f0c3d7ee377a4676a3df5786c11b4bf459549",
-    "needs_restart": false,
-    "notes": "v33: sim bot gets resistance+regen so every stage runs"
+    "version": 34,
+    "sha1": "3a4722b80567fa3beb0f4e17558e3b20bf2b5724",
+    "needs_restart": true,
+    "notes": "v34 Stage G hazards: gas vent fields, irradiated reactor crash sites, dust sinkholes, terminator dust storms, radiation belt above y180. Worldgen -> restart."
   },
   "restart": {
     "id": 1,

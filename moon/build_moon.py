@@ -367,6 +367,7 @@ function moon:e2/second
 function moon:people/second
 function moon:mob/second
 function moon:boss/second
+function moon:g/second
 execute as @a at @s unless dimension moon:moon run function moon:vacuum/reglide
 execute as @a[predicate=moon:on_ground] at @s if dimension moon:moon run function moon:vacuum/reglide
 execute as @a at @s if dimension moon:moon run function moon:vacuum/fire
@@ -854,9 +855,11 @@ recipe("suit_boots", {"type": "minecraft:crafting_shaped", "category": "equipmen
 RADIO = '{text:"[Selene radio] ",color:"dark_aqua"}'
 ON_MOON = "execute as @a at @s if dimension moon:moon run"
 fn("event/sunrise", f"""{ON_MOON} tellraw @s [{RADIO},{{text:"Lunar sunrise. Surface heading to 127\\u00b0C. Suit up or stay under a roof.",color:"gold"}}]
-{ON_MOON} playsound minecraft:block.beacon.activate master @s ~ ~ ~ 0.5 0.6""")
+{ON_MOON} playsound minecraft:block.beacon.activate master @s ~ ~ ~ 0.5 0.6
+function moon:g/storm_start""")
 fn("event/sunset", f"""{ON_MOON} tellraw @s [{RADIO},{{text:"Lunar sunset. Surface dropping to -173\\u00b0C. Find shelter or keep your suit sealed.",color:"aqua"}}]
-{ON_MOON} playsound minecraft:block.beacon.deactivate master @s ~ ~ ~ 0.5 0.6""")
+{ON_MOON} playsound minecraft:block.beacon.deactivate master @s ~ ~ ~ 0.5 0.6
+function moon:g/storm_start""")
 fn("event/second", """
 # solar flare: 30 s warning, then 30 s of radiation for anyone under open sky (suits don't stop it)
 execute if score #flare moon matches 1.. run scoreboard players remove #flare moon 1
@@ -898,6 +901,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_d.py")
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_f.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_story.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_sim.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_g.py")).read())
 
 # ---------------- integration self-test: spawn every mob + one boss far away, count them, clean up
 fn("test/full_check", """
