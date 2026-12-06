@@ -14,7 +14,7 @@ execute in moon:moon run forceload add 2980 2980 3020 3020
 schedule function moon:test/sim_setup2 2s
 """)
     fn("test/sim_setup2", """
-execute in moon:moon run fill 2980 149 2980 3020 149 3020 minecraft:light_gray_concrete_powder
+execute in moon:moon run fill 2980 149 2980 3020 149 3020 minecraft:andesite
 execute in moon:moon run fill 2980 150 2980 3020 165 3000 minecraft:air
 execute in moon:moon run fill 2980 150 3001 3020 165 3020 minecraft:air
 time of moon:lunar set 36000

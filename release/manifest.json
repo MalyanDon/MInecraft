@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 30,
-    "sha1": "887dad6665afc1baa0999275c633084ee854bdad",
+    "version": 31,
+    "sha1": "40bfb2baef0c6d5fd69714788ceb288c55a817c0",
     "needs_restart": false,
-    "notes": "v30: visitor_home + bot outpost check"
+    "notes": "v31: sim platform is solid andesite"
   },
   "restart": {
     "id": 1,

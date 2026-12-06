@@ -1,8 +1,7 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon/Wild commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# H4desPlayz home (survival); then the MoonTester bot runs the full live test
+# full live bot test (retry with a solid platform)
 sleep 15
-function moon:test/visitor_home
 function moon:test/sim_setup
 sleep 5
 player MoonTester spawn at 3000 151 3000 facing 0 0 in moon:moon in survival
