@@ -1,86 +1,200 @@
 # Stormtalon server report
-time: 2026-12-06 10:29:01 UTC  (15:59 IST)
+time: 2026-12-06 10:31:01 UTC  (16:01 IST)
+## Installed Moon v38 (sha1 2a98291ff1194acbe5bb9af21e083c2d69084664), previous one backed up as Moon_Datapack-20261206-103105.zip
+```
+Traceback (most recent call last):
+  File "/usr/local/bin/mcrcon", line 86, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "/usr/local/bin/mcrcon", line 75, in main
+    _, out = rcon_packet(sock, 2, 2, cmd)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
+    raw_len = sock.recv(4)
+              ^^^^^^^^^^^^
+TimeoutError: timed out
+```
+### log after /reload
+```
+[10:31:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[10:31:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[10:31:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+```
+## Blueprints rebuilt from designs/
+```
+Blueprints: 38 design(s)
+  [725791] Carpet Duper: 21x10x40, 2492 blocks, 1843 ghosts  (Carpet_Duper.litematic)
+  [473913] Concrete Converter: 14x29x22, 456 blocks, 332 ghosts  (Concrete_Converter.litematic)
+  [12225] Concrete Converter Compact 90k: 6x8x8, 194 blocks, 140 ghosts  (Concrete_Converter_Compact_90k.litematic)
+  [611850] Digital Clock Giant: 47x19x31, 5548 blocks, 4188 ghosts  (Digital_Clock_Giant.litematic)
+  [336705] Dorm Room Interior: 15x6x8, 473 blocks, 119 ghosts  (Dorm_Room_Interior.litematic)
+  [381753] Enderman XP Farm: 39x52x39, 3453 blocks, 2020 ghosts  (Enderman_XP_Farm.litematic)
+  [862445] Example House: 9x6x6, 163 blocks, 66 ghosts  (Example_House.litematic)
+  [279250] Gold Farm Overworld Part: 18x61x17, 1440 blocks, 1295 ghosts  (Gold_Farm_Overworld_Part.litematic)
+  [495885] Gold Farm Simple: 25x128x27, 3681 blocks, 956 ghosts  (Gold_Farm_Simple.litematic)
+  [653288] Gunpowder Farm: 31x16x32, 1852 blocks, 1335 ghosts  (Gunpowder_Farm.litematic)
+  [604113] Highway Section: 19x3x18, 725 blocks, 117 ghosts  (Highway_Section.litematic)
+  [222613] Hoglin Farm: 26x128x23, 1079 blocks, 707 ghosts  (Hoglin_Farm.litematic)
+  [218188] Iron Farm Portal: 29x42x35, 1927 blocks, 961 ghosts  (Iron_Farm_Portal.litematic)
+  [741675] Iron Farm Simple: 21x11x8, 272 blocks, 236 ghosts  (Iron_Farm_Simple.litematic)
+  [506771] Magma Cube Farm Overworld: 23x17x14, 1614 blocks, 1121 ghosts  (Magma_Cube_Farm_Overworld.litematic)
+  [539762] Medieval House: 39x22x39, 6691 blocks, 4413 ghosts  (Medieval_House.schem)
+  [274839] Minecart Loader: 4x3x4, 25 blocks, 21 ghosts  (Minecart_Loader.litematic)
+  [660738] Mob Farm Tower: 35x37x35, 3939 blocks, 2725 ghosts  (Mob_Farm_Tower.litematic)
+  [62200] Moon Rocket: 7x17x6, 166 blocks, 133 ghosts  (Moon_Rocket.nbt)
+  [570479] Office Building: 15x26x37, 6097 blocks, 1915 ghosts  (Office_Building.litematic)
+  [213976] Railway 128 Blocks: 128x2x7, 1360 blocks, 784 ghosts  (Railway_128_Blocks.litematic)
+  [665587] Redstone 16bit Adder DD16bCCA: 14x26x32, 2894 blocks, 2269 ghosts  (Redstone_16bit_Adder_DD16bCCA.schem)
+  [327038] Redstone Clock 1: 10x8x8, 249 blocks, 201 ghosts  (Redstone_Clock_1.litematic)
+  [125823] Redstone Clock 2: 10x8x9, 300 blocks, 235 ghosts  (Redstone_Clock_2.litematic)
+  [378399] Redstone Clock 3: 9x8x9, 295 blocks, 230 ghosts  (Redstone_Clock_3.litematic)
+  [573084] Redstone Clock 4: 9x8x8, 293 blocks, 227 ghosts  (Redstone_Clock_4.litematic)
+  [189454] Sand Duper: 9x8x6, 145 blocks, 54 ghosts  (Sand_Duper.litematic)
+  [207283] Sand Duper Compact: 9x6x9, 223 blocks, 194 ghosts  (Sand_Duper_Compact.litematic)
+  [577001] Trading Hall: 24x6x10, 285 blocks, 228 ghosts  (Trading_Hall.litematic)
+  [76436] Trading Hall Zombie Discounts: 24x8x10, 345 blocks, 278 ghosts  (Trading_Hall_Zombie_Discounts.litematic)
+  [260605] Train Car: 6x6x7, 141 blocks, 91 ghosts  (Train_Car.litematic)
+  [375442] Tree Farm Compact: 18x20x13, 756 blocks, 572 ghosts  (Tree_Farm_Compact.litematic)
+  [730906] Tree Farm Versatile: 16x52x13, 1170 blocks, 542 ghosts  (Tree_Farm_Versatile.litematic)
+  [161152] Villager Breeder: 13x10x23, 557 blocks, 557 ghosts  (Villager_Breeder.litematic)
+  [296677] Villager Crop Farm: 25x8x11, 766 blocks, 766 ghosts  (Villager_Crop_Farm.litematic)
+  [197079] Witch Farm: 19x14x13, 652 blocks, 508 ghosts  (Witch_Farm.litematic)
+  [252104] Wither Skeleton Farm Nether: 31x23x48, 9267 blocks, 5224 ghosts  (Wither_Skeleton_Farm_Nether.litematic)
+  [435498] Wither Skeleton Farm Overworld: 18x31x21, 902 blocks, 818 ghosts  (Wither_Skeleton_Farm_Overworld.litematic)
+```
+Traceback (most recent call last):
+  File "/usr/local/bin/mcrcon", line 86, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "/usr/local/bin/mcrcon", line 75, in main
+    _, out = rcon_packet(sock, 2, 2, cmd)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
+    raw_len = sock.recv(4)
+              ^^^^^^^^^^^^
+TimeoutError: timed out
+### log after /reload
+```
+[10:31:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[10:31:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[10:31:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+```
 ## Commands from requests/commands.txt
+(waited 20 s)
+> player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
+```
+
+```
+(waited 5 s)
+> function moon:test/qa_mobs
+```
+Running function moon:test/qa_mobs
+```
+(waited 145 s)
 > data get storage moon:dbg qa.mobs
 ```
-Storage moon:dbg has the following contents: {brute: {alive: 1, o2: 292, drops: 1, dmg_x10: 63}, mdrone: {alive: 1, o2: 292, drops: 1, dmg_x10: 56}, crawler: {alive: 1, o2: 292, drops: 1, dmg_x10: 0}, selenite: {alive: 1, o2: 292, drops: 1, dmg_x10: 24}, sentinel: {alive: 1, o2: 292, drops: 2, dmg_x10: 0}, golem: {alive: 1, o2: 292, drops: 1, dmg_x10: 38}, turret: {alive: 1, o2: 292, drops: 1, dmg_x10: 24}, drifter: {alive: 1, o2: 272, drops: 0, dmg_x10: 9}, wraith: {alive: 1, o2: 292, drops: 0, dmg_x10: 0}, miner: {alive: 1, o2: 292, drops: 1, dmg_x10: 20}, spitter: {alive: 1, o2: 292, drops: 2, dmg_x10: 48}, stalker: {item: {color: "dark_purple", text: "Void Essence"}, alive: 1, o2: 292, drops: 1, dmg_x10: 51}, mite: {alive: 1, o2: 292, drops: 0, dmg_x10: 45}, mooncalf: {alive: 1, o2: 292, drops: 0, dmg_x10: 0}}
+Storage moon:dbg has the following contents: {brute: {alive: 1, o2: 292, drops: 0, dmg_x10: 170}, mdrone: {alive: 1, o2: 292, drops: 0, dmg_x10: 40}, crawler: {alive: 1, o2: 292, drops: 2, dmg_x10: 0}, selenite: {alive: 1, o2: 292, drops: 0, dmg_x10: 36}, sentinel: {alive: 1, o2: 292, drops: 1, dmg_x10: 89}, golem: {alive: 1, o2: 292, drops: 1, dmg_x10: 72}, turret: {alive: 1, o2: 292, drops: 1, dmg_x10: 30}, drifter: {alive: 1, o2: 272, drops: 0, dmg_x10: 9}, wraith: {alive: 1, o2: 252, drops: 0, dmg_x10: 12}, miner: {alive: 1, o2: 292, drops: 0, dmg_x10: 42}, spitter: {alive: 1, o2: 292, drops: 4, dmg_x10: 16}, stalker: {alive: 1, o2: 292, drops: 0, dmg_x10: 34}, mite: {alive: 1, o2: 292, drops: 0, dmg_x10: 6}, mooncalf: {alive: 1, o2: 292, drops: 0, dmg_x10: 0}}
 ```
-> data get storage moon:dbg qa.bosses
+> function moon:test/qa_rocket
 ```
-Storage moon:dbg has the following contents: {grand_lunar: {shards_in_inv: 1, hp_start: 9000, defeated_flag: 1b, hits: 15, hp_now: -945, phase: 3, base_pos: [3004.5201580668086d, 150.0d, 3000.463432904839d], bot_pos: [2993.9385841397166d, 150.0d, 2998.690654251213d], loot_items: 5, o2: 285, bot_in_fight: 0, deaths: 0, killed: 1b, dmg_x10: 52}, colossus: {shards_in_inv: 0, hp_start: 24000, defeated_flag: 1b, hits: 42, hp_now: -260, phase: 3, base_pos: [2982.2988631771245d, 150.0d, 3000.3540772616534d], bot_pos: [2960.0940348009126d, 134.2364366530642d, 3000.354021141022d], loot_items: 0, o2: 285, bot_in_fight: 0, deaths: 0, killed: 1b, dmg_x10: 60}, monolith: {shards_in_inv: 1, hp_start: 9000, defeated_flag: 1b, hits: 15, hp_now: -765, phase: 3, base_pos: [3022.3458167833796d, 155.11279144260462d, 3001.367996731969d], bot_pos: [2988.3486276775607d, 150.0d, 2998.6906480194625d], loot_items: 7, o2: 285, bot_in_fight: 0, deaths: 0, killed: 1b, dmg_x10: 40}, harvester: {shards_in_inv: 1, hp_start: 9000, defeated_flag: 1b, hits: 15, hp_now: -594, phase: 3, base_pos: [2999.9803256398577d, 150.0d, 3002.975768478649d], bot_pos: [2995.4567994799977d, 150.0d, 2999.6660102098945d], loot_items: 5, o2: 285, bot_in_fight: 0, deaths: 0, killed: 1b, dmg_x10: 38}, warden: {shards_in_inv: 0, hp_start: 11000, defeated_flag: 1b, hits: 35, hp_now: -517, phase: 3, base_pos: [2997.0680055064076d, 150.0d, 2998.710387186525d], bot_pos: [2973.618867516366d, 156.11756325462272d, 3000.3540168613313d], loot_items: 6, o2: 285, bot_in_fight: 0, deaths: 0, killed: 1b, dmg_x10: 17}}
+Running function moon:test/qa_rocket
 ```
-> data get storage moon:dbg qa.wild
-```
-Storage moon:dbg has the following contents: {lion: {item: {id: "minecraft:rabbit_hide", count: 1, components: {"minecraft:item_model": "minecraft:leather", "minecraft:custom_data": {wild: {lion_pelt: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "Golden fur from the savanna."}], "minecraft:item_name": {color: "gold", text: "Lion Pelt"}}}, alive: 1, deaths: 0, drops: 1, dmg_x10: 33}, crocodile: {item: {id: "minecraft:turtle_scute", count: 2, components: {"minecraft:lore": [{italic: 0b, color: "gray", text: "Armoured hide. Four make swamp boots."}], "minecraft:item_name": {color: "dark_green", text: "Crocodile Scute"}, "minecraft:custom_data": {wild: {croc_scute: 1b}}}}, alive: 1, deaths: 0, drops: 2, dmg_x10: 76}, rhino: {item: {id: "minecraft:bone", count: 1, components: {"minecraft:item_model": "minecraft:goat_horn", "minecraft:custom_data": {wild: {rhino_horn: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "Tip it on a spear."}], "minecraft:item_name": {color: "white", text: "Rhino Horn"}}}, alive: 1, deaths: 0, drops: 2, dmg_x10: 84}, hippo: {item: {id: "minecraft:bone", count: 2, components: {"minecraft:item_model": "minecraft:goat_horn", "minecraft:custom_data": {wild: {hippo_tusk: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "Ivory-white and very heavy."}], "minecraft:item_name": {color: "white", text: "Hippo Tusk"}}}, alive: 1, deaths: 0, drops: 2, dmg_x10: 81}, tiger: {alive: 1, deaths: 0, drops: 0, dmg_x10: 99}, lioness: {item: {id: "minecraft:mutton", count: 2, components: {"minecraft:item_name": "Lion Shank"}}, alive: 1, deaths: 0, drops: 1, dmg_x10: 45}, gorilla: {item: {id: "minecraft:rabbit_hide", count: 1, components: {"minecraft:item_model": "minecraft:gray_dye", "minecraft:custom_data": {wild: {silverback_fur: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "From the jungle's king."}], "minecraft:item_name": {color: "gray", text: "Silverback Fur"}}}, alive: 1, deaths: 0, drops: 1, dmg_x10: 0}, shark: {item: {id: "minecraft:ghast_tear", count: 3, components: {"minecraft:lore": [{italic: 0b, color: "gray", text: "Serrated. Three of these make a fine blade."}], "minecraft:item_name": {color: "white", text: "Shark Tooth"}, "minecraft:custom_data": {wild: {shark_tooth: 1b}}}}, alive: 1, deaths: 0, drops: 2, dmg_x10: 96}, grizzly: {item: {id: "minecraft:flint", count: 1, components: {"minecraft:item_model": "minecraft:bone", "minecraft:custom_data": {wild: {bear_claw: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "As long as your hand."}], "minecraft:item_name": {color: "white", text: "Grizzly Claw"}}}, alive: 1, deaths: 0, drops: 2, dmg_x10: 0}, scorpion: {item: {id: "minecraft:flint", count: 1, components: {"minecraft:item_model": "minecraft:arrow", "minecraft:custom_data": {wild: {scorpion_stinger: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "Handle with care."}], "minecraft:item_name": {color: "gold", text: "Scorpion Stinger"}}}, alive: 1, deaths: 0, drops: 1, dmg_x10: 40}, cobra: {alive: 1, deaths: 0, drops: 0, dmg_x10: 79}, kraken: {item: {id: "minecraft:nautilus_shell", count: 1, components: {"minecraft:lore": [{italic: 0b, color: "gray", text: "Hard as stone, sharp as glass."}], "minecraft:item_name": {color: "dark_purple", text: "Kraken Beak"}, "minecraft:custom_data": {wild: {kraken_beak: 1b}}}}, alive: 1, deaths: 0, drops: 2, dmg_x10: 57}}
-```
-> data get storage moon:dbg qa.storm
-```
-Storage moon:dbg has the following contents: {feathers_in_inv: 6, boss_alive: 1, hits: 33, hp_now: -14506, deaths: 0, drops: 1, killed: 1b, after: {state: 10, boss_alive: 0, anim: "death", attack: 0, maxhp: 15000, targets: 0, minions: 0, phase: 2, arena_centre: 1, cooldown: 0, rig_parts: 0, test_mode: 1, locked: 0, ritual_tick: 0, hp: -14506}, dmg_x10: 128, status: {state: 0, boss_alive: 1, anim: "idle", attack: 0, maxhp: 15000, targets: 1, minions: 0, phase: 1, arena_centre: 1, cooldown: 0, rig_parts: 68, test_mode: 1, locked: 0, ritual_tick: 0, hp: 15000}}
-```
+(waited 100 s)
 > data get storage moon:dbg qa.rocket
 ```
-Storage moon:dbg has the following contents: {landed_on_pad: 0b, barrel_found: 0b, earth_pad_kept: 1b, after_launch: {dim: "moon:moon", pos: [248.5d, 89.0d, 200.5d], flight: 0}, after_return: {dim: "moon:moon", pos: [248.5d, 95.5d, 200.5d], flight: 0}, ready: 1, ready_home: 0}
+Storage moon:dbg has the following contents: {landed_pad_lodestone: 1b, landed_rocket_complete: 1b, barrel_found: 1b, earth_pad_kept: 1b, after_return: {dim: "minecraft:overworld", pos: [5100.5d, 210.0d, 5100.5d], flight: 0}, pad_markers_near: 1, after_launch: {dim: "moon:moon", pos: [248.5d, 105.0d, 200.5d], flight: 0}, moon_pad: [248.5d, 95.0d, 200.5d], ready: 1, ready_home: 1}
 ```
-> data get storage moon:dbg qa.mobs_done
+> function moon:test/qa_bot_home
 ```
-Storage moon:dbg has the following contents: 1b
+Running function moon:test/qa_bot_home
 ```
-> data get storage moon:dbg qa.bosses_done
+(waited 2 s)
+> player MoonTester kill
 ```
-Storage moon:dbg has the following contents: 1b
-```
-> data get storage moon:dbg qa.wild_done
-```
-Storage moon:dbg has the following contents: 1b
-```
-> data get storage moon:dbg qa.storm_done
-```
-Storage moon:dbg has the following contents: 1b
-```
-> data get storage moon:dbg qa.rocket_done
-```
-Storage moon:dbg has the following contents: 1b
-```
-> function stormtalon:dbg/status
-```
-Running function stormtalon:dbg/status
-```
-> data get storage stormtalon:dbg s
-```
-Storage stormtalon:dbg has the following contents: {state: 10, boss_alive: 0, anim: "death", attack: 0, maxhp: 15000, targets: 0, minions: 0, phase: 2, arena_centre: 0, rig_parts: 0, cooldown: 0, locked: 0, test_mode: 0, ritual_tick: 0, hp: -14506}
-```
-> list
-```
-There are 1 of a max of 10 players online: [AFK] Farmbot
+
 ```
 ### log lines during these commands
 ```
-[10:29:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #87/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #88/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #89/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #90/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #91/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #92/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #93/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #94/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #95/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #96/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #97/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #98/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[10:29:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[10:29:05] [RCON Client /127.0.0.1 #99/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[10:32:09] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[10:32:09] [RCON Client /127.0.0.1 #103/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[10:32:09] [Server thread/INFO]: MoonTester[local] logged in with entity id 14553 at (3000.5, 150.0, 3000.5)
+[10:32:09] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[10:32:09] [Server thread/INFO]: System chat: MoonTester joined the game
+[10:32:09] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[10:32:09] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
+[10:32:09] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[10:32:09] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+java.lang.IllegalStateException
+	at knot//eu.pb4.polymer.core.impl.PolymerImplUtils.warnMissingContextChunkPacket(PolymerImplUtils.java:283)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.modifyExpressionValue$dab000$polymer-core$changeNbt(ClientboundLevelChunkPacketData.java:1026)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.create(ClientboundLevelChunkPacketData.java:132)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData.<init>(ClientboundLevelChunkPacketData.java:58)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.mixinextras$bridge$newClientboundLevelChunkPacketData$24(ClientboundLevelChunkWithLightPacket.java)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.md41d29a$antixray$lambda$setChunkPacketInfoArgument$0$1(ClientboundLevelChunkWithLightPacket.java:566)
+	at java.base/jdk.internal.vm.ScopedValueContainer.callWithoutScope(ScopedValueContainer.java:162)
+	at java.base/jdk.internal.vm.ScopedValueContainer.call(ScopedValueContainer.java:147)
+	at java.base/java.lang.ScopedValue$Carrier.call(ScopedValue.java:419)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.wrapOperation$zzi000$antixray$setChunkPacketInfoArgument(ClientboundLevelChunkWithLightPacket.java:566)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.<init>(ClientboundLevelChunkWithLightPacket.java:31)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$newClientboundLevelChunkWithLightPacket$26(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.md41d29a$polymer-core$lambda$addContext$0$1(PlayerChunkSender.java:2526)
+	at java.base/jdk.internal.vm.ScopedValueContainer.callWithoutScope(ScopedValueContainer.java:162)
+	at java.base/jdk.internal.vm.ScopedValueContainer.call(ScopedValueContainer.java:147)
+	at java.base/java.lang.ScopedValue$Carrier.call(ScopedValue.java:419)
+	at knot//net.fabricmc.fabric.api.networking.v1.context.PacketContext.supplyWithContext(PacketContext.java:175)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$cpo000$polymer-core$addContext(PlayerChunkSender.java:2526)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$cpo000$polymer-core$addContext$mixinextras$bridge$23(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.sendChunk(PlayerChunkSender.java:87)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$sendChunk$24(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.md41d29a$antixray$lambda$setBatchStartPacketArgument$0$0(PlayerChunkSender.java:557)
+	at java.base/jdk.internal.vm.ScopedValueContainer.runWithoutScope(ScopedValueContainer.java:112)
+	at java.base/jdk.internal.vm.ScopedValueContainer.run(ScopedValueContainer.java:98)
+	at java.base/java.lang.ScopedValue$Carrier.run(ScopedValue.java:466)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$zzo000$antixray$setBatchStartPacketArgument(PlayerChunkSender.java:557)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$wrapOperation$zzo000$antixray$setBatchStartPacketArgument$25(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$bhe000$fabric-data-attachment-api-v1$sendInitialAttachmentData(PlayerChunkSender.java:1047)
+	at knot//net.minecraft.server.network.PlayerChunkSender.sendNextChunks(PlayerChunkSender.java:80)
+	at knot//net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1143)
+	at knot//net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:980)
+	at knot//net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:278)
+	at knot//net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1013)
+	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
+	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[10:32:14] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[10:32:14] [RCON Client /127.0.0.1 #104/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[10:34:39] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[10:34:39] [RCON Client /127.0.0.1 #105/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[10:34:39] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[10:34:39] [RCON Client /127.0.0.1 #106/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[10:36:19] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[10:36:19] [RCON Client /127.0.0.1 #107/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[10:36:19] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[10:36:19] [RCON Client /127.0.0.1 #108/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[10:36:21] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[10:36:21] [RCON Client /127.0.0.1 #109/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[10:36:21] [Server thread/INFO]: MoonTester lost connection: Killed
+[10:36:21] [Server thread/INFO]: System chat: MoonTester left the game
 ```
 ## Status
 ```
@@ -89,44 +203,44 @@ installed datapack: v9
 ```
 ## Last stormtalon/error log lines
 ```
-[09:36:09] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
-[09:36:09] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
-java.lang.IllegalStateException
-[09:50:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[09:50:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[09:50:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[09:50:06] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[09:50:06] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[09:50:06] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[09:50:06] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[09:50:06] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[09:50:06] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[09:50:06] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[09:50:06] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[09:50:28] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[09:50:28] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[09:50:28] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[09:50:31] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[09:50:31] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[09:50:31] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[09:50:31] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[09:50:31] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[09:50:31] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[09:50:31] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[09:50:31] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[09:51:08] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
 [09:51:08] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+java.lang.IllegalStateException
+[10:30:41] [Server thread/INFO]: /198.46.182.214:61169 lost connection: Internal Exception: io.netty.handler.codec.DecoderException: java.io.IOException: Packet login/serverbound/minecraft:hello (ServerboundHelloPacket) was larger than I expected, found 1 bytes extra whilst reading packet serverbound/minecraft:hello
+[10:31:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[10:31:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[10:31:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[10:31:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[10:31:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[10:31:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[10:31:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[10:31:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[10:31:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[10:31:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[10:31:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[10:31:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[10:31:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[10:31:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[10:31:32] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[10:32:09] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[10:32:09] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
 java.lang.IllegalStateException
 ```
