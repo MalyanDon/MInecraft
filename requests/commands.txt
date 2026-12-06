@@ -2,4 +2,4 @@
 # Only Stormtalon/Blueprints/Moon/Wild commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
 # confirm Wild spawning state
 function wild:test/status
-data get storage wild:dbg s
+data get storage wild:dbg
