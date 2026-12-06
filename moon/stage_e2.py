@@ -86,7 +86,7 @@ def _stage_e2():
         elif mods: e["modifier"] = {"type": "minecraft:sequence", "functions": mods}
         return e
     def M(key, w, lo=1, hi=1):                              # stage_c material by key
-        base = {"he3": "jigsaw", "lunarite_scrap": "test_instance_block", "lunarite_ingot": "repeating_command_block", "raw_lunarite": "chain_command_block"}[key]
+        base = {"he3": "command_block_minecart", "lunarite_scrap": "test_instance_block", "lunarite_ingot": "repeating_command_block", "raw_lunarite": "chain_command_block"}[key]
         return E(base, w, lo, hi, _COMP.get(key))
     def LT(name, pools): jdump(f"moon/loot_table/chests/{name}.json", {"type": "minecraft:chest", "pools": pools})
     def pool(lo, hi, entries): return {"rolls": {"type": "minecraft:uniform", "min": lo, "max": hi}, "entries": entries}
@@ -260,13 +260,13 @@ scoreboard players set @s moon.e2t 0
 scoreboard players operation #js moon.e2 = @s moon.e2fuel
 scoreboard players set #c20 moon.e2 20
 scoreboard players operation #js moon.e2 /= #c20 moon.e2
-execute store result score #jc moon.e2 run clear @s minecraft:jigsaw[minecraft:custom_data~{moon:{he3:1b}}] 0
+execute store result score #jc moon.e2 run clear @s minecraft:command_block_minecart[minecraft:custom_data~{moon:{he3:1b}}] 0
 title @s actionbar [{text:"JETPACK ",color:"light_purple",bold:true},{score:{name:"#js",objective:"moon.e2"},color:"white"},{text:"s  ",color:"gray"},{text:"He-3 x",color:"aqua"},{score:{name:"#jc",objective:"moon.e2"},color:"aqua"}]
 playsound minecraft:entity.blaze.burn player @s ~ ~ ~ 0.35 1.6
 """)
     fn("e2/jet/refuel", """
-execute unless items entity @s container.* minecraft:jigsaw[minecraft:custom_data~{moon:{he3:1b}}] run return 0
-clear @s minecraft:jigsaw[minecraft:custom_data~{moon:{he3:1b}}] 1
+execute unless items entity @s container.* minecraft:command_block_minecart[minecraft:custom_data~{moon:{he3:1b}}] run return 0
+clear @s minecraft:command_block_minecart[minecraft:custom_data~{moon:{he3:1b}}] 1
 scoreboard players set @s moon.e2fuel 600
 playsound minecraft:block.respawn_anchor.charge player @s ~ ~ ~ 0.8 1.4
 """)
@@ -324,7 +324,7 @@ execute in moon:moon positioned 0 100 0 store result storage moon:dbg e2.citadel
 execute store result storage moon:dbg e2.temple int 1 run scoreboard players get #e2temple moon.e2
 data modify storage moon:dbg e2.revealed set from storage moon:e2 revealed
 """)
-    fn("e2/test/give_jetpack", f"give @s {JETPACK}\ngive @s {globals().get('ITEM', {}).get('he3', 'minecraft:jigsaw')} 8")
+    fn("e2/test/give_jetpack", f"give @s {JETPACK}\ngive @s {globals().get('ITEM', {}).get('he3', 'minecraft:command_block_minecart')} 8")
     fn("e2/test/reveal", "function moon:e2/reveal_temple")
 
 _stage_e2()

@@ -20,6 +20,7 @@ execute in moon:moon run fill 2980 150 3001 3020 165 3020 minecraft:air
 time of moon:lunar set 36000
 """)
     fn("test/sim_equip", f"""
+execute as {B} at @s positioned over motion_blocking run tp @s ~ ~ ~
 execute as {B} run scoreboard players set @s moon.simdmg 0
 execute as {B} run scoreboard players set @s moon.simdth 0
 execute as {B} run scoreboard players set @s moon.o2 300
@@ -84,6 +85,12 @@ schedule function moon:test/sim_wild3 12s
 execute as {B} store result storage moon:dbg sim.lion_dmg_x10 int 1 run scoreboard players get @s moon.simdmg
 execute as {B} store result storage moon:dbg sim.lion_deaths int 1 run scoreboard players get @s moon.simdth
 execute in minecraft:overworld positioned 5010 300 5010 store result storage moon:dbg sim.wild_near int 1 if entity @e[tag=wild.animal,distance=..30]
+execute in minecraft:overworld as @e[tag=wild.lion,distance=0..] run kill @s
+schedule function moon:test/sim_wild4 1s
+""")
+    fn("test/sim_wild4", """
+execute in minecraft:overworld positioned 5010 300 5010 store result storage moon:dbg sim.lion_drops int 1 if entity @e[type=minecraft:item,distance=..30]
+execute in minecraft:overworld positioned 5010 300 5010 as @e[type=minecraft:item,distance=..30,limit=3] run data modify storage moon:dbg sim.lion_items append from entity @s Item
 """)
     fn("test/sim_end", """
 function moon:test/mobs_clear

@@ -22,7 +22,7 @@ def _stage_people():
     def ring(a, r): return (round(r * M.cos(M.radians(a)) - 0.5), round(r * M.sin(M.radians(a)) - 0.5))
     def toward_center(x, z, cx=0, cz=0): return (cx - (x + 0.5), cz - (z + 0.5))
     lx, lz = ring(200, 9.3); kx, kz = ring(20, 10.3); nx, nz = ring(60, 9.3)
-    HE3 = ("minecraft:jigsaw[minecraft:custom_data~{moon:{he3:1b}}]", "Helium-3 Crystal")
+    HE3 = ("minecraft:command_block_minecart[minecraft:custom_data~{moon:{he3:1b}}]", "Helium-3 Crystal")
     MET = ("minecraft:test_block[minecraft:custom_data~{moon:{meteorite:1b}}]", "Meteorite Iron")
     ING = ("minecraft:repeating_command_block[minecraft:custom_data~{moon:{lunarite_ingot:1b}}]", "Lunarite Ingot")
     GIVE_CAN = lambda n: f"give @s {CANISTER} {n}"
@@ -93,7 +93,7 @@ def _stage_people():
                     "Rhea flies the colony's supply runs and fixes the rover when nobody's looking."],
              work=["\"Want your own rocket? Build it from the Moon Rocket blueprint - the design's in the Blueprints menu.\"",
                    "\"Elytra? Forget it. Wings need air. Fireworks just fizzle out up here.\""],
-             tips=["Rockets need fuel in the barrel next to the ladder: 8 blaze rods + 8 fire charges per launch. Haruto in the Bazaar sells both - and pack fuel for the trip home!",
+             tips=["Rockets need fuel in the barrel next to the ladder: 8 blaze rods + 8 fire charges to fly home from here. Leaving Earth takes 16 + 16, plus a Stormtalon Feather and a Dragon\'s Breath. Haruto in the Bazaar sells both - and pack fuel for the trip home!",
                    "To launch: stand on the cockpit beacon and sneak for 1.5 seconds. Everyone standing on or right next to the rocket flies with you.",
                    "Low gravity: you jump about three times higher and falls hurt much less. Use it - but don't jump off a crater rim without thinking."],
              quest=None),

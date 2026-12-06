@@ -461,6 +461,8 @@ fn("rocket/fuel_count", f"""
 # positioned at the beacon centre with the rocket's rotation: #rods / #charges in the fuel barrel
 execute store result score #rods moon if items block {FUEL_AT} container.* minecraft:blaze_rod
 execute store result score #charges moon if items block {FUEL_AT} container.* minecraft:fire_charge
+execute store result score #feather moon if items block {FUEL_AT} container.* minecraft:jigsaw[minecraft:item_model="stormtalon:stormtalon_feather"]
+execute store result score #breath moon if items block {FUEL_AT} container.* minecraft:dragon_breath
 """)
 fn("rocket/inspect", f"""
 execute if score #flight moon matches 1.. run return run tellraw @s {{text:"Another rocket is in flight right now. Try again in a moment.",color:"gray"}}
@@ -480,6 +482,8 @@ execute align xyz positioned ~0.5 ~-1 ~0.5 if score #k moon matches 2 rotated 18
 execute align xyz positioned ~0.5 ~-1 ~0.5 if score #k moon matches 3 rotated -90 0 run function moon:rocket/fuel_count
 execute if score #rods moon < #need moon run return run function moon:rocket/no_fuel
 execute if score #charges moon < #need moon run return run function moon:rocket/no_fuel
+execute unless dimension moon:moon if score #feather moon matches ..0 run return run function moon:rocket/no_special
+execute unless dimension moon:moon if score #breath moon matches ..0 run return run function moon:rocket/no_special
 execute if dimension moon:moon unless function moon:rocket/has_home run return run function moon:rocket/msg_nohome
 return 1
 """)
@@ -493,6 +497,10 @@ return 0
 """)
 fn("rocket/has_home", f"""
 return run execute align xyz positioned ~0.5 ~-1 ~0.5 positioned ~ ~{-BEACON_Y} ~ if entity @e[type=minecraft:marker,tag=moon.pad,distance=..0.8]
+""")
+fn("rocket/no_special", """
+tellraw @s [{text:"[Rocket] ",color:"gold"},{text:"Fuel is in, but leaving Earth's gravity needs more: the fuel barrel must also hold ",color:"gray"},{text:"1 Stormtalon Feather",color:"gold"},{text:" (from the griffin in the End) and ",color:"gray"},{text:"1 Dragon's Breath",color:"light_purple"},{text:" (bottled from the Ender Dragon). It has ",color:"gray"},{score:{name:"#feather",objective:"moon"},color:"yellow"},{text:" feather(s) and ",color:"gray"},{score:{name:"#breath",objective:"moon"},color:"yellow"},{text:" breath.",color:"gray"}]
+return 0
 """)
 fn("rocket/no_fuel", """
 function moon:rocket/no_fuel_msg
@@ -509,7 +517,7 @@ def dialog(name, title, lines, yes):
 dialog("launch_moon", {"text": "MOON ROCKET", "color": "gold", "bold": True},
        [{"text": "All systems green. Fuel loaded.", "color": "green"},
         {"text": "The whole fuel barrel will be burned. Everyone standing on or right next to the rocket flies with you.", "color": "gray"},
-        {"text": "Bring a Space Helmet and Oxygen Canisters: there is no air on the Moon. Pack 8 blaze rods + 8 fire charges for the trip home.", "color": "yellow"}],
+        {"text": "Bring a Space Helmet and Oxygen Canisters: there is no air on the Moon. Pack 8 blaze rods + 8 fire charges for the trip home. Leaving Earth costs 16 + 16 plus a Stormtalon Feather and a Dragon's Breath.", "color": "yellow"}],
        "LAUNCH TO THE MOON")
 dialog("launch_earth", {"text": "RETURN TO EARTH", "color": "aqua", "bold": True},
        [{"text": "Fuel loaded. Course set for your launch pad on Earth.", "color": "green"},

@@ -673,7 +673,7 @@ for k, label in enumerate(STALL_TXT):
     screen("moon.scr_stall", 34.5 + 6.2 * dx, 3.05, 0.5 + 6.2 * dz, (-dx, -dz), T((label.split("\n")[0] + "\n", "gold", True), (label.split("\n")[1], "white")), scale=0.36, w=1.7, h=0.6)
 screen("moon.scr_news", 4.5, 2.1, 26.9, (0, 1), T(("EARTH NEWS\n", "red", True), ("booting...", "gray")), scale=0.36, w=2.2, h=0.9)
 screen("moon.scr_med", -5.5, 1.6, 40.4, (0, -1), T(("MED BAY\n", "red", True), ("Heart  ", "gray"), ("72 bpm  ", "white"), ("^v^v^^v", "red"), ("\nBlood O2  ", "gray"), ("99%", "green")), scale=0.34, w=1.4, h=0.7)
-screen("moon.scr_hangar", -37.5, 3.0, -8.9, (0, 1), T(("ROCKET BAY\n", "gold", True), ("Fuel per launch: ", "gray"), ("8 blaze rods + 8 fire charges\n", "white"),
+screen("moon.scr_hangar", -37.5, 3.0, -8.9, (0, 1), T(("ROCKET BAY\n", "gold", True), ("From the Moon: ", "gray"), ("8 blaze rods + 8 fire charges\n", "white"), ("From Earth: ", "gray"), ("16 + 16, a Stormtalon Feather, a Dragon's Breath\n", "white"),
        ("Fuel sold by Engineer Haruto (Bazaar, east dome)\n", "gray"), ("Build your rocket on any open ground: see the Moon Rocket blueprint.", "dark_gray")), scale=0.42, w=3.6, h=1.2)
 screen("moon.scr_airlock_in", -58.5, 2.4, -2.38, (0, 1), T(("AIRLOCK\n", "aqua", True), ("Pressure  ", "gray"), ("|||||||||| OK\n", "green"), ("Close both doors. Helmet on outside.", "yellow")), scale=0.34, w=1.6, h=0.75)
 screen("moon.scr_welcome", -63.06, 3.5, 0.5, (-1, 0), T(("SELENE OUTPOST\n", "aqua", True), ("Airlock  -  pressurised inside", "gray")), scale=0.55, w=2.6, h=0.75)

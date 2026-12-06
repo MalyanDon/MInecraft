@@ -88,14 +88,14 @@ def _stage_e1():
        E("book", 6, 1, 2), E("clock", 4), E("compass", 4), E("name_tag", 3), E("music_disc_13", 2), E("music_disc_far", 2), E("command_block", 12, 1, 2, CANC), BOOK(4)])
     LT("e1_mine_processing", 4, 7, [E("raw_iron", 14, 4, 12), E("raw_gold", 12, 3, 9), E("raw_copper", 12, 6, 16), E("redstone", 10, 4, 12), E("iron_ingot", 10, 2, 6),
        E("gold_ingot", 10, 2, 6), E("diamond", 3, 1, 2), E("blaze_rod", 6, 2, 4), E("command_block", 8, 1, 2, CANC)],
-       rare([E("test_instance_block", 3, 1, 2, SCRAP), E("jigsaw", 1, 1, 1, HE3)], 8))
+       rare([E("test_instance_block", 3, 1, 2, SCRAP), E("command_block_minecart", 1, 1, 1, HE3)], 8))
     LT("e1_mine_treasure", 5, 8, [E("diamond", 12, 2, 5), E("gold_block", 8, 1, 2), E("emerald", 10, 3, 8), E("enchanted_golden_apple", 1), E("golden_apple", 8, 1, 3),
        E("netherite_scrap", 4, 1, 2), E("music_disc_pigstep", 2), E("diamond_pickaxe", 4), BOOK(10),
-       E("test_instance_block", 10, 1, 3, SCRAP), E("jigsaw", 6, 1, 2, HE3), E("command_block", 10, 2, 4, CANC)],
+       E("test_instance_block", 10, 1, 3, SCRAP), E("command_block_minecart", 6, 1, 2, HE3), E("command_block", 10, 2, 4, CANC)],
        {"rolls": 1, "entries": [E("netherite_upgrade_smithing_template", 1), {"type": "minecraft:empty", "weight": 2}]})
     LT("e1_wreck", 3, 6, [E("iron_ingot", 15, 3, 9), E("copper_ingot", 14, 4, 12), E("redstone", 10, 4, 10), E("gold_nugget", 12, 6, 18), E("daylight_detector", 6, 1, 3),
        E("iron_block", 3, 1, 1), E("command_block", 10, 1, 3, CANC), E("test_block", 6, 1, 3, METE)],
-       rare([E("jigsaw", 1, 1, 1, HE3)], 6))
+       rare([E("command_block_minecart", 1, 1, 1, HE3)], 6))
     LT("e1_ruin", 3, 5, [E("bread", 12, 2, 5), E("baked_potato", 10, 2, 6), E("glass", 10, 4, 12), E("white_concrete", 10, 4, 12), E("gold_ingot", 10, 1, 4),
        E("paper", 6, 2, 6), E("compass", 3), E("spyglass", 3), E("command_block", 12, 1, 3, CANC), E("phantom_membrane", 5, 1, 2)])
 

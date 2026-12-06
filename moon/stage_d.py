@@ -179,7 +179,7 @@ advancement grant @p[distance=..24,gamemode=!spectator] only moon:mob/{k}
     def pool(entries, rolls=1, empty=0):
         if empty: entries = entries + [{"type": "minecraft:empty", "weight": empty}]
         return {"rolls": rolls, "entries": entries}
-    he3 = vent("jigsaw", 1, 1, 1, COMP["he3"]); met = vent("test_block", 1, 1, 2, COMP["meteorite"]); can = vent("command_block", 1, 1, 1, CAN_COMP)
+    he3 = vent("command_block_minecart", 1, 1, 1, COMP["he3"]); met = vent("test_block", 1, 1, 2, COMP["meteorite"]); can = vent("command_block", 1, 1, 1, CAN_COMP)
     LOOT = {
         "mite": [pool([ent("chitin", 1, 1, 2)], 1, 1)],
         "crawler": [pool([ent("hide", 1, 1, 2)]), pool([ent("chitin")], 1, 3)],

@@ -18,7 +18,7 @@ MATS = {
     "raw_lunarite": ("chain_command_block", "echo_shard", "Raw Lunarite", "light_purple", "Deep Moon crystal. Blast it into scrap.", "rare", False),
     "lunarite_scrap": ("test_instance_block", "netherite_scrap", "Lunarite Scrap", "light_purple", "4 scrap + 4 gold = 1 Lunarite Ingot", "rare", False),
     "lunarite_ingot": ("repeating_command_block", "netherite_ingot", "Lunarite Ingot", "light_purple", "The strongest metal on the Moon", "epic", True),
-    "he3": ("jigsaw", "prismarine_crystals", "Helium-3 Crystal", "aqua", "Fusion fuel. Upgrade template for Lunarite gear.", "epic", True),
+    "he3": ("command_block_minecart", "prismarine_crystals", "Helium-3 Crystal", "aqua", "Fusion fuel. Upgrade template for Lunarite gear.", "epic", True),
     "meteorite": ("test_block", "raw_iron", "Meteorite Iron", "gold", "Fell from the sky during a meteor shower", "rare", False),
 }
 ITEM = {k: _item(b, m, n, c, k, l, r, g) for k, (b, m, n, c, l, r, g) in MATS.items()}
@@ -45,7 +45,7 @@ for key, base, name, am, lore in GEAR:
     comps = {"minecraft:item_name": {"text": name, "color": "light_purple"}, "minecraft:rarity": "epic", "minecraft:custom_data": {"moon": {"lunarite": True}},
              "minecraft:attribute_modifiers": am}
     if lore: comps["minecraft:lore"] = [{"text": lore, "color": "gray", "italic": False}]
-    recipe(key, {"type": "minecraft:smithing_transform", "template": "minecraft:jigsaw", "base": f"minecraft:{base}",
+    recipe(key, {"type": "minecraft:smithing_transform", "template": "minecraft:command_block_minecart", "base": f"minecraft:{base}",
                  "addition": "minecraft:repeating_command_block", "result": {"id": f"minecraft:{base}", "count": 1, "components": comps}})
 # Lunarite spacesuit (flare-proof when complete) and Lunarite Space Helmet (600 s of air)
 SUITL = [("lsuit_chest", "leather_chestplate", "chest", "Lunarite Suit Torso", 9, 3), ("lsuit_legs", "leather_leggings", "legs", "Lunarite Suit Leggings", 7, 3),
@@ -57,9 +57,9 @@ for key, base, slot, name, arm, tough in SUITL:
                                                {"type": "minecraft:armor_toughness", "id": f"moon:lsuit_t_{slot}", "amount": tough, "operation": "add_value", "slot": slot}],
              "minecraft:lore": [{"text": "Full Lunarite suit + helmet: solar flares can't hurt you", "color": "gray", "italic": False}],
              "minecraft:tooltip_display": {"hidden_components": ["minecraft:dyed_color"]}}
-    recipe(key, {"type": "minecraft:smithing_transform", "template": "minecraft:jigsaw", "base": f"minecraft:{base}",
+    recipe(key, {"type": "minecraft:smithing_transform", "template": "minecraft:command_block_minecart", "base": f"minecraft:{base}",
                  "addition": "minecraft:repeating_command_block", "result": {"id": f"minecraft:{base}", "count": 1, "components": comps}})
-recipe("lsuit_helmet", {"type": "minecraft:smithing_transform", "template": "minecraft:jigsaw", "base": "minecraft:structure_block",
+recipe("lsuit_helmet", {"type": "minecraft:smithing_transform", "template": "minecraft:command_block_minecart", "base": "minecraft:structure_block",
        "addition": "minecraft:repeating_command_block", "result": {"id": "minecraft:structure_block", "count": 1, "components": {
            "minecraft:item_model": "minecraft:tinted_glass", "minecraft:equippable": {"slot": "head", "swappable": True}, "minecraft:max_stack_size": 1,
            "minecraft:item_name": {"text": "Lunarite Space Helmet", "color": "light_purple"}, "minecraft:rarity": "epic",
@@ -194,7 +194,7 @@ jdump("moon/loot_table/meteor.json", {"type": "minecraft:chest", "pools": [
         {"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}},
         {"type": "minecraft:set_components", "components": COMP["meteorite"]}]}}]},
     {"rolls": 1, "entries": [{"type": "minecraft:empty", "weight": 85},
-                             {"type": "minecraft:item", "name": "minecraft:jigsaw", "weight": 15, "modifier": {"type": "minecraft:set_components", "components": COMP["he3"]}}]}]})
+                             {"type": "minecraft:item", "name": "minecraft:command_block_minecart", "weight": 15, "modifier": {"type": "minecraft:set_components", "components": COMP["he3"]}}]}]})
 fn("meteor/second", """
 # global, once a second
 execute if score #meteor moon matches 1.. run scoreboard players remove #meteor moon 1

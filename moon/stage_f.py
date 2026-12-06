@@ -1060,7 +1060,7 @@ return 0
         return e
     def MAT(key, w, lo=1, hi=1):
         base = {"raw_lunarite": "chain_command_block", "lunarite_scrap": "test_instance_block", "lunarite_ingot": "repeating_command_block",
-                "he3": "jigsaw", "meteorite": "test_block"}[key]
+                "he3": "command_block_minecart", "meteorite": "test_block"}[key]
         return E(base, w, lo, hi, COMPC.get(key)) if COMPC.get(key) else E("diamond", w, lo, hi)
     def BOOK(w): return {"type": "minecraft:item", "name": "minecraft:book", "weight": w, "modifier": {"type": "minecraft:enchant_randomly"}}
     def LT(bid, guaranteed, bonus, rolls=(3, 5)):

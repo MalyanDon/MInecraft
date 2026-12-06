@@ -4,18 +4,18 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 31,
-    "sha1": "40bfb2baef0c6d5fd69714788ceb288c55a817c0",
+    "version": 32,
+    "sha1": "086380f7aa165bc80a85fc5d97460e12049caba0",
     "needs_restart": false,
-    "notes": "v31: sim platform is solid andesite"
+    "notes": "v32: Helium-3 own base item; Earth launch needs Stormtalon Feather + Dragon's Breath; sim on real terrain"
   },
   "restart": {
     "id": 1,
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 1,
-    "sha1": "33a9ac03f115ab777226639ead3cc8c376860567",
-    "notes": "Wild Earth v1: 12 big overworld animals (players only, never near villages)"
+    "version": 2,
+    "sha1": "4a801f6c5c6d3e4c6f6728d8c58ce4b09760a10c",
+    "notes": "v2: animals named (death messages say Lion etc.)"
   }
 }

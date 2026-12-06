@@ -159,7 +159,7 @@ for kind, a in A.items():
     at = ",".join(f'{{id:"minecraft:{k}",base:{v}d}}' for k, v in attrs)
     extra = {"hoglin": "IsImmuneToZombification:1b,CannotBeHunted:1b,", "drowned": "IsBaby:0b,CanBreakDoors:0b,", "endermite": "Lifetime:0,",
              "polar_bear": "", "cave_spider": ""}[base]
-    nbt = (f'{{Tags:["wild.animal","wild.{kind}","wild.new"],Silent:1b,PersistenceRequired:1b,CanPickUpLoot:0b,{extra}'
+    nbt = (f'{{Tags:["wild.animal","wild.{kind}","wild.new"],CustomName:{{text:"{a["name"]}",color:"gold"}},Silent:1b,PersistenceRequired:1b,CanPickUpLoot:0b,{extra}'
            f'DeathLootTable:"wild:entities/{kind}",Health:{a["hp"]}f,attributes:[{at}],'
            'active_effects:[{id:"minecraft:invisibility",duration:-1,amplifier:0b,show_particles:0b}]}')
     m = MODELS[kind]
