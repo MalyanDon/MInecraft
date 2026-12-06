@@ -1,32 +1,28 @@
 # Stormtalon server report
-time: 2026-12-06 15:11:01 UTC  (20:41 IST)
+time: 2026-12-06 15:13:01 UTC  (20:43 IST)
 ## Commands from requests/commands.txt
-> list
+> function moon:test/show_end
 ```
-There are 2 of a max of 10 players online: [AFK] Farmbot, Shini
+Running function moon:test/show_end
 ```
-> data get storage moon:dbg show_wait
-```
-Storage moon:dbg has the following contents: {started: 1b}
-```
+(waited 2 s)
 > function moon:test/show_status
 ```
 Running function moon:test/show_status
 ```
 > data get storage moon:dbg show
 ```
-Storage moon:dbg has the following contents: {shini_hp: 19.0f, reaver_pos: [2987.78963649833d, 150.0d, 2992.272671623706d], shini_pos: [2979.6908591059077d, 150.0d, 3000.941263479533d], reavers: 0, shini_dim: "moon:moon", left_s: 87, reaver_hp: 313.0f, home: {dim: "minecraft:overworld", z: 365.0d, x: 720.0d, y: 66.0d}}
+Storage moon:dbg has the following contents: {shini_hp: 13.0f, reaver_pos: [2987.78963649833d, 150.0d, 2992.272671623706d], shini_pos: [2893.475951097694d, 67.86935904558977d, 2976.727991305456d], reavers: 0, shini_dim: "moon:moon", left_s: 0, ended: 1b, reaver_hp: 313.0f, home: {dim: "minecraft:overworld", z: 365.0d, x: 720.0d, y: 66.0d}}
 ```
 ### log lines during these commands
 ```
-[15:11:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[15:11:04] [RCON Client /127.0.0.1 #124/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[15:11:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[15:11:04] [RCON Client /127.0.0.1 #125/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[15:11:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[15:11:04] [RCON Client /127.0.0.1 #126/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[15:11:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[15:11:05] [RCON Client /127.0.0.1 #127/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[15:13:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[15:13:04] [RCON Client /127.0.0.1 #129/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[15:13:06] [Server thread/INFO]: Player Shini standing on air - force-sending blocks below
+[15:13:06] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[15:13:06] [RCON Client /127.0.0.1 #130/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[15:13:06] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[15:13:06] [RCON Client /127.0.0.1 #131/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
