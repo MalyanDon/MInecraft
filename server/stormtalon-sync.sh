@@ -82,11 +82,6 @@ if [ -n "$mwant" ] && [ "$mwant" != "$mhave" ]; then
   mrst=$(python3 -c "import json;print(json.load(open('release/manifest.json'))['moon'].get('needs_restart',False))")
   if [ "$mexp" != "$mgot" ]; then
     say "## Moon v$mwant NOT installed: sha1 mismatch (expected $mexp, got $mgot)"
-  elif [ "$mrst" = "True" ]; then
-    if [ "$(cat "$STATE_DIR/moon_waiting" 2>/dev/null)" != "$mwant" ]; then
-      say "## Moon v$mwant is waiting for Grok: it changes the dimension/terrain, so it must be tested on scratch and installed with a restart (not auto-installed)."
-      echo "$mwant" > "$STATE_DIR/moon_waiting"; CHANGED=1
-    fi
   else
     ts=$(date +%Y%m%d-%H%M%S)
     [ -f "$WORLD_DIR/datapacks/Moon_Datapack.zip" ] && cp "$WORLD_DIR/datapacks/Moon_Datapack.zip" "$BACKUP_DIR/Moon_Datapack-$ts.zip"
@@ -94,7 +89,11 @@ if [ -n "$mwant" ] && [ "$mwant" != "$mhave" ]; then
     mv "$WORLD_DIR/datapacks/Moon_Datapack.zip.new" "$WORLD_DIR/datapacks/Moon_Datapack.zip"
     off=$(stat -c %s "$LOG")
     say "## Installed Moon v$mwant (sha1 $mgot), previous one backed up as Moon_Datapack-$ts.zip"
-    [ "$mrst" = "True" ] && say "**This Moon version changes terrain/structures: it needs a server restart (Grok) when nobody is online.**"
+    if [ "$mrst" = "True" ]; then
+      echo "Moon v$mwant" >> "$STATE_DIR/restart_reasons"
+      echo "$BACKUP_DIR/Moon_Datapack-$ts.zip" > "$STATE_DIR/restart_rollback_moon"
+      say "**Moon v$mwant changes the dimension/terrain: a safe restart is queued (runs when no real players are online).**"
+    fi
     say '```'; mc "reload" >> "$REPORT"; say '```'
     sleep 8
     say "### log after /reload"; say '```'
@@ -163,6 +162,62 @@ if [ "$req" != "$(cat "$STATE_DIR/requests_sha1" 2>/dev/null)" ]; then
   tail -c +"$((off + 1))" "$LOG" | grep -vE "Can't keep up" | tail -n 120 >> "$REPORT" || true
   say '```'
   CHANGED=1
+fi
+
+# ---------------- safe restart (queued by installs or by release/manifest.json "restart") ----------------
+# Only when RESTART_ENABLED=1 in the conf. Never with real players online (BOT_NAMES are ignored).
+# If the server is not answering RCON within 6 minutes, the Moon pack is rolled back and the server restarted again.
+rq=$(python3 -c "import json;print(json.load(open('release/manifest.json')).get('restart',{}).get('id',''))")
+if [ -n "$rq" ] && [ "$rq" != "$(cat "$STATE_DIR/restart_done_id" 2>/dev/null)" ]; then
+  python3 -c "import json;print('manifest restart: '+json.load(open('release/manifest.json'))['restart'].get('reason',''))" >> "$STATE_DIR/restart_reasons"
+  echo "$rq" > "$STATE_DIR/restart_done_id"
+fi
+if [ -s "$STATE_DIR/restart_reasons" ]; then
+  if [ "${RESTART_ENABLED:-0}" != 1 ]; then
+    if [ ! -f "$STATE_DIR/restart_nag" ]; then say "## Restart needed but RESTART_ENABLED is not 1 in the conf: $(tr '\n' ';' < "$STATE_DIR/restart_reasons")"; touch "$STATE_DIR/restart_nag"; CHANGED=1; fi
+  else
+    lst=$(mc "list")
+    if [ "${CMD_METHOD:-rcon}" != rcon ] || ! echo "$lst" | grep -q "players online"; then
+      [ -f "$STATE_DIR/restart_nag" ] || { say "## Restart queued but player count can't be read (needs CMD_METHOD=rcon and a running server) - not restarting."; touch "$STATE_DIR/restart_nag"; CHANGED=1; }
+      lst="BLOCK"
+    fi
+    online=$(echo "$lst" | sed -n 's/.*online: *//p' | tr ',' '\n' | sed 's/^ *//; s/^\[AFK\] *//; s/ *$//' | grep -v '^$' || true)
+    real=$(echo "$online" | grep -vxF -f <(echo "${BOT_NAMES:-Farmbot}" | tr ' ,' '\n\n' | grep -v '^$') || true)
+    if [ "$lst" = "BLOCK" ]; then :
+    elif [ -n "$real" ]; then
+      if [ "$(cat "$STATE_DIR/restart_waitmsg" 2>/dev/null)" != "$real" ]; then
+        say "## Restart queued ($(tr '\n' ';' < "$STATE_DIR/restart_reasons")) - waiting until these players are offline: $(echo $real)"
+        echo "$real" > "$STATE_DIR/restart_waitmsg"; CHANGED=1
+      fi
+    else
+      say "## Safe restart: $(tr '\n' ';' < "$STATE_DIR/restart_reasons")"
+      tar -C "$WORLD_DIR" -czf "$BACKUP_DIR/datapacks-pre-restart-$(date +%Y%m%d-%H%M%S).tgz" datapacks
+      off=$(stat -c %s "$LOG" 2>/dev/null || echo 0)
+      bash -c "$RESTART_CMD" >> "$REPORT" 2>&1 || say "restart command returned an error"
+      up=0
+      for i in $(seq 1 36); do sleep 10; if mc "list" | grep -q "players online"; then up=1; break; fi; done
+      if [ "$up" = 1 ]; then
+        sleep 20
+        say "Server is back up after $((i * 10)) s."
+        say "### startup lines (moon / errors)"; say '```'
+        tail -c +"$((off + 1))" "$SERVER_DIR/logs/latest.log" | grep -iE "moon|stormtalon|bp:|failed to load|exception|Done \(" | grep -v "mr_sit_anywhere" | tail -n 60 >> "$REPORT" || true
+        say '```'
+        IFS=';' read -ra bc <<< "${BOT_RESPAWN:-}"; for c in "${bc[@]}"; do [ -n "$c" ] && mc "$c" >/dev/null; done
+        say '```'; mc "time of moon:lunar query time" >> "$REPORT"; mc "list" >> "$REPORT"; say '```'
+        rm -f "$STATE_DIR/restart_reasons" "$STATE_DIR/restart_waitmsg" "$STATE_DIR/restart_rollback_moon" "$STATE_DIR/restart_nag"
+      else
+        say "**Server did not come back within 6 minutes - rolling back the Moon pack and restarting again.**"
+        rb=$(cat "$STATE_DIR/restart_rollback_moon" 2>/dev/null || true)
+        if [ -n "$rb" ] && [ -f "$rb" ]; then cp "$rb" "$WORLD_DIR/datapacks/Moon_Datapack.zip"; echo "rolledback" > "$STATE_DIR/moon_installed_version"; say "restored $rb"; fi
+        bash -c "$RESTART_CMD" >> "$REPORT" 2>&1 || true
+        for i in $(seq 1 36); do sleep 10; if mc "list" | grep -q "players online"; then say "Server back up after rollback."; break; fi; done
+        IFS=';' read -ra bc <<< "${BOT_RESPAWN:-}"; for c in "${bc[@]}"; do [ -n "$c" ] && mc "$c" >/dev/null; done
+        say '### last 80 log lines'; say '```'; tail -n 80 "$SERVER_DIR/logs/latest.log" | grep -v "^	at " >> "$REPORT" || true; say '```'
+        rm -f "$STATE_DIR/restart_reasons" "$STATE_DIR/restart_waitmsg" "$STATE_DIR/restart_rollback_moon"
+      fi
+      CHANGED=1
+    fi
+  fi
 fi
 
 # ---------------- push the report back ----------------
