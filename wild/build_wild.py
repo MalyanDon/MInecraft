@@ -226,6 +226,10 @@ execute if block ~ ~-1 ~ minecraft:water run return run function wild:spawn_wate
 execute unless block ~ ~-1 ~ {LAND} run return run scoreboard players add #st_ground wild 1
 execute if entity @e[tag=wild.animal,distance=..16] run return run scoreboard players add #st_crowd wild 1
 scoreboard players add #st_land wild 1
+function wild:spawn_pick
+""")
+fn("spawn_pick", """
+# biome -> animal (called by the roaming spawner and by world-generated dens)
 execute if biome ~ ~ ~ #minecraft:is_savanna run return run function wild:pick/savanna
 execute if biome ~ ~ ~ #minecraft:is_jungle run return run function wild:pick/jungle
 execute if biome ~ ~ ~ minecraft:swamp run return run function wild:spawn/crocodile
@@ -619,6 +623,57 @@ execute store result storage wild:dbg s.animals int 1 if entity @e[type=#wild:ba
 execute store result storage wild:dbg s.parts int 1 if entity @e[type=minecraft:block_display,tag=wild.part]
 data modify storage wild:dbg s.config set from storage wild:config
 """)
+
+
+# ======================================================================================  dens (placed by world generation, like vanilla herds)
+# Every new chunk area in a land biome with wild animals may get an invisible den marker (a 1-block structure with a marker entity).
+# When a survival player comes within 64 blocks (but not closer than 16), the den produces its animal(s) right there; after that it rests 5 min.
+import gzip, io, struct
+def _nbt(root):
+    f = io.BytesIO()
+    def ws(t): b = t.encode(); f.write(struct.pack(">H", len(b))); f.write(b)
+    def tid(v):
+        if isinstance(v, float): return 6
+        if isinstance(v, int): return 3
+        if isinstance(v, str): return 8
+        if isinstance(v, list): return 9
+        if isinstance(v, dict): return 10
+    def pay(v):
+        t = tid(v)
+        if t == 6: f.write(struct.pack(">d", v))
+        elif t == 3: f.write(struct.pack(">i", v))
+        elif t == 8: ws(v)
+        elif t == 9:
+            f.write(struct.pack(">bi", tid(v[0]) if v else 0, len(v)))
+            for e in v: pay(e)
+        elif t == 10:
+            for k, e in v.items(): f.write(struct.pack(">b", tid(e))); ws(k); pay(e)
+            f.write(b"\0")
+    f.write(b"\x0a"); ws(""); pay(root)
+    return gzip.compress(f.getvalue())
+def den_template(tags):
+    return _nbt({"DataVersion": 5023, "size": [1, 1, 1], "palette": [{"id": "minecraft:structure_void"}], "blocks": [{"pos": [0, 0, 0], "state": 0}],
+                 "entities": [{"pos": [0.5, 0.5, 0.5], "blockPos": [0, 0, 0], "nbt": {"id": "minecraft:marker", "Tags": tags}}]})
+# den worldgen (structure, pool, set, biome tag) ships in the Moon datapack: see moon/stage_dens.py
+fn("den/check", f"""
+# as + at a den marker, once a second
+execute if score @s wild.t matches 1.. run return run scoreboard players remove @s wild.t 1
+execute unless entity @a[distance=..64,{ANY_SURV}] run return 0
+execute if entity @a[distance=..16] run return 0
+execute if entity @e[type=#wild:guarded,distance=..48] run return run kill @s
+execute if score #total wild >= #cap_total wild run return 0
+execute if entity @e[tag=wild.animal,distance=..32] run return 0
+scoreboard players set @s wild.t 300
+scoreboard players add #st_den wild 1
+execute positioned over motion_blocking_no_leaves run function wild:den/pop
+""")
+fn("den/pop", """
+execute if block ~ ~-1 ~ minecraft:water run return run function wild:spawn_water
+execute if block ~ ~-1 ~ #wild:natural_ground run function wild:spawn_pick
+""")
+FILES["second"] += "execute if data storage wild:config {spawning:1b} as @e[type=minecraft:marker,tag=wild.den] at @s run function wild:den/check\n"
+FILES["test/status"] += ("execute store result storage wild:dbg s.dens_loaded int 1 if entity @e[type=minecraft:marker,tag=wild.den]\n"
+                         "execute store result storage wild:dbg s.st.den_pops int 1 run scoreboard players get #st_den wild\n")
 
 for path, body in FILES.items():
     p = os.path.join(D, "wild", "function", path + ".mcfunction"); os.makedirs(os.path.dirname(p), exist_ok=True)

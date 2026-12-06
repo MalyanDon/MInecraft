@@ -399,6 +399,39 @@ execute store result storage moon:dbg qa.pl[-1].jungle int 1 if biome ~ ~ ~ #min
 execute store result storage moon:dbg qa.pl[-1].ground_ok int 1 positioned over motion_blocking_no_leaves if block ~ ~-1 ~ #wild:natural_ground
 execute as @e[tag=wild.animal,distance=..96,limit=1,sort=nearest] run data modify storage moon:dbg qa.pl[-1].nearest set from entity @s CustomName
 """)
+
+    # ------------------------------------------------------------------ I. dens in freshly generated chunks (overworld + Moon)
+    fn("test/qa_dens", "\n".join(common) + f"""
+data remove storage moon:dbg qa.dens
+{tough}
+effect give {B} minecraft:slow_falling 900 0 true
+execute as {B} in minecraft:overworld run tp @s 30000 220 30000
+schedule function moon:qa/dens_b 25s
+""")
+    fn("qa/dens_b", f"""
+execute as {B} at @s store result storage moon:dbg qa.dens.earth_markers_200 int 1 if entity @e[type=minecraft:marker,tag=wild.den,distance=..200]
+execute as {B} at @s store result storage moon:dbg qa.dens.earth_animals_100 int 1 if entity @e[tag=wild.animal,distance=..100]
+execute as {B} at @s positioned over motion_blocking run tp @s ~ ~ ~
+schedule function moon:qa/dens_c 40s
+""")
+    fn("qa/dens_c", f"""
+execute as {B} at @s store result storage moon:dbg qa.dens.earth_animals_after_40s int 1 if entity @e[tag=wild.animal,distance=..100]
+execute store result storage moon:dbg qa.dens.earth_den_pops int 1 run scoreboard players get #st_den wild
+execute as {B} in moon:moon run tp @s 6000 200 6000
+schedule function moon:qa/dens_d 25s
+""")
+    fn("qa/dens_d", f"""
+execute as {B} at @s store result storage moon:dbg qa.dens.moon_markers_200 int 1 if entity @e[type=minecraft:marker,tag=moon.den,distance=..200]
+execute as {B} at @s positioned over motion_blocking run tp @s ~ ~ ~
+function moon:test/sim_equip
+{tough}
+schedule function moon:qa/dens_e 40s
+""")
+    fn("qa/dens_e", f"""
+execute as {B} at @s store result storage moon:dbg qa.dens.moon_mobs_48 int 1 if entity @e[tag=moon.mob,type=!minecraft:block_display,type=!minecraft:item_display,type=!minecraft:interaction,type=!minecraft:marker,distance=..48]
+execute store result storage moon:dbg qa.dens.moon_den_pops int 1 run scoreboard players get #dens moon.d
+data modify storage moon:dbg qa.dens.done set value 1b
+""")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""

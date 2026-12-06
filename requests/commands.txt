@@ -1,17 +1,2 @@
-# Wild v8 (stale count fix): swamp + plains check
-sleep 20
-player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
-sleep 5
-function moon:test/qa_ws_swamp
-sleep 240
-data get storage moon:dbg qa.ws
-function wild:test/status
-data get storage wild:dbg
-function moon:test/qa_ws_plains
-sleep 240
-data get storage moon:dbg qa.ws
-function wild:test/status
-data get storage wild:dbg
-function moon:test/qa_bot_home
-sleep 2
-player MoonTester kill
+# waiting for the restart (dens worldgen)
+list

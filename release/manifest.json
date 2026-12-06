@@ -4,18 +4,18 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 45,
-    "sha1": "5e74986b03ebcccaeb18e63648c8b893d96100cd",
-    "needs_restart": false,
-    "notes": "v45: wild spawn QA in swamp/plains/desert/forest"
+    "version": 46,
+    "sha1": "c9357b27443a17dacc2f812ef3ede8c46e568d3e",
+    "needs_restart": true,
+    "notes": "v46: world-generated dens on the Moon and (wild:den) in Earth biomes - new chunks get den markers that produce creatures when players come near. Worldgen -> restart."
   },
   "restart": {
     "id": 1,
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 8,
-    "sha1": "e1575f3791a599803ab9887eee9c173c198af6cd",
-    "notes": "v8: FIX stale nearby-animal count that blocked all spawning after a group of animals had been around a player"
+    "version": 9,
+    "sha1": "0bd9dabf246a0ce12a27ed255bd714887a2ddfc9",
+    "notes": "v9: den runtime (wild:den/check); dens are placed by the Moon pack's worldgen"
   }
 }
