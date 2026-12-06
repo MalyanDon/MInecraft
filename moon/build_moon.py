@@ -724,13 +724,6 @@ data get storage moon:dbg s
 data get storage moon:db
 """)
 
-for path, body in FILES.items():
-    p = os.path.join(OUT, "data", "moon", "function", path + ".mcfunction"); os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "w").write(body)
-mats = {}
-for v in list(R.values()) + list(PAD.values()): mats[v[0]] = mats.get(v[0], 0) + 1
-print(f"moon: {len(FILES)} functions; rocket {len(R)} blocks + pad {len(PAD)}; materials: " + ", ".join(f"{n} x{c}" for n, c in sorted(mats.items(), key=lambda kv: -kv[1])))
-
 
 # =====================================================================================================  STAGE A: SURVIVAL
 # Real Moon: about 127 C in sunlight, about -173 C at night, while pits/caves stay about 17 C (NASA LRO / Diviner).
@@ -738,7 +731,7 @@ print(f"moon: {len(FILES)} functions; rocket {len(R)} blocks + pad {len(PAD)}; m
 jdump("moon/predicate/sky.json", {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:location": {"can_see_sky": True}}})
 fn("temp/clock", f"""
 scoreboard players set #clockok moon 0
-execute store success score #clockok moon store result score #lt moon run time of clock moon:lunar query time
+execute store success score #clockok moon store result score #lt moon run time of moon:lunar query time
 execute unless score #clockok moon matches 1 run return 0
 scoreboard players set #c48k moon {LUNAR}
 scoreboard players operation #lt moon %= #c48k moon
@@ -841,3 +834,12 @@ playsound minecraft:block.deepslate.break ambient @s ~ ~-1 ~ 1 0.5
 particle minecraft:falling_dust{block_state:"minecraft:light_gray_concrete_powder"} ~ ~3 ~ 6 2 6 0 30
 effect give @s minecraft:slowness 2 0 true
 """)
+
+
+for path, body in FILES.items():
+    p = os.path.join(OUT, "data", "moon", "function", path + ".mcfunction"); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w").write(body)
+mats = {}
+for v in list(R.values()) + list(PAD.values()): mats[v[0]] = mats.get(v[0], 0) + 1
+print(f"moon: {len(FILES)} functions; rocket {len(R)} blocks + pad {len(PAD)}; materials: " + ", ".join(f"{n} x{c}" for n, c in sorted(mats.items(), key=lambda kv: -kv[1])))
+
