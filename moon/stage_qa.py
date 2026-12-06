@@ -106,7 +106,7 @@ execute as @e[type=minecraft:ravager,tag=moon.fbase,limit=1] store result storag
 execute store result storage moon:dbg qa.bosses.{b}.hits int 1 run scoreboard players get #qah moon
 execute as @e[type=minecraft:ravager,tag=moon.fbase,limit=1] run data modify storage moon:dbg qa.bosses.{b}.base_pos set from entity @s Pos
 execute as {B} run data modify storage moon:dbg qa.bosses.{b}.bot_pos set from entity @s Pos
-execute store result storage moon:dbg qa.bosses.{b}.bot_in_fight int 1 if entity {B}[tag=moon.fin]
+execute store result storage moon:dbg qa.bosses.{b}.bot_in_fight int 1 if entity @a[name=MoonTester,limit=1,tag=moon.fin]
 execute if entity @e[type=minecraft:ravager,tag=moon.fbase] if score #qah moon matches ..59 run return run schedule function moon:qa/boss_{i}h 10t
 schedule function moon:qa/boss_{i}c 3s
 """)
