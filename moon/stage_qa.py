@@ -326,11 +326,33 @@ execute as {B} at @s store result storage moon:dbg qa.ws.animals_150s int 1 if e
 execute store result storage moon:dbg qa.ws.animals_world_150s int 1 if entity @e[tag=wild.animal]
 execute as {B} store result storage moon:dbg qa.ws.bot_deaths int 1 run scoreboard players get @s moon.simdth
 execute as {B} at @s as @e[tag=wild.animal,distance=..100,limit=1] run data modify storage moon:dbg qa.ws.example set from entity @s CustomName
+execute as {B} at @s store result storage moon:dbg qa.ws.herd_animals_64 int 1 if entity @e[type=#wild:farm,distance=..64]
 execute store result storage moon:dbg qa.ws.total int 1 run scoreboard players get #total wild
 execute store result storage moon:dbg qa.ws.rate int 1 run scoreboard players get #rate wild
 data modify storage moon:dbg qa.ws.done set value 1b
 """)
 
+
+    # ------------------------------------------------------------------ F2. same natural-spawn check in other biomes (swamp, plains, desert, forest)
+    for bname, btest in (("swamp", "minecraft:swamp"), ("plains", "minecraft:plains"), ("desert", "minecraft:desert"), ("forest", "#minecraft:is_forest")):
+        fn(f"test/qa_ws_{bname}", "\n".join(common) + f"""
+data remove storage moon:dbg qa.ws
+data modify storage moon:dbg qa.ws.biome set value "{bname}"
+{tough}
+effect give {B} minecraft:slow_falling 900 0 true
+function moon:qa/ws{bname}_0
+""")
+        for i, (x, z) in enumerate(pts):
+            nxt = f"function moon:qa/ws{bname}_{i + 1}" if i + 1 < len(pts) else "data modify storage moon:dbg qa.ws.result set value \"biome not found\""
+            fn(f"qa/ws{bname}_{i}", f"""
+execute as {B} in minecraft:overworld run tp @s {x + 350} 200 {z + 350}
+schedule function moon:qa/ws{bname}_{i}c 2s
+""")
+            fn(f"qa/ws{bname}_{i}c", f"""
+data modify storage moon:dbg qa.ws.tried set value {i + 1}
+execute as {B} at @s if biome ~ ~ ~ {btest} run return run function moon:qa/ws_found
+{nxt}
+""")
     # ------------------------------------------------------------------ G. Moon natural spawning: stand on open regolith, count
     fn("test/qa_moonspawn", "\n".join(common) + f"""
 data remove storage moon:dbg qa.ms

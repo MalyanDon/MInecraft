@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 44,
-    "sha1": "e97158aca5f5e1b42460017054fa91cc630d0233",
+    "version": 45,
+    "sha1": "5e74986b03ebcccaeb18e63648c8b893d96100cd",
     "needs_restart": false,
-    "notes": "v44: live player/animal check"
+    "notes": "v45: wild spawn QA in swamp/plains/desert/forest"
   },
   "restart": {
     "id": 1,

@@ -1,14 +1,17 @@
-# Live check 3 after Wild v7 (herd fix): players + spawn stats, 3 samples
-sleep 10
-list
-function moon:test/qa_players
-data get storage moon:dbg qa.pl
-sleep 45
-function moon:test/qa_players
-data get storage moon:dbg qa.pl
-sleep 45
-function moon:test/qa_players
-data get storage moon:dbg qa.pl
-data get storage moon:dbg qa.pl_world_animals
+# Wild v7 check: bot stands in a swamp, then plains (both full of cows/sheep), counts animals + spawn stats
+sleep 20
+player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
+sleep 5
+function moon:test/qa_ws_swamp
+sleep 240
+data get storage moon:dbg qa.ws
+function wild:test/status
+data get storage wild:dbg s
+function moon:test/qa_ws_plains
+sleep 240
+data get storage moon:dbg qa.ws
 function wild:test/status
 data get storage wild:dbg
+function moon:test/qa_bot_home
+sleep 2
+player MoonTester kill
