@@ -1,10 +1,10 @@
 # Stage B: story start (distress call -> crashed satellite -> Selene Outpost), colonists, Commander, quests.
 # exec()'d by build_moon.py before the function files are written, so it shares fn/jdump/structure_nbt/OUT/... with it.
-import math as _m
+import math as _m, math
 
 SAT_X, SAT_Z = 460, 140          # crashed relay satellite SELENE-7
 OUT_X, OUT_Z = 900, 520          # Selene Outpost (centre of the command dome)
-FLOOR_DROP = 4                   # floors sit this far below the surface: the domes are half sunk (Artemis-style)
+FLOOR_DROP = 1                   # design y=0 is the surface block; the site is flattened into a plaza (outpost_v2)
 RADIO = '{text:"[Selene radio] ",color:"dark_aqua"}'
 
 # ===================================================================================  helpers
@@ -148,7 +148,10 @@ def outpost_blocks():
             blk[(x + 1, FLOOR_DROP + 2, z)] = B("daylight_detector")
     return blk, hx
 
-OUTPOST, HUT_X = outpost_blocks()
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('outpost_v2', os.path.join(os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else 'moon', 'outpost_v2.py'))
+_ov = _iu.module_from_spec(_sp); _sp.loader.exec_module(_ov)
+OUTPOST = _ov.build()
 mn = tuple(min(p[i] for p in OUTPOST) for i in range(3))
 open(os.path.join(OUT, "data/moon/structure/selene_outpost.nbt"), "wb").write(structure_nbt(OUTPOST))
 # design (x,y,z) -> relative to the surface point above the command-dome centre: (x, y - FLOOR_DROP, z)
@@ -192,7 +195,7 @@ TRACK_SAT = ('minecraft:compass[minecraft:item_name={text:"Distress Signal Track
              f'minecraft:lodestone_tracker={{target:{{pos:[I;{SAT_X},90,{SAT_Z}],dimension:"moon:moon"}},tracked:false}},'
              'minecraft:lore=[{text:"Points to the SELENE-7 signal",color:"gray",italic:false}]]')
 TRACK_OUT = ('minecraft:compass[minecraft:item_name={text:"Selene Outpost Beacon",color:"aqua"},'
-             f'minecraft:lodestone_tracker={{target:{{pos:[I;{OUT_X - 55},90,{OUT_Z}],dimension:"moon:moon"}},tracked:false}},'
+             f'minecraft:lodestone_tracker={{target:{{pos:[I;{OUT_X - 64},90,{OUT_Z}],dimension:"moon:moon"}},tracked:false}},'
              'minecraft:lore=[{text:"Points to the Outpost airlock",color:"gray",italic:false}]]')
 SIGLOG = ('minecraft:paper[minecraft:item_name={text:"SELENE-7 Signal Log",color:"gold"},minecraft:rarity="rare",'
           'minecraft:custom_data={moon:{siglog:1b}},minecraft:enchantment_glint_override=true,'
@@ -248,8 +251,10 @@ TRADERS = [
 ]
 # trader positions are around the trade dome centre (30,0); the medic stands in the habitat dome
 def npc_pos(name, p):
-    x, y, z = p
-    return (x, y, z + 30) if name.startswith("Medic") else (30 + x, y, z)
+    if name.startswith("Medic"): return (-5, 1, 37)
+    k = [t[0] for t in TRADERS].index(name)
+    a = math.radians(k * 60 + 30)
+    return (34 + round(4.5 * math.cos(a)), 1, round(4.5 * math.sin(a)))
 summons = []
 for name, prof, p, rows in TRADERS:
     x, y, z = npc_pos(name, p)
@@ -257,10 +262,10 @@ for name, prof, p, rows in TRADERS:
                    f'CustomNameVisible:1b,PersistenceRequired:1b,Invulnerable:1b,VillagerData:{{profession:"minecraft:{prof}",level:5,type:"minecraft:snow"}},'
                    f'Offers:{offers(rows)}}}')
 # the Commander: stands still at the holo-table; an interaction box on top catches the right-click
-summons.append(f'summon minecraft:villager {rel(0, 1, -3)} {{Tags:["moon.npc","moon.cmdr_v"],CustomName:{{text:"Commander Vega",color:"gold",bold:true}},'
-               'CustomNameVisible:1b,PersistenceRequired:1b,Invulnerable:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f],VillagerData:{profession:"minecraft:nitwit",level:1,type:"minecraft:snow"}}')
-summons.append(f'summon minecraft:interaction {rel(0, 1, -3)} {{Tags:["moon.npc","moon.cmdr"],width:1.0f,height:2.0f,response:1b}}')
-summons.append(f'summon minecraft:marker {rel(0, 1, 0)} {{Tags:["moon.outpost"]}}')
+summons.append(f'summon minecraft:villager {rel(0, 1, 5)} {{Tags:["moon.npc","moon.cmdr_v"],CustomName:{{text:"Commander Vega",color:"gold",bold:true}},'
+               'CustomNameVisible:1b,PersistenceRequired:1b,Invulnerable:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f],VillagerData:{profession:"minecraft:nitwit",level:1,type:"minecraft:snow"}}')
+summons.append(f'summon minecraft:interaction {rel(0, 1, 5)} {{Tags:["moon.npc","moon.cmdr"],width:1.0f,height:2.0f,response:1b}}')
+summons.append(f'summon minecraft:marker {rel(0, 3, 0)} {{Tags:["moon.outpost"]}}')
 
 # ===================================================================================  placement (first player within ~200 blocks)
 fn("outpost/check", f"""
@@ -494,8 +499,8 @@ execute in moon:moon positioned {OUT_X} 100 {OUT_Z} as @e[type=minecraft:village
 execute in moon:moon positioned {OUT_X} 100 {OUT_Z} as @e[type=minecraft:villager,tag=moon.colonist,distance=..120,limit=1,sort=nearest] run data modify storage moon:dbg b.trader set from entity @s CustomName
 execute in moon:moon positioned {OUT_X} 100 {OUT_Z} as @e[type=minecraft:villager,tag=moon.colonist,distance=..120,limit=1,sort=nearest] run data modify storage moon:dbg b.trade0 set from entity @s Offers.Recipes[0].sell
 execute in moon:moon as @e[type=minecraft:marker,tag=moon.outpost,limit=1] store result storage moon:dbg b.floor_y int 1 run data get entity @s Pos[1]
-execute in moon:moon at @e[type=minecraft:marker,tag=moon.outpost,limit=1] store success storage moon:dbg b.holo_table byte 1 if block ~ ~ ~ minecraft:lodestone
-execute in moon:moon at @e[type=minecraft:marker,tag=moon.outpost,limit=1] store success storage moon:dbg b.beacon byte 1 if block ~ ~1 ~ minecraft:beacon
+execute in moon:moon at @e[type=minecraft:marker,tag=moon.outpost,limit=1] store success storage moon:dbg b.holo_table byte 1 if block ~ ~-2 ~ minecraft:light_blue_stained_glass
+execute in moon:moon at @e[type=minecraft:marker,tag=moon.outpost,limit=1] store success storage moon:dbg b.globe byte 1 if block ~ ~6 ~ #minecraft:impermeable
 execute in moon:moon run forceload remove {OUT_X - 8} {OUT_Z - 8} {OUT_X + 8} {OUT_Z + 8}
 """)
 
@@ -611,31 +616,13 @@ scoreboard players set #outpost moon 0
 function moon:test/build_sites
 """)
 
-# ---- one-time repair: the first (broken-format) placement carved the outposts' shapes as air at the original
-# surface (outpost surface y=56, satellite y=80); the fixed copies then landed 6 / 5 blocks lower.
-# Repair = overwrite the low copy with Moon ground/air, then place the real structures back at the original height.
-def repair_blocks(design, dy, top_y):
-    rep = {}
-    for (x, y, z) in design:
-        q = (x, y - dy, z)
-        if q in design: continue
-        rep[q] = B("andesite") if q[1] < top_y else (B("light_gray_concrete_powder") if q[1] == top_y else AIR)
-    return rep
-_ro = repair_blocks(OUTPOST, 6, FLOOR_DROP - 1)
-_rs = repair_blocks(SAT, 5, -1)
-open(os.path.join(OUT, "data/moon/structure/outpost_repair.nbt"), "wb").write(structure_nbt(_ro))
-open(os.path.join(OUT, "data/moon/structure/sat_repair.nbt"), "wb").write(structure_nbt(_rs))
-_rom = tuple(min(p[i] for p in _ro) for i in range(3)); _rsm = tuple(min(p[i] for p in _rs) for i in range(3))
-fn("test/fix_sites", f"""
+# ---- upgrade the already-placed v1 outpost (anchored at surface y=56) to v2: the v2 plaza clears/overwrites it
+fn("test/upgrade_outpost", f"""
 execute in moon:moon run forceload add {OUT_X + mn[0]} {OUT_Z + mn[2]} {OUT_X + max(p[0] for p in OUTPOST)} {OUT_Z + max(p[2] for p in OUTPOST)}
-execute in moon:moon run forceload add {SAT_X - 16} {SAT_Z - 16} {SAT_X + 16} {SAT_Z + 16}
-schedule function moon:test/fix_sites2 3s
+schedule function moon:test/upgrade_outpost2 3s
 """)
-fn("test/fix_sites2", f"""
-execute in moon:moon positioned {OUT_X} 56 {OUT_Z} run place template moon:outpost_repair ~{_rom[0]} ~{_rom[1] - FLOOR_DROP} ~{_rom[2]}
+fn("test/upgrade_outpost2", f"""
 execute in moon:moon positioned {OUT_X} 56 {OUT_Z} run function moon:outpost/place_here
-execute in moon:moon positioned {SAT_X} 80 {SAT_Z} run place template moon:sat_repair ~{_rsm[0]} ~{_rsm[1]} ~{_rsm[2]}
-execute in moon:moon positioned {SAT_X} 80 {SAT_Z} run function moon:sat/place_here
 execute in moon:moon run forceload remove {OUT_X + mn[0]} {OUT_Z + mn[2]} {OUT_X + max(p[0] for p in OUTPOST)} {OUT_Z + max(p[2] for p in OUTPOST)}
-execute in moon:moon run forceload remove {SAT_X - 16} {SAT_Z - 16} {SAT_X + 16} {SAT_Z + 16}
 """)
+
