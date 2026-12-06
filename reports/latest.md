@@ -1,15 +1,20 @@
 # Stormtalon server report
-time: 2026-12-06 07:58:01 UTC  (13:28 IST)
+time: 2026-12-06 08:00:01 UTC  (13:30 IST)
 ## Commands from requests/commands.txt
 > function wild:test/status
 ```
 Running function wild:test/status
 ```
-> REFUSED (not on the Stormtalon allowlist): data get storage wild:dbg s
+> data get storage wild:dbg
+```
+Storage wild:dbg has the following contents: {later: {parts: 0, animals: 0, config: {rate: 100, spawning: 0b}}, now: {parts: 701, animals: 12, config: {rate: 100, spawning: 0b}}, s: {parts: 0, animals: 0, config: {rate: 100, spawning: 1b}}}
+```
 ### log lines during these commands
 ```
-[07:58:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:58:04] [RCON Client /127.0.0.1 #7/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[08:00:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[08:00:04] [RCON Client /127.0.0.1 #9/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[08:00:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[08:00:04] [RCON Client /127.0.0.1 #10/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
