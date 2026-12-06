@@ -9,173 +9,48 @@ def _stage_d():
     import json as _j, math as _m
 
     def q(x): return f"{round(x, 3)}f"
-    # ------------------------------------------------------------------ rig definitions
-    # part = (block_state, (sx,sy,sz), (cx,cy,cz) centre relative to the mob's feet (world blocks, rig faces +z),
-    #         pose-B translation delta or None, extra flags: "glow" full-bright)
-    def P(b, s, c, d=None, glow=False): return (b, s, c, d, glow)
-    G = True
-    RIGS = {}
-    # Regolith Mite: fist-sized grey beetle, black shell, red eyes, scuttling legs
-    RIGS["mite"] = [P("minecraft:polished_blackstone", (0.46, 0.2, 0.56), (0, 0.2, 0)),
-                    P("minecraft:gray_concrete", (0.36, 0.1, 0.5), (0, 0.11, 0)),
-                    P("minecraft:gray_concrete", (0.28, 0.16, 0.2), (0, 0.16, 0.36), (0, 0.02, 0.02)),
-                    P("minecraft:red_concrete", (0.06, 0.06, 0.03), (0.08, 0.2, 0.47), glow=G),
-                    P("minecraft:red_concrete", (0.06, 0.06, 0.03), (-0.08, 0.2, 0.47), glow=G),
-                    P("minecraft:black_concrete", (0.03, 0.03, 0.22), (0.07, 0.22, 0.56), (0.02, 0.03, 0)),
-                    P("minecraft:black_concrete", (0.03, 0.03, 0.22), (-0.07, 0.22, 0.56), (-0.02, 0.03, 0))] + [
-                    P("minecraft:light_gray_concrete", (0.62, 0.04, 0.05), (0, 0.06, z), (0, 0, 0.06 if i % 2 else -0.06)) for i, z in enumerate((-0.17, 0.03, 0.22))]
-    # Moon Crawler: pale six-legged lizard, glowing cyan eyes, long tail
-    RIGS["crawler"] = [P("minecraft:calcite", (0.62, 0.34, 1.15), (0, 0.48, 0), (0, 0.04, 0)),
-                       P("minecraft:white_concrete_powder", (0.5, 0.06, 1.0), (0, 0.67, 0)),
-                       P("minecraft:calcite", (0.46, 0.3, 0.46), (0, 0.55, 0.76), (0, 0.05, 0.03)),
-                       P("minecraft:light_gray_concrete", (0.4, 0.08, 0.36), (0, 0.38, 0.85), (0, -0.07, 0.02)),
-                       P("minecraft:cyan_concrete", (0.08, 0.06, 0.03), (0.13, 0.64, 0.99), glow=G),
-                       P("minecraft:cyan_concrete", (0.08, 0.06, 0.03), (-0.13, 0.64, 0.99), glow=G),
-                       P("minecraft:calcite", (0.32, 0.22, 0.55), (0, 0.45, -0.82), (0.06, 0, 0)),
-                       P("minecraft:calcite", (0.18, 0.14, 0.5), (0, 0.42, -1.3), (0.14, 0.02, 0))] + [
-                       P("minecraft:light_gray_concrete", (0.7, 0.1, 0.12), (sx * 0.5, 0.33, z), (0, 0.1 if (i + (sx > 0)) % 2 else -0.04, 0))
-                       for i, z in enumerate((-0.38, 0.05, 0.46)) for sx in (1, -1)]
-    # Lunar Stalker: tall thin shadow with white pinprick eyes and a ragged cloak (only visible up close)
-    RIGS["stalker"] = [P("minecraft:black_concrete", (0.44, 0.9, 0.24), (0, 1.38, 0)),
-                       P("minecraft:black_concrete", (0.34, 0.42, 0.34), (0, 2.06, 0.02), (0, 0, 0.04)),
-                       P("minecraft:white_concrete", (0.06, 0.04, 0.02), (0.08, 2.1, 0.2), glow=G),
-                       P("minecraft:white_concrete", (0.06, 0.04, 0.02), (-0.08, 2.1, 0.2), glow=G),
-                       P("minecraft:black_concrete", (0.11, 1.05, 0.11), (0.31, 1.22, 0), (0, 0, 0.16)),
-                       P("minecraft:black_concrete", (0.11, 1.05, 0.11), (-0.31, 1.22, 0), (0, 0, -0.16)),
-                       P("minecraft:black_concrete", (0.13, 0.95, 0.13), (0.11, 0.47, 0), (0, 0, -0.1)),
-                       P("minecraft:black_concrete", (0.13, 0.95, 0.13), (-0.11, 0.47, 0), (0, 0, 0.1)),
-                       P("minecraft:black_stained_glass", (0.62, 1.0, 0.04), (0, 1.25, -0.16), (0, 0, -0.05))]
-    # Void Drifter: glowing jellyfish bell with trailing tentacles
-    RIGS["drifter"] = [P("minecraft:light_blue_stained_glass", (1.0, 0.55, 1.0), (0, 0.45, 0), (0, 0.06, 0), glow=G),
-                       P("minecraft:sea_lantern", (0.5, 0.28, 0.5), (0, 0.42, 0), (0, 0.05, 0), glow=G),
-                       P("minecraft:purple_stained_glass", (1.14, 0.1, 1.14), (0, 0.16, 0), (0, 0.1, 0), glow=G)] + [
-                       P("minecraft:magenta_stained_glass", (0.06, 1.25, 0.06), (0.32 * _m.cos(a), -0.5, 0.32 * _m.sin(a)), (0, 0.18 if i % 2 else 0.06, 0), glow=G)
-                       for i, a in enumerate([k * 2 * _m.pi / 5 for k in range(5)])]
-    # Crystal Golem: amethyst body, calcite head, crystal shoulders, budding-amethyst fists
-    RIGS["golem"] = [P("minecraft:amethyst_block", (1.3, 1.1, 0.9), (0, 1.55, 0)),
-                     P("minecraft:calcite", (0.62, 0.5, 0.6), (0, 2.35, 0.1), (0, 0, 0.06)),
-                     P("minecraft:light_blue_concrete", (0.38, 0.08, 0.04), (0, 2.4, 0.41), glow=G),
-                     P("minecraft:amethyst_cluster", (0.8, 0.8, 0.8), (0.62, 2.25, 0)),
-                     P("minecraft:amethyst_cluster", (0.8, 0.8, 0.8), (-0.62, 2.25, 0)),
-                     P("minecraft:budding_amethyst", (0.45, 1.25, 0.45), (0.92, 1.15, 0.05), (0, 0.55, 0.3)),
-                     P("minecraft:budding_amethyst", (0.45, 1.25, 0.45), (-0.92, 1.15, 0.05), (0, 0.55, 0.3)),
-                     P("minecraft:calcite", (0.46, 0.95, 0.5), (0.34, 0.48, 0), (0, 0, 0.12)),
-                     P("minecraft:calcite", (0.46, 0.95, 0.5), (-0.34, 0.48, 0), (0, 0, -0.12))]
-    # Mooncalf: huge segmented pale worm-beast (H.G. Wells), slow and gentle
-    RIGS["mooncalf"] = [P("minecraft:pink_terracotta", (1.2, 1.1, 1.0), (0, 0.85, 1.25), (0, 0.08, 0)),
-                        P("minecraft:brown_terracotta", (0.7, 0.3, 0.1), (0, 0.55, 1.78)),
-                        P("minecraft:black_concrete", (0.1, 0.1, 0.04), (0.38, 1.12, 1.76)),
-                        P("minecraft:black_concrete", (0.1, 0.1, 0.04), (-0.38, 1.12, 1.76)),
-                        P("minecraft:white_terracotta", (1.4, 1.3, 0.95), (0, 0.85, 0.35), (0, -0.06, 0)),
-                        P("minecraft:pink_terracotta", (1.35, 1.25, 0.9), (0, 0.8, -0.55), (0, 0.08, 0)),
-                        P("minecraft:white_terracotta", (1.15, 1.05, 0.85), (0, 0.7, -1.4), (0, -0.06, 0)),
-                        P("minecraft:pink_terracotta", (0.85, 0.75, 0.75), (0, 0.55, -2.15), (0.08, 0.06, 0)),
-                        P("minecraft:white_terracotta", (0.5, 0.45, 0.55), (0, 0.4, -2.75), (0.16, 0, 0))]
-    # Selenites (insect-folk of the lunar hives): green carapace, compound eyes, antennae
-    def selenite(main, belly, extra):
-        return [P(main, (0.5, 0.6, 0.32), (0, 1.25, 0)),
-                P(belly, (0.44, 0.5, 0.55), (0, 0.85, -0.3), (0, 0.04, -0.03)),
-                P(main, (0.36, 0.34, 0.36), (0, 1.75, 0.06), (0, 0, 0.04)),
-                P("minecraft:red_concrete", (0.12, 0.12, 0.05), (0.12, 1.8, 0.24), glow=G),
-                P("minecraft:red_concrete", (0.12, 0.12, 0.05), (-0.12, 1.8, 0.24), glow=G),
-                P("minecraft:black_concrete", (0.03, 0.35, 0.03), (0.1, 2.08, 0.15), (0.04, 0, 0.03)),
-                P("minecraft:black_concrete", (0.03, 0.35, 0.03), (-0.1, 2.08, 0.15), (-0.04, 0, 0.03)),
-                P(belly, (0.1, 0.7, 0.1), (0.32, 1.15, 0.05), (0, 0, 0.14)),
-                P(belly, (0.1, 0.7, 0.1), (-0.32, 1.15, 0.05), (0, 0, -0.14)),
-                P(belly, (0.08, 0.5, 0.08), (0.27, 0.95, 0.12), (0, 0.06, 0.1)),
-                P(belly, (0.08, 0.5, 0.08), (-0.27, 0.95, 0.12), (0, 0.06, -0.1)),
-                P(main, (0.12, 0.8, 0.12), (0.12, 0.4, 0), (0, 0, -0.1)),
-                P(main, (0.12, 0.8, 0.12), (-0.12, 0.4, 0), (0, 0, 0.1))] + extra
-    RIGS["selenite"] = selenite("minecraft:green_concrete", "minecraft:green_terracotta",
-                                [P("minecraft:iron_block", (0.05, 1.7, 0.05), (0.38, 1.1, 0.2), (0, 0, 0.25)),
-                                 P("minecraft:light_gray_concrete", (0.1, 0.25, 0.04), (0.38, 2.05, 0.2), (0, 0, 0.25))])
-    RIGS["spitter"] = selenite("minecraft:lime_terracotta", "minecraft:yellow_terracotta",
-                               [P("minecraft:lime_stained_glass", (0.55, 0.55, 0.5), (0, 1.15, -0.45), (0, 0.04, -0.05), glow=G),
-                                P("minecraft:slime_block", (0.3, 0.3, 0.28), (0, 1.15, -0.45), glow=G)])
-    RIGS["brute"] = [(b, tuple(v * 1.45 for v in s), tuple(v * 1.45 for v in c), tuple(v * 1.45 for v in d) if d else None, g) for b, s, c, d, g in
-                     selenite("minecraft:black_terracotta", "minecraft:green_terracotta",
-                              [P("minecraft:black_terracotta", (0.13, 0.6, 0.13), (0.38, 1.35, 0.1), (0, 0.15, 0.15)),
-                               P("minecraft:black_terracotta", (0.13, 0.6, 0.13), (-0.38, 1.35, 0.1), (0, 0.15, 0.15)),
-                               P("minecraft:polished_blackstone", (0.62, 0.2, 0.36), (0, 1.58, 0.0))])]
-    # Mining Drone: hovering robot with glass dome, red eye, four rotor arms
-    RIGS["mdrone"] = [P("minecraft:iron_block", (0.6, 0.36, 0.6), (0, 1.0, 0), (0, 0.05, 0)),
-                      P("minecraft:light_blue_stained_glass", (0.38, 0.24, 0.38), (0, 1.27, 0), (0, 0.05, 0), glow=G),
-                      P("minecraft:redstone_block", (0.16, 0.12, 0.04), (0, 1.0, 0.31), (0, 0.05, 0), glow=G),
-                      P("minecraft:black_concrete", (0.2, 0.08, 0.2), (0, 0.78, 0), (0, 0.05, 0))] + [
-                      P("minecraft:iron_block", (0.05, 0.05, 0.45), (0.38 * sx, 1.08, 0.38 * sz), (0, 0.05, 0)) for sx, sz in ((1, 1), (1, -1), (-1, 1), (-1, -1))] + [
-                      P("minecraft:white_carpet", (0.42, 0.06, 0.42), (0.45 * sx, 1.16, 0.45 * sz), (0, 0.05, 0)) for sx, sz in ((1, 1), (1, -1), (-1, 1), (-1, -1))]
-    # Sentry Turret: armoured housing on a plate, black barrel, red sensor (swivels to face you)
-    RIGS["turret"] = [P("minecraft:polished_deepslate", (1.0, 0.25, 1.0), (0, 0.13, 0)),
-                      P("minecraft:iron_block", (0.78, 0.5, 0.78), (0, 0.55, 0)),
-                      P("minecraft:gray_concrete", (0.86, 0.12, 0.86), (0, 0.84, 0)),
-                      P("minecraft:black_concrete", (0.18, 0.18, 0.75), (0, 0.6, 0.6), (0, 0, -0.18)),
-                      P("minecraft:redstone_block", (0.3, 0.1, 0.04), (0, 0.72, 0.4), glow=G)]
-    # Mutated Miner: torn orange suit, cracked helmet, green growths
-    RIGS["miner"] = [P("minecraft:orange_concrete", (0.5, 0.65, 0.28), (0, 1.15, 0), (0, -0.03, 0.03)),
-                     P("minecraft:white_stained_glass", (0.44, 0.44, 0.44), (0, 1.72, 0.03), (0, -0.04, 0.06)),
-                     P("minecraft:green_terracotta", (0.3, 0.3, 0.3), (0, 1.7, 0.03), (0, -0.04, 0.06)),
-                     P("minecraft:moss_block", (0.22, 0.22, 0.2), (0.16, 1.4, -0.12)),
-                     P("minecraft:sculk", (0.3, 0.2, 0.2), (-0.1, 0.95, 0.1)),
-                     P("minecraft:orange_concrete", (0.15, 0.7, 0.15), (0.33, 1.1, 0.12), (0, 0.05, 0.2)),
-                     P("minecraft:green_terracotta", (0.15, 0.7, 0.15), (-0.33, 1.1, 0.12), (0, 0.05, 0.2)),
-                     P("minecraft:gray_concrete", (0.17, 0.82, 0.17), (0.12, 0.41, 0), (0, 0, -0.12)),
-                     P("minecraft:gray_concrete", (0.17, 0.82, 0.17), (-0.12, 0.41, 0), (0, 0, 0.12)),
-                     P("minecraft:yellow_concrete", (0.5, 0.06, 0.29), (0, 1.0, 0))]
-    # Citadel Sentinel: ancient armoured guard, dark prismarine plates, glowing visor
-    RIGS["sentinel"] = [P("minecraft:dark_prismarine", (0.62, 0.8, 0.36), (0, 1.55, 0)),
-                        P("minecraft:prismarine_bricks", (0.7, 0.18, 0.4), (0, 1.95, 0)),
-                        P("minecraft:dark_prismarine", (0.42, 0.46, 0.42), (0, 2.27, 0.02), (0, 0, 0.03)),
-                        P("minecraft:sea_lantern", (0.34, 0.06, 0.04), (0, 2.3, 0.24), glow=G),
-                        P("minecraft:prismarine_bricks", (0.16, 0.86, 0.16), (0.42, 1.45, 0.05), (0, 0, 0.18)),
-                        P("minecraft:prismarine_bricks", (0.16, 0.86, 0.16), (-0.42, 1.45, 0.05), (0, 0, -0.18)),
-                        P("minecraft:dark_prismarine", (0.2, 1.05, 0.2), (0.15, 0.53, 0), (0, 0, -0.12)),
-                        P("minecraft:dark_prismarine", (0.2, 1.05, 0.2), (-0.15, 0.53, 0), (0, 0, 0.12)),
-                        P("minecraft:cyan_concrete", (0.64, 0.05, 0.37), (0, 1.25, 0), glow=G)]
-    # Phase Wraith: hooded translucent robe, magenta eyes, wispy tail
-    RIGS["wraith"] = [P("minecraft:purple_stained_glass", (0.7, 1.0, 0.5), (0, 0.9, 0), (0, 0.08, 0), glow=G),
-                      P("minecraft:magenta_stained_glass", (0.45, 0.6, 0.35), (0, 0.15, -0.05), (0.06, 0.1, 0), glow=G),
-                      P("minecraft:black_concrete", (0.46, 0.46, 0.46), (0, 1.62, 0), (0, 0.08, 0)),
-                      P("minecraft:purple_stained_glass", (0.56, 0.5, 0.56), (0, 1.66, -0.03), (0, 0.08, 0), glow=G),
-                      P("minecraft:magenta_concrete", (0.08, 0.06, 0.02), (0.1, 1.64, 0.24), (0, 0.08, 0), glow=G),
-                      P("minecraft:magenta_concrete", (0.08, 0.06, 0.02), (-0.1, 1.64, 0.24), (0, 0.08, 0), glow=G),
-                      P("minecraft:purple_stained_glass", (0.12, 0.8, 0.12), (0.4, 1.0, 0.1), (0, 0.1, 0.12), glow=G),
-                      P("minecraft:purple_stained_glass", (0.12, 0.8, 0.12), (-0.4, 1.0, 0.1), (0, 0.1, 0.12), glow=G)]
+    # ------------------------------------------------------------------ rigs (geometry lives in mobs_rigs.py)
+    import importlib.util as _iu
+    _here = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "moon"
+    _sp = _iu.spec_from_file_location("mobs_rigs", os.path.join(_here, "mobs_rigs.py"))
+    _mr = _iu.module_from_spec(_sp); _sp.loader.exec_module(_mr)
+    RIGS = _mr.RIGS
 
     # ------------------------------------------------------------------ base mobs
-    # kind: (entity, scale, hp, attack, speed, attach height (passenger point, world blocks), name, colour, extra NBT)
+    # kind: (entity, scale, hp, attack, speed, attach height = passenger point in world blocks, name, colour, extra NBT)
     BASE = {
-        "mite": ("silverfish", 0.8, 6, 1.5, 0.3, 0.24, "Regolith Mite", "gray", ""),
-        "crawler": ("spider", 1.0, 24, 4, 0.32, 0.77, "Moon Crawler", "white", ""),
-        "stalker": ("husk", 1.15, 40, 7, 0.3, 2.24, "Lunar Stalker", "dark_gray", ",IsBaby:0b,CanPickUpLoot:0b"),
-        "drifter": ("phantom", 1.0, 20, 4, 0.0, 0.5, "Void Drifter", "light_purple", ",size:0"),
-        "golem": ("ravager", 1.0, 80, 9, 0.28, 2.2, "Crystal Golem", "light_purple", ""),
-        "mooncalf": ("sniffer", 1.4, 60, 0, 0.12, 2.45, "Mooncalf", "white", ""),
-        "selenite": ("husk", 1.0, 30, 5, 0.27, 1.95, "Selenite Drone", "green", ",IsBaby:0b,CanPickUpLoot:0b"),
-        "spitter": ("witch", 1.0, 24, 2, 0.25, 1.95, "Selenite Spitter", "yellow", ",CanPickUpLoot:0b"),
-        "brute": ("vindicator", 1.45, 90, 12, 0.3, 2.83, "Selenite Brute", "dark_green", ",CanPickUpLoot:0b"),
-        "mdrone": ("blaze", 0.9, 30, 4, 0.23, 1.62, "Mining Drone", "gray", ""),
-        "turret": ("shulker", 1.0, 40, 4, 0.0, 1.0, "Sentry Turret", "red", ""),
-        "miner": ("husk", 1.0, 34, 6, 0.26, 1.95, "Mutated Miner", "gold", ",IsBaby:0b,CanPickUpLoot:0b"),
-        "sentinel": ("wither_skeleton", 1.25, 60, 10, 0.27, 3.0, "Citadel Sentinel", "aqua", ",CanPickUpLoot:0b"),
-        "wraith": ("vex", 1.6, 50, 7, 0.0, 1.28, "Phase Wraith", "dark_purple", ""),
+        "mite": ("silverfish", 1.0, 6, 1.5, 0.3, 0.3, "Regolith Mite", "gray", ""),
+        "crawler": ("spider", 1.3, 24, 4, 0.32, 1.17, "Moon Crawler", "white", ""),
+        "stalker": ("husk", 1.4, 40, 7, 0.3, 2.73, "Lunar Stalker", "dark_gray", ",IsBaby:0b,CanPickUpLoot:0b"),
+        "drifter": ("phantom", 1.6, 20, 4, 0.0, 0.8, "Void Drifter", "light_purple", ",size:0"),
+        "golem": ("ravager", 1.5, 80, 9, 0.28, 3.3, "Crystal Golem", "light_purple", ""),
+        "mooncalf": ("sniffer", 1.6, 60, 0, 0.12, 2.8, "Mooncalf", "white", ""),
+        "selenite": ("husk", 1.15, 30, 5, 0.27, 2.24, "Selenite Drone", "green", ",IsBaby:0b,CanPickUpLoot:0b"),
+        "spitter": ("witch", 1.15, 24, 2, 0.25, 2.24, "Selenite Spitter", "yellow", ",CanPickUpLoot:0b"),
+        "brute": ("vindicator", 1.6, 90, 12, 0.3, 3.12, "Selenite Brute", "dark_green", ",CanPickUpLoot:0b"),
+        "mdrone": ("blaze", 1.0, 30, 4, 0.23, 1.8, "Mining Drone", "gray", ""),
+        "turret": ("shulker", 1.2, 40, 4, 0.0, 1.2, "Sentry Turret", "red", ""),
+        "miner": ("husk", 1.1, 34, 6, 0.26, 2.15, "Mutated Miner", "gold", ",IsBaby:0b,CanPickUpLoot:0b"),
+        "sentinel": ("wither_skeleton", 1.3, 60, 10, 0.27, 3.12, "Citadel Sentinel", "aqua", ",CanPickUpLoot:0b"),
+        "wraith": ("vex", 2.0, 50, 7, 0.0, 1.6, "Phase Wraith", "dark_purple", ""),
     }
     O2_DRAINERS = ("drifter", "wraith")
     VIEW = {"stalker": 0.12}                # near-invisible until close
-    ROT_SKIP = ("turret",)                  # turrets swivel to face their target instead
 
+    def fq(v): return "[" + ",".join(q(x) for x in v) + "]"
+    def tr_of(s, c, quat, attach):
+        r = _mr.qrot(quat, (s[0] / 2, s[1] / 2, s[2] / 2))
+        return (c[0] - r[0], c[1] - attach - r[1], c[2] - r[2])
     def part_nbt(kind, i, p, attach):
-        b, s, c, d, glow = p
-        t = (c[0] - s[0] / 2, c[1] - attach - s[1] / 2, c[2] - s[2] / 2)
+        t = tr_of(p["s"], p["c"], p["q"], attach)
         tags = f'"moon.dpart","moon.dp.{kind}.{i}"' + (f',"moon.dcore","moon.dk.{kind}"' if i == 0 else "")
-        nbt = (f'{{id:"minecraft:block_display",Tags:[{tags}],block_state:"{b}",interpolation_duration:5,teleport_duration:1,'
-               f'transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[{q(t[0])},{q(t[1])},{q(t[2])}],scale:[{q(s[0])},{q(s[1])},{q(s[2])}]}}')
-        if glow: nbt += ",brightness:{block:15,sky:15}"
+        nbt = (f'{{id:"minecraft:block_display",Tags:[{tags}],block_state:"{p["b"]}",interpolation_duration:5,teleport_duration:1,'
+               f'transformation:{{left_rotation:{fq(p["q"])},right_rotation:[0f,0f,0f,1f],translation:{fq(t)},scale:{fq(p["s"])}}}')
+        if p["glow"]: nbt += ",brightness:{block:15,sky:15}"
         if kind in VIEW: nbt += f",view_range:{VIEW[kind]}f"
         return nbt + "}"
-    def pose_tr(p, attach, delta):
-        b, s, c, d, glow = p
-        dx, dy, dz = delta if delta else (0, 0, 0)
-        return f"[{q(c[0] - s[0] / 2 + dx)},{q(c[1] - attach - s[1] / 2 + dy)},{q(c[2] - s[2] / 2 + dz)}]"
+    def moving(p):
+        return any(abs(a - b) > 1e-4 for a, b in zip(p["c"], p["cB"])) or any(abs(a - b) > 1e-4 for a, b in zip(p["q"], p["qB"]))
 
     # ------------------------------------------------------------------ spawn functions
     for kind, (ent, sc, hp, atk, spd, att, name, col, extra) in BASE.items():
@@ -193,13 +68,13 @@ def _stage_d():
 summon minecraft:{ent} ~ ~ ~ {{Tags:[{tags}],CustomName:{{text:"{name}",color:"{col}"}},Silent:1b,Health:{hp}f,attributes:[{",".join(attrs)}],active_effects:[{effects}],Passengers:[{passengers}]{extra}}}
 """)
 
-    # ------------------------------------------------------------------ animation (2 poses, every 6 ticks), facing, cleanup
+    # ------------------------------------------------------------------ animation (2 poses, every 6 ticks, interpolated), facing, cleanup
     anim_a, anim_b = [], []
     for kind, (ent, sc, hp, atk, spd, att, name, col, extra) in BASE.items():
-        moving = [(i, p) for i, p in enumerate(RIGS[kind]) if p[3]]
-        if not moving: continue
-        la = [f"execute as @e[type=minecraft:block_display,tag=moon.dp.{kind}.{i}] run data merge entity @s {{start_interpolation:0,transformation:{{translation:{pose_tr(p, att, None)}}}}}" for i, p in moving]
-        lb = [f"execute as @e[type=minecraft:block_display,tag=moon.dp.{kind}.{i}] run data merge entity @s {{start_interpolation:0,transformation:{{translation:{pose_tr(p, att, p[3])}}}}}" for i, p in moving]
+        mv = [(i, p) for i, p in enumerate(RIGS[kind]) if moving(p)]
+        if not mv: continue
+        la = [f"execute as @e[type=minecraft:block_display,tag=moon.dp.{kind}.{i}] run data merge entity @s {{start_interpolation:0,transformation:{{translation:{fq(tr_of(p['s'], p['c'], p['q'], att))},left_rotation:{fq(p['q'])}}}}}" for i, p in mv]
+        lb = [f"execute as @e[type=minecraft:block_display,tag=moon.dp.{kind}.{i}] run data merge entity @s {{start_interpolation:0,transformation:{{translation:{fq(tr_of(p['s'], p['cB'], p['qB'], att))},left_rotation:{fq(p['qB'])}}}}}" for i, p in mv]
         fn(f"mob/{kind}/pose_a", "\n".join(la)); fn(f"mob/{kind}/pose_b", "\n".join(lb))
         anim_a.append(f"execute if entity @e[type=minecraft:{ent},tag=moon.mob.{kind},limit=1] run function moon:mob/{kind}/pose_a")
         anim_b.append(f"execute if entity @e[type=minecraft:{ent},tag=moon.mob.{kind},limit=1] run function moon:mob/{kind}/pose_b")

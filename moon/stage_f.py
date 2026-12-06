@@ -21,6 +21,7 @@ def _stage_f():
               ("warden", 4, "CITADEL WARDEN", "dark_purple",        14, 2.0,  1100,  400,   16,   8,  "purpur_block",           0.24,  0),
               ("colossus", 5, "LUNAR COLOSSUS", "aqua",             24, 5.0,  2400,  900,   18,  10,  "reinforced_deepslate",   0.13,  0)]
     BY = {b[0]: b for b in BOSSES}
+    POSE_STORE = []
     RIGS = {k: f() for k, f in br.RIGS.items()}
     BASE = "@e[type=minecraft:ravager,tag=moon.fbase,sort=nearest,limit=1]"
     def DMG(n): return f"damage @s {n} minecraft:mob_attack by {BASE}"
@@ -50,8 +51,21 @@ scoreboard objectives add moon.fneed dummy
 scoreboard players set #c10 moon.fv 10
 scoreboard players set #c20 moon.fv 20
 scoreboard players set #c100 moon.fv 100
+function moon:boss/poses_init
+""")
+    fn("boss/pose_part", """
+execute store result storage moon:boss pa.i int 1 run scoreboard players get @s moon.fpi
+function moon:boss/pose_set with storage moon:boss pa
+""")
+    fn("boss/pose_set", """
+$data modify entity @s transformation set from storage moon:boss poses.$(b).$(p)[$(i)]
+$data merge entity @s {start_interpolation:0,interpolation_duration:$(d)}
 """)
     fn("boss/tick", """
+scoreboard players add #ftk moon.fv 1
+scoreboard players operation #par moon.fv = #ftk moon.fv
+scoreboard players set #c2 moon.fv 2
+scoreboard players operation #par moon.fv %= #c2 moon.fv
 execute as @a[predicate=moon:sneaking] at @s if block ~ ~-0.2 ~ minecraft:heavy_core run function moon:boss/sneak
 execute as @a[scores={moon.fsn=1..},predicate=!moon:sneaking] run scoreboard players set @s moon.fsn 0
 execute as @a[scores={moon.fhc=1..}] run scoreboard players remove @s moon.fhc 1
@@ -100,7 +114,7 @@ execute if score @s moon.fst matches 9 run scoreboard players set #d moon.fv 0
 scoreboard players operation @s moon.fhp -= #d moon.fv
 execute if score #d moon.fv matches 1.. run particle minecraft:damage_indicator ~ ~3 ~ 1 1 1 0.1 4 force
 execute if score #d moon.fv matches 1.. run scoreboard players set @s moon.fnd 0
-execute as @e[type=minecraft:block_display,tag=moon.fp,distance=..48] if score @s moon.fuid = #uid moon.fv run tp @s ~ ~ ~ ~ 0
+execute if score #par moon.fv matches 0 as @e[type=minecraft:block_display,tag=moon.fp,distance=..48] if score @s moon.fuid = #uid moon.fv run tp @s ~ ~ ~ ~ 0
 """ + "\n".join(f"execute if score @s moon.fkind matches {b[1]} run return run function moon:boss/{b[0]}/tick" for b in BOSSES))
 
     # bossbar: one per fight (id from the fight uid)
@@ -283,10 +297,11 @@ tag @e[type=!minecraft:player,type=!minecraft:marker,type=!minecraft:block_displ
         rig = RIGS[bid]
         anim = br.animated_parts(rig)
         bar = {"gold": "yellow", "light_purple": "pink", "dark_gray": "white", "dark_purple": "purple", "aqua": "blue"}[color]
-        # rig parts: summoned tiny, then grow into the rest pose (40 ticks)
+        # rig parts: summoned tiny, then grow into the rest pose (40 ticks). Pose transforms live in storage
+        # moon:boss poses.<bid>.<pose>[part index] (written on load); a pose change = 4 commands per animated part.
+        animset = set(anim)
         parts = []
         for i, p in enumerate(rig.parts):
-            t, q, s = br.transform(p, None)
             blk = p["block"]
             if "[" in blk:
                 nm, props = blk.split("[", 1); props = props.rstrip("]")
@@ -294,7 +309,8 @@ tag @e[type=!minecraft:player,type=!minecraft:marker,type=!minecraft:block_displ
             else: bs = f'"minecraft:{blk}"'
             br_ = ",brightness:{block:15,sky:15}" if p["glow"] else ""
             tiny = br.tsnbt((0, rig.height / 2, 0), (0, 0, 0, 1), (0.01, 0.01, 0.01))
-            parts.append(f'summon minecraft:block_display ~ ~ ~ {{Tags:["moon.fp","moon.fp_new","moon.fp.{bid}"],teleport_duration:2,interpolation_duration:40,'
+            tags = f'"moon.fp","moon.fp_new","moon.fp.{bid}"' + (',"moon.fpa"' if i in animset else "")
+            parts.append(f'summon minecraft:block_display ~ ~ ~ {{Tags:[{tags}],teleport_duration:2,interpolation_duration:40,'
                          f'block_state:{bs}{br_},transformation:{tiny}}}')
             parts.append(f"scoreboard players set @e[type=minecraft:block_display,tag=moon.fp_new,limit=1,sort=nearest] moon.fpi {i}")
             parts.append("tag @e[type=minecraft:block_display,tag=moon.fp_new,limit=1,sort=nearest] remove moon.fp_new")
@@ -302,16 +318,20 @@ tag @e[type=!minecraft:player,type=!minecraft:marker,type=!minecraft:block_displ
 execute as @e[type=minecraft:block_display,tag=moon.fp.{bid},distance=..6] unless score @s moon.fuid matches 1.. run scoreboard players operation @s moon.fuid = #uid moon.fv
 schedule function moon:boss/{bid}/rig_grow 2t append
 """)
-        grow = [f"execute if score @s moon.fpi matches {i} run data merge entity @s {{start_interpolation:0,interpolation_duration:40,transformation:{br.tsnbt(*br.transform(p, None))}}}"
-                for i, p in enumerate(rig.parts)]
-        fn(f"boss/{bid}/rig_grow", f"execute as @e[type=minecraft:block_display,tag=moon.fp.{bid}] run function moon:boss/{bid}/rig_grow_p")
-        fn(f"boss/{bid}/rig_grow_p", "\n".join(grow))
-        for pname, pose in rig.poses.items():
+        fn(f"boss/{bid}/rig_grow", f"""
+data modify storage moon:boss pa set value {{b:"{bid}",p:"rest",d:40}}
+execute as @e[type=minecraft:block_display,tag=moon.fp.{bid}] run function moon:boss/pose_part
+""")
+        POSE_STORE.append(f'data modify storage moon:boss poses.{bid} set value {{' + ",".join(
+            f'{pname}:[' + ",".join(br.tsnbt(*br.transform(pt, None if pname == "rest" else pose)) for pt in rig.parts) + "]"
+            for pname, pose in [("rest", None)] + [(k, v) for k, v in rig.poses.items() if k != "rest"]) + "}")
+        for pname in rig.poses:
             dur = 40 if pname == "dead" else (3 if pname in ("spin", "spin2") else 6)
-            lines = [f"execute if score @s moon.fpi matches {i} run data merge entity @s {{start_interpolation:0,interpolation_duration:{dur},transformation:{br.tsnbt(*br.transform(rig.parts[i], pose))}}}"
-                     for i in (range(len(rig.parts)) if pname == "dead" else anim)]
-            fn(f"boss/{bid}/pose/{pname}_p", "\n".join(lines) or "# no animated parts")
-            fn(f"boss/{bid}/pose/{pname}", f"execute as @e[type=minecraft:block_display,tag=moon.fp,distance=..48] if score @s moon.fuid = #uid moon.fv run function moon:boss/{bid}/pose/{pname}_p")
+            sel = "moon.fp" if pname == "dead" else "moon.fpa"
+            fn(f"boss/{bid}/pose/{pname}", f"""
+data modify storage moon:boss pa set value {{b:"{bid}",p:"{pname}",d:{dur}}}
+execute as @e[type=minecraft:block_display,tag={sel},distance=..48] if score @s moon.fuid = #uid moon.fv run function moon:boss/pose_part
+""")
 
         V = VALID(R)
         # ---- try: arm the arena and start (as the summoning player, positioned on the core)
@@ -1069,6 +1089,7 @@ return 0
               "display": {"icon": {"id": f"minecraft:{icon}"}, "title": {"text": title}, "description": {"text": desc}, "frame": frame,
                           "show_toast": True, "announce_to_chat": True, "hidden": False}})
 
+    fn("boss/poses_init", "\n".join(POSE_STORE))
     # tests
     fn("boss/test/shards", "\n".join(f"give @s {shard_item(s, n)} 1" for s, (n, c) in SH.items()))
     fn("boss/test/status", f"""
