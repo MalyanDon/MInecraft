@@ -743,3 +743,15 @@ execute in moon:moon positioned {OUT_X} 60 {OUT_Z} as @e[type=minecraft:text_dis
 execute in moon:moon positioned {OUT_X} 60 {OUT_Z} store result storage moon:dbg s2.npcs int 1 if entity @e[type=minecraft:villager,tag=moon.npc,distance=..90]
 execute in moon:moon run forceload remove {OUT_X - 40} {OUT_Z - 15} {OUT_X + 40} {OUT_Z + 45}
 """)
+fn("test/screens_live", f"""
+execute in moon:moon run forceload add {OUT_X - 40} {OUT_Z - 15} {OUT_X + 40} {OUT_Z + 45}
+schedule function moon:test/screens_live2 3s
+""")
+fn("test/screens_live2", f"""
+execute in moon:moon positioned {OUT_X} 60 {OUT_Z} as @e[type=minecraft:marker,tag=moon.outpost,distance=..90,limit=1] at @s run function moon:outpost/screens
+data remove storage moon:dbg s3
+execute in moon:moon positioned {OUT_X} 60 {OUT_Z} as @e[type=minecraft:text_display,tag=moon.scr_main,distance=..90,limit=1] run data modify storage moon:dbg s3.main set from entity @s text
+execute in moon:moon positioned {OUT_X} 60 {OUT_Z} as @e[type=minecraft:text_display,tag=moon.scr_news,distance=..90,limit=1] run data modify storage moon:dbg s3.news set from entity @s text
+data modify storage moon:dbg s3.scr set from storage moon:scr
+execute in moon:moon run forceload remove {OUT_X - 40} {OUT_Z - 15} {OUT_X + 40} {OUT_Z + 45}
+""")
