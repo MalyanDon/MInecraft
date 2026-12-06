@@ -1,63 +1,21 @@
 # Stormtalon server report
-time: 2026-12-06 05:26:01 UTC  (10:56 IST)
-## Installed Moon v18 (sha1 412c502100939b587a6a25c77958d9e28ad769de), previous one backed up as Moon_Datapack-20261206-052604.zip
-```
-Traceback (most recent call last):
-  File "/usr/local/bin/mcrcon", line 86, in <module>
-    sys.exit(main(sys.argv))
-             ^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 75, in main
-    _, out = rcon_packet(sock, 2, 2, cmd)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
-    raw_len = sock.recv(4)
-              ^^^^^^^^^^^^
-TimeoutError: timed out
-```
-### log after /reload
-```
-[05:26:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:26:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:26:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-```
+time: 2026-12-06 05:32:01 UTC  (11:02 IST)
 ## Commands from requests/commands.txt
-(waited 30 s)
-> function moon:test/upgrade_outpost
-```
-Running function moon:test/upgrade_outpost
-```
-(waited 10 s)
-> function moon:test/sat_fill
-```
-Running function moon:test/sat_fill
-```
-(waited 6 s)
 > function moon:test/loot_report
 ```
 Running function moon:test/loot_report
 ```
 (waited 6 s)
-> REFUSED (not on the Stormtalon allowlist): data get storage moon:dbg L
+> data get storage moon:dbg
+```
+Storage moon:dbg has the following contents: {b: {trade0: {id: "minecraft:blaze_rod", count: 8}, trader: {color: "aqua", text: "Engineer Haruto"}, trades: 3, cmdr_box: 1, npcs: 6, floor_y: 58, markers: 1, sat: 2, outpost: 2, globe: 1b, holo_table: 1b}, s2: {npcs: 6, screens: 21, decor: 47, main: {color: "gold", extra: [{color: "gray", text: "\n\nbooting..."}], bold: 1b, text: "SELENE OUTPOST  MISSION CONTROL"}}, s3: {scr: {qcol: "green", news: "Helium-3 prices hit record high on Earth", surf: "127 C", flights: 0, mins: 16, solar: "412 kW", fcol: "green", rockets: 0, quake: "calm  ._._._._._._._.", phase: "LUNAR DAY - sunset in", flare: "none"}, news: {color: "red", extra: [{color: "white", text: "Helium-3 prices hit record high on Earth"}], bold: 1b, text: "EARTH NEWS\n"}, main: {color: "gold", extra: [{color: "gray", text: "LUNAR DAY - sunset in "}, {color: "white", text: "16 min\n"}, {color: "gray", text: "Surface temp  "}, {color: "yellow", text: "127 C"}, {color: "gray", text: "    shelter 17 C\n"}, {color: "gray", text: "Solar flare  "}, {color: "green", text: "none\n"}, {color: "gray", text: "Seismic  "}, {color: "green", text: "calm  ._._._._._._._.\n"}, {color: "gray", text: "North Mine  "}, {color: "red", bold: 1b, text: "NO SIGNAL"}, {color: "gray", text: "     SELENE-7  "}, {color: "red", text: "LOST\n"}, {color: "aqua", text: "Rockets in flight: 0    registered: 0"}], bold: 1b, text: "SELENE OUTPOST  MISSION CONTROL\n\n"}}, t: {anyblock: 0b, core: 0b, crater_ok: 1b, sat_ok: 1b}, p: {o_1: "light_gray_concrete", o1: "beacon", oTop: "white_concrete", spos: [460.5d, 79.0d, 140.5d], opos: [900.5d, 53.0d, 520.5d], o0: "lodestone", s0: "crying_obsidian"}, L: {hangar: 3, satellite: 4, medbay: 2, sat_items: [{Slot: 0b, count: 10, id: "minecraft:iron_ingot"}, {Slot: 1b, count: 9, id: "minecraft:copper_ingot"}, {Slot: 2b, count: 9, id: "minecraft:gold_nugget"}, {Slot: 3b, count: 1, components: {"minecraft:item_model": "minecraft:glass_bottle", "minecraft:custom_data": {moon: {o2: 1b}}, "minecraft:max_stack_size": 16, "minecraft:lore": [{italic: 0b, color: "gray", text: "+5 minutes of oxygen"}], "minecraft:item_name": {color: "aqua", text: "Oxygen Canister"}}, id: "minecraft:command_block"}], cargo: 4, locker: 4}, s: {flight: 0, rockets: 0}}
+```
 ### log lines during these commands
 ```
-[05:26:53] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[05:26:53] [RCON Client /127.0.0.1 #53/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[05:26:56] [Server thread/INFO]: Villager Villager['Medic Sato'/7820, l='ServerLevel[world]', x=892.50, y=56.00, z=557.50] died, message: 'Medic Sato was killed'
-[05:26:56] [Server thread/INFO]: Villager Villager['Commander Vega'/7990, l='ServerLevel[world]', x=900.50, y=56.00, z=525.50] died, message: 'Commander Vega was killed'
-[05:26:56] [Server thread/INFO]: Villager Villager['Engineer Haruto'/8007, l='ServerLevel[world]', x=924.21, y=56.00, z=520.50] died, message: 'Engineer Haruto was killed'
-[05:26:56] [Server thread/INFO]: Villager Villager['Geologist Mara'/8010, l='ServerLevel[world]', x=927.73, y=56.00, z=519.69] died, message: 'Geologist Mara was killed'
-[05:26:56] [Server thread/INFO]: Villager Villager['Quartermaster Okafor'/8008, l='ServerLevel[world]', x=938.61, y=56.00, z=522.40] died, message: 'Quartermaster Okafor was killed'
-[05:26:56] [Server thread/INFO]: Villager Villager['Botanist Ines'/8009, l='ServerLevel[world]', x=928.15, y=56.00, z=520.61] died, message: 'Botanist Ines was killed'
-[05:27:03] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[05:27:03] [RCON Client /127.0.0.1 #54/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[05:27:09] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[05:27:09] [RCON Client /127.0.0.1 #55/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[05:32:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[05:32:05] [RCON Client /127.0.0.1 #57/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[05:32:11] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[05:32:11] [RCON Client /127.0.0.1 #58/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
