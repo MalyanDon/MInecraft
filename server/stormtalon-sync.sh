@@ -182,7 +182,7 @@ if [ -s "$STATE_DIR/restart_reasons" ]; then
       lst="BLOCK"
     fi
     online=$(echo "$lst" | sed -n 's/.*online: *//p' | tr ',' '\n' | sed 's/^ *//; s/^\[AFK\] *//; s/ *$//' | grep -v '^$' || true)
-    real=$(echo "$online" | grep -vxF -f <(echo "${BOT_NAMES:-Farmbot}" | tr ' ,' '\n\n' | grep -v '^$') || true)
+    real=$(echo "$online" | grep -vixF -f <(echo "${BOT_NAMES:-Farmbot}" | tr ' ,' '\n\n' | grep -v '^$') || true)
     if [ "$lst" = "BLOCK" ]; then :
     elif [ -n "$real" ]; then
       if [ "$(cat "$STATE_DIR/restart_waitmsg" 2>/dev/null)" != "$real" ]; then
