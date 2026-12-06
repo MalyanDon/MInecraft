@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 13,
-    "sha1": "bc25add40df2c7c3766da9ab42015026201d8c3a",
+    "version": 14,
+    "sha1": "a081c117796c497475593a78b0ad192f2dbfef80",
     "needs_restart": false,
-    "notes": "v13: Selene Outpost v2 (geodesic domes, plaza, landing pad + lander, comms tower, fuel tanks, containers, solar fields, SELENE ground letters; interiors: holo-Earth, mezzanine, consoles, tiered hydroponics, bazaar stalls, mess hall, med bay, underground quarters, hangar)"
+    "notes": "v14: Outpost interior v3 - live screens (mission control, 6 consoles, news TV, med monitor, hangar board, stall boards, airlock), keyboards, orbiting holo-moon"
   },
   "restart": {
     "id": 1,

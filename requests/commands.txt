@@ -1,9 +1,9 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Moon v13: upgrade the placed outpost to v2 (same spot, surface y=56), then check it
+# Moon v14: re-place the Outpost (spawns the screens), then read them back
 sleep 25
 function moon:test/upgrade_outpost
-sleep 15
-function moon:test/sites_report
-sleep 5
-data get storage moon:dbg b
+sleep 10
+function moon:test/screens_report
+sleep 2
+data get storage moon:dbg s2

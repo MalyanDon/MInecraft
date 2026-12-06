@@ -272,6 +272,7 @@ fn("outpost/check", f"""
 # once a second (global): place the Outpost / satellite the first time a player comes near
 execute unless score #outpost moon matches 1.. in moon:moon positioned {OUT_X} 100 {OUT_Z} if entity @a[distance=..230] run function moon:outpost/prepare
 execute unless score #sat moon matches 1.. in moon:moon positioned {SAT_X} 100 {SAT_Z} if entity @a[distance=..200] run function moon:sat/prepare
+execute if score #outpost moon matches 2 in moon:moon positioned {OUT_X} 100 {OUT_Z} if entity @a[distance=..90] as @e[type=minecraft:marker,tag=moon.outpost,distance=..90,limit=1] at @s run function moon:outpost/screens
 """)
 fn("outpost/prepare", f"""
 scoreboard players set #outpost moon 1
@@ -283,11 +284,6 @@ execute in moon:moon positioned {OUT_X} 0 {OUT_Z} positioned over world_surface 
 execute in moon:moon run forceload remove {OUT_X + mn[0]} {OUT_Z + mn[2]} {OUT_X + max(p[0] for p in OUTPOST)} {OUT_Z + max(p[2] for p in OUTPOST)}
 scoreboard players set #outpost moon 2
 """)
-fn("outpost/place_here", f"""
-{PLACE}
-kill @e[type=!minecraft:player,tag=moon.npc,distance=..80]
-kill @e[type=minecraft:marker,tag=moon.outpost,distance=..80]
-""" + "\n".join(summons) + "\n")
 fn("sat/prepare", f"""
 scoreboard players set #sat moon 1
 execute in moon:moon run forceload add {SAT_X - 16} {SAT_Z - 16} {SAT_X + 16} {SAT_Z + 16}
@@ -626,3 +622,118 @@ execute in moon:moon positioned {OUT_X} 56 {OUT_Z} run function moon:outpost/pla
 execute in moon:moon run forceload remove {OUT_X + mn[0]} {OUT_Z + mn[2]} {OUT_X + max(p[0] for p in OUTPOST)} {OUT_Z + max(p[2] for p in OUTPOST)}
 """)
 
+
+# ===================================================================================  Interior v3: live screens + props (display entities)
+def _yaw(dx, dz): return round(math.degrees(math.atan2(-dx, dz)), 1)
+def _argb(a, r, g, b):
+    v = (a << 24) | (r << 16) | (g << 8) | b
+    return v - (1 << 32) if v >= 1 << 31 else v
+def relf(x, y, z): return f"~{round(x, 3)} ~{round(y - FLOOR_DROP, 3)} ~{round(z, 3)}"
+DECOR = []
+def screen(tag, x, y, z, face, text, scale=0.5, w=1.6, h=0.9, bg=(200, 4, 14, 30), bezel=True, lw=220):
+    """text_display screen at design (x,y,z) (bottom-centre of the text), facing (dx,dz); optional black bezel behind it"""
+    yaw = _yaw(*face)
+    DECOR.append(f'summon minecraft:text_display {relf(x, y, z)} {{Tags:["moon.decor","{tag}"],billboard:"fixed",Rotation:[{yaw}f,0f],'
+                 f'background:{_argb(*bg)},line_width:{lw},brightness:{{block:15,sky:15}},text:{text},'
+                 f'transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[{scale}f,{scale}f,{scale}f]}}}}')
+    if bezel:
+        DECOR.append(f'summon minecraft:block_display {relf(x, y, z)} {{Tags:["moon.decor"],Rotation:[{yaw}f,0f],block_state:"minecraft:black_concrete",brightness:{{block:8,sky:8}},'
+                     f'transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[{-w / 2}f,-0.1f,-0.07f],scale:[{w}f,{h}f,0.05f]}}}}')
+def prop(x, y, z, block, sx, sy, sz, yaw=0, ty=0.0):
+    DECOR.append(f'summon minecraft:block_display {relf(x, y, z)} {{Tags:["moon.decor"],Rotation:[{yaw}f,0f],block_state:"minecraft:{block}",'
+                 f'transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[{-sx / 2}f,{ty}f,{-sz / 2}f],scale:[{sx}f,{sy}f,{sz}f]}}}}')
+def T(*parts):  # parts: (text, color[, bold])
+    return "[" + ",".join('{text:"%s",color:"%s"%s}' % (t.replace('"', '\\"').replace("\n", "\\n"), c, ",bold:true" if len(p) > 2 and p[2] else "") for p in parts for t, c in [p[:2]]) + "]"
+
+# ---- command dome: mission screen (north wall), 6 consoles, holo labels
+screen("moon.scr_main", 0.5, 2.25, -10.92, (0, 1), T(("SELENE OUTPOST  MISSION CONTROL", "gold", True), ("\n\nbooting...", "gray")), scale=0.85, bezel=False, lw=300, bg=(150, 0, 10, 25))
+CONSOLES = [(20, "LIFE SUPPORT", T(("LIFE SUPPORT\n", "aqua", True), ("O2  98.2%  ", "white"), ("||||||||||", "green"), ("\nCO2 scrubbers ", "gray"), ("OK", "green"), ("\nPressure 101 kPa", "gray"))),
+            (60, "POWER", T(("POWER GRID\n", "yellow", True), ("booting...", "gray"))),
+            (140, "COMMS", T(("COMMS\n", "aqua", True), ("Earth uplink  ", "gray"), ("ONLINE\n", "green"), ("SELENE-7  ", "gray"), ("LOST\n", "red"), ("Unknown signal  ", "gray"), ("!!", "gold", True))),
+            (200, "SEISMIC", T(("SEISMIC\n", "light_purple", True), ("booting...", "gray"))),
+            (260, "NAV", T(("NAVIGATION\n", "aqua", True), ("booting...", "gray"))),
+            (320, "HYDRO", T(("HYDROPONICS\n", "green", True), ("Yield  ", "gray"), ("112%\n", "green"), ("Water reclaim  ", "gray"), ("98%\n", "green"), ("Crops: wheat carrot potato beet", "dark_green")))]
+for a, name, txt in CONSOLES:
+    r = math.radians(a); dx, dz = math.cos(r), math.sin(r)
+    bx, bz = round(7 * dx), round(7 * dz)
+    screen(f"moon.scr_{name.lower().replace(' ', '_')}", bx + 0.5 + dx * 0.05, 2.12, bz + 0.5 + dz * 0.05, (dx, dz), txt, scale=0.32, w=1.05, h=0.62)
+    prop(bx + 0.5 + dx * 0.55, 2.0, bz + 0.5 + dz * 0.55, "polished_blackstone_slab", 0.7, 0.06, 0.28, yaw=_yaw(dx, dz))      # keyboard
+DECOR.append(f'summon minecraft:text_display {relf(0.5, 10.4, 0.5)} {{Tags:["moon.decor"],billboard:"center",background:0,brightness:{{block:15,sky:15}},'
+             f'text:{T(("EARTH", "aqua", True), (" 384,400 km", "gray"))},transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}}}')
+DECOR.append(f'summon minecraft:block_display {relf(0.5, 7.2, 0.5)} {{Tags:["moon.decor","moon.orbit"],teleport_duration:2,block_state:"minecraft:white_concrete",brightness:{{block:15,sky:15}},'
+             'transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[3.1f,-0.2f,-0.2f],scale:[0.4f,0.4f,0.4f]}}')
+# ---- other rooms
+screen("moon.scr_hydro", 0.5, 4.6, -23.6, (0, -1), T(("HYDROPONICS BAY\n", "green", True), ("Every crop here grew under the Sun you just walked through.", "gray")), scale=0.42, w=2.4, h=0.8)
+STALL_TXT = ["Quartermaster Okafor\nAir canisters & seals", "Botanist Ines\nFresh food", "Engineer Haruto\nRocket fuel & tools",
+             "Geologist Mara\nBuys ores & gems", "Medic Sato\n(see Habitat dome)", "Supply depot\nCrafting & storage"]
+for k, label in enumerate(STALL_TXT):
+    a = math.radians(k * 60 + 30); dx, dz = math.cos(a), math.sin(a)
+    screen("moon.scr_stall", 34.5 + 6.2 * dx, 3.05, 0.5 + 6.2 * dz, (-dx, -dz), T((label.split("\n")[0] + "\n", "gold", True), (label.split("\n")[1], "white")), scale=0.36, w=1.7, h=0.6)
+screen("moon.scr_news", 4.5, 2.1, 26.9, (0, 1), T(("EARTH NEWS\n", "red", True), ("booting...", "gray")), scale=0.36, w=2.2, h=0.9)
+screen("moon.scr_med", -5.5, 1.6, 40.4, (0, -1), T(("MED BAY\n", "red", True), ("Heart  ", "gray"), ("72 bpm  ", "white"), ("^v^v^^v", "red"), ("\nBlood O2  ", "gray"), ("99%", "green")), scale=0.34, w=1.4, h=0.7)
+screen("moon.scr_hangar", -37.5, 3.0, -8.9, (0, 1), T(("ROCKET BAY\n", "gold", True), ("Fuel per launch: ", "gray"), ("8 blaze rods + 8 fire charges\n", "white"),
+       ("Fuel sold by Engineer Haruto (Bazaar, east dome)\n", "gray"), ("Build your rocket on any open ground: see the Moon Rocket blueprint.", "dark_gray")), scale=0.42, w=3.6, h=1.2)
+screen("moon.scr_airlock_in", -58.5, 2.4, -2.38, (0, 1), T(("AIRLOCK\n", "aqua", True), ("Pressure  ", "gray"), ("|||||||||| OK\n", "green"), ("Close both doors. Helmet on outside.", "yellow")), scale=0.34, w=1.6, h=0.75)
+screen("moon.scr_welcome", -63.06, 3.5, 0.5, (-1, 0), T(("SELENE OUTPOST\n", "aqua", True), ("Airlock  -  pressurised inside", "gray")), scale=0.55, w=2.6, h=0.75)
+screen("moon.scr_under", -7.95, -4.6, 34.5, (1, 0), T(("HABITAT LEVEL -1\n", "aqua", True), ("Quiet hours 22:00 - 06:00", "gray")), scale=0.36, w=1.7, h=0.6)
+
+# ---- live updates (once a second, only while someone is near the Outpost)
+fn("outpost/screens", f"""
+# as the Outpost marker
+scoreboard players operation #sm moon = #lt moon
+execute if score #day moon matches 1 run scoreboard players set #sx moon 23500
+execute if score #day moon matches 0 run scoreboard players set #sx moon 48500
+execute if score #day moon matches 0 if score #lt moon matches ..499 run scoreboard players set #sx moon 500
+scoreboard players operation #sx moon -= #sm moon
+scoreboard players set #c1200 moon 1200
+scoreboard players operation #sx moon /= #c1200 moon
+execute store result storage moon:scr mins int 1 run scoreboard players get #sx moon
+execute if score #day moon matches 1 run data modify storage moon:scr phase set value "LUNAR DAY - sunset in"
+execute if score #day moon matches 0 run data modify storage moon:scr phase set value "LUNAR NIGHT - sunrise in"
+execute if score #day moon matches 1 run data modify storage moon:scr surf set value "127 C"
+execute if score #day moon matches 0 run data modify storage moon:scr surf set value "-173 C"
+data modify storage moon:scr flare set value "none"
+data modify storage moon:scr fcol set value "green"
+execute if score #flare moon matches 31.. run data modify storage moon:scr flare set value "INCOMING - take cover"
+execute if score #flare moon matches 31.. run data modify storage moon:scr fcol set value "gold"
+execute if score #flare moon matches 1..30 run data modify storage moon:scr flare set value "ACTIVE - stay under a roof"
+execute if score #flare moon matches 1..30 run data modify storage moon:scr fcol set value "red"
+data modify storage moon:scr quake set value "calm  ._._._._._._._."
+data modify storage moon:scr qcol set value "green"
+execute if score #quake moon matches 1.. run data modify storage moon:scr quake set value "MOONQUAKE  ^v^v^V^v^V^v^v"
+execute if score #quake moon matches 1.. run data modify storage moon:scr qcol set value "red"
+execute store result storage moon:scr flights int 1 run scoreboard players get #flight moon
+execute store result storage moon:scr rockets int 1 run scoreboard players get #ids moon
+data modify storage moon:scr solar set value "412 kW"
+execute if score #day moon matches 0 run data modify storage moon:scr solar set value "0 kW - on batteries"
+scoreboard players add #news moon 1
+execute if score #news moon matches 50.. run scoreboard players set #news moon 0
+execute if score #news moon matches 0..9 run data modify storage moon:scr news set value "Helium-3 prices hit record high on Earth"
+execute if score #news moon matches 10..19 run data modify storage moon:scr news set value "Selene Outpost wins 'Best View in the Solar System'"
+execute if score #news moon matches 20..29 run data modify storage moon:scr news set value "Scientists baffled by repeating signal from lunar far side"
+execute if score #news moon matches 30..39 run data modify storage moon:scr news set value "North Mine contractor 'not answering calls'"
+execute if score #news moon matches 40..49 run data modify storage moon:scr news set value "Saturn mission planning begins - volunteers wanted"
+function moon:outpost/screens_set with storage moon:scr
+execute as @e[type=minecraft:block_display,tag=moon.orbit,distance=..20] at @s run tp @s ~ ~ ~ ~6 ~
+""")
+fn("outpost/screens_set", f"""
+$data modify entity @e[type=minecraft:text_display,tag=moon.scr_main,distance=..30,limit=1] text set value [{{text:"SELENE OUTPOST  MISSION CONTROL\\n\\n",color:"gold",bold:true}},{{text:"$(phase) ",color:"gray"}},{{text:"$(mins) min\\n",color:"white"}},{{text:"Surface temp  ",color:"gray"}},{{text:"$(surf)",color:"yellow"}},{{text:"    shelter 17 C\\n",color:"gray"}},{{text:"Solar flare  ",color:"gray"}},{{text:"$(flare)\\n",color:"$(fcol)"}},{{text:"Seismic  ",color:"gray"}},{{text:"$(quake)\\n",color:"$(qcol)"}},{{text:"North Mine  ",color:"gray"}},{{text:"NO SIGNAL",color:"red",bold:true}},{{text:"     SELENE-7  ",color:"gray"}},{{text:"LOST\\n",color:"red"}},{{text:"Rockets in flight: $(flights)    registered: $(rockets)",color:"aqua"}}]
+$data modify entity @e[type=minecraft:text_display,tag=moon.scr_power,distance=..30,limit=1] text set value [{{text:"POWER GRID\\n",color:"yellow",bold:true}},{{text:"Solar  ",color:"gray"}},{{text:"$(solar)\\n",color:"white"}},{{text:"Batteries  ",color:"gray"}},{{text:"76%  ||||||||  \\n",color:"green"}},{{text:"Load  248 kW",color:"gray"}}]
+$data modify entity @e[type=minecraft:text_display,tag=moon.scr_seismic,distance=..30,limit=1] text set value [{{text:"SEISMIC\\n",color:"light_purple",bold:true}},{{text:"$(quake)\\n",color:"$(qcol)"}},{{text:"North Mine: rhythmic signal\\n",color:"gold"}},{{text:"depth ~2 km, period 11 s",color:"gray"}}]
+$data modify entity @e[type=minecraft:text_display,tag=moon.scr_nav,distance=..30,limit=1] text set value [{{text:"NAVIGATION\\n",color:"aqua",bold:true}},{{text:"Rockets in flight  $(flights)\\n",color:"white"}},{{text:"Registered rockets  $(rockets)\\n",color:"gray"}},{{text:"$(phase) $(mins) min",color:"gray"}}]
+$data modify entity @e[type=minecraft:text_display,tag=moon.scr_news,distance=..60,limit=1] text set value [{{text:"EARTH NEWS\\n",color:"red",bold:true}},{{text:"$(news)",color:"white"}}]
+""")
+
+fn("outpost/place_here", f"""
+{PLACE}
+kill @e[type=!minecraft:player,tag=moon.npc,distance=..80]
+kill @e[type=minecraft:marker,tag=moon.outpost,distance=..80]
+kill @e[type=!minecraft:player,tag=moon.decor,distance=..90]
+""" + "\n".join(summons) + "\n" + "\n".join(DECOR) + "\n")
+fn("test/screens_report", f"""
+data remove storage moon:dbg s2
+execute in moon:moon positioned {OUT_X} 60 {OUT_Z} store result storage moon:dbg s2.decor int 1 if entity @e[tag=moon.decor,distance=..90]
+execute in moon:moon positioned {OUT_X} 60 {OUT_Z} store result storage moon:dbg s2.screens int 1 if entity @e[type=minecraft:text_display,tag=moon.decor,distance=..90]
+execute in moon:moon positioned {OUT_X} 60 {OUT_Z} as @e[type=minecraft:text_display,tag=moon.scr_main,distance=..90,limit=1] run data modify storage moon:dbg s2.main set from entity @s text
+execute in moon:moon positioned {OUT_X} 60 {OUT_Z} as @e[type=minecraft:text_display,tag=moon.scr_news,distance=..90,limit=1] run data modify storage moon:dbg s2.news set from entity @s text[1].text
+""")
