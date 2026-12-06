@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 23,
-    "sha1": "95b1a761de6225d7e95474fb0993b835d7a0c861",
-    "needs_restart": false,
-    "notes": "v23 = v22 + same-tick mob count in self-test"
+    "version": 24,
+    "sha1": "f1616f60470d7ff31cff9bf650a9ae461f910816",
+    "needs_restart": true,
+    "notes": "v24: Vega story missions (mine, Harvester, Monolith, Colossus) + all-boss self-test. Dialog change -> restart."
   },
   "restart": {
     "id": 1,

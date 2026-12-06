@@ -286,6 +286,10 @@ scoreboard objectives add moon.st dummy
 scoreboard objectives add moon.q1 dummy
 scoreboard objectives add moon.q2 dummy
 scoreboard objectives add moon.q3 dummy
+scoreboard objectives add moon.q4 dummy
+scoreboard objectives add moon.q5 dummy
+scoreboard objectives add moon.q6 dummy
+scoreboard objectives add moon.q7 dummy
 scoreboard players set #c20 moon 20
 scoreboard players set #c10 moon 10
 scoreboard players set #c3 moon 3
@@ -884,6 +888,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_e2.py"
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_people.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_d.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_f.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_story.py")).read())
 
 # ---------------- integration self-test: spawn every mob + one boss far away, count them, clean up
 fn("test/full_check", """
