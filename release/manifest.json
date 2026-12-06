@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 8,
-    "sha1": "314f067efde0df80fbfdf0662bc212421faf81ec",
-    "needs_restart": true,
-    "notes": "v8 Stage B: distress call, SELENE-7 wreck, Selene Outpost (5 domes, pressurised), colonist traders, Commander Vega + dialogs, 3 quests, Moon advancement tab. Restart needed for the new dialogs."
+    "version": 9,
+    "sha1": "0aa4bb068022d93e766c5eac8ccd96559ce0ae4c",
+    "needs_restart": false,
+    "notes": "v9 = v8 + block probe test"
   },
   "restart": {
     "id": 1,
