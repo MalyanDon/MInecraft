@@ -244,13 +244,20 @@ execute as {B} run data modify storage moon:dbg qa.rocket.after_launch.dim set f
 execute as {B} run data modify storage moon:dbg qa.rocket.after_launch.pos set from entity @s Pos
 execute store result storage moon:dbg qa.rocket.after_launch.flight int 1 run scoreboard players get #flight moon
 execute in minecraft:overworld store success storage moon:dbg qa.rocket.earth_pad_kept byte 1 if block {bx} {by} {bz} minecraft:lodestone
-execute as {B} at @s store success storage moon:dbg qa.rocket.landed_on_pad byte 1 if block ~ ~-1 ~ minecraft:lodestone
-execute as {B} at @s store success storage moon:dbg qa.rocket.barrel_found byte 1 if block ~{fx} ~{fy - 1} ~{fz} minecraft:barrel
-execute as {B} at @s run item replace block ~{fx} ~{fy - 1} ~{fz} container.0 with minecraft:blaze_rod 8
-execute as {B} at @s run item replace block ~{fx} ~{fy - 1} ~{fz} container.1 with minecraft:fire_charge 8
-execute as {B} at @s run tp @s ~ ~9 ~
+execute as {B} at @s store result storage moon:dbg qa.rocket.pad_markers_near int 1 if entity @e[type=minecraft:marker,tag=moon.pad,distance=..24]
+execute as {B} at @s as @e[type=minecraft:marker,tag=moon.pad,distance=..24,sort=nearest,limit=1] run data modify storage moon:dbg qa.rocket.moon_pad set from entity @s Pos
+execute as {B} at @s align xyz positioned ~0.5 ~-10 ~0.5 run function moon:qa/rocket_refuel
 schedule function moon:qa/rocket_d2 1s
 schedule function moon:qa/rocket_e 40s
+""")
+    refuel = []
+    for (dx, dz) in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+        for slot, it in ((0, "blaze_rod"), (1, "fire_charge")):
+            refuel.append(f"execute if block ~{dx} ~2 ~{dz} minecraft:barrel run item replace block ~{dx} ~2 ~{dz} container.{slot} with minecraft:{it} 8")
+        refuel.append(f"execute if block ~{dx} ~2 ~{dz} minecraft:barrel run data modify storage moon:dbg qa.rocket.barrel_found set value 1b")
+    fn("qa/rocket_refuel", "\n".join(refuel) + f"""
+execute store success storage moon:dbg qa.rocket.landed_rocket_complete byte 1 if block ~ ~9 ~ minecraft:beacon
+execute store success storage moon:dbg qa.rocket.landed_pad_lodestone byte 1 if block ~ ~ ~ minecraft:lodestone
 """)
     fn("qa/rocket_d2", f"""
 execute as {B} at @s store result storage moon:dbg qa.rocket.ready_home int 1 run function moon:rocket/ready

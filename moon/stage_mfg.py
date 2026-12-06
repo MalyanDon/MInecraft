@@ -46,4 +46,7 @@ tellraw @s [{{text:"[Moon] ",color:"aqua"}},{{text:"Moon Field Manual added: rec
 tag @s add moon.manual_got
 function moon:manual/give
 """)
+    FILES["mob/second"] += (
+        "execute as @e[type=minecraft:spider,tag=moon.mob.crawler] at @s if predicate {type:\"minecraft:random_chance\",chance:0.6} run damage @p[distance=..2.4,gamemode=!creative,gamemode=!spectator] 4 minecraft:mob_attack by @s\n"
+        "execute as @e[type=minecraft:wither_skeleton,tag=moon.mob.sentinel] at @s if predicate {type:\"minecraft:random_chance\",chance:0.5} run damage @p[distance=..3,gamemode=!creative,gamemode=!spectator] 8 minecraft:mob_attack by @s\n")
 _stage_mfg(); del _stage_mfg

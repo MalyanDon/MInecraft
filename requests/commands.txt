@@ -1,14 +1,13 @@
-# Read the results of QA run 2 (already stored on the server)
+# QA run 3: Moon mobs again (crawler/sentinel fix) + full rocket round trip
+sleep 20
+player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
+sleep 5
+function moon:test/qa_mobs
+sleep 145
 data get storage moon:dbg qa.mobs
-data get storage moon:dbg qa.bosses
-data get storage moon:dbg qa.wild
-data get storage moon:dbg qa.storm
+function moon:test/qa_rocket
+sleep 100
 data get storage moon:dbg qa.rocket
-data get storage moon:dbg qa.mobs_done
-data get storage moon:dbg qa.bosses_done
-data get storage moon:dbg qa.wild_done
-data get storage moon:dbg qa.storm_done
-data get storage moon:dbg qa.rocket_done
-function stormtalon:dbg/status
-data get storage stormtalon:dbg s
-list
+function moon:test/qa_bot_home
+sleep 2
+player MoonTester kill
