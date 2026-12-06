@@ -120,7 +120,7 @@ execute store result storage moon:dbg vis[-1].o2 int 1 run scoreboard players ge
 execute store result storage moon:dbg vis[-1].env_temp int 1 run scoreboard players get @s moon.envt
 execute store result storage moon:dbg vis[-1].body_heat int 1 run scoreboard players get @s moon.heat
 execute store result storage moon:dbg vis[-1].story int 1 run scoreboard players get @s moon.story
-execute store success storage moon:dbg vis[-1].pressurised byte 1 if function moon:outpost/inside
+execute store result storage moon:dbg vis[-1].pressurised int 1 run function moon:outpost/inside
 execute store result storage moon:dbg vis[-1].gravity double 1000 run attribute @s minecraft:gravity get
 """)
 _stage_visit(); del _stage_visit

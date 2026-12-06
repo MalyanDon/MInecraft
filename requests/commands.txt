@@ -1,9 +1,6 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon/Wild commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# bring the visitor to Selene Outpost and check him
-list
+# check the visitor (H4desPlayz)
 sleep 15
-function moon:test/visitor_tp
-sleep 25
 function moon:test/visitor_report
 data get storage moon:dbg vis
