@@ -272,6 +272,12 @@ scoreboard objectives add moon.sn dummy
 scoreboard objectives add moon.id dummy
 scoreboard objectives add moon.seen dummy
 scoreboard objectives add moon.launch trigger
+scoreboard objectives add moon.talk trigger
+scoreboard objectives add moon.story dummy
+scoreboard objectives add moon.st dummy
+scoreboard objectives add moon.q1 dummy
+scoreboard objectives add moon.q2 dummy
+scoreboard objectives add moon.q3 dummy
 scoreboard players set #c20 moon 20
 scoreboard players set #c10 moon 10
 scoreboard players set #c3 moon 3
@@ -295,6 +301,7 @@ scoreboard players operation #m moon = #clock moon
 scoreboard players operation #m moon %= #c20 moon
 execute if score #m moon matches 0 run function moon:second
 execute as @a[scores={moon.launch=1..}] at @s run function moon:rocket/trigger
+execute as @a[scores={moon.talk=1..}] at @s run function moon:npc/talk
 execute as @a[predicate=moon:sneaking] at @s if block ~ ~-0.2 ~ minecraft:beacon if block ~ ~-9.2 ~ minecraft:lodestone run function moon:rocket/sneak
 execute as @a[scores={moon.sn=1..},predicate=!moon:sneaking] run scoreboard players set @s moon.sn 0
 execute if score #flight moon matches 1.. run function moon:flight/tick
@@ -332,6 +339,7 @@ fn("second", """
 scoreboard players enable @a moon.launch
 function moon:temp/clock
 function moon:event/second
+function moon:outpost/check
 execute as @a at @s unless dimension moon:moon run function moon:vacuum/reglide
 execute as @a[predicate=moon:on_ground] at @s if dimension moon:moon run function moon:vacuum/reglide
 execute as @a at @s if dimension moon:moon run function moon:vacuum/fire
@@ -344,6 +352,8 @@ execute unless entity @s[tag=moon.phys] run function moon:physics_on
 execute if entity @s[gamemode=!creative,gamemode=!spectator] run function moon:temp/tick
 execute if entity @s[gamemode=!creative,gamemode=!spectator] run function moon:oxygen
 execute unless score @s moon.seen matches 1 run function moon:first_visit
+execute unless score @s moon.story matches -2147483648.. run scoreboard players set @s moon.story 0
+execute if entity @s[gamemode=!spectator] run function moon:story/tick
 """)
 fn("physics_on", """
 tag @s add moon.phys
@@ -361,6 +371,7 @@ attribute @s minecraft:fall_damage_multiplier modifier remove moon:fall_mult
 """)
 fn("oxygen", f"""
 # O2 in seconds. Helmet: up to 300, refilled by canisters. No helmet: 15 s of held breath, then suffocation.
+execute if function moon:outpost/inside run return run function moon:outpost/breathe
 execute unless score @s moon.o2 matches -2147483648.. run scoreboard players set @s moon.o2 15
 execute if items entity @s armor.head minecraft:structure_block[minecraft:custom_data~{{moon:{{helmet:1b}}}}] if score @s moon.o2 matches ..30 if items entity @s container.* minecraft:command_block[minecraft:custom_data~{{moon:{{o2:1b}}}}] run function moon:use_canister
 execute unless items entity @s armor.head minecraft:structure_block[minecraft:custom_data~{{moon:{{helmet:1b}}}}] if score @s moon.o2 matches 16.. run scoreboard players set @s moon.o2 15
@@ -387,6 +398,7 @@ bars = "\n".join(
 fn("o2_bar", bars)
 fn("first_visit", """
 scoreboard players set @s moon.seen 1
+advancement grant @s only moon:story/root
 title @s times 20 80 20
 title @s subtitle {text:"Gravity here is weak. Air is not.",color:"gray",italic:true}
 title @s title {text:"THE MOON",color:"white",bold:true}
@@ -835,6 +847,8 @@ particle minecraft:falling_dust{block_state:"minecraft:light_gray_concrete_powde
 effect give @s minecraft:slowness 2 0 true
 """)
 
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_b.py")).read())
 
 for path, body in FILES.items():
     p = os.path.join(OUT, "data", "moon", "function", path + ".mcfunction"); os.makedirs(os.path.dirname(p), exist_ok=True)

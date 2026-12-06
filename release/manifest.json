@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 7,
-    "sha1": "c20c8a967b66fa6ebe85c4fea630b84653133505",
-    "needs_restart": false,
-    "notes": "v7: Stage A functions actually included (temperature, suit, flares, quakes); clock command fixed to 'time of moon:lunar query time'. Same registries as v6: one restart activates Stage A."
+    "version": 8,
+    "sha1": "314f067efde0df80fbfdf0662bc212421faf81ec",
+    "needs_restart": true,
+    "notes": "v8 Stage B: distress call, SELENE-7 wreck, Selene Outpost (5 domes, pressurised), colonist traders, Commander Vega + dialogs, 3 quests, Moon advancement tab. Restart needed for the new dialogs."
   },
   "restart": {
     "id": 1,
