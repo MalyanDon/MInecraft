@@ -287,7 +287,7 @@ scoreboard objectives add wild.hurt minecraft.custom:minecraft.damage_taken
 scoreboard objectives add wild.kills dummy
 execute unless data storage wild:config spawning run data modify storage wild:config spawning set value 1b
 execute unless data storage wild:config rate run data modify storage wild:config rate set value 100
-scoreboard players set #cap_player wild 2
+scoreboard players set #cap_player wild 3
 scoreboard players set #cap_total wild 14
 scoreboard players set #c20 wild 20
 """)
@@ -347,15 +347,15 @@ execute as @a[scores={{wild.hurt=1..}},{ANY_SURV}] at @s if predicate wild:in_wa
 scoreboard players reset @a wild.hurt
 """)
 fn("spawn_roll", """
-# base chance 1.5% per second per player, scaled by rate
-execute store result score #roll wild run random value 1..6667
+# base chance 5% per second per player, scaled by rate (about one animal every 30-60 s in a matching biome)
+execute store result score #roll wild run random value 1..2000
 scoreboard players operation #lim wild = #rate wild
 execute if score #roll wild <= #lim wild run function wild:spawn_try
 """)
 fn("life", f"""
 scoreboard players operation #cur wild.id = @s wild.id
 # despawn if nobody is near, or if it wandered close to a village
-execute unless entity @a[distance=..96] run return run function wild:despawn
+execute unless entity @a[distance=..128] run return run function wild:despawn
 execute if entity @e[type=#wild:guarded,distance=..40] run return run function wild:despawn
 execute if entity @s[tag=wild.shark] run function wild:b/shark
 execute if entity @s[tag=wild.kraken] run function wild:b/kraken

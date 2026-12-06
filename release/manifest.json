@@ -14,8 +14,8 @@
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 2,
-    "sha1": "4a801f6c5c6d3e4c6f6728d8c58ce4b09760a10c",
-    "notes": "v2: animals named (death messages say Lion etc.)"
+    "version": 3,
+    "sha1": "f8545e2543cc62db2cc2b498dbae6dcafafb8f58",
+    "notes": "v3: animals spawn ~3x more often (5%/s per player), up to 3 per player, stay until you are 128 blocks away"
   }
 }
