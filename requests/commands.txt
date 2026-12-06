@@ -1,22 +1,14 @@
-# Full QA run #2 with the MoonTester bot (v36, walled arenas). Results in storage moon:dbg qa.
-# rev 2
-sleep 20
-player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
-sleep 5
-function moon:test/qa_mobs
-sleep 145
-function moon:test/qa_bosses
-sleep 260
+# Read the results of QA run 2 (already stored on the server)
 data get storage moon:dbg qa.mobs
 data get storage moon:dbg qa.bosses
-function moon:test/qa_wild
-sleep 125
 data get storage moon:dbg qa.wild
-function moon:test/qa_storm
-sleep 125
 data get storage moon:dbg qa.storm
-function moon:test/qa_rocket
-sleep 100
 data get storage moon:dbg qa.rocket
-function moon:test/qa_bot_home
-player MoonTester kill
+data get storage moon:dbg qa.mobs_done
+data get storage moon:dbg qa.bosses_done
+data get storage moon:dbg qa.wild_done
+data get storage moon:dbg qa.storm_done
+data get storage moon:dbg qa.rocket_done
+function stormtalon:dbg/status
+data get storage stormtalon:dbg s
+list
