@@ -1,6 +1,4 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Moon v18: read the loot back
-function moon:test/loot_report
-sleep 6
-data get storage moon:dbg
+# Moon v19 (Stage C) - nothing to run; check the reload/restart log
+list

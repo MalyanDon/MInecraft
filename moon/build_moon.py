@@ -273,6 +273,9 @@ scoreboard objectives add moon.id dummy
 scoreboard objectives add moon.seen dummy
 scoreboard objectives add moon.launch trigger
 scoreboard objectives add moon.talk trigger
+scoreboard objectives add moon.mlu minecraft.mined:minecraft.budding_amethyst
+scoreboard objectives add moon.mhe minecraft.mined:minecraft.amethyst_cluster
+scoreboard objectives add moon.age dummy
 scoreboard objectives add moon.story dummy
 scoreboard objectives add moon.st dummy
 scoreboard objectives add moon.q1 dummy
@@ -302,6 +305,11 @@ scoreboard players operation #m moon %= #c20 moon
 execute if score #m moon matches 0 run function moon:second
 execute as @a[scores={moon.launch=1..}] at @s run function moon:rocket/trigger
 execute as @a[scores={moon.talk=1..}] at @s run function moon:npc/talk
+execute as @a[scores={moon.mlu=1..}] at @s if dimension moon:moon run function moon:mat/lunarite
+execute as @a[scores={moon.mlu=1..}] run scoreboard players set @s moon.mlu 0
+execute as @a[scores={moon.mhe=1..}] at @s if dimension moon:moon run function moon:mat/he3
+execute as @a[scores={moon.mhe=1..}] run scoreboard players set @s moon.mhe 0
+execute as @e[type=minecraft:block_display,tag=moon.meteor] at @s run function moon:meteor/tick
 execute as @a[predicate=moon:sneaking] at @s if block ~ ~-0.2 ~ minecraft:beacon if block ~ ~-9.2 ~ minecraft:lodestone run function moon:rocket/sneak
 execute as @a[scores={moon.sn=1..},predicate=!moon:sneaking] run scoreboard players set @s moon.sn 0
 execute if score #flight moon matches 1.. run function moon:flight/tick
@@ -340,6 +348,7 @@ scoreboard players enable @a moon.launch
 function moon:temp/clock
 function moon:event/second
 function moon:outpost/check
+function moon:meteor/second
 execute as @a at @s unless dimension moon:moon run function moon:vacuum/reglide
 execute as @a[predicate=moon:on_ground] at @s if dimension moon:moon run function moon:vacuum/reglide
 execute as @a at @s if dimension moon:moon run function moon:vacuum/fire
@@ -383,7 +392,8 @@ function moon:o2_bar
 fn("use_canister", """
 clear @s minecraft:command_block[minecraft:custom_data~{moon:{o2:1b}}] 1
 scoreboard players add @s moon.o2 300
-execute if score @s moon.o2 matches 301.. run scoreboard players set @s moon.o2 300
+execute if score @s moon.o2 matches 301.. unless items entity @s armor.head *[minecraft:custom_data~{moon:{lhelm:1b}}] run scoreboard players set @s moon.o2 300
+execute if score @s moon.o2 matches 601.. run scoreboard players set @s moon.o2 600
 playsound minecraft:block.fire.extinguish player @s ~ ~ ~ 0.6 1.8
 """)
 fn("suffocate", """
@@ -760,6 +770,8 @@ execute unless score #clockok moon matches 1 run return run scoreboard players s
 scoreboard players set @s moon.envt 17
 execute if predicate moon:sky if score #day moon matches 1 run scoreboard players set @s moon.envt 127
 execute if predicate moon:sky if score #day moon matches 0 run scoreboard players set @s moon.envt -173
+execute if biome ~ ~ ~ moon:polar_ice if score @s moon.envt matches 127 run scoreboard players set @s moon.envt 40
+execute if biome ~ ~ ~ moon:polar_ice if score @s moon.envt matches -173 run scoreboard players set @s moon.envt -230
 # spacesuit pieces (helmet + chest + legs + boots): each one slows heating/freezing, the full suit stops it
 scoreboard players set #pc moon 0
 execute if items entity @s armor.head *[minecraft:custom_data~{{moon:{{helmet:1b}}}}] run scoreboard players add #pc moon 1
@@ -778,7 +790,7 @@ execute if score @s moon.heat matches 121.. run scoreboard players set @s moon.h
 execute if score @s moon.heat matches ..-121 run scoreboard players set @s moon.heat -120
 execute if score @s moon.heat matches 100.. run damage @s 2 minecraft:on_fire
 execute if score @s moon.heat matches ..-100 run function moon:temp/freeze
-execute if score #flare moon matches 1..30 if predicate moon:sky run function moon:event/flare_hit
+execute if score #flare moon matches 1..30 if predicate moon:sky unless function moon:mat/flareproof run function moon:event/flare_hit
 """)
 fn("temp/recover", """
 execute if score @s moon.heat matches 3.. run scoreboard players remove @s moon.heat 3
@@ -849,6 +861,7 @@ effect give @s minecraft:slowness 2 0 true
 
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_b.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_c.py")).read())
 
 for path, body in FILES.items():
     p = os.path.join(OUT, "data", "moon", "function", path + ".mcfunction"); os.makedirs(os.path.dirname(p), exist_ok=True)

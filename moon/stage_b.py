@@ -310,7 +310,8 @@ return 1
 """)
 fn("outpost/breathe", """
 scoreboard players add @s moon.o2 10
-execute if items entity @s armor.head minecraft:structure_block[minecraft:custom_data~{moon:{helmet:1b}}] if score @s moon.o2 matches 301.. run scoreboard players set @s moon.o2 300
+execute if items entity @s armor.head minecraft:structure_block[minecraft:custom_data~{moon:{helmet:1b}}] unless items entity @s armor.head *[minecraft:custom_data~{moon:{lhelm:1b}}] if score @s moon.o2 matches 301.. run scoreboard players set @s moon.o2 300
+execute if score @s moon.o2 matches 601.. run scoreboard players set @s moon.o2 600
 execute unless items entity @s armor.head minecraft:structure_block[minecraft:custom_data~{moon:{helmet:1b}}] if score @s moon.o2 matches 16.. run scoreboard players set @s moon.o2 15
 title @s actionbar [{text:"SELENE OUTPOST ",color:"aqua",bold:true},{text:"pressurised - air refilling  ",color:"gray"},{score:{name:"@s",objective:"moon.o2"},color:"white"},{text:"s",color:"gray"}]
 """)
