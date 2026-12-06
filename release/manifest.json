@@ -14,8 +14,8 @@
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 6,
-    "sha1": "2deeecb0adaba82654f3061e5f670a35e179d302",
-    "notes": "v6: deserts always spawn (cobra/scorpion by day), badlands by day, bears in all forests, rhinos/lion prides in plains & meadows"
+    "version": 7,
+    "sha1": "e8c27c4a517c93e9d8799b96965557461ee9de89",
+    "notes": "v7: natural cow/sheep/pig herds no longer block spawning (only packed farm pens); spawn stats"
   }
 }

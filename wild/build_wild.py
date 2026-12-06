@@ -216,13 +216,16 @@ jdump("wild/tags/block/natural_ground.json", {"values": ["minecraft:" + b for b 
     "snow_block", "packed_mud", "clay")]})
 fn("spawn_here", f"""
 # never near villagers/golems/traders, other players, or farm-animal pens; only natural ground or open water
-execute if entity @e[type=#wild:guarded,distance=..48] run return 0
-execute if entity @a[distance=..20] run return 0
-execute store result score #farm wild if entity @e[type=#wild:farm,distance=..24]
-execute if score #farm wild matches 4.. run return 0
+scoreboard players add #st_try wild 1
+execute if entity @e[type=#wild:guarded,distance=..48] run return run scoreboard players add #st_village wild 1
+execute if entity @a[distance=..20] run return run scoreboard players add #st_player wild 1
+# a farm pen = many animals packed tight; natural herds of cows/sheep/pigs (3-4 spread out) do NOT block spawning
+execute store result score #farm wild if entity @e[type=#wild:farm,distance=..8]
+execute if score #farm wild matches 8.. run return run scoreboard players add #st_farm wild 1
 execute if block ~ ~-1 ~ minecraft:water run return run function wild:spawn_water
-execute unless block ~ ~-1 ~ {LAND} run return 0
-execute if entity @e[tag=wild.animal,distance=..16] run return 0
+execute unless block ~ ~-1 ~ {LAND} run return run scoreboard players add #st_ground wild 1
+execute if entity @e[tag=wild.animal,distance=..16] run return run scoreboard players add #st_crowd wild 1
+scoreboard players add #st_land wild 1
 execute if biome ~ ~ ~ #minecraft:is_savanna run return run function wild:pick/savanna
 execute if biome ~ ~ ~ #minecraft:is_jungle run return run function wild:pick/jungle
 execute if biome ~ ~ ~ minecraft:swamp run return run function wild:spawn/crocodile
@@ -605,6 +608,13 @@ fn("config/on", 'data modify storage wild:config spawning set value 1b\ntellraw 
 fn("config/off", 'data modify storage wild:config spawning set value 0b\ntellraw @s {text:"Wild Earth spawning OFF",color:"red"}')
 fn("test/status", """
 data modify storage wild:dbg s set value {}
+execute store result storage wild:dbg s.st.try int 1 run scoreboard players get #st_try wild
+execute store result storage wild:dbg s.st.village int 1 run scoreboard players get #st_village wild
+execute store result storage wild:dbg s.st.player int 1 run scoreboard players get #st_player wild
+execute store result storage wild:dbg s.st.farm int 1 run scoreboard players get #st_farm wild
+execute store result storage wild:dbg s.st.ground int 1 run scoreboard players get #st_ground wild
+execute store result storage wild:dbg s.st.crowd int 1 run scoreboard players get #st_crowd wild
+execute store result storage wild:dbg s.st.land_ok int 1 run scoreboard players get #st_land wild
 execute store result storage wild:dbg s.animals int 1 if entity @e[type=#wild:bases,tag=wild.animal]
 execute store result storage wild:dbg s.parts int 1 if entity @e[type=minecraft:block_display,tag=wild.part]
 data modify storage wild:dbg s.config set from storage wild:config
