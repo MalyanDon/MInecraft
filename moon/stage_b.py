@@ -591,3 +591,17 @@ execute in moon:moon as @e[type=minecraft:marker,tag=moon.sat,limit=1] run data 
 execute in moon:moon run forceload remove 892 512 908 528
 execute in moon:moon run forceload remove 452 132 468 148
 """)
+fn("test/tpl", """
+data remove storage moon:dbg t
+execute in moon:moon run forceload add 3000 3000 3040 3040
+schedule function moon:test/tpl2 3s
+""")
+fn("test/tpl2", f"""
+execute in moon:moon store success storage moon:dbg t.sat_ok byte 1 run place template moon:selene7_wreck 3010 150 3010
+execute in moon:moon store success storage moon:dbg t.crater_ok byte 1 run place template moon:crater_small 3025 150 3025
+execute in moon:moon store success storage moon:dbg t.core byte 1 if block {3010 - smn[0]} {150 - smn[1] - 1} {3010 - smn[2]} minecraft:crying_obsidian
+execute in moon:moon store success storage moon:dbg t.anyblock byte 1 unless blocks 3010 150 3010 3030 160 3030 3010 200 3010 all
+execute in moon:moon run fill 3000 140 3000 3020 170 3040 minecraft:air
+execute in moon:moon run fill 3021 140 3000 3040 170 3040 minecraft:air
+execute in moon:moon run forceload remove 3000 3000 3040 3040
+""")

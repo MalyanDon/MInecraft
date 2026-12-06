@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 9,
-    "sha1": "0aa4bb068022d93e766c5eac8ccd96559ce0ae4c",
+    "version": 10,
+    "sha1": "d475a81c489950a07f3475e2c6c4447cd36c060c",
     "needs_restart": false,
-    "notes": "v9 = v8 + block probe test"
+    "notes": "v10 = v9 + template placement test"
   },
   "restart": {
     "id": 1,

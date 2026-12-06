@@ -1,7 +1,7 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Moon v9: what blocks are at the Outpost / SELENE-7 markers?
+# Moon v10: does place template work at all? (far-away test spot, cleaned up after)
 sleep 20
-function moon:test/probe
-sleep 5
-data get storage moon:dbg p
+function moon:test/tpl
+sleep 6
+data get storage moon:dbg t
