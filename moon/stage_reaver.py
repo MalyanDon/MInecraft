@@ -104,6 +104,19 @@ schedule function moon:test/show_keep 1s
 schedule function moon:test/show_spawn 3s
 tellraw {S} [{{text:"[Selene radio] ",color:"dark_aqua"}},{{text:"Test arena: a Void Reaver is coming. You are shielded (Resistance IV, regeneration, air + heat handled) for 5 minutes, then you go back exactly where you were. Watch for its purple aim line - side-step the lance!",color:"aqua"}}]
 """)
+    # wait up to 30 min for Shini to (re)join, warn him, then start the showcase 15 s later
+    fn("test/show_wait", """
+scoreboard players set #showw moon.rv 1800
+schedule function moon:test/show_wait_tick 1s
+""")
+    fn("test/show_wait_tick", f"""
+scoreboard players remove #showw moon.rv 1
+execute if score #showw moon.rv matches ..0 run return 0
+execute unless entity {S} run return run schedule function moon:test/show_wait_tick 1s
+tellraw {S} [{{text:"[Selene radio] ",color:"dark_aqua"}},{{text:"Beast set up a Void Reaver test for you. In 15 seconds you'll be taken to the Moon test arena - shielded - and brought back here after 5 minutes.",color:"aqua"}}]
+data modify storage moon:dbg show_wait.started set value 1b
+schedule function moon:test/show_reaver 15s
+""")
     fn("test/show_spawn", """
 execute in moon:moon positioned 3000 151 3002 run function moon:mob/reaver/spawn
 execute in moon:moon run playsound minecraft:entity.warden.emerge hostile @a[x=3000,y=150,z=3000,distance=..60] 3000 151 3002 2 0.7

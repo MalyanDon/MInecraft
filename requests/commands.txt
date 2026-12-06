@@ -1,11 +1,4 @@
-# Live showcase: Shini vs Void Reaver (shielded, back home after 5 min)
-sleep 15
+# Showcase armed: starts 15 s after Shini (re)joins, within 30 min
+sleep 10
 list
-function moon:test/show_reaver
-data get storage moon:dbg show
-sleep 30
-function moon:test/show_status
-data get storage moon:dbg show
-sleep 60
-function moon:test/show_status
-data get storage moon:dbg show
+function moon:test/show_wait

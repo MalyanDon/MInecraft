@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 53,
-    "sha1": "c5e9eb97c5ba4882bfe253d819ba3bed0f0f708d",
+    "version": 54,
+    "sha1": "1d6374127a5410030bdb696faa0bd5aa052c016a",
     "needs_restart": false,
-    "notes": "v53: Void Reaver showcase for a live player (shielded, returned home after 5 min)"
+    "notes": "v54: showcase waits for Shini to join"
   },
   "restart": {
     "id": 1,
