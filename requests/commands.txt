@@ -1,4 +1,4 @@
-# Showcase status check (Shini back)
+# Showcase status check 2
 list
 data get storage moon:dbg show_wait
 function moon:test/show_status
