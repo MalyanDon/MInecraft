@@ -1,4 +1,7 @@
-# Send Shini home now (unconditional)
+# Shini died: back to his death spot with 5 min of full immunity, then home automatically after 4.5 min
+function moon:test/rescue
+data get storage moon:dbg r
+sleep 270
 function moon:test/show_home_now
 sleep 2
 function moon:test/show_status
