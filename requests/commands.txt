@@ -1,13 +1,12 @@
-# reaver rig with bot near + crocodile hitbox recheck
+# crocodile hitbox debug
 sleep 15
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_reaver_rig
-sleep 8
-data get storage moon:dbg qa.rr
 function moon:test/qa_croc
 sleep 35
 data get storage moon:dbg qa.croc
+function wild:test/status
+data get storage wild:dbg
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill

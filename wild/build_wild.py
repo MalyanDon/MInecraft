@@ -347,11 +347,15 @@ tag @s remove wild.cur
 fn("hitbox_one", """
 tp @s ~ ~-0.1 ~
 execute unless data entity @s attack run return 0
+scoreboard players add #hb_seen wild 1
+execute on attacker run scoreboard players add #hb_att wild 1
 execute on attacker store result storage wild:hit d double 0.1 run attribute @s minecraft:attack_damage get 10
 execute on attacker run function wild:hit_do with storage wild:hit
 data remove entity @s attack
 """)
 fn("hit_do", """
+scoreboard players add #hb_do wild 1
+$data modify storage wild:dbg hb_last set value "$(d)"
 $damage @e[tag=wild.cur,limit=1] $(d) minecraft:player_attack by @s
 """)
 ANIM = "\n".join(f"execute if entity @s[tag=wild.{k}] run return run function wild:anim/{k}" for k in A)
@@ -660,6 +664,9 @@ fn("config/off", 'data modify storage wild:config spawning set value 0b\ntellraw
 fn("test/status", """
 data modify storage wild:dbg s set value {}
 execute store result storage wild:dbg s.st.try int 1 run scoreboard players get #st_try wild
+execute store result storage wild:dbg s.hb.seen int 1 run scoreboard players get #hb_seen wild
+execute store result storage wild:dbg s.hb.attacker int 1 run scoreboard players get #hb_att wild
+execute store result storage wild:dbg s.hb.do int 1 run scoreboard players get #hb_do wild
 execute store result storage wild:dbg s.st.village int 1 run scoreboard players get #st_village wild
 execute store result storage wild:dbg s.st.player int 1 run scoreboard players get #st_player wild
 execute store result storage wild:dbg s.st.farm int 1 run scoreboard players get #st_farm wild
