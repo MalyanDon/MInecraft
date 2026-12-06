@@ -1,6 +1,6 @@
 # Stormtalon server report
-time: 2026-12-06 14:35:01 UTC  (20:05 IST)
-## Installed Wild v13 (sha1 c640e272e7e934e61eb21599d19cc5556b943cd2)
+time: 2026-12-06 14:42:01 UTC  (20:12 IST)
+## Installed Moon v52 (sha1 a46e24513d2ec92cfdcf739901da45fd3a605514), previous one backed up as Moon_Datapack-20261206-144205.zip
 ```
 Traceback (most recent call last):
   File "/usr/local/bin/mcrcon", line 86, in <module>
@@ -16,15 +16,88 @@ TimeoutError: timed out
 ```
 ### log after /reload
 ```
-[14:35:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:42:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:35:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:42:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:35:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:42:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+```
+## Blueprints rebuilt from designs/
+```
+Blueprints: 38 design(s)
+  [725791] Carpet Duper: 21x10x40, 2492 blocks, 1843 ghosts  (Carpet_Duper.litematic)
+  [473913] Concrete Converter: 14x29x22, 456 blocks, 332 ghosts  (Concrete_Converter.litematic)
+  [12225] Concrete Converter Compact 90k: 6x8x8, 194 blocks, 140 ghosts  (Concrete_Converter_Compact_90k.litematic)
+  [611850] Digital Clock Giant: 47x19x31, 5548 blocks, 4188 ghosts  (Digital_Clock_Giant.litematic)
+  [336705] Dorm Room Interior: 15x6x8, 473 blocks, 119 ghosts  (Dorm_Room_Interior.litematic)
+  [381753] Enderman XP Farm: 39x52x39, 3453 blocks, 2020 ghosts  (Enderman_XP_Farm.litematic)
+  [862445] Example House: 9x6x6, 163 blocks, 66 ghosts  (Example_House.litematic)
+  [279250] Gold Farm Overworld Part: 18x61x17, 1440 blocks, 1295 ghosts  (Gold_Farm_Overworld_Part.litematic)
+  [495885] Gold Farm Simple: 25x128x27, 3681 blocks, 956 ghosts  (Gold_Farm_Simple.litematic)
+  [653288] Gunpowder Farm: 31x16x32, 1852 blocks, 1335 ghosts  (Gunpowder_Farm.litematic)
+  [604113] Highway Section: 19x3x18, 725 blocks, 117 ghosts  (Highway_Section.litematic)
+  [222613] Hoglin Farm: 26x128x23, 1079 blocks, 707 ghosts  (Hoglin_Farm.litematic)
+  [218188] Iron Farm Portal: 29x42x35, 1927 blocks, 961 ghosts  (Iron_Farm_Portal.litematic)
+  [741675] Iron Farm Simple: 21x11x8, 272 blocks, 236 ghosts  (Iron_Farm_Simple.litematic)
+  [506771] Magma Cube Farm Overworld: 23x17x14, 1614 blocks, 1121 ghosts  (Magma_Cube_Farm_Overworld.litematic)
+  [539762] Medieval House: 39x22x39, 6691 blocks, 4413 ghosts  (Medieval_House.schem)
+  [274839] Minecart Loader: 4x3x4, 25 blocks, 21 ghosts  (Minecart_Loader.litematic)
+  [660738] Mob Farm Tower: 35x37x35, 3939 blocks, 2725 ghosts  (Mob_Farm_Tower.litematic)
+  [62200] Moon Rocket: 7x17x6, 166 blocks, 133 ghosts  (Moon_Rocket.nbt)
+  [570479] Office Building: 15x26x37, 6097 blocks, 1915 ghosts  (Office_Building.litematic)
+  [213976] Railway 128 Blocks: 128x2x7, 1360 blocks, 784 ghosts  (Railway_128_Blocks.litematic)
+  [665587] Redstone 16bit Adder DD16bCCA: 14x26x32, 2894 blocks, 2269 ghosts  (Redstone_16bit_Adder_DD16bCCA.schem)
+  [327038] Redstone Clock 1: 10x8x8, 249 blocks, 201 ghosts  (Redstone_Clock_1.litematic)
+  [125823] Redstone Clock 2: 10x8x9, 300 blocks, 235 ghosts  (Redstone_Clock_2.litematic)
+  [378399] Redstone Clock 3: 9x8x9, 295 blocks, 230 ghosts  (Redstone_Clock_3.litematic)
+  [573084] Redstone Clock 4: 9x8x8, 293 blocks, 227 ghosts  (Redstone_Clock_4.litematic)
+  [189454] Sand Duper: 9x8x6, 145 blocks, 54 ghosts  (Sand_Duper.litematic)
+  [207283] Sand Duper Compact: 9x6x9, 223 blocks, 194 ghosts  (Sand_Duper_Compact.litematic)
+  [577001] Trading Hall: 24x6x10, 285 blocks, 228 ghosts  (Trading_Hall.litematic)
+  [76436] Trading Hall Zombie Discounts: 24x8x10, 345 blocks, 278 ghosts  (Trading_Hall_Zombie_Discounts.litematic)
+  [260605] Train Car: 6x6x7, 141 blocks, 91 ghosts  (Train_Car.litematic)
+  [375442] Tree Farm Compact: 18x20x13, 756 blocks, 572 ghosts  (Tree_Farm_Compact.litematic)
+  [730906] Tree Farm Versatile: 16x52x13, 1170 blocks, 542 ghosts  (Tree_Farm_Versatile.litematic)
+  [161152] Villager Breeder: 13x10x23, 557 blocks, 557 ghosts  (Villager_Breeder.litematic)
+  [296677] Villager Crop Farm: 25x8x11, 766 blocks, 766 ghosts  (Villager_Crop_Farm.litematic)
+  [197079] Witch Farm: 19x14x13, 652 blocks, 508 ghosts  (Witch_Farm.litematic)
+  [252104] Wither Skeleton Farm Nether: 31x23x48, 9267 blocks, 5224 ghosts  (Wither_Skeleton_Farm_Nether.litematic)
+  [435498] Wither Skeleton Farm Overworld: 18x31x21, 902 blocks, 818 ghosts  (Wither_Skeleton_Farm_Overworld.litematic)
+```
+Traceback (most recent call last):
+  File "/usr/local/bin/mcrcon", line 86, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "/usr/local/bin/mcrcon", line 75, in main
+    _, out = rcon_packet(sock, 2, 2, cmd)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
+    raw_len = sock.recv(4)
+              ^^^^^^^^^^^^
+TimeoutError: timed out
+### log after /reload
+```
+[14:42:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:42:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:42:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 ```
 ## Commands from requests/commands.txt
 (waited 15 s)
@@ -40,7 +113,7 @@ Running function moon:test/qa_croc
 (waited 35 s)
 > data get storage moon:dbg qa.croc
 ```
-Storage moon:dbg has the following contents: {bot_deaths: 0, hp_start: 50.0f, hitboxes: 1, done: 1b, hits: 31, hitboxes_left: 2, hp_now: 50.0f, killed: 0b}
+Storage moon:dbg has the following contents: {bot_deaths: 0, hp_start: 50.0f, hitboxes: 1, done: 1b, hits: 10, hitboxes_left: 0, hp_now: 2.0f, killed: 1b}
 ```
 > function wild:test/status
 ```
@@ -48,7 +121,7 @@ Running function wild:test/status
 ```
 > data get storage wild:dbg
 ```
-Storage wild:dbg has the following contents: {later: {parts: 0, animals: 0, config: {rate: 100, spawning: 0b}}, now: {parts: 701, animals: 12, config: {rate: 100, spawning: 0b}}, s: {parts: 0, config: {rate: 100, spawning: 1b}, st: {village: 3, land_ok: 145, farm: 0, player: 0, crowd: 23, den_pops: 1, ground: 8, try: 333}, hb: {attacker: 0, seen: 0, do: 0}, dens_loaded: 0, animals: 0}}
+Storage wild:dbg has the following contents: {later: {parts: 0, animals: 0, config: {rate: 100, spawning: 0b}}, hb_last: "6", now: {parts: 701, animals: 12, config: {rate: 100, spawning: 0b}}, s: {parts: 102, config: {rate: 100, spawning: 1b}, st: {village: 3, land_ok: 148, farm: 0, player: 0, crowd: 23, den_pops: 1, ground: 8, try: 338}, hb: {attacker: 9, seen: 9, do: 9}, dens_loaded: 0, animals: 1}}
 ```
 > function moon:test/qa_bot_home
 ```
@@ -61,126 +134,66 @@ Running function moon:test/qa_bot_home
 ```
 ### log lines during these commands
 ```
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5022.72, y=297.67, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:50] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5022.72, y=297.67, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:51] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5022.72, y=296.71, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:51] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5022.72, y=296.71, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:52] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5021.95, y=297.04, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:52] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5021.95, y=297.04, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:52] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5021.21, y=300.13, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:52] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5021.21, y=300.13, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:53] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5019.95, y=299.90, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:53] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5019.95, y=299.90, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:54] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5017.01, y=299.90, z=5025.26]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:54] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5017.01, y=299.90, z=5025.26]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:55] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5018.47, y=299.90, z=5025.51]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:55] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5018.47, y=299.90, z=5025.51]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:55] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5020.28, y=299.90, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:55] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5020.28, y=299.90, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:56] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5021.98, y=298.84, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:56] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5021.98, y=298.84, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:57] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5023.50, y=298.40, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:57] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5023.50, y=298.40, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:58] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5026.46, y=298.72, z=5026.52]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:58] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5026.46, y=298.72, z=5026.52]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:58] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5026.48, y=298.48, z=5026.52]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:58] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5026.48, y=298.48, z=5026.52]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:35:59] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5026.83, y=298.14, z=5026.68]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:35:59] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5026.83, y=298.14, z=5026.68]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:00] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5027.39, y=297.96, z=5026.95]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:00] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5027.39, y=297.96, z=5026.95]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:01] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5027.93, y=297.97, z=5027.17]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:01] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5027.93, y=297.97, z=5027.17]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:01] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5028.64, y=297.99, z=5027.30]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:01] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5028.64, y=297.99, z=5027.30]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:02] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.20, y=298.33, z=5027.20]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:02] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.20, y=298.33, z=5027.20]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:03] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.20, y=298.10, z=5027.22]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:03] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.20, y=298.10, z=5027.22]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:04] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.21, y=297.99, z=5027.38]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:04] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.21, y=297.99, z=5027.38]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:04] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.22, y=297.99, z=5027.82]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:04] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.22, y=297.99, z=5027.82]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:05] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.22, y=298.01, z=5028.45]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:05] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.22, y=298.01, z=5028.45]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:06] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.16, y=298.29, z=5030.70]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:06] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5030.16, y=298.29, z=5030.70]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:07] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5029.60, y=298.16, z=5030.70]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:07] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5029.60, y=298.16, z=5030.70]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:07] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5029.64, y=298.09, z=5030.69]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:07] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5029.64, y=298.09, z=5030.69]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:08] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5029.69, y=297.92, z=5030.68]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:08] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5029.69, y=297.92, z=5030.68]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:09] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5029.74, y=297.94, z=5030.67]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:09] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5029.74, y=297.94, z=5030.67]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:10] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5029.79, y=297.95, z=5030.66]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:36:10] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/44686, l='ServerLevel[world]', x=5029.79, y=297.95, z=5030.66]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:36:12] [Server thread/INFO]: System chat: MoonTester has completed the challenge [Great View From Up Here]
-[14:36:17] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[14:36:17] [RCON Client /127.0.0.1 #88/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[14:36:17] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[14:36:17] [RCON Client /127.0.0.1 #89/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[14:36:17] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[14:36:17] [RCON Client /127.0.0.1 #90/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[14:36:18] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[14:36:18] [RCON Client /127.0.0.1 #91/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[14:36:20] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[14:36:20] [Server thread/INFO]: MoonTester lost connection: Killed
-[14:36:20] [RCON Client /127.0.0.1 #92/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[14:36:20] [Server thread/INFO]: System chat: MoonTester left the game
+[14:43:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:43:04] [RCON Client /127.0.0.1 #96/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:43:04] [Server thread/INFO]: MoonTester[local] logged in with entity id 45631 at (3000.5, 150.0, 2990.5)
+[14:43:04] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[14:43:04] [Server thread/INFO]: System chat: MoonTester joined the game
+[14:43:04] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[14:43:04] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
+[14:43:04] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[14:43:04] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+java.lang.IllegalStateException
+	at knot//eu.pb4.polymer.core.impl.PolymerImplUtils.warnMissingContextChunkPacket(PolymerImplUtils.java:283)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.modifyExpressionValue$dab000$polymer-core$changeNbt(ClientboundLevelChunkPacketData.java:1026)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.create(ClientboundLevelChunkPacketData.java:132)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData.<init>(ClientboundLevelChunkPacketData.java:58)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.mixinextras$bridge$newClientboundLevelChunkPacketData$24(ClientboundLevelChunkWithLightPacket.java)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.mdfd957a$antixray$lambda$setChunkPacketInfoArgument$0$1(ClientboundLevelChunkWithLightPacket.java:566)
+	at java.base/jdk.internal.vm.ScopedValueContainer.callWithoutScope(ScopedValueContainer.java:162)
+	at java.base/jdk.internal.vm.ScopedValueContainer.call(ScopedValueContainer.java:147)
+	at java.base/java.lang.ScopedValue$Carrier.call(ScopedValue.java:419)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.wrapOperation$zzi000$antixray$setChunkPacketInfoArgument(ClientboundLevelChunkWithLightPacket.java:566)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.<init>(ClientboundLevelChunkWithLightPacket.java:31)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$newClientboundLevelChunkWithLightPacket$26(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mdfd957a$polymer-core$lambda$addContext$0$1(PlayerChunkSender.java:2526)
+	at java.base/jdk.internal.vm.ScopedValueContainer.callWithoutScope(ScopedValueContainer.java:162)
+	at java.base/jdk.internal.vm.ScopedValueContainer.call(ScopedValueContainer.java:147)
+	at java.base/java.lang.ScopedValue$Carrier.call(ScopedValue.java:419)
+	at knot//net.fabricmc.fabric.api.networking.v1.context.PacketContext.supplyWithContext(PacketContext.java:175)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$cpo000$polymer-core$addContext(PlayerChunkSender.java:2526)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$cpo000$polymer-core$addContext$mixinextras$bridge$23(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.sendChunk(PlayerChunkSender.java:87)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$sendChunk$24(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mdfd957a$antixray$lambda$setBatchStartPacketArgument$0$0(PlayerChunkSender.java:557)
+	at java.base/jdk.internal.vm.ScopedValueContainer.runWithoutScope(ScopedValueContainer.java:112)
+	at java.base/jdk.internal.vm.ScopedValueContainer.run(ScopedValueContainer.java:98)
+	at java.base/java.lang.ScopedValue$Carrier.run(ScopedValue.java:466)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$zzo000$antixray$setBatchStartPacketArgument(PlayerChunkSender.java:557)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$wrapOperation$zzo000$antixray$setBatchStartPacketArgument$25(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$bhe000$fabric-data-attachment-api-v1$sendInitialAttachmentData(PlayerChunkSender.java:1047)
+	at knot//net.minecraft.server.network.PlayerChunkSender.sendNextChunks(PlayerChunkSender.java:80)
+	at knot//net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1143)
+	at knot//net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:980)
+	at knot//net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:278)
+	at knot//net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1013)
+	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
+	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[14:43:09] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:43:09] [RCON Client /127.0.0.1 #97/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:43:44] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:43:44] [RCON Client /127.0.0.1 #98/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:43:44] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:43:44] [RCON Client /127.0.0.1 #99/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:43:44] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:43:44] [RCON Client /127.0.0.1 #100/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:43:44] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:43:44] [RCON Client /127.0.0.1 #101/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:43:46] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:43:46] [Server thread/INFO]: MoonTester lost connection: Killed
+[14:43:46] [Server thread/INFO]: System chat: MoonTester left the game
+[14:43:46] [RCON Client /127.0.0.1 #102/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
@@ -189,44 +202,44 @@ installed datapack: v9
 ```
 ## Last stormtalon/error log lines
 ```
-[14:35:55] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:35:55] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:35:56] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:35:56] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:35:57] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:35:57] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:35:58] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:35:58] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:35:58] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:35:58] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:35:59] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:35:59] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:00] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:00] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:01] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:01] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:01] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:01] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:02] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:02] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:03] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:03] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:04] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:04] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:04] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:04] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:05] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:05] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:06] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:06] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:07] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:07] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:07] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:07] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:08] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:08] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:36:09] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
 [14:36:09] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
 [14:36:10] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
 [14:36:10] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
+[14:42:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:42:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:42:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:42:07] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[14:42:07] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[14:42:07] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[14:42:07] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[14:42:07] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[14:42:07] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[14:42:07] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[14:42:07] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[14:42:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:42:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:42:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[14:42:32] [Worker-Main-10/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[14:43:04] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[14:43:04] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+java.lang.IllegalStateException
 ```
