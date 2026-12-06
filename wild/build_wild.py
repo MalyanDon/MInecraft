@@ -194,7 +194,7 @@ tag @e[type=minecraft:block_display,tag=wild.npart,distance=..2] remove wild.npa
         lines = []
         for p in m["parts"]:
             if pose != "idle" and not p.get("anim") and not m.get("whole_body_poses", {}).get(pose): continue
-            lines.append(f'execute if entity @s[tag=wild.p.{kind}.{p["name"]}] run data merge entity @s {{transformation:{mat(pose_matrix(kind, p, pose))},start_interpolation:0,interpolation_duration:4}}')
+            lines.append(f'execute if entity @s[tag=wild.p.{kind}.{p["name"]}] run data merge entity @s {{transformation:{mat(pose_matrix(kind, p, pose))},start_interpolation:0,interpolation_duration:3}}')
         fn(f"pose/{kind}/{pose}", "\n".join(lines))
 
 # ---------------------------------------------------------------- spawn selection around players
@@ -320,6 +320,7 @@ execute unless data storage wild:config rate run data modify storage wild:config
 scoreboard players set #cap_player wild 6
 scoreboard players set #cap_total wild 30
 scoreboard players set #c20 wild 20
+scoreboard players set #c3 wild 3
 """)
 fn("tick", """
 scoreboard players add #clock wild 1
@@ -329,7 +330,7 @@ execute if score #m wild matches 0 run function wild:second
 execute as @e[type=#wild:bases,tag=wild.animal] at @s run function wild:follow
 scoreboard players operation #m4 wild = #clock wild
 scoreboard players set #c4 wild 4
-scoreboard players operation #m4 wild %= #c4 wild
+scoreboard players operation #m4 wild %= #c3 wild
 execute if score #m4 wild matches 0 as @e[type=#wild:bases,tag=wild.animal] at @s run function wild:animate
 """)
 fn("follow", """
@@ -428,8 +429,12 @@ scoreboard players operation @s wild.pz = #z wild
 execute if score #same wild matches 0 run return run scoreboard players set @s wild.stk 0
 execute unless entity @a[{ANY_SURV},distance=2.5..20] run return run scoreboard players set @s wild.stk 0
 scoreboard players add @s wild.stk 1
-execute if score @s wild.stk matches 2.. facing entity @p[{ANY_SURV},distance=..20] feet rotated ~ 0 positioned ^ ^ ^1.3 if block ~ ~ ~ #wild:passable if block ~ ~1 ~ #wild:passable run return run tp @s ~ ~ ~ ~ ~
-execute if score @s wild.stk matches 2.. facing entity @p[{ANY_SURV},distance=..20] feet rotated ~ 0 positioned ^ ^1 ^1.3 if block ~ ~ ~ #wild:passable if block ~ ~1 ~ #wild:passable run return run tp @s ~ ~ ~ ~ ~
+# hop over the obstacle toward the player (a real jump with momentum, no teleport)
+execute if score @s wild.stk matches 2.. facing entity @p[{ANY_SURV},distance=..20] feet rotated ~ 0 positioned 0.0 0.0 0.0 positioned ^ ^ ^0.32 run summon minecraft:marker ~ ~ ~ {{Tags:["wild.vec"]}}
+execute if score @s wild.stk matches 2.. run data modify entity @s Motion set from entity @e[type=minecraft:marker,tag=wild.vec,limit=1] Pos
+execute if score @s wild.stk matches 2.. run data modify entity @s Motion[1] set value 0.48d
+kill @e[type=minecraft:marker,tag=wild.vec]
+execute if score @s wild.stk matches 2.. run scoreboard players set @s wild.stk 0
 """)
 fn("despawn", """
 execute as @e[type=minecraft:block_display,tag=wild.part,distance=..12] if score @s wild.id = #cur wild.id run kill @s

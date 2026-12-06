@@ -543,6 +543,23 @@ execute as {B} store result storage moon:dbg qa.rv.hearts_inv int 1 run clear @s
 execute in moon:moon positioned 3000 150 3006 run kill @e[type=minecraft:item,distance=..30]
 data modify storage moon:dbg qa.rv.done set value 1b
 """)
+
+    fn("test/qa_reaver_rig", """
+data remove storage moon:dbg qa.rr
+execute in moon:moon run forceload add 2990 2990 3010 3010
+schedule function moon:qa/rr_b 3s
+""")
+    fn("qa/rr_b", """
+execute in moon:moon positioned 3000 151 3000 run function moon:mob/reaver/spawn
+schedule function moon:qa/rr_c 2s
+""")
+    fn("qa/rr_c", """
+execute in moon:moon positioned 3000 151 3000 store result storage moon:dbg qa.rr.bases int 1 if entity @e[type=minecraft:ravager,tag=moon.mob.reaver,distance=..20]
+execute in moon:moon positioned 3000 151 3000 store result storage moon:dbg qa.rr.parts int 1 if entity @e[type=minecraft:block_display,tag=moon.dpart,distance=..20]
+execute in moon:moon positioned 3000 151 3000 as @e[type=minecraft:ravager,tag=moon.mob.reaver,distance=..20] run function moon:mob/despawn
+execute in moon:moon run forceload remove 2990 2990 3010 3010
+data modify storage moon:dbg qa.rr.done set value 1b
+""")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""

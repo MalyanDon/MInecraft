@@ -179,8 +179,8 @@ def bigcat(fur, belly, s, mane=None, mane_dark=None, stripes=None, tuft=None):
           P("nose", K, (-0.07 * s, 1.33 * s, 1.96 * s), (0.07 * s, 1.4 * s, 2.0 * s), "head", pv_head),
           P("mouth", "nether_wart_block", (-0.13 * s, 1.11 * s, 1.6 * s), (0.13 * s, 1.17 * s, 1.95 * s), "head", pv_head),
           P("jaw", belly, (-0.14 * s, 1.03 * s, 1.55 * s), (0.14 * s, 1.12 * s, 1.93 * s), "jaw", (0, 1.12 * s, 1.55 * s)),
-          P("eye_l", EYE, (0.1 * s, 1.45 * s, 1.75 * s), (0.18 * s, 1.5 * s, 1.77 * s), "head", pv_head, bright=True),
-          P("pupil_l", K, (0.13 * s, 1.45 * s, 1.77 * s), (0.15 * s, 1.5 * s, 1.78 * s), "head", pv_head),
+          P("eye_l", "orange_concrete", (0.11 * s, 1.46 * s, 1.75 * s), (0.18 * s, 1.5 * s, 1.765 * s), "head", pv_head, bright=True),
+          P("pupil_l", K, (0.135 * s, 1.465 * s, 1.765 * s), (0.155 * s, 1.495 * s, 1.772 * s), "head", pv_head),
           P("ear_l", fur, (0.14 * s, 1.6 * s, 1.42 * s), (0.25 * s, 1.74 * s, 1.52 * s), "head", pv_head, rot=(0, 0, -15)),
           P("fang_l", "smooth_quartz", (0.08 * s, 1.08 * s, 1.88 * s), (0.11 * s, 1.17 * s, 1.91 * s), "head", pv_head),
           P("lfang_l", "smooth_quartz", (0.07 * s, 1.1 * s, 1.84 * s), (0.1 * s, 1.17 * s, 1.87 * s), "jaw", (0, 1.12 * s, 1.55 * s))]
@@ -188,14 +188,28 @@ def bigcat(fur, belly, s, mane=None, mane_dark=None, stripes=None, tuft=None):
     # legs: front straight, hind angled (powerful haunches)
     c += leg("leg_fl", fur, (0.22 * s, 0.95 * s, 0.8 * s), 0.2 * s, 0.5 * s, 0.45 * s, "leg_fl", 0, 0, paw=belly, claws="smooth_quartz")
     c += leg("leg_bl", fur, (0.22 * s, 1.0 * s, -0.8 * s), 0.22 * s, 0.5 * s, 0.52 * s, "leg_bl", -18, 20, paw=belly, claws="smooth_quartz")
-    for i, (z0, z1) in enumerate(((-1.55, -1.05), (-2.0, -1.5), (-2.4, -1.95))):
-        c.append(P(f"tail{i}", fur, (-0.045 * s, (1.08 - 0.12 * i) * s, z0 * s), (0.045 * s, (1.16 - 0.12 * i) * s, z1 * s), "tail", (0, 1.12 * s, -1.05 * s), rot=(20 + 12 * i, 0, 0)))
-    if tuft: c.append(P("tuft", tuft, (-0.08 * s, 0.62 * s, -2.55 * s), (0.08 * s, 0.82 * s, -2.32 * s), "tail", (0, 1.12 * s, -1.05 * s), rot=(50, 0, 0)))
+    # tail: a chain of small blocks along a curve (back, down, then a lifted tip) ending in the tuft
+    path = [(1.12, -1.08), (1.04, -1.25), (0.95, -1.42), (0.85, -1.57), (0.74, -1.7), (0.64, -1.83), (0.57, -1.97), (0.55, -2.12), (0.58, -2.26)]
+    for i, (y, z) in enumerate(path):
+        t = 0.06 - 0.002 * i
+        c.append(P(f"tail{i}", fur, (-t * s, (y - t) * s, (z - 0.09) * s), (t * s, (y + t) * s, (z + 0.09) * s), "tail", (0, 1.12 * s, -1.05 * s)))
+    if tuft: c.append(P("tuft", tuft, (-0.09 * s, 0.48 * s, -2.48 * s), (0.09 * s, 0.68 * s, -2.24 * s), "tail", (0, 1.12 * s, -1.05 * s)))
     if mane:
-        for i, (y0, y1, z0, z1, w, r) in enumerate(((0.95, 1.85, 1.05, 1.5, 0.62, -10), (1.0, 1.8, 0.85, 1.15, 0.7, -20), (0.9, 1.6, 0.65, 0.95, 0.66, -30),
-                                                    (1.5, 1.95, 1.2, 1.55, 0.5, 5), (0.85, 1.15, 1.25, 1.7, 0.5, 15))):
-            c.append(P(f"mane{i}", mane if i % 2 == 0 else mane_dark, (-w / 2 * s, y0 * s, z0 * s), (w / 2 * s, y1 * s, z1 * s), "head", pv_head, rot=(r, 0, 0)))
-        c += [P("mane_side_l", mane_dark, (0.26 * s, 1.0 * s, 1.15 * s), (0.42 * s, 1.75 * s, 1.6 * s), "head", pv_head, rot=(0, -12, 0)),
+        # thick collar around the face: an outer dark ring and an inner lighter ring, flowing back over the shoulders and down the chest
+        ring = []
+        for i in range(10):
+            a = math.radians(i * 36)
+            cx, cy = math.cos(a) * 0.36, 1.42 + math.sin(a) * 0.36
+            ring.append((cx, cy, i))
+        for cx, cy, i in ring:
+            c.append(P(f"mane_o{i}", mane_dark, ((cx - 0.17) * s, (cy - 0.17) * s, 1.18 * s), ((cx + 0.17) * s, (cy + 0.17) * s, 1.62 * s), "head", pv_head,
+                       rot=(0, 0, i * 36)))
+            ix, iy = math.cos(math.radians(i * 36)) * 0.27, 1.42 + math.sin(math.radians(i * 36)) * 0.27
+            c.append(P(f"mane_i{i}", mane, ((ix - 0.12) * s, (iy - 0.12) * s, 1.36 * s), ((ix + 0.12) * s, (iy + 0.12) * s, 1.66 * s), "head", pv_head,
+                       rot=(0, 0, i * 36 + 18)))
+        c += [P("mane_back", mane_dark, (-0.4 * s, 1.0 * s, 0.7 * s), (0.4 * s, 1.72 * s, 1.22 * s), None, rot=(-12, 0, 0)),
+              P("mane_nape", mane, (-0.32 * s, 1.42 * s, 0.35 * s), (0.32 * s, 1.62 * s, 0.85 * s), None, rot=(-8, 0, 0)),
+              P("mane_chest", mane_dark, (-0.26 * s, 0.6 * s, 0.95 * s), (0.26 * s, 1.05 * s, 1.3 * s), None, rot=(10, 0, 0)),
               P("mane_belly", mane_dark, (-0.2 * s, 0.72 * s, 0.6 * s), (0.2 * s, 0.86 * s, 1.0 * s))]
     if stripes:
         for i, z in enumerate((-0.95, -0.7, -0.45, -0.2, 0.05, 0.3, 0.55, 0.8)):
@@ -203,8 +217,6 @@ def bigcat(fur, belly, s, mane=None, mane_dark=None, stripes=None, tuft=None):
             c.append(P(f"stripeb{i}_l", stripes, (0.33 * s, 0.85 * s, (z + 0.05) * s), (0.345 * s, 1.1 * s, (z + 0.1) * s), None, rot=(12, 0, 0)))
         c += [P("stripe_head", stripes, (-0.22 * s, 1.6 * s, 1.45 * s), (0.22 * s, 1.63 * s, 1.55 * s), "head", pv_head),
               P("stripe_cheek_l", stripes, (0.26 * s, 1.28 * s, 1.5 * s), (0.27 * s, 1.45 * s, 1.56 * s), "head", pv_head)]
-        for i, z in enumerate((-1.4, -1.85, -2.25)):
-            c.append(P(f"tailring{i}", stripes, (-0.05 * s, (1.04 - 0.12 * i) * s, z * s), (0.05 * s, (1.2 - 0.12 * i) * s, (z + 0.07) * s), "tail", (0, 1.12 * s, -1.05 * s), rot=(20 + 12 * i, 0, 0)))
     return mirror_legs(mirror(c))
 CATP = ["idle", "walk_a", "walk_b", "attack", "crouch"]
 CAT_OV = {"attack": {"jaw": (42, 0, 0), "head": (-10, 0, 0), "leg_fl": (-55, 0, 0), "leg_fr": (-55, 0, 0)}}
@@ -323,11 +335,13 @@ MODELS["gorilla"] = {"parts": mirror_gor(gor), "core": "chest", "poses": ["idle"
 # ============================================================ King Cobra (~3.5 long coiled, rears to 1.3)
 CO, CY, CK = "brown_terracotta", "yellow_terracotta", "black_terracotta"
 cobra = []
-for ring, (r, y, n, t) in enumerate(((0.5, 0.0, 12, 0.13), (0.32, 0.13, 9, 0.12), (0.17, 0.25, 6, 0.11))):
-    for i in range(n):
-        ang = math.radians(i * 360 / n); x, z = r * math.cos(ang), r * math.sin(ang) - 0.12
-        cobra.append(P(f"coil{ring}_{i}", CO if (i + ring) % 3 else CY, (x - t, y, z - t), (x + t, y + t * 1.2, z + t), None, rot=(0, -math.degrees(ang), 0)))
-cobra += [P("tail_end", CO, (0.45, 0.0, -0.9), (0.53, 0.08, -0.55), None, rot=(0, 25, 0))]
+NSEG = 15
+for i in range(NSEG):
+    z = 0.12 - i * 0.19; w = 0.2 - 0.008 * i; h = 0.15 - 0.005 * i
+    cobra.append(P(f"body{i}", CO if i % 3 else CY, (-w / 2, 0.0, z - 0.11), (w / 2, h, z + 0.11), f"wv{i}", (0, 0, z)))
+    cobra.append(P(f"belly{i}", CY, (-w / 2 - 0.005, 0.0, z - 0.1), (w / 2 + 0.005, 0.04, z + 0.1), f"wv{i}", (0, 0, z)))
+cobra += [P("tail_end", CO, (-0.04, 0.0, 0.12 - NSEG * 0.19 - 0.25), (0.04, 0.06, 0.12 - NSEG * 0.19 + 0.02), f"wv{NSEG - 1}", (0, 0, 0.12 - NSEG * 0.19))]
+cobra += [P("neck_base", CY, (-0.09, 0.1, 0.12), (0.09, 0.34, 0.28), "neck", (0, 0.3, 0.2))]
 for i, (y0, y1, z) in enumerate(((0.3, 0.6, 0.18), (0.58, 0.88, 0.22), (0.85, 1.12, 0.25))):
     cobra.append(P(f"neck{i}", CO if i % 2 else CY, (-0.08, y0, z - 0.07), (0.08, y1, z + 0.07), "neck", (0, 0.3, 0.2)))
 cobra += [P("hood", CK, (-0.26, 0.7, 0.3), (0.26, 1.12, 0.34), "hood", (0, 0.3, 0.2)),
@@ -339,15 +353,23 @@ cobra += [P("hood", CK, (-0.26, 0.7, 0.3), (0.26, 1.12, 0.34), "hood", (0, 0.3, 
           P("tongue", "red_concrete", (-0.012, 1.11, 0.6), (0.012, 1.125, 0.75), "neck", (0, 0.3, 0.2)),
           P("fang_l", "smooth_quartz", (0.03, 1.06, 0.53), (0.05, 1.11, 0.55), "neck", (0, 0.3, 0.2)),
           P("eye_l", EYE, (0.08, 1.19, 0.42), (0.095, 1.23, 0.48), "neck", (0, 0.3, 0.2), bright=True)]
-MODELS["cobra"] = {"parts": mirror(cobra), "core": "coil0_0", "poses": ["idle", "walk_a", "walk_b", "attack", "hood"], "special_pose": "hood",
-                   "overrides": {"hood": {"hood": (0, 0, 0, 0, 0.14, 0, 1.55, 1.2, 1), "neck": (0, 0, 0, 0, 0.14, 0)},
-                                 "attack": {"neck": (48, 0, 0, 0, 0.1, 0), "hood": (48, 0, 0, 0, 0.1, 0, 1.55, 1.2, 1)},
-                                 "walk_a": {"neck": (0, 10, 0), "hood": (0, 10, 0)}, "walk_b": {"neck": (0, -10, 0), "hood": (0, -10, 0)}}}
+def _wave(phase, amp):
+    return {f"wv{i}": (0, 0, 0, amp * math.sin(i * 0.85 + phase), 0, 0) for i in range(NSEG)}
+_COB = {"idle": dict(_wave(0.0, 0.16)), "hood": dict(_wave(0.0, 0.16)), "attack": dict(_wave(0.0, 0.12)),
+        "walk_a": dict(_wave(math.pi / 2, 0.24)), "walk_b": dict(_wave(-math.pi / 2, 0.24))}
+_COB["hood"].update({"hood": (0, 0, 0, 0, 0.14, 0, 1.55, 1.2, 1), "neck": (0, 0, 0, 0, 0.14, 0)})
+_COB["attack"].update({"neck": (48, 0, 0, 0, 0.1, 0), "hood": (48, 0, 0, 0, 0.1, 0, 1.55, 1.2, 1)})
+_COB["walk_a"].update({"neck": (62, 8, 0, 0, -0.12, 0), "hood": (62, 8, 0, 0, -0.12, 0, 0.6, 0.6, 1)})
+_COB["walk_b"].update({"neck": (62, -8, 0, 0, -0.12, 0), "hood": (62, -8, 0, 0, -0.12, 0, 0.6, 0.6, 1)})
+MODELS["cobra"] = {"parts": mirror(cobra), "core": "body2", "poses": ["idle", "walk_a", "walk_b", "attack", "hood"], "special_pose": "hood", "overrides": _COB}
 
 # ============================================================ Giant Scorpion (~2.6 long + raised tail)
 SO, SB = "orange_terracotta", "brown_terracotta"
-sc = [P("cephalo", SO, (-0.4, 0.25, 0.55), (0.4, 0.55, 1.0)), P("eye_l", K, (0.06, 0.52, 0.92), (0.14, 0.58, 0.98)),
-      P("eye_side_l", K, (0.3, 0.48, 0.85), (0.35, 0.52, 0.92))]
+sc = [P("cephalo", SO, (-0.4, 0.25, 0.55), (0.4, 0.55, 1.0)),
+      P("eye_mound", SB, (-0.13, 0.55, 0.78), (0.13, 0.6, 0.92)),
+      P("eye_l", "red_concrete", (0.025, 0.6, 0.83), (0.095, 0.66, 0.9), bright=True),
+      P("eye_side_l", "red_concrete", (0.4, 0.46, 0.88), (0.43, 0.51, 0.95), bright=True),
+      P("eye_side2_l", "red_concrete", (0.38, 0.47, 0.96), (0.42, 0.51, 1.01), bright=True)]
 for i, (z0, z1, w) in enumerate(((0.2, 0.58, 0.92), (-0.15, 0.22, 0.98), (-0.5, -0.13, 0.94), (-0.82, -0.48, 0.84))):
     sc += [P(f"seg{i}", SO if i % 2 else SB, (-w / 2, 0.22, z0), (w / 2, 0.55, z1)), P(f"plate{i}", SB if i % 2 else SO, (-w / 2 + 0.05, 0.55, z0 + 0.03), (w / 2 - 0.05, 0.6, z1 - 0.03))]
 sc += [P("arm_l", SB, (0.38, 0.32, 0.8), (0.55, 0.45, 1.45), "claw_l", (0.45, 0.38, 0.85), rot=(0, -20, 0), rpivot=(0.45, 0.38, 0.85)),
@@ -362,7 +384,7 @@ tail = [((-0.3, 0.3, -1.15), (0.3, 0.56, -0.8), (-20, 0, 0)), ((-0.25, 0.42, -1.
         ((-0.22, 0.82, -1.42), (0.22, 1.25, -1.12), (-85, 0, 0)), ((-0.2, 1.18, -1.2), (0.2, 1.5, -0.85), (-125, 0, 0)),
         ((-0.18, 1.35, -0.85), (0.18, 1.6, -0.5), (-160, 0, 0))]
 for i, (a, b, r) in enumerate(tail):
-    sc.append(P(f"tail{i}", SO if i % 2 == 0 else SB, a, b, "sting", (0, 0.45, -0.85), rot=(0, 0, 0)))
+    sc.append(P(f"tail{i}", SO if i % 2 == 0 else SB, a, b, "sting", (0, 0.45, -0.85), rot=(r[0] + 70, 0, 0)))
 sc += [P("venom", "red_terracotta", (-0.12, 1.3, -0.5), (0.12, 1.5, -0.25), "sting", (0, 0.45, -0.85)),
        P("stinger", K, (-0.05, 1.12, -0.28), (0.05, 1.36, -0.18), "sting", (0, 0.45, -0.85), rot=(-30, 0, 0))]
 MODELS["scorpion"] = {"parts": mirror(sc), "core": "seg1", "poses": ["idle", "walk_a", "walk_b", "attack"],
