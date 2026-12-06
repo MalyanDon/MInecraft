@@ -119,7 +119,7 @@ def structure_nbt(blocks):
     pal, idx, out = [], {}, []
     for p, (n, pr) in sorted(blocks.items()):
         key = (n, tuple(sorted(pr.items())))
-        if key not in idx: idx[key] = len(pal); pal.append(dict(Name=n, **({"Properties": dict(pr)} if pr else {})))
+        if key not in idx: idx[key] = len(pal); pal.append(dict(id=n, **({"properties": dict(pr)} if pr else {})))   # 26.3 structure palette keys
         out.append({"pos": [p[0] - mn[0], p[1] - mn[1], p[2] - mn[2]], "state": idx[key]})
     size = [max(xs) - mn[0] + 1, max(ys) - mn[1] + 1, max(zs) - mn[2] + 1]
     return nbt_bytes({"DataVersion": DATA_VERSION, "size": size, "palette": pal, "blocks": out, "entities": []})

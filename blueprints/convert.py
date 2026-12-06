@@ -127,7 +127,7 @@ def load_schem(root):
 
 def load_structure(root):
     pal = root["palette"] if "palette" in root else root["palettes"][0]
-    pal = [(e["Name"], {k: str(v) for k, v in e.get("Properties", {}).items()}) for e in pal]
+    pal = [(e.get("Name") or e.get("id"), {k: str(v) for k, v in (e.get("Properties") or e.get("properties") or {}).items()}) for e in pal]
     return {tuple(b["pos"]): pal[b["state"]] for b in root["blocks"]}
 
 

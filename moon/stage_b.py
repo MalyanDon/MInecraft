@@ -605,3 +605,8 @@ execute in moon:moon run fill 3000 140 3000 3020 170 3040 minecraft:air
 execute in moon:moon run fill 3021 140 3000 3040 170 3040 minecraft:air
 execute in moon:moon run forceload remove 3000 3000 3040 3040
 """)
+fn("test/rebuild_sites", """
+scoreboard players set #sat moon 0
+scoreboard players set #outpost moon 0
+function moon:test/build_sites
+""")
