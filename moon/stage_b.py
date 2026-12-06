@@ -610,3 +610,32 @@ scoreboard players set #sat moon 0
 scoreboard players set #outpost moon 0
 function moon:test/build_sites
 """)
+
+# ---- one-time repair: the first (broken-format) placement carved the outposts' shapes as air at the original
+# surface (outpost surface y=56, satellite y=80); the fixed copies then landed 6 / 5 blocks lower.
+# Repair = overwrite the low copy with Moon ground/air, then place the real structures back at the original height.
+def repair_blocks(design, dy, top_y):
+    rep = {}
+    for (x, y, z) in design:
+        q = (x, y - dy, z)
+        if q in design: continue
+        rep[q] = B("andesite") if q[1] < top_y else (B("light_gray_concrete_powder") if q[1] == top_y else AIR)
+    return rep
+_ro = repair_blocks(OUTPOST, 6, FLOOR_DROP - 1)
+_rs = repair_blocks(SAT, 5, -1)
+open(os.path.join(OUT, "data/moon/structure/outpost_repair.nbt"), "wb").write(structure_nbt(_ro))
+open(os.path.join(OUT, "data/moon/structure/sat_repair.nbt"), "wb").write(structure_nbt(_rs))
+_rom = tuple(min(p[i] for p in _ro) for i in range(3)); _rsm = tuple(min(p[i] for p in _rs) for i in range(3))
+fn("test/fix_sites", f"""
+execute in moon:moon run forceload add {OUT_X + mn[0]} {OUT_Z + mn[2]} {OUT_X + max(p[0] for p in OUTPOST)} {OUT_Z + max(p[2] for p in OUTPOST)}
+execute in moon:moon run forceload add {SAT_X - 16} {SAT_Z - 16} {SAT_X + 16} {SAT_Z + 16}
+schedule function moon:test/fix_sites2 3s
+""")
+fn("test/fix_sites2", f"""
+execute in moon:moon positioned {OUT_X} 56 {OUT_Z} run place template moon:outpost_repair ~{_rom[0]} ~{_rom[1] - FLOOR_DROP} ~{_rom[2]}
+execute in moon:moon positioned {OUT_X} 56 {OUT_Z} run function moon:outpost/place_here
+execute in moon:moon positioned {SAT_X} 80 {SAT_Z} run place template moon:sat_repair ~{_rsm[0]} ~{_rsm[1]} ~{_rsm[2]}
+execute in moon:moon positioned {SAT_X} 80 {SAT_Z} run function moon:sat/place_here
+execute in moon:moon run forceload remove {OUT_X + mn[0]} {OUT_Z + mn[2]} {OUT_X + max(p[0] for p in OUTPOST)} {OUT_Z + max(p[2] for p in OUTPOST)}
+execute in moon:moon run forceload remove {SAT_X - 16} {SAT_Z - 16} {SAT_X + 16} {SAT_Z + 16}
+""")

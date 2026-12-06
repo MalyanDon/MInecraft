@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 11,
-    "sha1": "13f5f2bcffe7139e932aaddf6442b2774cbab674",
+    "version": 12,
+    "sha1": "e1522ec2f7544def0fd5e9a872c8e4343e07a316",
     "needs_restart": false,
-    "notes": "v11: structure templates in the 26.3 format (id/properties) - Outpost, SELENE-7 and craters now actually place"
+    "notes": "v12: one-time repair of the Outpost/SELENE-7 sites (back to original height, carved holes filled)"
   },
   "restart": {
     "id": 1,
