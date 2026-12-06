@@ -1,4 +1,16 @@
-# Wild Earth live check: are animals spawning?
-list
+# Wild Earth natural-spawn check: bot finds a savanna, stands in survival, count animals after 60 s and 150 s
+sleep 20
+player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
+sleep 5
+function moon:test/qa_wildspawn
+sleep 120
+data get storage moon:dbg qa.ws
+sleep 120
+data get storage moon:dbg qa.ws
+sleep 120
+data get storage moon:dbg qa.ws
 function wild:test/status
-data get storage wild:dbg
+data get storage wild:dbg s
+function moon:test/qa_bot_home
+sleep 2
+player MoonTester kill

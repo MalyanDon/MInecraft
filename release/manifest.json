@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 40,
-    "sha1": "8c7a5ef072893a78e62a5fbf90307ee409dcdf25",
+    "version": 41,
+    "sha1": "7655eeda4c62c39379d42de7a1def86c68a522d8",
     "needs_restart": false,
-    "notes": "v40: Moon Crawler closes in on players in daylight"
+    "notes": "v41: QA test for natural Wild Earth spawning"
   },
   "restart": {
     "id": 1,

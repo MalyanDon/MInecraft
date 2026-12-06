@@ -279,6 +279,51 @@ function moon:test/sim_equip
 {tough}
 function moon:qa/boss_4
 """)
+
+    # ------------------------------------------------------------------ F. Wild Earth natural spawning: find a savanna, stand there, count
+    pts = []
+    for r in range(1, 7):
+        for k in range(8 * r):
+            a = 2 * math.pi * k / (8 * r)
+            pts.append((int(r * 700 * math.cos(a)), int(r * 700 * math.sin(a))))
+    fn("test/qa_wildspawn", "\n".join(common) + f"""
+data remove storage moon:dbg qa.ws
+{tough}
+effect give {B} minecraft:slow_falling 900 0 true
+function moon:qa/ws_0
+""")
+    for i, (x, z) in enumerate(pts):
+        nxt = f"function moon:qa/ws_{i + 1}" if i + 1 < len(pts) else "data modify storage moon:dbg qa.ws.result set value \"no savanna found\""
+        fn(f"qa/ws_{i}", f"""
+execute as {B} in minecraft:overworld run tp @s {x} 200 {z}
+schedule function moon:qa/ws_{i}c 2s
+""")
+        fn(f"qa/ws_{i}c", f"""
+data modify storage moon:dbg qa.ws.tried set value {i + 1}
+execute as {B} at @s if biome ~ ~ ~ #minecraft:is_savanna run return run function moon:qa/ws_found
+{nxt}
+""")
+    fn("qa/ws_found", f"""
+execute as {B} at @s positioned over motion_blocking run tp @s ~ ~ ~
+execute as {B} run data modify storage moon:dbg qa.ws.pos set from entity @s Pos
+execute as {B} run data modify storage moon:dbg qa.ws.gamemode set from entity @s playerGameType
+data modify storage moon:dbg qa.ws.wild_config set from storage wild:config
+schedule function moon:qa/ws_n1 60s
+""")
+    fn("qa/ws_n1", f"""
+execute as {B} at @s store result storage moon:dbg qa.ws.animals_60s int 1 if entity @e[tag=wild.animal,distance=..100]
+execute store result storage moon:dbg qa.ws.animals_world_60s int 1 if entity @e[tag=wild.animal]
+schedule function moon:qa/ws_n2 90s
+""")
+    fn("qa/ws_n2", f"""
+execute as {B} at @s store result storage moon:dbg qa.ws.animals_150s int 1 if entity @e[tag=wild.animal,distance=..100]
+execute store result storage moon:dbg qa.ws.animals_world_150s int 1 if entity @e[tag=wild.animal]
+execute as {B} store result storage moon:dbg qa.ws.bot_deaths int 1 run scoreboard players get @s moon.simdth
+execute as {B} at @s as @e[tag=wild.animal,distance=..100,limit=1] run data modify storage moon:dbg qa.ws.example set from entity @s CustomName
+execute store result storage moon:dbg qa.ws.total int 1 run scoreboard players get #total wild
+execute store result storage moon:dbg qa.ws.rate int 1 run scoreboard players get #rate wild
+data modify storage moon:dbg qa.ws.done set value 1b
+""")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""
