@@ -490,7 +490,7 @@ execute as @e[type=minecraft:interaction,tag=wild.hit,x=5000,y=280,z=5000,dx=40,
 execute as @e[type=minecraft:interaction,tag=wild.hit,x=5000,y=280,z=5000,dx=40,dy=40,dz=40] run data modify entity @s attack.timestamp set value 1L
 execute as @e[tag=wild.crocodile,limit=1] store result storage moon:dbg qa.croc.hp_now float 1 run data get entity @s Health
 execute store result storage moon:dbg qa.croc.hits int 1 run scoreboard players get #qah moon
-execute if entity @e[tag=wild.crocodile] if score #qah moon matches ..30 run return run schedule function moon:qa/croc_h 10t
+execute if entity @e[tag=wild.crocodile] if score #qah moon matches ..30 run return run schedule function moon:qa/croc_h 15t
 schedule function moon:qa/croc_d 2s
 """)
     fn("qa/croc_d", f"""
@@ -544,8 +544,11 @@ execute in moon:moon positioned 3000 150 3006 run kill @e[type=minecraft:item,di
 data modify storage moon:dbg qa.rv.done set value 1b
 """)
 
-    fn("test/qa_reaver_rig", """
+    fn("test/qa_reaver_rig", f"""
 data remove storage moon:dbg qa.rr
+execute as {B} in moon:moon run tp @s 3000 150 2990
+function moon:test/sim_equip
+{tough}
 execute in moon:moon run forceload add 2990 2990 3010 3010
 schedule function moon:qa/rr_b 3s
 """)

@@ -4,18 +4,18 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 50,
-    "sha1": "a741398c0547154713a050aca21ddda8b1c553e1",
+    "version": 51,
+    "sha1": "55a4255b7700ba4e0583b52a47a71c289f16630d",
     "needs_restart": false,
-    "notes": "v50: reaver rig QA"
+    "notes": "v51: QA fixes"
   },
   "restart": {
     "id": 1,
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 11,
-    "sha1": "9a9c8b959bd147e33d9416e5b5ba87fe9e081a94",
-    "notes": "v11: cobra slithers (S-wave body, head lowers when moving), scorpion glowing eyes on the head + curled tail, lion real mane ring + curved tail with tuft, faster leg cycle, stuck animals hop instead of teleporting"
+    "version": 12,
+    "sha1": "7d946dce52e1bb14ee7d2f20170f301c3bc5bef7",
+    "notes": "v12: hitbox reads the attacker before clearing the hit"
   }
 }

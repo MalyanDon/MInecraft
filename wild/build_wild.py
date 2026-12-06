@@ -347,9 +347,9 @@ tag @s remove wild.cur
 fn("hitbox_one", """
 tp @s ~ ~-0.1 ~
 execute unless data entity @s attack run return 0
-data remove entity @s attack
 execute on attacker store result storage wild:hit d double 0.1 run attribute @s minecraft:attack_damage get 10
 execute on attacker run function wild:hit_do with storage wild:hit
+data remove entity @s attack
 """)
 fn("hit_do", """
 $damage @e[tag=wild.cur,limit=1] $(d) minecraft:player_attack by @s
