@@ -1,4 +1,6 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon/Wild commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Moon v34 (hazards) - tests after the restart
-list
+# Moon v34 hazards test
+function moon:test/hazards
+sleep 6
+data get storage moon:dbg g
