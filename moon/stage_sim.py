@@ -96,6 +96,8 @@ execute in minecraft:overworld run forceload remove 5000 5000 5020 5020
 """)
 _stage_sim(); del _stage_sim
 
+fn("test/hy_probe", "data modify storage moon:dbg vis[-1].hy set from entity @s Pos[1]\nkill @s")
+fn("test/hy_probe2", "data modify storage moon:dbg vis[-1].hy_surface set from entity @s Pos[1]\nkill @s")
 def _stage_visit():
     V = "@a[name=!Beastgamerx19,name=!Farmbot,name=!FarmBot,name=!MoonTester,gamemode=!spectator]"
     fn("test/visitor_tp", f"""
@@ -121,6 +123,11 @@ execute store result storage moon:dbg vis[-1].env_temp int 1 run scoreboard play
 execute store result storage moon:dbg vis[-1].body_heat int 1 run scoreboard players get @s moon.heat
 execute store result storage moon:dbg vis[-1].story int 1 run scoreboard players get @s moon.story
 execute store result storage moon:dbg vis[-1].pressurised int 1 run function moon:outpost/inside
+execute store result storage moon:dbg vis[-1].exposed int 1 run function moon:exposed
+execute store success storage moon:dbg vis[-1].skypred byte 1 if predicate moon:sky
+execute positioned over motion_blocking summon minecraft:marker run function moon:test/hy_probe
+execute positioned over world_surface summon minecraft:marker run function moon:test/hy_probe2
+execute store success storage moon:dbg vis[-1].marker_near byte 1 if entity @e[type=minecraft:marker,tag=moon.outpost,distance=..62]
 execute store result storage moon:dbg vis[-1].gravity double 1000 run attribute @s minecraft:gravity get
 """)
 _stage_visit(); del _stage_visit

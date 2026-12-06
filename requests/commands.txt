@@ -1,8 +1,6 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon/Wild commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# rescue H4desPlayz: back to death spot with god mode, then check
+# visitor exposure diagnostics
 sleep 12
-function moon:test/rescue
-sleep 20
 function moon:test/visitor_report
 data get storage moon:dbg vis
