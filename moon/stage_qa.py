@@ -486,8 +486,9 @@ function moon:qa/croc_h
 """)
     fn("qa/croc_h", f"""
 scoreboard players add #qah moon 1
-execute as @e[type=minecraft:interaction,tag=wild.hit,x=5000,y=280,z=5000,dx=40,dy=40,dz=40] run data modify entity @s attack.player set from entity {B} UUID
-execute as @e[type=minecraft:interaction,tag=wild.hit,x=5000,y=280,z=5000,dx=40,dy=40,dz=40] run data modify entity @s attack.timestamp set value 1L
+data modify storage moon:dbg atk set value {{timestamp:1L}}
+data modify storage moon:dbg atk.player set from entity {B} UUID
+execute as @e[type=minecraft:interaction,tag=wild.hit,x=5000,y=280,z=5000,dx=40,dy=40,dz=40] run data modify entity @s attack set from storage moon:dbg atk
 execute as @e[tag=wild.crocodile,limit=1] store result storage moon:dbg qa.croc.hp_now float 1 run data get entity @s Health
 execute store result storage moon:dbg qa.croc.hits int 1 run scoreboard players get #qah moon
 execute if entity @e[tag=wild.crocodile] if score #qah moon matches ..30 run return run schedule function moon:qa/croc_h 15t

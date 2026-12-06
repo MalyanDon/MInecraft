@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 51,
-    "sha1": "55a4255b7700ba4e0583b52a47a71c289f16630d",
+    "version": 52,
+    "sha1": "a46e24513d2ec92cfdcf739901da45fd3a605514",
     "needs_restart": false,
-    "notes": "v51: QA fixes"
+    "notes": "v52: croc QA writes the whole attack record"
   },
   "restart": {
     "id": 1,

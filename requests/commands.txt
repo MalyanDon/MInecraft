@@ -1,4 +1,4 @@
-# crocodile hitbox debug
+# crocodile hitbox debug 2
 sleep 15
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
