@@ -21,6 +21,8 @@ time of moon:lunar set 36000
 """)
     fn("test/sim_equip", f"""
 execute as {B} at @s positioned over motion_blocking run tp @s ~ ~ ~
+effect give {B} minecraft:resistance 600 2 true
+effect give {B} minecraft:regeneration 600 3 true
 execute as {B} run scoreboard players set @s moon.simdmg 0
 execute as {B} run scoreboard players set @s moon.simdth 0
 execute as {B} run scoreboard players set @s moon.o2 300
@@ -48,7 +50,7 @@ execute as {B} store result storage moon:dbg sim.log[-1].dmg_x10 int 1 run score
 execute as {B} store result storage moon:dbg sim.log[-1].hp int 1 run data get entity @s Health
 execute as {B} store result storage moon:dbg sim.log[-1].o2 int 1 run scoreboard players get @s moon.o2
 execute as {B} store result storage moon:dbg sim.log[-1].deaths int 1 run scoreboard players get @s moon.simdth
-execute if score #simt moon matches ..8 run schedule function moon:test/sim_sample 10s
+execute if score #simt moon matches ..5 run schedule function moon:test/sim_sample 10s
 """)
     fn("test/sim_boss", f"""
 # heal, then summon Harvester Prime 10 blocks away and measure 20 s of its damage

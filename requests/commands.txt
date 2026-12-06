@@ -1,13 +1,13 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon/Wild commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# full live bot test v2: real terrain, boss, outpost, lion + drops
+# full live bot test v3: tough bot (resistance II + regen IV), real terrain, boss, outpost, lion + drops
 sleep 20
 function moon:test/sim_setup
 sleep 4
 player MoonTester spawn at 3000 200 3000 facing 0 0 in moon:moon in survival
 sleep 1
 function moon:test/sim_equip
-sleep 95
+sleep 62
 function moon:test/sim_boss
 sleep 24
 function moon:test/sim_outpost

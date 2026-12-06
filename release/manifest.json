@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 32,
-    "sha1": "086380f7aa165bc80a85fc5d97460e12049caba0",
+    "version": 33,
+    "sha1": "999f0c3d7ee377a4676a3df5786c11b4bf459549",
     "needs_restart": false,
-    "notes": "v32: Helium-3 own base item; Earth launch needs Stormtalon Feather + Dragon's Breath; sim on real terrain"
+    "notes": "v33: sim bot gets resistance+regen so every stage runs"
   },
   "restart": {
     "id": 1,
