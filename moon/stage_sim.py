@@ -156,3 +156,28 @@ tellraw @s [{text:"[Selene radio] ",color:"dark_aqua"},{text:"Sorry about that -
 """)
     fn("test/rescue_tp", "$execute in $(dim) run tp @s $(x) $(y) $(z)")
 _stage_rescue(); del _stage_rescue
+
+def _stage_sim2():
+    B = "@a[name=MoonTester,limit=1]"
+    V = "@a[name=!Beastgamerx19,name=!Farmbot,name=!FarmBot,name=!MoonTester]"
+    fn("test/visitor_home", f"""
+execute as {V} in minecraft:overworld run tp @s 712 64 352
+gamemode survival {V}
+effect clear {V}
+tellraw {V} [{{text:"[Selene radio] ",color:"dark_aqua"}},{{text:"Back home on Earth. Come back to the Moon with a rocket when you're ready!",color:"aqua"}}]
+""")
+    fn("test/sim_outpost", f"""
+# tester into the Habitat dome: must read pressurised, 17 C, air refilling
+execute as {B} in moon:moon run tp @s 904 56 549
+execute as {B} run scoreboard players set @s moon.o2 100
+execute as {B} run scoreboard players set @s moon.heat -60
+schedule function moon:test/sim_outpost2 12s
+""")
+    fn("test/sim_outpost2", f"""
+execute as {B} at @s store result storage moon:dbg sim.outpost.pressurised int 1 run function moon:outpost/inside
+execute as {B} at @s store result storage moon:dbg sim.outpost.exposed int 1 run function moon:exposed
+execute as {B} store result storage moon:dbg sim.outpost.o2_after_12s int 1 run scoreboard players get @s moon.o2
+execute as {B} store result storage moon:dbg sim.outpost.heat_after_12s int 1 run scoreboard players get @s moon.heat
+execute as {B} store result storage moon:dbg sim.outpost.temp int 1 run scoreboard players get @s moon.envt
+""")
+_stage_sim2(); del _stage_sim2
