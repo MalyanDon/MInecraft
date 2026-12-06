@@ -356,6 +356,27 @@ schedule function moon:qa/ms_b 20s
 execute as {B} store result storage moon:dbg qa.ms.bot_deaths int 1 run scoreboard players get @s moon.simdth
 data modify storage moon:dbg qa.ms.done set value 1b
 """)
+
+    # ------------------------------------------------------------------ H. live check: every online player (not bots) and the Wild animals around them
+    fn("test/qa_players", """
+data remove storage moon:dbg qa.pl
+execute as @a[name=!Farmbot,name=!FarmBot,name=!MoonTester] at @s run function moon:qa/pl_one
+execute store result storage moon:dbg qa.pl_world_animals int 1 if entity @e[tag=wild.animal]
+execute store result storage moon:dbg qa.pl_night int 1 run scoreboard players get #night wild
+""")
+    fn("qa/pl_one", """
+data modify storage moon:dbg qa.pl append value {}
+data modify storage moon:dbg qa.pl[-1].pos set from entity @s Pos
+data modify storage moon:dbg qa.pl[-1].dim set from entity @s Dimension
+data modify storage moon:dbg qa.pl[-1].gamemode set from entity @s playerGameType
+execute store result storage moon:dbg qa.pl[-1].animals_96 int 1 if entity @e[tag=wild.animal,distance=..96]
+execute store result storage moon:dbg qa.pl[-1].villagers_48 int 1 if entity @e[type=#wild:guarded,distance=..48]
+execute store result storage moon:dbg qa.pl[-1].desert int 1 if biome ~ ~ ~ minecraft:desert
+execute store result storage moon:dbg qa.pl[-1].savanna int 1 if biome ~ ~ ~ #minecraft:is_savanna
+execute store result storage moon:dbg qa.pl[-1].jungle int 1 if biome ~ ~ ~ #minecraft:is_jungle
+execute store result storage moon:dbg qa.pl[-1].ground_ok int 1 positioned over motion_blocking_no_leaves if block ~ ~-1 ~ #wild:natural_ground
+execute as @e[tag=wild.animal,distance=..96,limit=1,sort=nearest] run data modify storage moon:dbg qa.pl[-1].nearest set from entity @s CustomName
+""")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""

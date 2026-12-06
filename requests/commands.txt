@@ -1,10 +1,13 @@
-# Moon natural-spawn check (v43): bot stands on open regolith at 2000,2000; count mobs at 20/60/150 s
-sleep 20
-player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
-sleep 5
-function moon:test/qa_moonspawn
-sleep 180
-data get storage moon:dbg qa.ms
-function moon:test/qa_bot_home
-sleep 2
-player MoonTester kill
+# Live check: is Shini seeing Wild animals? (now, after 45 s, after 90 s)
+sleep 10
+list
+function moon:test/qa_players
+data get storage moon:dbg qa
+sleep 45
+function moon:test/qa_players
+data get storage moon:dbg qa.pl
+sleep 45
+function moon:test/qa_players
+data get storage moon:dbg qa.pl
+data get storage moon:dbg qa.pl_world_animals
+data get storage moon:dbg qa.pl_night
