@@ -1,4 +1,5 @@
-# Showcase armed: starts 15 s after Shini (re)joins, within 30 min
-sleep 10
+# Showcase status check (Shini back)
 list
-function moon:test/show_wait
+data get storage moon:dbg show_wait
+function moon:test/show_status
+data get storage moon:dbg show
