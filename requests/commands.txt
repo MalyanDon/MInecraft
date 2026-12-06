@@ -1,14 +1,11 @@
-# Live check: Shini online - position, gamemode, animals around (3 samples)
-sleep 5
+# Crocodile fix test: hitbox hits from the bot (iron sword) must hurt + kill it
+sleep 15
 list
-function moon:test/qa_players
-data get storage moon:dbg qa.pl
-sleep 40
-function moon:test/qa_players
-data get storage moon:dbg qa.pl
-sleep 40
-function moon:test/qa_players
-data get storage moon:dbg qa.pl
-data get storage moon:dbg qa.pl_world_animals
-function wild:test/status
-data get storage wild:dbg
+player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
+sleep 5
+function moon:test/qa_croc
+sleep 25
+data get storage moon:dbg qa.croc
+function moon:test/qa_bot_home
+sleep 2
+player MoonTester kill

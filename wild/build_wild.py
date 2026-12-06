@@ -42,6 +42,7 @@ A = {
 BASES = sorted({a["base"] for a in A.values()})
 jdump("wild/tags/entity_type/bases.json", {"values": [f"minecraft:{b}" for b in BASES]})
 jdump("wild/tags/entity_type/farm.json", {"values": ["minecraft:" + x for x in ("cow", "sheep", "pig", "chicken", "horse", "donkey", "mule", "goat", "llama", "rabbit", "mooshroom", "camel")]})
+jdump("wild/tags/block/passable.json", {"values": ["#minecraft:replaceable", "minecraft:water", "minecraft:seagrass", "minecraft:tall_seagrass", "minecraft:lily_pad", "#minecraft:small_flowers", "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern"]})
 jdump("wild/tags/entity_type/guarded.json", {"values": ["minecraft:villager", "minecraft:iron_golem"]})
 
 # ---------------------------------------------------------------- loot items (vanilla bases + custom_data)
@@ -148,6 +149,7 @@ jdump("wild/advancement/recipes.json", {"criteria": {"c": {"trigger": "minecraft
 def eqp(base):  # strip random equipment the base mob may roll on summon
     if base in ("drowned",): return "item replace entity @s weapon.mainhand with minecraft:air\nitem replace entity @s weapon.offhand with minecraft:air\n"
     return ""
+HB = {"crocodile": (1.9, 0.9), "shark": (2.3, 1.3), "kraken": (2.6, 2.0)}   # hitbox size for the water animals
 for kind, a in A.items():
     base = a["base"]
     attrs = [("max_health", a["hp"]), ("attack_damage", a["dmg"]), ("movement_speed", a["spd"]), ("knockback_resistance", a["kb"]),
@@ -181,7 +183,10 @@ tag @s remove wild.new
 scoreboard players operation @s wild.id = #next wild.id
 scoreboard players set @s wild.pose 0
 """ + "\n".join(parts) + f"""
-scoreboard players operation @e[type=minecraft:block_display,tag=wild.npart,distance=..2] wild.id = #next wild.id
+""" + (f"""summon minecraft:interaction ~ ~ ~ {{Tags:["wild.hit","wild.nhit"],width:{HB[kind][0]}f,height:{HB[kind][1]}f,response:1b}}
+scoreboard players operation @e[type=minecraft:interaction,tag=wild.nhit,distance=..2] wild.id = #next wild.id
+tag @e[type=minecraft:interaction,tag=wild.nhit,distance=..2] remove wild.nhit
+""" if kind in HB else "") + f"""scoreboard players operation @e[type=minecraft:block_display,tag=wild.npart,distance=..2] wild.id = #next wild.id
 tag @e[type=minecraft:block_display,tag=wild.npart,distance=..2] remove wild.npart
 """)
     # poses
@@ -303,6 +308,9 @@ fn("load", """
 scoreboard objectives add wild dummy
 scoreboard objectives add wild.id dummy
 scoreboard objectives add wild.pose dummy
+scoreboard objectives add wild.px dummy
+scoreboard objectives add wild.pz dummy
+scoreboard objectives add wild.stk dummy
 scoreboard objectives add wild.t dummy
 scoreboard objectives add wild.dry dummy
 scoreboard objectives add wild.hurt minecraft.custom:minecraft.damage_taken
@@ -327,6 +335,23 @@ execute if score #m4 wild matches 0 as @e[type=#wild:bases,tag=wild.animal] at @
 fn("follow", """
 scoreboard players operation #cur wild.id = @s wild.id
 execute as @e[type=minecraft:block_display,tag=wild.part,distance=..10] if score @s wild.id = #cur wild.id run tp @s ~ ~ ~ ~ 0
+execute if entity @s[type=minecraft:drowned] run function wild:hitbox
+""")
+fn("hitbox", """
+# water animals: an interaction box sits on the model; a player's hit on it is passed to the animal with the player's own attack damage
+tag @s add wild.cur
+execute as @e[type=minecraft:interaction,tag=wild.hit,distance=..10] if score @s wild.id = #cur wild.id run function wild:hitbox_one
+tag @s remove wild.cur
+""")
+fn("hitbox_one", """
+tp @s ~ ~-0.1 ~
+execute unless data entity @s attack run return 0
+data remove entity @s attack
+execute on attacker store result storage wild:hit d double 0.1 run attribute @s minecraft:attack_damage get 10
+execute on attacker run function wild:hit_do with storage wild:hit
+""")
+fn("hit_do", """
+$damage @e[tag=wild.cur,limit=1] $(d) minecraft:player_attack by @s
 """)
 ANIM = "\n".join(f"execute if entity @s[tag=wild.{k}] run return run function wild:anim/{k}" for k in A)
 fn("animate", ANIM)
@@ -379,6 +404,7 @@ scoreboard players operation #cur wild.id = @s wild.id
 # despawn if nobody is near, or if it wandered close to a village
 execute unless entity @a[distance=..128] run return run function wild:despawn
 execute if entity @e[type=#wild:guarded,distance=..32] run return run function wild:despawn
+function wild:unstick
 execute if entity @s[tag=wild.shark] run function wild:b/shark
 execute if entity @s[tag=wild.kraken] run function wild:b/kraken
 execute if entity @s[tag=wild.crocodile] run function wild:b/crocodile
@@ -392,8 +418,22 @@ execute if entity @s[tag=wild.gorilla] run function wild:b/gorilla
 execute if entity @s[tag=wild.cobra] run function wild:b/cobra
 execute if entity @s[tag=wild.scorpion] run function wild:b/scorpion
 """)
+fn("unstick", f"""
+execute store result score #x wild run data get entity @s Pos[0] 4
+execute store result score #z wild run data get entity @s Pos[2] 4
+scoreboard players set #same wild 0
+execute if score #x wild = @s wild.px if score #z wild = @s wild.pz run scoreboard players set #same wild 1
+scoreboard players operation @s wild.px = #x wild
+scoreboard players operation @s wild.pz = #z wild
+execute if score #same wild matches 0 run return run scoreboard players set @s wild.stk 0
+execute unless entity @a[{ANY_SURV},distance=2.5..20] run return run scoreboard players set @s wild.stk 0
+scoreboard players add @s wild.stk 1
+execute if score @s wild.stk matches 2.. facing entity @p[{ANY_SURV},distance=..20] feet rotated ~ 0 positioned ^ ^ ^1.3 if block ~ ~ ~ #wild:passable if block ~ ~1 ~ #wild:passable run return run tp @s ~ ~ ~ ~ ~
+execute if score @s wild.stk matches 2.. facing entity @p[{ANY_SURV},distance=..20] feet rotated ~ 0 positioned ^ ^1 ^1.3 if block ~ ~ ~ #wild:passable if block ~ ~1 ~ #wild:passable run return run tp @s ~ ~ ~ ~ ~
+""")
 fn("despawn", """
 execute as @e[type=minecraft:block_display,tag=wild.part,distance=..12] if score @s wild.id = #cur wild.id run kill @s
+execute as @e[type=minecraft:interaction,tag=wild.hit,distance=..12] if score @s wild.id = #cur wild.id run kill @s
 tp @s ~ -400 ~
 kill @s
 """)
@@ -405,6 +445,7 @@ execute if score #found wild matches 1 run return 0
 particle minecraft:poof ~ ~0.6 ~ 0.6 0.4 0.6 0.02 14
 execute as @a[{ANY_SURV},distance=..24,limit=1,sort=nearest] run function wild:credit
 execute as @e[type=minecraft:block_display,tag=wild.part,distance=..12] if score @s wild.id = #cur wild.id run kill @s
+execute as @e[type=minecraft:interaction,tag=wild.hit,distance=..12] if score @s wild.id = #cur wild.id run kill @s
 """)
 CREDIT = "\n".join(f"execute if entity @e[type=minecraft:block_display,tag=wild.p.{k}.{MODELS[k]['core']},tag=wild.core,distance=..24,limit=1,sort=nearest] run advancement grant @s only wild:kill/{k}" for k in A)
 fn("credit", "scoreboard players add @s wild.kills 1\n" + CREDIT)
@@ -464,14 +505,14 @@ fn("b/crocodile", f"""
 # lurks submerged (eyes at the surface); grabs and death-rolls swimmers or bank-walkers next to the water
 scoreboard players add @s wild.t 1
 tag @s remove wild.sp
-execute if score @s wild.t matches 2.. as {NEAR(2.4)} at @s run function wild:croc_roll
+execute if score @s wild.t matches 4 as {NEAR(2.4)} at @s run function wild:croc_roll
 execute if entity {NEAR(10)} unless entity {NEAR(3)} if predicate wild:in_water run tag @s add wild.sp
 execute if score @s wild.t matches 6.. if entity {NEAR(6)} run function wild:lunge
 execute if score @s wild.t matches 6.. run scoreboard players set @s wild.t 2
 """)
 fn("croc_roll", """
-effect give @s minecraft:slowness 2 3 true
-execute if predicate wild:in_water run effect give @s minecraft:levitation 1 252 true
+effect give @s minecraft:slowness 1 1 true
+execute if predicate wild:in_water run effect give @s minecraft:levitation 1 254 true
 playsound minecraft:entity.generic.splash hostile @a[distance=..24] ~ ~ ~ 1.2 0.7
 particle minecraft:splash ~ ~0.8 ~ 0.8 0.3 0.8 0.3 30
 execute as @e[type=minecraft:drowned,tag=wild.crocodile,distance=..4] run tag @s add wild.roll
@@ -607,6 +648,7 @@ fn("test/clear", """
 execute as @e[type=#wild:bases,tag=wild.animal] run tp @s ~ -400 ~
 kill @e[type=#wild:bases,tag=wild.animal]
 kill @e[type=minecraft:block_display,tag=wild.part]
+kill @e[type=minecraft:interaction,tag=wild.hit]
 """)
 fn("config/on", 'data modify storage wild:config spawning set value 1b\ntellraw @s {text:"Wild Earth spawning ON",color:"green"}')
 fn("config/off", 'data modify storage wild:config spawning set value 0b\ntellraw @s {text:"Wild Earth spawning OFF",color:"red"}')

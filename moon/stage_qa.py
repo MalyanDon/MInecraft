@@ -459,6 +459,49 @@ execute as {B} at @s as @e[tag=wild.animal,distance=..80,sort=nearest,limit=1] r
 execute as {B} at @s as @e[tag=wild.animal,distance=..80,sort=nearest,limit=1] run data modify storage moon:dbg qa.de.nearest_pos set from entity @s Pos
 data modify storage moon:dbg qa.de.done set value 1b
 """)
+
+    # ------------------------------------------------------------------ J. crocodile hitbox: hits on the model's interaction box must hurt and kill it
+    fn("test/qa_croc", "\n".join(common) + f"""
+data remove storage moon:dbg qa.croc
+execute in minecraft:overworld run forceload add 4990 4990 5040 5040
+schedule function moon:qa/croc_b 2s
+""")
+    fn("qa/croc_b", f"""
+execute in minecraft:overworld run fill 4995 299 4995 5035 299 5035 minecraft:grass_block
+execute in minecraft:overworld run fill 4995 300 4995 5035 310 5035 minecraft:air
+execute in minecraft:overworld run fill 5020 295 5020 5031 299 5031 minecraft:stone outline
+execute in minecraft:overworld run fill 5021 296 5021 5030 299 5030 minecraft:water
+execute as {B} in minecraft:overworld run tp @s 5019 300 5025 -90 0
+item replace entity {B} weapon.mainhand with minecraft:iron_sword
+{tough}
+function wild:test/clear
+execute in minecraft:overworld positioned 5024 298 5025 run function wild:spawn/crocodile
+scoreboard players set #qah moon 0
+schedule function moon:qa/croc_c 3s
+""")
+    fn("qa/croc_c", f"""
+execute in minecraft:overworld store result storage moon:dbg qa.croc.hitboxes int 1 if entity @e[type=minecraft:interaction,tag=wild.hit,x=5000,y=280,z=5000,dx=40,dy=40,dz=40]
+execute as @e[tag=wild.crocodile,limit=1] store result storage moon:dbg qa.croc.hp_start float 1 run data get entity @s Health
+function moon:qa/croc_h
+""")
+    fn("qa/croc_h", f"""
+scoreboard players add #qah moon 1
+execute as @e[type=minecraft:interaction,tag=wild.hit,x=5000,y=280,z=5000,dx=40,dy=40,dz=40] run data modify entity @s attack.player set from entity {B} UUID
+execute as @e[type=minecraft:interaction,tag=wild.hit,x=5000,y=280,z=5000,dx=40,dy=40,dz=40] run data modify entity @s attack.timestamp set value 1L
+execute as @e[tag=wild.crocodile,limit=1] store result storage moon:dbg qa.croc.hp_now float 1 run data get entity @s Health
+execute store result storage moon:dbg qa.croc.hits int 1 run scoreboard players get #qah moon
+execute if entity @e[tag=wild.crocodile] if score #qah moon matches ..30 run return run schedule function moon:qa/croc_h 10t
+schedule function moon:qa/croc_d 2s
+""")
+    fn("qa/croc_d", f"""
+execute store success storage moon:dbg qa.croc.killed byte 1 unless entity @e[tag=wild.crocodile]
+execute in minecraft:overworld store result storage moon:dbg qa.croc.hitboxes_left int 1 if entity @e[type=minecraft:interaction,tag=wild.hit,x=5000,y=280,z=5000,dx=40,dy=40,dz=40]
+execute as {B} store result storage moon:dbg qa.croc.bot_deaths int 1 run scoreboard players get @s moon.simdth
+function wild:test/clear
+execute in minecraft:overworld run fill 4995 295 4995 5035 310 5035 minecraft:air
+execute in minecraft:overworld run forceload remove 4990 4990 5040 5040
+data modify storage moon:dbg qa.croc.done set value 1b
+""")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""
