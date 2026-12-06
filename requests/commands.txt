@@ -1,12 +1,11 @@
-# crocodile hitbox debug 2
+# Live showcase: Shini vs Void Reaver (shielded, back home after 5 min)
 sleep 15
-player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
-sleep 5
-function moon:test/qa_croc
-sleep 35
-data get storage moon:dbg qa.croc
-function wild:test/status
-data get storage wild:dbg
-function moon:test/qa_bot_home
-sleep 2
-player MoonTester kill
+list
+function moon:test/show_reaver
+data get storage moon:dbg show
+sleep 30
+function moon:test/show_status
+data get storage moon:dbg show
+sleep 60
+function moon:test/show_status
+data get storage moon:dbg show

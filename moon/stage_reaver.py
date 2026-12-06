@@ -75,4 +75,64 @@ execute if score #rvs moon.rv matches ..26 positioned ^ ^ ^2 if block ~ ~ ~ #min
     # cleanup: a despawned/dead reaver leaves no aim marker behind
     FILES["mob/second"] += "execute as @e[type=minecraft:marker,tag=moon.rv_aim] at @s unless entity @e[type=minecraft:ravager,tag=moon.mob.reaver,distance=..4] run kill @s\n"
     fn("test/summon_reaver", "execute positioned ^ ^ ^10 run function moon:mob/reaver/spawn")
+
+    # ---------------- live showcase: bring a player (Shini) safely in front of a Void Reaver, then back where they were
+    S = "@a[name=Shini,limit=1]"
+    fn("test/show_reaver", f"""
+execute unless entity {S} run return run data modify storage moon:dbg show.err set value "Shini not online"
+data remove storage moon:dbg show
+execute as {S} store result storage moon:dbg show.home.x double 1 run data get entity @s Pos[0]
+execute as {S} store result storage moon:dbg show.home.y double 1 run data get entity @s Pos[1]
+execute as {S} store result storage moon:dbg show.home.z double 1 run data get entity @s Pos[2]
+execute as {S} run data modify storage moon:dbg show.home.dim set from entity @s Dimension
+execute in moon:moon run forceload add 2960 2960 3040 3040
+execute in moon:moon run fill 2966 149 2966 3034 149 3034 minecraft:andesite
+execute in moon:moon run fill 2967 150 2967 3033 160 2999 minecraft:air
+execute in moon:moon run fill 2967 150 3000 3033 160 3033 minecraft:air
+execute in moon:moon run fill 2966 150 2966 3034 154 2966 minecraft:glass
+execute in moon:moon run fill 2966 150 3034 3034 154 3034 minecraft:glass
+execute in moon:moon run fill 2966 150 2966 2966 154 3034 minecraft:glass
+execute in moon:moon run fill 3034 150 2966 3034 154 3034 minecraft:glass
+execute as {S} in moon:moon run tp @s 3000 150 2985 0 0
+effect give {S} minecraft:resistance 300 3 true
+effect give {S} minecraft:regeneration 300 1 true
+effect give {S} minecraft:fire_resistance 300 0 true
+effect give {S} minecraft:saturation 300 0 true
+effect give {S} minecraft:night_vision 300 0 true
+scoreboard players set #show moon.rv 300
+schedule function moon:test/show_keep 1s
+schedule function moon:test/show_spawn 3s
+tellraw {S} [{{text:"[Selene radio] ",color:"dark_aqua"}},{{text:"Test arena: a Void Reaver is coming. You are shielded (Resistance IV, regeneration, air + heat handled) for 5 minutes, then you go back exactly where you were. Watch for its purple aim line - side-step the lance!",color:"aqua"}}]
+""")
+    fn("test/show_spawn", """
+execute in moon:moon positioned 3000 151 3002 run function moon:mob/reaver/spawn
+execute in moon:moon run playsound minecraft:entity.warden.emerge hostile @a[x=3000,y=150,z=3000,distance=..60] 3000 151 3002 2 0.7
+""")
+    fn("test/show_keep", f"""
+execute if score #show moon.rv matches ..0 run return run function moon:test/show_end
+scoreboard players remove #show moon.rv 1
+execute as {S} run scoreboard players set @s moon.heat 0
+execute as {S} run scoreboard players set @s moon.o2 300
+schedule function moon:test/show_keep 1s
+""")
+    fn("test/show_end", f"""
+scoreboard players set #show moon.rv 0
+schedule clear moon:test/show_keep
+execute in moon:moon as @e[type=minecraft:ravager,tag=moon.mob.reaver,x=2960,y=120,z=2960,dx=80,dy=60,dz=80] run function moon:mob/despawn
+execute as {S} if dimension moon:moon if entity @s[x=2960,y=120,z=2960,dx=80,dy=60,dz=80] run function moon:test/show_home with storage moon:dbg show.home
+effect clear {S} minecraft:resistance
+effect clear {S} minecraft:night_vision
+execute in moon:moon run forceload remove 2960 2960 3040 3040
+data modify storage moon:dbg show.ended set value 1b
+""")
+    fn("test/show_home", "$execute in $(dim) run tp @s $(x) $(y) $(z)\ntellraw @s {text:\"[Selene radio] Test over - you are back where you were.\",color:\"aqua\"}")
+    fn("test/show_status", f"""
+execute store result storage moon:dbg show.left_s int 1 run scoreboard players get #show moon.rv
+execute store result storage moon:dbg show.reavers int 1 if entity @e[type=minecraft:ravager,tag=moon.mob.reaver]
+execute as @e[type=minecraft:ravager,tag=moon.mob.reaver,limit=1] store result storage moon:dbg show.reaver_hp float 1 run data get entity @s Health
+execute as @e[type=minecraft:ravager,tag=moon.mob.reaver,limit=1] run data modify storage moon:dbg show.reaver_pos set from entity @s Pos
+execute as {S} store result storage moon:dbg show.shini_hp float 1 run data get entity @s Health
+execute as {S} run data modify storage moon:dbg show.shini_pos set from entity @s Pos
+execute as {S} run data modify storage moon:dbg show.shini_dim set from entity @s Dimension
+""")
 _stage_reaver(); del _stage_reaver

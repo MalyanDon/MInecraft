@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 52,
-    "sha1": "a46e24513d2ec92cfdcf739901da45fd3a605514",
+    "version": 53,
+    "sha1": "c5e9eb97c5ba4882bfe253d819ba3bed0f0f708d",
     "needs_restart": false,
-    "notes": "v52: croc QA writes the whole attack record"
+    "notes": "v53: Void Reaver showcase for a live player (shielded, returned home after 5 min)"
   },
   "restart": {
     "id": 1,
