@@ -124,3 +124,28 @@ execute store result storage moon:dbg vis[-1].pressurised int 1 run function moo
 execute store result storage moon:dbg vis[-1].gravity double 1000 run attribute @s minecraft:gravity get
 """)
 _stage_visit(); del _stage_visit
+
+def _stage_rescue():
+    V = "@a[name=!Beastgamerx19,name=!Farmbot,name=!FarmBot,name=!MoonTester]"
+    fn("test/rescue", f"""
+# visitors: back to where they died (to collect their items) with 5 minutes of god mode
+execute as {V} run function moon:test/rescue_one
+""")
+    fn("test/rescue_one", """
+data remove storage moon:dbg r
+data modify storage moon:dbg r.dim set from entity @s LastDeathLocation.dimension
+execute store result storage moon:dbg r.x int 1 run data get entity @s LastDeathLocation.pos[0]
+execute store result storage moon:dbg r.y int 1 run data get entity @s LastDeathLocation.pos[1]
+execute store result storage moon:dbg r.z int 1 run data get entity @s LastDeathLocation.pos[2]
+effect give @s minecraft:resistance 300 4 true
+effect give @s minecraft:regeneration 300 2 true
+effect give @s minecraft:saturation 300 0 true
+effect give @s minecraft:fire_resistance 300 0 true
+effect give @s minecraft:slow_falling 20 0 true
+scoreboard players set @s moon.heat 0
+scoreboard players set @s moon.o2 300
+execute if data storage moon:dbg r.dim run function moon:test/rescue_tp with storage moon:dbg r
+tellraw @s [{text:"[Selene radio] ",color:"dark_aqua"},{text:"Sorry about that - our dome sensors failed. You're back where you fell, with 5 minutes of full protection. Grab your gear.",color:"aqua"}]
+""")
+    fn("test/rescue_tp", "$execute in $(dim) run tp @s $(x) $(y) $(z)")
+_stage_rescue(); del _stage_rescue

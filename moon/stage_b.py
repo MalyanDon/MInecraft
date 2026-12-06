@@ -305,7 +305,7 @@ function moon:sat/loot
 fn("outpost/inside", """
 # as a player: 1 = inside the Outpost's sealed domes/corridors (near the centre and under a roof)
 execute unless entity @e[type=minecraft:marker,tag=moon.outpost,distance=..62] run return 0
-execute if predicate moon:sky run return 0
+execute if function moon:exposed run return 0
 return 1
 """)
 fn("outpost/breathe", """

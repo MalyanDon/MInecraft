@@ -788,8 +788,8 @@ fn("temp/tick", f"""
 # as a survival player on the Moon, once a second (off until the lunar clock exists, i.e. after the restart)
 execute unless score #clockok moon matches 1 run return run scoreboard players set @s moon.heat 0
 scoreboard players set @s moon.envt 17
-execute if predicate moon:sky if score #day moon matches 1 run scoreboard players set @s moon.envt 127
-execute if predicate moon:sky if score #day moon matches 0 run scoreboard players set @s moon.envt -173
+execute if function moon:exposed if score #day moon matches 1 run scoreboard players set @s moon.envt 127
+execute if function moon:exposed if score #day moon matches 0 run scoreboard players set @s moon.envt -173
 execute if biome ~ ~ ~ moon:polar_ice if score @s moon.envt matches 127 run scoreboard players set @s moon.envt 40
 execute if biome ~ ~ ~ moon:polar_ice if score @s moon.envt matches -173 run scoreboard players set @s moon.envt -230
 # spacesuit pieces (helmet + chest + legs + boots): each one slows heating/freezing, the full suit stops it
@@ -811,7 +811,7 @@ execute if score @s moon.heat matches 121.. run scoreboard players set @s moon.h
 execute if score @s moon.heat matches ..-121 run scoreboard players set @s moon.heat -120
 execute if score @s moon.heat matches 100.. run damage @s 2 minecraft:on_fire
 execute if score @s moon.heat matches ..-100 run function moon:temp/freeze
-execute if score #flare moon matches 1..30 if predicate moon:sky unless function moon:mat/flareproof run function moon:event/flare_hit
+execute if score #flare moon matches 1..30 if function moon:exposed unless function moon:mat/flareproof run function moon:event/flare_hit
 """)
 fn("temp/recover", """
 execute if score @s moon.heat matches 3.. run scoreboard players remove @s moon.heat 3
@@ -918,6 +918,13 @@ function moon:test/mobs_clear
 function moon:boss/test/despawn_all
 execute in moon:moon run fill 2990 149 2990 3040 149 3040 minecraft:air
 execute in moon:moon run forceload remove 2990 2990 3040 3040
+""")
+
+# exposure to space: is there any solid/glass block above the player's head? (glass lets sky light through, so the
+# can_see_sky predicate wrongly treats glass domes as open sky - use the motion_blocking heightmap instead)
+fn("exposed", """
+execute positioned over motion_blocking positioned ~ ~-1.5 ~ if entity @s[dx=0,dy=-400,dz=0] run return 0
+return 1
 """)
 
 for path, body in FILES.items():

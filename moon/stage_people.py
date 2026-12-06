@@ -447,7 +447,7 @@ tellraw @s [{text:"[Selene radio] ",color:"dark_aqua"},{text:"You've met ten of 
     fn("people/inside", """
 # as a player: 1 = inside a field station (near its floor marker and under a roof)
 execute unless entity @e[type=minecraft:marker,tag=moon.pstation,distance=..6] run return 0
-execute if predicate moon:sky run return 0
+execute if function moon:exposed run return 0
 return 1
 """)
     fn("people/breathe", """

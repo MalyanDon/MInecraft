@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 27,
-    "sha1": "3098b9b4cde18da04089bbcaae4b38dc673c42cf",
+    "version": 28,
+    "sha1": "55d9cd0cee5d67da6e824283db554f71913fa435",
     "needs_restart": false,
-    "notes": "v27: visitor report fix"
+    "notes": "v28: FIX glass domes counted as open sky (exposure now uses the motion_blocking heightmap); visitor rescue"
   },
   "restart": {
     "id": 1,
