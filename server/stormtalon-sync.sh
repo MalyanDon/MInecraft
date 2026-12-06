@@ -190,6 +190,19 @@ if [ "$req" != "$(cat "$STATE_DIR/requests_sha1" 2>/dev/null)" ]; then
   CHANGED=1
 fi
 
+# ---------------- inventory report (requested by release/manifest.json "inventory": {"id": N}): mods, datapacks, backups
+iq=$(python3 -c "import json;print(json.load(open('release/manifest.json')).get('inventory',{}).get('id',''))")
+if [ -n "$iq" ] && [ "$iq" != "$(cat "$STATE_DIR/inventory_done_id" 2>/dev/null)" ]; then
+  echo "$iq" > "$STATE_DIR/inventory_done_id"
+  sroot=$(dirname "$WORLD_DIR"); root=$(dirname "$sroot")
+  say "## Server inventory (#$iq)"
+  say '### mods/'; say '```'; ls -1 "$sroot/mods" 2>/dev/null >> "$REPORT" || say "(no mods folder at $sroot/mods)"; say '```'
+  say '### world datapacks/'; say '```'; ls -1 "$WORLD_DIR/datapacks" >> "$REPORT"; say '```'
+  say '### full backups'; say '```'; ls -lh "$root/backups/full" 2>/dev/null >> "$REPORT" || say "(none)"; say "free disk: $(df -h --output=avail "$root" | tail -1)"; say '```'
+  say '### loader'; say '```'; grep -m3 -iE "Loading Minecraft|Fabric Loader|Loading [0-9]+ mods" "$sroot/logs/latest.log" "$LOG" 2>/dev/null >> "$REPORT"; say '```'
+  CHANGED=1
+fi
+
 # ---------------- full server backup (requested by release/manifest.json "backup": {"id": N}) ----------------
 # Saves the world to disk with saving paused, then archives the whole server install (everything under the folder that holds the
 # server: world, mods, config, server.properties, datapacks, resource packs) except earlier backups. Checks free space first.
