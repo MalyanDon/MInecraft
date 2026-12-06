@@ -19,8 +19,8 @@
     "notes": "v13: hitbox debug counters"
   },
   "backup": {
-    "id": 1,
-    "reason": "full backup before installing World Bosses"
+    "id": 2,
+    "reason": "full backup (retry)"
   },
   "inventory": {
     "id": 1

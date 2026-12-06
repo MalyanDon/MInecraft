@@ -1,2 +1,2 @@
-# (no commands)
-list
+# check which datapacks are active after the restart
+datapack list enabled
