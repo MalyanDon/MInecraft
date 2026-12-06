@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 35,
-    "sha1": "92b43d58a94120d4b1249b9ccd6f44e45d2e6d3c",
+    "version": 36,
+    "sha1": "319b43fa18b687f8e1241677437f36a45fc637cb",
     "needs_restart": false,
-    "notes": "v35: Life-Support Module (spacesuit torso), Moon Field Manual (/trigger moon.manual), full QA suite moon:test/qa_*"
+    "notes": "v36: QA arenas walled (bot was knocked off), boss diagnostics"
   },
   "restart": {
     "id": 1,

@@ -15,7 +15,8 @@ def _stage_qa():
     tough = f"""effect give {B} minecraft:resistance 900 2 true
 effect give {B} minecraft:regeneration 900 3 true
 effect give {B} minecraft:saturation 900 0 true
-effect give {B} minecraft:instant_health 1 10 true"""
+effect give {B} minecraft:instant_health 1 10 true
+effect give {B} minecraft:slow_falling 900 0 true"""
     reset = f"""execute as {B} run scoreboard players set @s moon.simdmg 0
 execute as {B} run scoreboard players set @s moon.simdth 0
 execute as {B} run scoreboard players set @s moon.o2 300
@@ -39,6 +40,10 @@ schedule function moon:qa/mobs_go 2s
 execute in moon:moon run fill 2980 149 2980 3020 149 3020 minecraft:andesite
 execute in moon:moon run fill 2980 150 2980 3020 165 3000 minecraft:air
 execute in moon:moon run fill 2980 150 3001 3020 165 3020 minecraft:air
+execute in moon:moon run fill 2980 150 2980 3020 156 2980 minecraft:glass
+execute in moon:moon run fill 2980 150 3020 3020 156 3020 minecraft:glass
+execute in moon:moon run fill 2980 150 2980 2980 156 3020 minecraft:glass
+execute in moon:moon run fill 3020 150 2980 3020 156 3020 minecraft:glass
 execute as {B} in moon:moon run tp @s 3000 150 3000 0 0
 function moon:test/sim_equip
 {tough}
@@ -64,6 +69,12 @@ data remove storage moon:dbg qa.bosses
 execute in moon:moon run forceload add 2960 2960 3040 3040
 execute in moon:moon run fill 2970 149 2970 3030 149 2999 minecraft:andesite
 execute in moon:moon run fill 2970 149 3000 3030 149 3030 minecraft:andesite
+execute in moon:moon run fill 2971 150 2971 3029 165 2999 minecraft:air
+execute in moon:moon run fill 2971 150 3000 3029 165 3029 minecraft:air
+execute in moon:moon run fill 2970 150 2970 3030 157 2970 minecraft:glass
+execute in moon:moon run fill 2970 150 3030 3030 157 3030 minecraft:glass
+execute in moon:moon run fill 2970 150 2970 2970 157 3030 minecraft:glass
+execute in moon:moon run fill 3030 150 2970 3030 157 3030 minecraft:glass
 execute as {B} in moon:moon run tp @s 3000 150 3000 0 0
 function moon:test/sim_equip
 {tough}
@@ -93,6 +104,9 @@ execute as @e[type=minecraft:interaction,tag=moon.fx_shard] run data merge entit
 execute as @e[type=minecraft:ravager,tag=moon.fbase,limit=1] store result storage moon:dbg qa.bosses.{b}.phase int 1 run scoreboard players get @s moon.fph
 execute as @e[type=minecraft:ravager,tag=moon.fbase,limit=1] store result storage moon:dbg qa.bosses.{b}.hp_now int 1 run scoreboard players get @s moon.fhp
 execute store result storage moon:dbg qa.bosses.{b}.hits int 1 run scoreboard players get #qah moon
+execute as @e[type=minecraft:ravager,tag=moon.fbase,limit=1] run data modify storage moon:dbg qa.bosses.{b}.base_pos set from entity @s Pos
+execute as {B} run data modify storage moon:dbg qa.bosses.{b}.bot_pos set from entity @s Pos
+execute store result storage moon:dbg qa.bosses.{b}.bot_in_fight int 1 if entity {B}[tag=moon.fin]
 execute if entity @e[type=minecraft:ravager,tag=moon.fbase] if score #qah moon matches ..59 run return run schedule function moon:qa/boss_{i}h 10t
 schedule function moon:qa/boss_{i}c 3s
 """)
@@ -116,6 +130,10 @@ schedule function moon:qa/wild_go 2s
     fn("qa/wild_go", f"""
 execute in minecraft:overworld run fill 4995 299 4995 5035 299 5035 minecraft:grass_block
 execute in minecraft:overworld run fill 4995 300 4995 5035 312 5035 minecraft:air
+execute in minecraft:overworld run fill 4994 299 4994 5036 306 4994 minecraft:glass
+execute in minecraft:overworld run fill 4994 299 5036 5036 306 5036 minecraft:glass
+execute in minecraft:overworld run fill 4994 299 4994 4994 306 5036 minecraft:glass
+execute in minecraft:overworld run fill 5036 299 4994 5036 306 5036 minecraft:glass
 execute in minecraft:overworld run fill 5020 295 5020 5031 299 5031 minecraft:stone outline
 execute in minecraft:overworld run fill 5021 296 5021 5030 299 5030 minecraft:water
 execute as {B} in minecraft:overworld run tp @s 5005 300 5005 0 0
@@ -137,7 +155,7 @@ function moon:qa/wild_0
           "8s", "wild_end")
     fn("qa/wild_end", """
 execute in minecraft:overworld run fill 5020 295 5020 5031 299 5031 minecraft:air
-execute in minecraft:overworld run fill 4995 299 4995 5035 299 5035 minecraft:air
+execute in minecraft:overworld run fill 4994 299 4994 5036 306 5036 minecraft:air
 execute in minecraft:overworld run forceload remove 4990 4990 5040 5040
 data modify storage moon:dbg qa.wild_done set value 1b
 """)
@@ -246,6 +264,13 @@ execute store result storage moon:dbg qa.rocket.after_return.flight int 1 run sc
 execute in minecraft:overworld run fill {bx - 8} {by - 2} {bz - 8} {bx + 8} {by + 20} {bz + 8} minecraft:air
 execute in minecraft:overworld run forceload remove {bx - 10} {bz - 10} {bx + 10} {bz + 10}
 data modify storage moon:dbg qa.rocket_done set value 1b
+""")
+    fn("test/qa_colossus", "\n".join(common) + f"""
+execute in moon:moon run forceload add 2960 2960 3040 3040
+execute as {B} in moon:moon run tp @s 3000 150 3000 0 0
+function moon:test/sim_equip
+{tough}
+function moon:qa/boss_4
 """)
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
