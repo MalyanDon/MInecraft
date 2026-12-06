@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 38,
-    "sha1": "2a98291ff1194acbe5bb9af21e083c2d69084664",
+    "version": 39,
+    "sha1": "66b25fdcc34278d3b3efecf7a5f1fa998e29df58",
     "needs_restart": false,
-    "notes": "v38: Moon Crawler + Citadel Sentinel always land melee hits; rocket QA refuels the landed rocket correctly"
+    "notes": "v39: Moon Crawler stalks and pounces in daylight too"
   },
   "restart": {
     "id": 1,

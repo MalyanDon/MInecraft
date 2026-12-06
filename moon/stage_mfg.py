@@ -46,7 +46,11 @@ tellraw @s [{{text:"[Moon] ",color:"aqua"}},{{text:"Moon Field Manual added: rec
 tag @s add moon.manual_got
 function moon:manual/give
 """)
+    # spiders are neutral in daylight: let the crawler stalk and pounce from 2..16 blocks, so it is hostile on the sunlit surface too
+    FILES["mob/second"] = FILES["mob/second"].replace("if entity @a[distance=4..12,gamemode=!creative,gamemode=!spectator] if predicate {type:\"minecraft:random_chance\",chance:0.35} run function moon:mob/crawler/pounce",
+        "if entity @a[distance=2..16,gamemode=!creative,gamemode=!spectator] if predicate {type:\"minecraft:random_chance\",chance:0.6} run function moon:mob/crawler/pounce")
+    FILES["mob/crawler/pounce"] = FILES["mob/crawler/pounce"].replace("@p[distance=..12,", "@p[distance=..16,")
     FILES["mob/second"] += (
-        "execute as @e[type=minecraft:spider,tag=moon.mob.crawler] at @s if predicate {type:\"minecraft:random_chance\",chance:0.6} run damage @p[distance=..2.4,gamemode=!creative,gamemode=!spectator] 4 minecraft:mob_attack by @s\n"
+        "execute as @e[type=minecraft:spider,tag=moon.mob.crawler] at @s if predicate {type:\"minecraft:random_chance\",chance:0.6} run damage @p[distance=..3,gamemode=!creative,gamemode=!spectator] 4 minecraft:mob_attack by @s\n"
         "execute as @e[type=minecraft:wither_skeleton,tag=moon.mob.sentinel] at @s if predicate {type:\"minecraft:random_chance\",chance:0.5} run damage @p[distance=..3,gamemode=!creative,gamemode=!spectator] 8 minecraft:mob_attack by @s\n")
 _stage_mfg(); del _stage_mfg

@@ -1,13 +1,10 @@
-# QA run 3: Moon mobs again (crawler/sentinel fix) + full rocket round trip
+# QA run 4: Moon mobs (crawler daylight fix)
 sleep 20
 player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
 sleep 5
 function moon:test/qa_mobs
 sleep 145
 data get storage moon:dbg qa.mobs
-function moon:test/qa_rocket
-sleep 100
-data get storage moon:dbg qa.rocket
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill
