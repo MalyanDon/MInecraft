@@ -200,9 +200,11 @@ if [ -s "$STATE_DIR/restart_reasons" ]; then
         sleep 20
         say "Server is back up after $((i * 10)) s."
         say "### startup lines (moon / errors)"; say '```'
-        tail -c +"$((off + 1))" "$SERVER_DIR/logs/latest.log" | grep -iE "moon|stormtalon|bp:|failed to load|exception|Done \(" | grep -v "mr_sit_anywhere" | tail -n 60 >> "$REPORT" || true
+        # a restart starts a new latest.log, so read it from the beginning
+        grep -iE "moon|stormtalon|bp:|failed to load|exception|Done \(" "$SERVER_DIR/logs/latest.log" | grep -v "mr_sit_anywhere" | tail -n 60 >> "$REPORT" || true
         say '```'
         IFS=';' read -ra bc <<< "${BOT_RESPAWN:-}"; for c in "${bc[@]}"; do [ -n "$c" ] && mc "$c" >/dev/null; done
+        sleep 10   # let the bots finish joining before listing players
         say '```'; mc "time of moon:lunar query time" >> "$REPORT"; mc "list" >> "$REPORT"; say '```'
         rm -f "$STATE_DIR/restart_reasons" "$STATE_DIR/restart_waitmsg" "$STATE_DIR/restart_rollback_moon" "$STATE_DIR/restart_nag"
       else
