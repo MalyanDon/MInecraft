@@ -732,6 +732,7 @@ kill @e[type=!minecraft:player,tag=moon.npc,distance=..80]
 kill @e[type=minecraft:marker,tag=moon.outpost,distance=..80]
 kill @e[type=!minecraft:player,tag=moon.decor,distance=..90]
 function moon:outpost/loot
+function moon:people/outpost_spawn
 """ + "\n".join(summons) + "\n" + "\n".join(DECOR) + "\n")
 fn("test/screens_report", f"""
 execute in moon:moon run forceload add {OUT_X - 40} {OUT_Z - 15} {OUT_X + 40} {OUT_Z + 45}

@@ -276,6 +276,9 @@ scoreboard objectives add moon.talk trigger
 scoreboard objectives add moon.mlu minecraft.mined:minecraft.budding_amethyst
 scoreboard objectives add moon.mhe minecraft.mined:minecraft.amethyst_cluster
 scoreboard objectives add moon.age dummy
+function moon:e1/load
+function moon:e2/load
+function moon:people/load
 scoreboard objectives add moon.story dummy
 scoreboard objectives add moon.st dummy
 scoreboard objectives add moon.q1 dummy
@@ -310,6 +313,8 @@ execute as @a[scores={moon.mlu=1..}] run scoreboard players set @s moon.mlu 0
 execute as @a[scores={moon.mhe=1..}] at @s if dimension moon:moon run function moon:mat/he3
 execute as @a[scores={moon.mhe=1..}] run scoreboard players set @s moon.mhe 0
 execute as @e[type=minecraft:block_display,tag=moon.meteor] at @s run function moon:meteor/tick
+function moon:e2/tick
+function moon:people/tick
 execute as @a[predicate=moon:sneaking] at @s if block ~ ~-0.2 ~ minecraft:beacon if block ~ ~-9.2 ~ minecraft:lodestone run function moon:rocket/sneak
 execute as @a[scores={moon.sn=1..},predicate=!moon:sneaking] run scoreboard players set @s moon.sn 0
 execute if score #flight moon matches 1.. run function moon:flight/tick
@@ -349,6 +354,9 @@ function moon:temp/clock
 function moon:event/second
 function moon:outpost/check
 function moon:meteor/second
+function moon:e1/second
+function moon:e2/second
+function moon:people/second
 execute as @a at @s unless dimension moon:moon run function moon:vacuum/reglide
 execute as @a[predicate=moon:on_ground] at @s if dimension moon:moon run function moon:vacuum/reglide
 execute as @a at @s if dimension moon:moon run function moon:vacuum/fire
@@ -381,6 +389,7 @@ attribute @s minecraft:fall_damage_multiplier modifier remove moon:fall_mult
 fn("oxygen", f"""
 # O2 in seconds. Helmet: up to 300, refilled by canisters. No helmet: 15 s of held breath, then suffocation.
 execute if function moon:outpost/inside run return run function moon:outpost/breathe
+execute if function moon:people/inside run return run function moon:people/breathe
 execute unless score @s moon.o2 matches -2147483648.. run scoreboard players set @s moon.o2 15
 execute if items entity @s armor.head minecraft:structure_block[minecraft:custom_data~{{moon:{{helmet:1b}}}}] if score @s moon.o2 matches ..30 if items entity @s container.* minecraft:command_block[minecraft:custom_data~{{moon:{{o2:1b}}}}] run function moon:use_canister
 execute unless items entity @s armor.head minecraft:structure_block[minecraft:custom_data~{{moon:{{helmet:1b}}}}] if score @s moon.o2 matches 16.. run scoreboard players set @s moon.o2 15
@@ -862,6 +871,9 @@ effect give @s minecraft:slowness 2 0 true
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_b.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_c.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_e1.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_e2.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_people.py")).read())
 
 for path, body in FILES.items():
     p = os.path.join(OUT, "data", "moon", "function", path + ".mcfunction"); os.makedirs(os.path.dirname(p), exist_ok=True)

@@ -1,7 +1,4 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Moon v20: Stage C self-test (biomes + He-3 craters findable, functions loaded)
-sleep 30
-function moon:test/stage_c
-sleep 3
-data get storage moon:dbg c
+# Moon v21 deploy (tests come after the restart)
+list
