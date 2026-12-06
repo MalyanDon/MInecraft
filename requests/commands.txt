@@ -1,12 +1,10 @@
-# Dens test in freshly generated chunks: overworld 30000,30000 then Moon 6000,6000
-sleep 10
+# Earth den test: stand 30 blocks from a world-generated den
+sleep 15
 player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_dens
-sleep 140
-data get storage moon:dbg qa.dens
-function wild:test/status
-data get storage wild:dbg
+function moon:test/qa_den_earth
+sleep 45
+data get storage moon:dbg qa.de
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill

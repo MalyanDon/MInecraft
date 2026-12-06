@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 46,
-    "sha1": "c9357b27443a17dacc2f812ef3ede8c46e568d3e",
-    "needs_restart": true,
-    "notes": "v46: world-generated dens on the Moon and (wild:den) in Earth biomes - new chunks get den markers that produce creatures when players come near. Worldgen -> restart."
+    "version": 47,
+    "sha1": "b51800f042e68b9dd89a76d60e6b773918ae1f2c",
+    "needs_restart": false,
+    "notes": "v47: Earth den QA"
   },
   "restart": {
     "id": 1,

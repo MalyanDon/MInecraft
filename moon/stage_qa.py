@@ -432,6 +432,33 @@ execute as {B} at @s store result storage moon:dbg qa.dens.moon_mobs_48 int 1 if
 execute store result storage moon:dbg qa.dens.moon_den_pops int 1 run scoreboard players get #dens moon.d
 data modify storage moon:dbg qa.dens.done set value 1b
 """)
+
+    fn("test/qa_den_earth", "\n".join(common) + f"""
+data remove storage moon:dbg qa.de
+{tough}
+effect give {B} minecraft:slow_falling 900 0 true
+execute as {B} in minecraft:overworld run tp @s 30000 220 30000
+schedule function moon:qa/de_b 15s
+""")
+    fn("qa/de_b", f"""
+function wild:test/clear
+execute as {B} at @s as @e[type=minecraft:marker,tag=wild.den,distance=..300,sort=nearest,limit=1] run data modify storage moon:dbg qa.de.den_pos set from entity @s Pos
+execute as {B} at @s at @e[type=minecraft:marker,tag=wild.den,distance=..300,sort=nearest,limit=1] run tp {B} ~30 220 ~
+execute as {B} at @s run scoreboard players reset @e[type=minecraft:marker,tag=wild.den,distance=..300] wild.t
+schedule function moon:qa/de_c 4s
+""")
+    fn("qa/de_c", f"""
+execute as {B} at @s positioned over motion_blocking run tp @s ~ ~ ~
+execute store result storage moon:dbg qa.de.pops_before int 1 run scoreboard players get #st_den wild
+schedule function moon:qa/de_d 15s
+""")
+    fn("qa/de_d", f"""
+execute store result storage moon:dbg qa.de.pops_after int 1 run scoreboard players get #st_den wild
+execute as {B} at @s store result storage moon:dbg qa.de.animals_80 int 1 if entity @e[tag=wild.animal,distance=..80]
+execute as {B} at @s as @e[tag=wild.animal,distance=..80,sort=nearest,limit=1] run data modify storage moon:dbg qa.de.nearest set from entity @s CustomName
+execute as {B} at @s as @e[tag=wild.animal,distance=..80,sort=nearest,limit=1] run data modify storage moon:dbg qa.de.nearest_pos set from entity @s Pos
+data modify storage moon:dbg qa.de.done set value 1b
+""")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""
