@@ -1,24 +1,26 @@
 # Stormtalon server report
-time: 2026-12-06 08:59:01 UTC  (14:29 IST)
+time: 2026-12-06 09:07:01 UTC  (14:37 IST)
 ## Commands from requests/commands.txt
-> function moon:test/hazards
+> function stormtalon:ritual/unlock
 ```
-Running function moon:test/hazards
+Running function stormtalon:ritual/unlock
 ```
-(waited 6 s)
-> data get storage moon:dbg g
+> function stormtalon:dbg/status
 ```
-Storage moon:dbg has the following contents: {dust: 1b, reactor: 1b, vents: 1b, reactor_chest: {LootTable: "moon:chests/g_reactor", y: 153, id: "minecraft:chest", LootTableSeed: -2301277959209726655L, z: 3114, x: 3123, components: {}}}
+Running function stormtalon:dbg/status
+```
+> data get storage stormtalon:dbg s
+```
+Storage stormtalon:dbg has the following contents: {state: 0, boss_alive: 0, anim: "idle", attack: 0, maxhp: 15000, targets: 0, minions: 0, phase: 2, arena_centre: 1, rig_parts: 0, cooldown: 0, locked: 0, test_mode: 1, ritual_tick: 0, hp: 9978}
 ```
 ### log lines during these commands
 ```
-[08:59:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[08:59:04] [RCON Client /127.0.0.1 #7/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[08:59:07] [Server thread/INFO]: Locating element moon:g_vents took 328 ms
-[08:59:07] [Server thread/INFO]: Locating element moon:g_reactor took 29 ms
-[08:59:08] [Server thread/INFO]: Locating element moon:g_dust took 89 ms
-[08:59:10] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[08:59:10] [RCON Client /127.0.0.1 #8/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[09:07:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[09:07:04] [RCON Client /127.0.0.1 #10/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[09:07:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[09:07:04] [RCON Client /127.0.0.1 #11/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[09:07:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[09:07:04] [RCON Client /127.0.0.1 #12/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
