@@ -74,6 +74,9 @@ execute if score #rvs moon.rv matches ..26 positioned ^ ^ ^2 if block ~ ~ ~ #min
         "execute if score #r moon.d matches 1..40 run return run function moon:mob/mite_swarm/spawn", 1)
     # cleanup: a despawned/dead reaver leaves no aim marker behind
     FILES["mob/second"] += "execute as @e[type=minecraft:marker,tag=moon.rv_aim] at @s unless entity @e[type=minecraft:ravager,tag=moon.mob.reaver,distance=..4] run kill @s\n"
+    # heavy and grounded: barely any knockback (in low gravity a normal ravager hit launches players out of the arena)
+    FILES["mob/reaver/spawn"] = FILES["mob/reaver/spawn"].replace('{id:"minecraft:movement_speed",base:0.31d}]',
+        '{id:"minecraft:movement_speed",base:0.31d},{id:"minecraft:attack_knockback",base:0.2d},{id:"minecraft:knockback_resistance",base:1.0d}]', 1)
     fn("test/summon_reaver", "execute positioned ^ ^ ^10 run function moon:mob/reaver/spawn")
 
     # ---------------- live showcase: bring a player (Shini) safely in front of a Void Reaver, then back where they were

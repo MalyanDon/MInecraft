@@ -373,7 +373,9 @@ execute as @a[predicate=moon:on_ground] at @s if dimension moon:moon run functio
 execute as @a at @s if dimension moon:moon run function moon:vacuum/fire
 execute as @a at @s if dimension moon:moon run function moon:on_moon
 execute as @e[tag=moon.phys] at @s unless dimension moon:moon run function moon:physics_off
-execute in moon:moon as @e[distance=0..,type=!minecraft:player,type=!minecraft:item,type=!minecraft:block_display,type=!minecraft:item_display,type=!minecraft:text_display,type=!minecraft:marker,type=!minecraft:armor_stand,type=!minecraft:interaction,tag=!moon.phys] run function moon:physics_on
+execute in moon:moon as @e[distance=0..,type=!minecraft:player,type=!minecraft:item,type=!minecraft:block_display,type=!minecraft:item_display,type=!minecraft:text_display,type=!minecraft:marker,type=!minecraft:armor_stand,type=!minecraft:interaction,tag=!moon.phys,tag=!moon.mob,tag=!moon.boss,tag=!moon.fbase] run function moon:physics_on
+execute in moon:moon as @e[tag=moon.phys,tag=moon.mob] run function moon:physics_off
+execute in moon:moon as @e[tag=moon.phys,tag=moon.boss] run function moon:physics_off
 """)
 fn("on_moon", """
 execute unless entity @s[tag=moon.phys] run function moon:physics_on
