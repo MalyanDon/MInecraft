@@ -103,6 +103,28 @@ if [ -n "$mwant" ] && [ "$mwant" != "$mhave" ]; then
   fi
 fi
 
+# ---------------- Wild Earth datapack (overworld animals; /reload is enough) ----------------
+wwant=$(python3 -c "import json;print(json.load(open('release/manifest.json')).get('wild',{}).get('version',''))")
+if [ -n "$wwant" ] && [ "$wwant" != "$(cat "$STATE_DIR/wild_installed_version" 2>/dev/null || echo none)" ]; then
+  wexp=$(python3 -c "import json;print(json.load(open('release/manifest.json'))['wild']['sha1'])")
+  wgot=$(sha1sum release/Wild_Datapack.zip | cut -d' ' -f1)
+  if [ "$wexp" != "$wgot" ]; then
+    say "## Wild v$wwant NOT installed: sha1 mismatch (expected $wexp, got $wgot)"
+  else
+    ts=$(date +%Y%m%d-%H%M%S)
+    [ -f "$WORLD_DIR/datapacks/Wild_Datapack.zip" ] && cp "$WORLD_DIR/datapacks/Wild_Datapack.zip" "$BACKUP_DIR/Wild_Datapack-$ts.zip"
+    cp release/Wild_Datapack.zip "$WORLD_DIR/datapacks/Wild_Datapack.zip.new" && mv "$WORLD_DIR/datapacks/Wild_Datapack.zip.new" "$WORLD_DIR/datapacks/Wild_Datapack.zip"
+    off=$(stat -c %s "$LOG")
+    say "## Installed Wild v$wwant (sha1 $wgot)"
+    say '```'; mc "reload" >> "$REPORT"; say '```'
+    sleep 8
+    say "### log after /reload"; say '```'
+    tail -c +"$((off + 1))" "$LOG" | grep -iE "wild|error|exception|failed to load" | grep -v "mr_sit_anywhere" | tail -n 40 >> "$REPORT" || true
+    say '```'
+    echo "$wwant" > "$STATE_DIR/wild_installed_version"; CHANGED=1
+  fi
+fi
+
 # ---------------- Blueprints: designs/ -> Blueprints_Datapack.zip (projection only) ----------------
 bph=$(cat blueprints/convert.py blueprints/mcdata_26.3.json $(find designs -type f | sort) 2>/dev/null | sha1sum | cut -d' ' -f1)
 if [ "$bph" != "$(cat "$STATE_DIR/blueprints_sha1" 2>/dev/null)" ]; then
@@ -145,7 +167,7 @@ fi
 req=$(sha1sum requests/commands.txt | cut -d' ' -f1)
 if [ "$req" != "$(cat "$STATE_DIR/requests_sha1" 2>/dev/null)" ]; then
   echo "$req" > "$STATE_DIR/requests_sha1"
-  ALLOW='^(function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|data get storage stormtalon:[a-z0-9_.]+( []a-z0-9_.[]+)?|execute in minecraft:the_end (positioned -?[0-9.]+ -?[0-9.]+ -?[0-9.]+ )?run function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|execute in minecraft:the_end run forceload (add|remove) 1848 -2312 2008 -2152|function bp:load|function bp:dbg/[a-z]+|data get storage bp:dbg( [a-z0-9_.]+)?|function moon:([a-z0-9_]+/)*test/[a-z0-9_]+|data get storage moon:dbg( [a-z0-9_.]+)?|function moon:load|list|reload|datapack list enabled)$'
+  ALLOW='^(function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|data get storage stormtalon:[a-z0-9_.]+( []a-z0-9_.[]+)?|execute in minecraft:the_end (positioned -?[0-9.]+ -?[0-9.]+ -?[0-9.]+ )?run function stormtalon:[a-z0-9_/]+( \{[^;]*\})?|execute in minecraft:the_end run forceload (add|remove) 1848 -2312 2008 -2152|function bp:load|function bp:dbg/[a-z]+|data get storage bp:dbg( [a-z0-9_.]+)?|function moon:([a-z0-9_]+/)*test/[a-z0-9_]+|function wild:(test|config)/[a-z0-9_]+|data get storage wild:dbg|data get storage moon:dbg( [a-z0-9_.]+)?|function moon:load|list|reload|datapack list enabled)$'
   off=$(stat -c %s "$LOG")
   say "## Commands from requests/commands.txt"
   while IFS= read -r line || [ -n "$line" ]; do
