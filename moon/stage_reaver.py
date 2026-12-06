@@ -156,4 +156,29 @@ execute as {S} store result storage moon:dbg show.shini_hp float 1 run data get 
 execute as {S} run data modify storage moon:dbg show.shini_pos set from entity @s Pos
 execute as {S} run data modify storage moon:dbg show.shini_dim set from entity @s Dimension
 """)
+
+    # ---------------- bring "Amos" back to the Overworld when he is (or comes) online: to his bed/respawn point, else the hub
+    fn("test/amos_home", """
+scoreboard players set #amos moon.rv 3600
+schedule function moon:test/amos_tick 1s
+""")
+    fn("test/amos_tick", """
+scoreboard players remove #amos moon.rv 1
+execute if score #amos moon.rv matches ..0 run return 0
+execute unless entity @a[name=Amos] run return run schedule function moon:test/amos_tick 1s
+execute as @a[name=Amos,limit=1] run function moon:test/amos_go
+""")
+    fn("test/amos_go", """
+data remove storage moon:dbg amos
+data modify storage moon:dbg amos.from set from entity @s Dimension
+data modify storage moon:dbg amos.respawn set from entity @s respawn
+execute store result storage moon:dbg amos.r.x int 1 run data get entity @s respawn.pos[0]
+execute store result storage moon:dbg amos.r.y int 1 run data get entity @s respawn.pos[1]
+execute store result storage moon:dbg amos.r.z int 1 run data get entity @s respawn.pos[2]
+data modify storage moon:dbg amos.r.dim set from entity @s respawn.dimension
+execute if data storage moon:dbg amos.respawn if data storage moon:dbg amos.r{dim:"minecraft:overworld"} run return run function moon:test/amos_tp with storage moon:dbg amos.r
+execute in minecraft:overworld run tp @s 712 64 352
+data modify storage moon:dbg amos.done set value "hub"
+""")
+    fn("test/amos_tp", "$execute in minecraft:overworld run tp @s $(x) $(y) $(z)\ndata modify storage moon:dbg amos.done set value \"bed\"\ntellraw @s {text:\"[Selene radio] Back on Earth.\",color:\"aqua\"}")
 _stage_reaver(); del _stage_reaver

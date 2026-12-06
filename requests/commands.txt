@@ -1,12 +1,5 @@
-# who is online / where (Amos?) + Moon mob check with the bot after the gravity/knockback fix
+# Send Amos to the Overworld (now if online, otherwise as soon as he joins within 60 min)
 list
-function moon:test/qa_players
-data get storage moon:dbg qa.pl
-player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
+function moon:test/amos_home
 sleep 5
-function moon:test/qa_mobs
-sleep 145
-data get storage moon:dbg qa.mobs
-function moon:test/qa_bot_home
-sleep 2
-player MoonTester kill
+data get storage moon:dbg amos
