@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 25,
-    "sha1": "a0911a209a246ba84d131e110ad349ce5d368743",
+    "version": 26,
+    "sha1": "1f94fdf63cb2895e2be33522c98b9aa4fd66997c",
     "needs_restart": false,
-    "notes": "v25: invisible mob bodies hold no vanilla weapons"
+    "notes": "v26: live sim test (MoonTester bot) + visitor tp/report"
   },
   "restart": {
     "id": 1,
