@@ -1,11 +1,13 @@
-# Void Reaver test: bot in full Protection IV netherite (no Resistance) fights it for 15 s, then it is killed for drops
-sleep 15
-list
-player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
+# Reaver rig check: summon at the Moon test platform, count display parts, clear
 sleep 5
-function moon:test/qa_reaver
-sleep 25
-data get storage moon:dbg qa.rv
-function moon:test/qa_bot_home
+function moon:test/mobs_clear
+function moon:test/mobs_report
+data get storage moon:dbg m
+execute in moon:moon run forceload add 2990 2990 3010 3010
+sleep 3
+execute in moon:moon positioned 3000 150 3000 run function moon:test/summon_reaver
 sleep 2
-player MoonTester kill
+function moon:test/mobs_report
+data get storage moon:dbg m
+function moon:test/mobs_clear
+execute in moon:moon run forceload remove 2990 2990 3010 3010
