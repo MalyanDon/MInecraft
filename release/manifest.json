@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 54,
-    "sha1": "1d6374127a5410030bdb696faa0bd5aa052c016a",
+    "version": 55,
+    "sha1": "f67a14552591375be22fd45b86932534fb2b14fa",
     "needs_restart": false,
-    "notes": "v54: showcase waits for Shini to join"
+    "notes": "v55: show_home_now"
   },
   "restart": {
     "id": 1,

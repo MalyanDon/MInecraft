@@ -1,5 +1,5 @@
-# End the showcase now and send Shini home
-function moon:test/show_end
+# Send Shini home now (unconditional)
+function moon:test/show_home_now
 sleep 2
 function moon:test/show_status
 data get storage moon:dbg show

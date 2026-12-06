@@ -138,6 +138,11 @@ effect clear {S} minecraft:night_vision
 execute in moon:moon run forceload remove 2960 2960 3040 3040
 data modify storage moon:dbg show.ended set value 1b
 """)
+    fn("test/show_home_now", f"""
+execute as {S} run function moon:test/show_home with storage moon:dbg show.home
+effect clear {S} minecraft:resistance
+effect clear {S} minecraft:night_vision
+""")
     fn("test/show_home", "$execute in $(dim) run tp @s $(x) $(y) $(z)\ntellraw @s {text:\"[Selene radio] Test over - you are back where you were.\",color:\"aqua\"}")
     fn("test/show_status", f"""
 execute store result storage moon:dbg show.left_s int 1 run scoreboard players get #show moon.rv
