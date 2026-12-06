@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 19,
-    "sha1": "f78309ef7ea679b25416ff044f419fa6932a7f63",
-    "needs_restart": true,
-    "notes": "v19 Stage C: biomes (highlands, maria, crater fields, polar ice), Lunarite, Helium-3 craters, meteor showers, moon gold, lunar ice, Lunarite gear/suit/helmet, Meteorite Pickaxe. Worldgen -> restart."
+    "version": 20,
+    "sha1": "5c4bcbcd1f58a34ce62e0dd26d76a0785c09e040",
+    "needs_restart": false,
+    "notes": "v20 = v19 + Stage C self-test"
   },
   "restart": {
     "id": 1,

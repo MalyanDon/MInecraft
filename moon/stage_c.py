@@ -270,3 +270,12 @@ execute unless items entity @s armor.legs *[minecraft:custom_data~{moon:{lsuit:1
 execute unless items entity @s armor.feet *[minecraft:custom_data~{moon:{lsuit:1b}}] run return 0
 return 1
 """)
+fn("test/stage_c", """
+data remove storage moon:dbg c
+execute in moon:moon positioned 3000 100 3000 store success storage moon:dbg c.polar byte 1 run locate biome moon:polar_ice
+execute in moon:moon positioned 3000 100 3000 store success storage moon:dbg c.maria byte 1 run locate biome moon:maria
+execute in moon:moon positioned 3000 100 3000 store success storage moon:dbg c.craters byte 1 run locate biome moon:crater_fields
+execute in moon:moon positioned 3000 100 3000 store success storage moon:dbg c.he3 byte 1 run locate structure moon:he3_crater
+execute store success storage moon:dbg c.temp_tick byte 1 run function moon:mat/flareproof
+execute store result storage moon:dbg c.clock int 1 run time of moon:lunar query time
+""")
