@@ -1,5 +1,5 @@
-# Showcase status check 2
-list
-data get storage moon:dbg show_wait
+# End the showcase now and send Shini home
+function moon:test/show_end
+sleep 2
 function moon:test/show_status
 data get storage moon:dbg show
