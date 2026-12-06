@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 14,
-    "sha1": "a081c117796c497475593a78b0ad192f2dbfef80",
+    "version": 15,
+    "sha1": "5749de8343c519257efa58262d8413a6001e0711",
     "needs_restart": false,
-    "notes": "v14: Outpost interior v3 - live screens (mission control, 6 consoles, news TV, med monitor, hangar board, stall boards, airlock), keyboards, orbiting holo-moon"
+    "notes": "v15 = v14 + screen report loads the area first"
   },
   "restart": {
     "id": 1,

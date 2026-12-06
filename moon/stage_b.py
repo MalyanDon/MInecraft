@@ -731,9 +731,15 @@ kill @e[type=minecraft:marker,tag=moon.outpost,distance=..80]
 kill @e[type=!minecraft:player,tag=moon.decor,distance=..90]
 """ + "\n".join(summons) + "\n" + "\n".join(DECOR) + "\n")
 fn("test/screens_report", f"""
+execute in moon:moon run forceload add {OUT_X - 40} {OUT_Z - 15} {OUT_X + 40} {OUT_Z + 45}
+schedule function moon:test/screens_report2 3s
+""")
+fn("test/screens_report2", f"""
 data remove storage moon:dbg s2
 execute in moon:moon positioned {OUT_X} 60 {OUT_Z} store result storage moon:dbg s2.decor int 1 if entity @e[tag=moon.decor,distance=..90]
 execute in moon:moon positioned {OUT_X} 60 {OUT_Z} store result storage moon:dbg s2.screens int 1 if entity @e[type=minecraft:text_display,tag=moon.decor,distance=..90]
 execute in moon:moon positioned {OUT_X} 60 {OUT_Z} as @e[type=minecraft:text_display,tag=moon.scr_main,distance=..90,limit=1] run data modify storage moon:dbg s2.main set from entity @s text
 execute in moon:moon positioned {OUT_X} 60 {OUT_Z} as @e[type=minecraft:text_display,tag=moon.scr_news,distance=..90,limit=1] run data modify storage moon:dbg s2.news set from entity @s text[1].text
+execute in moon:moon positioned {OUT_X} 60 {OUT_Z} store result storage moon:dbg s2.npcs int 1 if entity @e[type=minecraft:villager,tag=moon.npc,distance=..90]
+execute in moon:moon run forceload remove {OUT_X - 40} {OUT_Z - 15} {OUT_X + 40} {OUT_Z + 45}
 """)
