@@ -1,6 +1,6 @@
 # Stormtalon server report
-time: 2026-12-06 14:04:01 UTC  (19:34 IST)
-## Installed Moon v48 (sha1 d795116db81808eafaa8bfa473cf60043507aca3), previous one backed up as Moon_Datapack-20261206-140405.zip
+time: 2026-12-06 14:14:01 UTC  (19:44 IST)
+## Installed Moon v49 (sha1 a42d9fc787ab6670c2544c5c065bf74eec307af7), previous one backed up as Moon_Datapack-20261206-141405.zip
 ```
 Traceback (most recent call last):
   File "/usr/local/bin/mcrcon", line 86, in <module>
@@ -16,39 +16,13 @@ TimeoutError: timed out
 ```
 ### log after /reload
 ```
-[14:04:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:14:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:04:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:14:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:04:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-```
-## Installed Wild v10 (sha1 7584b2415784290f0bd2a98e12feefe4397d414e)
-```
-Traceback (most recent call last):
-  File "/usr/local/bin/mcrcon", line 86, in <module>
-    sys.exit(main(sys.argv))
-             ^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 75, in main
-    _, out = rcon_packet(sock, 2, 2, cmd)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
-    raw_len = sock.recv(4)
-              ^^^^^^^^^^^^
-TimeoutError: timed out
-```
-### log after /reload
-```
-[14:04:23] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:04:23] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:04:23] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:14:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 ```
@@ -107,23 +81,23 @@ Traceback (most recent call last):
 TimeoutError: timed out
 ### log after /reload
 ```
-[14:04:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:14:33] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:04:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:14:33] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:04:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:14:33] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 ```
 ## Commands from requests/commands.txt
 (waited 15 s)
@@ -136,14 +110,14 @@ There are 2 of a max of 10 players online: [AFK] Farmbot, Shini
 
 ```
 (waited 5 s)
-> function moon:test/qa_croc
+> function moon:test/qa_reaver
 ```
-Running function moon:test/qa_croc
+Running function moon:test/qa_reaver
 ```
 (waited 25 s)
-> data get storage moon:dbg qa.croc
+> data get storage moon:dbg qa.rv
 ```
-Storage moon:dbg has the following contents: {bot_deaths: 0, hp_start: 50.0f, hitboxes: 1, done: 1b, hits: 17, hitboxes_left: 0, hp_now: 44.0f, killed: 1b}
+Storage moon:dbg has the following contents: {dmg_taken_x10_15s: 264, hearts_inv: 0, enraged: 1, hearts: 1, done: 1b, reaver_hp_after_200: 120.0f, bot_hp: 6.0f, drops: 3, reaver_hp: 320.0f, killed: 1b, parts: 0, bot_deaths: 0}
 ```
 > function moon:test/qa_bot_home
 ```
@@ -156,17 +130,20 @@ Running function moon:test/qa_bot_home
 ```
 ### log lines during these commands
 ```
-[14:05:22] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[14:05:22] [RCON Client /127.0.0.1 #37/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[14:05:22] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[14:05:22] [RCON Client /127.0.0.1 #38/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[14:05:22] [Server thread/INFO]: MoonTester[local] logged in with entity id 13034 at (3000.5, 150.0, 3000.5)
-[14:05:22] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
-[14:05:22] [Server thread/INFO]: System chat: MoonTester joined the game
-[14:05:22] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
-[14:05:22] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
-[14:05:22] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
-[14:05:22] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+[14:14:54] [Server thread/INFO]: Player Shini standing on air - force-sending blocks below
+[14:15:04] [Server thread/INFO]: Player Shini standing on air - force-sending blocks below
+[14:15:07] [Server thread/INFO]: System chat: Shini has made the advancement [King Cobra Hunter]
+[14:15:07] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:15:07] [RCON Client /127.0.0.1 #46/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:15:07] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:15:07] [RCON Client /127.0.0.1 #47/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:15:07] [Server thread/INFO]: MoonTester[local] logged in with entity id 24383 at (3000.5, 150.0, 3000.5)
+[14:15:07] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[14:15:07] [Server thread/INFO]: System chat: MoonTester joined the game
+[14:15:07] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[14:15:07] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
+[14:15:07] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[14:15:07] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
 java.lang.IllegalStateException
 	at knot//eu.pb4.polymer.core.impl.PolymerImplUtils.warnMissingContextChunkPacket(PolymerImplUtils.java:283)
 	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.modifyExpressionValue$dab000$polymer-core$changeNbt(ClientboundLevelChunkPacketData.java:1026)
@@ -204,58 +181,20 @@ java.lang.IllegalStateException
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[14:05:27] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[14:05:27] [RCON Client /127.0.0.1 #39/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[14:05:31] [Server thread/INFO]: Player Shini standing on air - force-sending blocks below
-[14:05:32] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5021.27, y=295.90, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:05:32] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5021.27, y=295.90, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5021.27, y=295.90, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5021.27, y=295.90, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:05:34] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:05:34] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:05:34] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:05:34] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:05:35] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:05:35] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:05:35] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:05:35] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5019.97, y=295.90, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:05:36] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5018.67, y=295.81, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:05:36] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5018.67, y=295.81, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:05:36] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5018.53, y=290.56, z=5025.50]: Failed to decode value '{player:[I;-2062980551,943143027,-2057370103,-816598857]}' from field 'attack': No key timestamp in MapLike[{player:[I;-2062980551,943143027,-2057370103,-816598857]}]
-[14:05:36] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-Interaction['Interaction'/13288, l='ServerLevel[world]', x=5018.53, y=290.56, z=5025.50]: Failed to decode value '{timestamp:1L}' from field 'attack': No key player in MapLike[{timestamp:1L}]
-[14:05:52] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[14:05:52] [RCON Client /127.0.0.1 #40/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[14:05:52] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[14:05:52] [RCON Client /127.0.0.1 #41/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[14:05:54] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[14:05:54] [Server thread/INFO]: MoonTester lost connection: Killed
-[14:05:54] [Server thread/INFO]: System chat: MoonTester left the game
-[14:05:54] [RCON Client /127.0.0.1 #42/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[14:05:55] [Server thread/INFO]: Player Shini standing on air - force-sending blocks below
+[14:15:12] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:15:12] [RCON Client /127.0.0.1 #48/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:15:25] [Server thread/INFO]: Player Shini standing on air - force-sending blocks below
+[14:15:29] [Server thread/INFO]: System chat: MoonTester has completed the challenge [Void Reaver]
+[14:15:37] [Server thread/INFO]: System chat: Chunk at [16, -5] in minecraft:the_end is marked for force loading
+[14:15:37] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:15:37] [RCON Client /127.0.0.1 #49/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:15:37] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:15:37] [RCON Client /127.0.0.1 #50/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:15:38] [Server thread/INFO]: Player Shini standing on air - force-sending blocks below
+[14:15:39] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[14:15:39] [RCON Client /127.0.0.1 #51/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[14:15:39] [Server thread/INFO]: MoonTester lost connection: Killed
+[14:15:39] [Server thread/INFO]: System chat: MoonTester left the game
 ```
 ## Status
 ```
@@ -264,44 +203,44 @@ installed datapack: v9
 ```
 ## Last stormtalon/error log lines
 ```
-[14:04:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:05:36] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
+[14:05:36] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
+[14:05:36] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
+[14:14:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:04:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:14:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:04:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[14:14:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[14:04:50] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[14:05:22] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
-[14:05:22] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+[14:14:08] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[14:14:08] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[14:14:08] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[14:14:08] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[14:14:08] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[14:14:08] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[14:14:08] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[14:14:08] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[14:14:33] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:14:33] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:14:33] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[14:14:35] [Worker-Main-7/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[14:15:07] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[14:15:07] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
 java.lang.IllegalStateException
-[14:05:32] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:32] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:33] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:34] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:34] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:34] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:34] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:35] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:35] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:35] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:35] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:36] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:36] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:36] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
-[14:05:36] [Server thread/WARN]: [net.minecraft.server.commands.data.EntityDataAccessor] Serialization errors:
 ```
