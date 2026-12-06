@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 48,
-    "sha1": "d795116db81808eafaa8bfa473cf60043507aca3",
+    "version": 49,
+    "sha1": "a42d9fc787ab6670c2544c5c065bf74eec307af7",
     "needs_restart": false,
-    "notes": "v48: crocodile hitbox QA"
+    "notes": "v49: Void Reaver - endgame Moon apex predator with armour-piercing Void Rend and dodgeable Void Lance; drops Reaver Heart"
   },
   "restart": {
     "id": 1,

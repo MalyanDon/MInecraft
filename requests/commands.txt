@@ -1,11 +1,11 @@
-# Crocodile fix test: hitbox hits from the bot (iron sword) must hurt + kill it
+# Void Reaver test: bot in full Protection IV netherite (no Resistance) fights it for 15 s, then it is killed for drops
 sleep 15
 list
 player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_croc
+function moon:test/qa_reaver
 sleep 25
-data get storage moon:dbg qa.croc
+data get storage moon:dbg qa.rv
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill

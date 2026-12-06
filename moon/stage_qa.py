@@ -502,6 +502,47 @@ execute in minecraft:overworld run fill 4995 295 4995 5035 310 5035 minecraft:ai
 execute in minecraft:overworld run forceload remove 4990 4990 5040 5040
 data modify storage moon:dbg qa.croc.done set value 1b
 """)
+
+    # ------------------------------------------------------------------ K. Void Reaver vs a player in full Protection IV netherite (no Resistance potion)
+    fn("test/qa_reaver", "\n".join(common) + f"""
+data remove storage moon:dbg qa.rv
+execute in moon:moon run forceload add 2960 2960 3040 3040
+execute as {B} in moon:moon run tp @s 3000 150 3000 0 0
+function moon:test/sim_equip
+item replace entity {B} armor.chest with minecraft:netherite_chestplate[minecraft:enchantments={{protection:4,unbreaking:3}}]
+item replace entity {B} armor.legs with minecraft:netherite_leggings[minecraft:enchantments={{protection:4,unbreaking:3}}]
+item replace entity {B} armor.feet with minecraft:netherite_boots[minecraft:enchantments={{protection:4,unbreaking:3}}]
+effect clear {B}
+effect give {B} minecraft:instant_health 1 10 true
+execute as {B} run scoreboard players set @s moon.simdmg 0
+execute as {B} run scoreboard players set @s moon.simdth 0
+execute in moon:moon positioned 3000 150 3012 run function moon:mob/reaver/spawn
+schedule function moon:qa/rv_b 15s
+""")
+    fn("qa/rv_b", f"""
+execute as {B} store result storage moon:dbg qa.rv.dmg_taken_x10_15s int 1 run scoreboard players get @s moon.simdmg
+execute as {B} store result storage moon:dbg qa.rv.bot_deaths int 1 run scoreboard players get @s moon.simdth
+execute as {B} store result storage moon:dbg qa.rv.bot_hp float 1 run data get entity @s Health
+execute store result storage moon:dbg qa.rv.parts int 1 if entity @e[type=minecraft:block_display,tag=moon.dpart,x=2950,y=100,z=2950,dx=100,dy=100,dz=100]
+execute as @e[type=minecraft:ravager,tag=moon.mob.reaver,limit=1] store result storage moon:dbg qa.rv.reaver_hp float 1 run data get entity @s Health
+effect give {B} minecraft:resistance 30 4 true
+execute as @e[type=minecraft:ravager,tag=moon.mob.reaver] run damage @s 200 minecraft:player_attack by {B}
+schedule function moon:qa/rv_c 1s
+""")
+    fn("qa/rv_c", f"""
+execute as @e[type=minecraft:ravager,tag=moon.mob.reaver,limit=1] store result storage moon:dbg qa.rv.reaver_hp_after_200 float 1 run data get entity @s Health
+execute store result storage moon:dbg qa.rv.enraged int 1 if entity @e[type=minecraft:ravager,tag=moon.rv_rage]
+execute as @e[type=minecraft:ravager,tag=moon.mob.reaver] run damage @s 400 minecraft:player_attack by {B}
+schedule function moon:qa/rv_d 2s
+""")
+    fn("qa/rv_d", f"""
+execute store success storage moon:dbg qa.rv.killed byte 1 unless entity @e[type=minecraft:ravager,tag=moon.mob.reaver]
+execute in moon:moon positioned 3000 150 3006 store result storage moon:dbg qa.rv.hearts int 1 if entity @e[type=minecraft:item,distance=..30,nbt={{Item:{{id:"minecraft:spawner"}}}}]
+execute in moon:moon positioned 3000 150 3006 store result storage moon:dbg qa.rv.drops int 1 if entity @e[type=minecraft:item,distance=..30]
+execute as {B} store result storage moon:dbg qa.rv.hearts_inv int 1 run clear @s minecraft:spawner 0
+execute in moon:moon positioned 3000 150 3006 run kill @e[type=minecraft:item,distance=..30]
+data modify storage moon:dbg qa.rv.done set value 1b
+""")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""

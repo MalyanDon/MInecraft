@@ -33,6 +33,7 @@ def _stage_d():
         "miner": ("husk", 1.1, 34, 6, 0.26, 2.15, "Mutated Miner", "gold", ",IsBaby:0b,CanPickUpLoot:0b"),
         "sentinel": ("wither_skeleton", 1.3, 60, 10, 0.27, 3.12, "Citadel Sentinel", "aqua", ",CanPickUpLoot:0b"),
         "wraith": ("vex", 2.0, 50, 7, 0.0, 1.6, "Phase Wraith", "dark_purple", ""),
+        "reaver": ("ravager", 1.3, 320, 18, 0.31, 2.86, "Void Reaver", "dark_purple", ""),
     }
     O2_DRAINERS = ("drifter", "wraith")
     VIEW = {"stalker": 0.12}                # near-invisible until close
@@ -129,6 +130,7 @@ execute if score #dc moon.d matches 0 as @e[type=minecraft:block_display,tag=moo
         "miner": "particle minecraft:poof ~ ~1 ~ 0.3 0.6 0.3 0.02 15\nparticle minecraft:spore_blossom_air ~ ~1 ~ 0.3 0.6 0.3 0 15\nplaysound minecraft:entity.husk.death hostile @a[distance=..16] ~ ~ ~ 1 0.7",
         "sentinel": "particle minecraft:electric_spark ~ ~1.8 ~ 0.4 1 0.4 0.2 30\nparticle minecraft:end_rod ~ ~1.8 ~ 0.3 0.8 0.3 0.05 15\nplaysound minecraft:block.beacon.deactivate hostile @a[distance=..24] ~ ~ ~ 1 0.8",
         "wraith": "particle minecraft:reverse_portal ~ ~1 ~ 0.4 0.8 0.4 0.3 60\nparticle minecraft:portal ~ ~1 ~ 0.4 0.8 0.4 0.5 40\nplaysound minecraft:entity.vex.death hostile @a[distance=..20] ~ ~ ~ 1 0.5",
+        "reaver": 'particle minecraft:reverse_portal ~ ~2 ~ 1 1 1 0.4 160\nparticle minecraft:block{block_state:"minecraft:crying_obsidian"} ~ ~1.5 ~ 1 1 1 0 80\nplaysound minecraft:entity.warden.death hostile @a[distance=..40] ~ ~ ~ 2 0.6\nplaysound minecraft:entity.wither.death hostile @a[distance=..40] ~ ~ ~ 0.6 1.4',
     }
     fn("mob/orphan", "\n".join([f"execute if entity @s[tag=moon.dcore,tag=moon.dk.{k}] run function moon:mob/{k}/died" for k in BASE] + ["kill @s"]))
     for k in BASE:
@@ -158,6 +160,8 @@ advancement grant @p[distance=..24,gamemode=!spectator] only moon:mob/{k}
         "gel": ("light", comp("slime_ball", "Drifter Gel", "light_purple", "gel", "Holds oxygen like a sponge. 2 gel + bottle = canister",
                               {"minecraft:enchantment_glint_override": True})),
         "gland": ("structure_void", comp("fermented_spider_eye", "Selenite Acid Gland", "yellow", "gland", "Burns through metal")),
+        "heart": ("spawner", comp("heart_of_the_sea", "Reaver Heart", "dark_purple", "reaver_heart", "Still beating. Pulls light into it.",
+                                   {"minecraft:enchantment_glint_override": True, "minecraft:rarity": "epic"})),
         "meat": ("cooked_beef", comp("cooked_beef", "Mooncalf Meat", "gold", "mcmeat", "Dried in the vacuum. Very filling.",
                                       {"minecraft:food": {"nutrition": 10, "saturation": 14.0}, "minecraft:max_stack_size": 64})),
     }
@@ -195,6 +199,7 @@ advancement grant @p[distance=..24,gamemode=!spectator] only moon:mob/{k}
         "miner": [pool([vent("gold_nugget", 2, 2, 8), vent("bread", 1, 1, 2), vent("torch", 1, 2, 6)]), pool([can], 1, 4)],
         "sentinel": [pool([vent("prismarine_crystals", 1, 2, 6), vent("prismarine_shard", 1, 2, 5)]), pool([he3], 1, 3)],
         "wraith": [pool([ent("essence", 1, 1, 3)]), pool([ent("gel")], 1, 2)],
+        "reaver": [pool([ent("heart")]), pool([ent("essence", 1, 2, 4)]), pool([vent("netherite_scrap", 1, 1, 2)], 1, 1), pool([he3], 1, 1)],
     }
     for k, pools in LOOT.items():
         jdump(f"moon/loot_table/mob/{k}.json", {"type": "minecraft:entity", "pools": pools})
@@ -468,11 +473,11 @@ execute if predicate {type:"minecraft:random_chance",chance:0.4} positioned ~1 ~
                       "frame": "task", "show_toast": False, "announce_to_chat": False, "hidden": True}})
     ICON = {"mite": "turtle_scute", "crawler": "rabbit_hide", "stalker": "ender_eye", "drifter": "slime_ball", "golem": "amethyst_cluster", "mooncalf": "cooked_beef",
             "selenite": "trident", "spitter": "fermented_spider_eye", "brute": "black_terracotta", "mdrone": "observer", "turret": "dispenser",
-            "miner": "orange_concrete", "sentinel": "prismarine_crystals", "wraith": "purple_stained_glass"}
+            "miner": "orange_concrete", "sentinel": "prismarine_crystals", "wraith": "purple_stained_glass", "reaver": "crying_obsidian"}
     for k, b in BASE.items():
         jdump(f"moon/advancement/mob/{k}.json", {"parent": "moon:story/root", "criteria": {"c": {"trigger": "minecraft:impossible"}},
               "display": {"icon": {"id": f"minecraft:{ICON[k]}"}, "title": {"text": b[6]}, "description": {"text": f"Defeat a {b[6]}"},
-                          "frame": "goal" if k in ("golem", "brute", "sentinel", "wraith") else "task", "show_toast": True, "announce_to_chat": True, "hidden": False}})
+                          "frame": "challenge" if k == "reaver" else "goal" if k in ("golem", "brute", "sentinel", "wraith") else "task", "show_toast": True, "announce_to_chat": True, "hidden": False}})
 
     # ------------------------------------------------------------------ tests (allowlisted moon:test/*)
     fn("test/mobs_spawn_all", "\n".join(f"execute positioned ~{(i % 5) * 4} ~ ~{(i // 5) * 4} run function moon:mob/{k}/spawn" for i, k in enumerate(BASE)))
