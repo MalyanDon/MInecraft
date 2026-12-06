@@ -66,6 +66,8 @@ def _stage_d():
         fn(f"mob/{kind}/spawn", f"""
 # {name}: invisible {ent} (AI + hitbox) carrying a {len(rig)}-part display rig
 summon minecraft:{ent} ~ ~ ~ {{Tags:[{tags}],CustomName:{{text:"{name}",color:"{col}"}},Silent:1b,Health:{hp}f,attributes:[{",".join(attrs)}],active_effects:[{effects}],Passengers:[{passengers}]{extra}}}
+item replace entity @e[type=minecraft:{ent},tag=moon.mob.{kind},distance=..1,sort=nearest,limit=1] weapon.mainhand with minecraft:air
+item replace entity @e[type=minecraft:{ent},tag=moon.mob.{kind},distance=..1,sort=nearest,limit=1] weapon.offhand with minecraft:air
 """)
 
     # ------------------------------------------------------------------ animation (2 poses, every 6 ticks, interpolated), facing, cleanup
