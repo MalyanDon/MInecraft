@@ -196,7 +196,7 @@ tag @e[type=minecraft:block_display,tag=wild.npart,distance=..2] remove wild.npa
 ANY_SURV = "gamemode=!creative,gamemode=!spectator"
 fn("spawn_try", """
 # as + at an eligible survival player in the Overworld, once a second (already passed the random chance)
-execute if entity @e[tag=wild.animal,distance=..72] store result score #near wild if entity @e[tag=wild.animal,distance=..72]
+execute store result score #near wild if entity @e[tag=wild.animal,distance=..72]
 execute if score #near wild >= #cap_player wild run return 0
 execute store result storage wild:sp dx int 1 run random value -48..48
 execute store result storage wild:sp dz int 1 run random value -48..48

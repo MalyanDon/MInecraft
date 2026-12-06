@@ -14,8 +14,8 @@
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 7,
-    "sha1": "e8c27c4a517c93e9d8799b96965557461ee9de89",
-    "notes": "v7: natural cow/sheep/pig herds no longer block spawning (only packed farm pens); spawn stats"
+    "version": 8,
+    "sha1": "e1575f3791a599803ab9887eee9c173c198af6cd",
+    "notes": "v8: FIX stale nearby-animal count that blocked all spawning after a group of animals had been around a player"
   }
 }
