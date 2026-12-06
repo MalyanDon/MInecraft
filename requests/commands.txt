@@ -1,10 +1,4 @@
-# QA run 5: Moon mobs (crawler stalk fix)
-sleep 20
-player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
-sleep 5
-function moon:test/qa_mobs
-sleep 145
-data get storage moon:dbg qa.mobs
-function moon:test/qa_bot_home
-sleep 2
-player MoonTester kill
+# Wild Earth live check: are animals spawning?
+list
+function wild:test/status
+data get storage wild:dbg
