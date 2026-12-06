@@ -1,12 +1,2 @@
-# World Bosses QA: real shrine summon -> 20 s fight vs bot -> beaten down -> trophy/loot (3 bosses)
-sleep 15
+# (no commands)
 list
-player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
-sleep 5
-function moon:test/qa_worldbosses
-sleep 200
-data get storage moon:dbg qa.wb
-data get storage moon:dbg qa.wb_done
-function moon:test/qa_bot_home
-sleep 2
-player MoonTester kill

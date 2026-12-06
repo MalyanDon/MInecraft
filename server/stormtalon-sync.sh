@@ -190,6 +190,34 @@ if [ "$req" != "$(cat "$STATE_DIR/requests_sha1" 2>/dev/null)" ]; then
   CHANGED=1
 fi
 
+# ---------------- full server backup (requested by release/manifest.json "backup": {"id": N}) ----------------
+# Saves the world to disk with saving paused, then archives the whole server install (everything under the folder that holds the
+# server: world, mods, config, server.properties, datapacks, resource packs) except earlier backups. Checks free space first.
+bq=$(python3 -c "import json;print(json.load(open('release/manifest.json')).get('backup',{}).get('id',''))")
+if [ -n "$bq" ] && [ "$bq" != "$(cat "$STATE_DIR/backup_done_id" 2>/dev/null)" ]; then
+  echo "$bq" > "$STATE_DIR/backup_done_id"
+  root=$(dirname "$(dirname "$WORLD_DIR")")            # e.g. /opt/minecraft
+  fdir="$root/backups/full"; mkdir -p "$fdir"
+  need=$(du -sk --exclude="$root/backups" "$root" 2>/dev/null | cut -f1)
+  avail=$(df -k --output=avail "$fdir" | tail -1)
+  say "## Full backup requested (#$bq)"
+  if [ "$avail" -lt "$need" ]; then
+    say "NOT done: not enough free disk space (need up to $((need / 1024)) MB, free $((avail / 1024)) MB)."
+  else
+    mc "save-off" >/dev/null; mc "save-all flush" >/dev/null; sleep 8
+    out="$fdir/full-$(date -u +%Y%m%d-%H%M%S).tar.gz"
+    if tar -czf "$out" -C "$(dirname "$root")" --exclude="$(basename "$root")/backups" "$(basename "$root")" 2>"$STATE_DIR/backup_err"; then ok=1; else ok=0; fi
+    mc "save-on" >/dev/null
+    say '```'
+    say "archive: $out"
+    say "size: $(du -h "$out" | cut -f1)   files: $(tar -tzf "$out" | wc -l)   sha256: $(sha256sum "$out" | cut -c1-16)..."
+    say "world level.dat inside: $(tar -tzf "$out" | grep -c 'world/level.dat$')   tar status: $([ $ok = 1 ] && echo OK || echo "warnings: $(tail -3 "$STATE_DIR/backup_err" | tr '\n' ' ')")"
+    say "disk free after: $(df -h --output=avail "$fdir" | tail -1)"
+    say '```'
+  fi
+  CHANGED=1
+fi
+
 # ---------------- safe restart (queued by installs or by release/manifest.json "restart") ----------------
 # Only when RESTART_ENABLED=1 in the conf. Never with real players online (BOT_NAMES are ignored).
 # If the server is not answering RCON within 6 minutes, the Moon pack is rolled back and the server restarted again.
