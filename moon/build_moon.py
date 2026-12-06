@@ -902,6 +902,8 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_f.py")
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_story.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_sim.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_g.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_mfg.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_qa.py")).read())
 
 # ---------------- integration self-test: spawn every mob + one boss far away, count them, clean up
 fn("test/full_check", """

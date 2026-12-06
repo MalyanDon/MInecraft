@@ -1,0 +1,256 @@
+# Full automated QA with the Carpet bot "MoonTester". Results -> storage moon:dbg qa.
+# Sections (run from requests/commands.txt with the bot spawned in the right dimension):
+#   qa/mobs    : every Moon mob fights the bot 8 s, then is killed by the bot -> damage + drops
+#   qa/bosses  : every Moon boss fights the bot 15 s, then is beaten down by the bot -> phases, death, shard, loot
+#   qa/wild    : every Wild Earth animal fights the bot 8 s (water ones in a pool), then is killed -> damage + drops
+#   qa/storm   : Stormtalon test summon at the End arena, 45 s of fight, then beaten down -> damage, death, feathers
+#   qa/rocket  : a real rocket on Earth, fuelled incl. Stormtalon Feather + Dragon's Breath, launched -> Moon, then home
+def _stage_qa():
+    B = "@a[name=MoonTester,limit=1]"
+    MOBS = ['mite', 'crawler', 'stalker', 'drifter', 'golem', 'mooncalf', 'selenite', 'spitter', 'brute', 'mdrone', 'turret', 'miner', 'sentinel', 'wraith']
+    BOSSES = ["harvester", "grand_lunar", "monolith", "warden", "colossus"]
+    WILD = ['shark', 'kraken', 'crocodile', 'lion', 'lioness', 'tiger', 'hippo', 'rhino', 'grizzly', 'gorilla', 'cobra', 'scorpion']
+    AQUA = {'shark', 'kraken', 'crocodile'}
+    HIT = f"minecraft:player_attack by {B}"
+    tough = f"""effect give {B} minecraft:resistance 900 2 true
+effect give {B} minecraft:regeneration 900 3 true
+effect give {B} minecraft:saturation 900 0 true
+effect give {B} minecraft:instant_health 1 10 true"""
+    reset = f"""execute as {B} run scoreboard players set @s moon.simdmg 0
+execute as {B} run scoreboard players set @s moon.simdth 0
+execute as {B} run scoreboard players set @s moon.o2 300
+effect give {B} minecraft:instant_health 1 10 true"""
+    def chain(prefix, items, body_a, body_b, body_c, wait_a, end_fn):
+        for i, k in enumerate(items):
+            nxt = f"function moon:qa/{prefix}_{i + 1}" if i + 1 < len(items) else f"function moon:qa/{end_fn}"
+            fn(f"qa/{prefix}_{i}", reset + "\n" + body_a(k) + f"\nschedule function moon:qa/{prefix}_{i}b {wait_a}")
+            fn(f"qa/{prefix}_{i}b", body_b(k) + f"\nschedule function moon:qa/{prefix}_{i}c 30t")
+            fn(f"qa/{prefix}_{i}c", body_c(k) + "\n" + nxt)
+    common = ["scoreboard objectives add moon.simdmg minecraft.custom:minecraft.damage_taken",
+              "scoreboard objectives add moon.simdth deathCount"]
+
+    # ------------------------------------------------------------------ A. Moon mobs (moon:moon 3000 150 3000)
+    fn("qa/mobs", "\n".join(common) + """
+data remove storage moon:dbg qa.mobs
+execute in moon:moon run forceload add 2980 2980 3020 3020
+schedule function moon:qa/mobs_go 2s
+""")
+    fn("qa/mobs_go", f"""
+execute in moon:moon run fill 2980 149 2980 3020 149 3020 minecraft:andesite
+execute in moon:moon run fill 2980 150 2980 3020 165 3000 minecraft:air
+execute in moon:moon run fill 2980 150 3001 3020 165 3020 minecraft:air
+execute as {B} in moon:moon run tp @s 3000 150 3000 0 0
+function moon:test/sim_equip
+{tough}
+execute as {B} store success storage moon:dbg qa.recipes_unlocked byte 1 if entity @s[advancements={{moon:recipes=true}}]
+function moon:qa/mob_0
+""")
+    chain("mob", MOBS,
+          lambda k: f"execute as {B} at @s positioned ~5 ~ ~ run function moon:mob/{k}/spawn",
+          lambda k: (f"execute as {B} store result storage moon:dbg qa.mobs.{k}.dmg_x10 int 1 run scoreboard players get @s moon.simdmg\n"
+                     f"execute as {B} store result storage moon:dbg qa.mobs.{k}.o2 int 1 run scoreboard players get @s moon.o2\n"
+                     f"execute as {B} at @s store result storage moon:dbg qa.mobs.{k}.alive int 1 if entity @e[tag=moon.mob.{k},distance=..30]\n"
+                     f"execute as {B} at @s as @e[tag=moon.mob.{k},distance=..30] run damage @s 2000 {HIT}"),
+          lambda k: (f"execute as {B} at @s store result storage moon:dbg qa.mobs.{k}.drops int 1 if entity @e[type=minecraft:item,distance=..20]\n"
+                     f"execute as {B} at @s as @e[type=minecraft:item,distance=..20,limit=1] run data modify storage moon:dbg qa.mobs.{k}.item set from entity @s Item.components.\"minecraft:item_name\"\n"
+                     f"execute as {B} at @s run kill @e[type=minecraft:item,distance=..20]\n"
+                     "function moon:test/mobs_clear"),
+          "8s", "mobs_end")
+    fn("qa/mobs_end", "data modify storage moon:dbg qa.mobs_done set value 1b")
+
+    # ------------------------------------------------------------------ B. Moon bosses (same platform)
+    fn("qa/bosses", "\n".join(common) + f"""
+data remove storage moon:dbg qa.bosses
+execute in moon:moon run forceload add 2960 2960 3040 3040
+execute in moon:moon run fill 2970 149 2970 3030 149 2999 minecraft:andesite
+execute in moon:moon run fill 2970 149 3000 3030 149 3030 minecraft:andesite
+execute as {B} in moon:moon run tp @s 3000 150 3000 0 0
+function moon:test/sim_equip
+{tough}
+function moon:qa/boss_0
+""")
+    for i, b in enumerate(BOSSES):
+        nxt = f"function moon:qa/boss_{i + 1}" if i + 1 < len(BOSSES) else "data modify storage moon:dbg qa.bosses_done set value 1b"
+        fn(f"qa/boss_{i}", reset + f"""
+execute as {B} at @s positioned ~9 ~ ~ rotated 90 0 run function moon:boss/test/summon_{b}
+scoreboard players set #qah moon 0
+schedule function moon:qa/boss_{i}b 15s
+""")
+        fn(f"qa/boss_{i}b", f"""
+execute as {B} store result storage moon:dbg qa.bosses.{b}.dmg_x10 int 1 run scoreboard players get @s moon.simdmg
+execute as {B} store result storage moon:dbg qa.bosses.{b}.deaths int 1 run scoreboard players get @s moon.simdth
+execute as {B} store result storage moon:dbg qa.bosses.{b}.o2 int 1 run scoreboard players get @s moon.o2
+execute as @e[type=minecraft:ravager,tag=moon.fbase,limit=1] store result storage moon:dbg qa.bosses.{b}.hp_start int 1 run scoreboard players get @s moon.fhp
+effect give {B} minecraft:instant_health 1 10 true
+function moon:qa/boss_{i}h
+""")
+        fn(f"qa/boss_{i}h", f"""
+# the bot keeps hitting (and breaks pylons / crystal shards) every 10 ticks, up to 60 times
+scoreboard players add #qah moon 1
+execute as @e[type=minecraft:ravager,tag=moon.fbase,limit=1] run damage @s 120 {HIT}
+execute as @e[type=minecraft:interaction,tag=moon.fx_pylon] run data merge entity @s {{attack:{{player:[I;1,2,3,4],timestamp:1L}}}}
+execute as @e[type=minecraft:interaction,tag=moon.fx_shard] run data merge entity @s {{attack:{{player:[I;1,2,3,4],timestamp:1L}}}}
+execute as @e[type=minecraft:ravager,tag=moon.fbase,limit=1] store result storage moon:dbg qa.bosses.{b}.phase int 1 run scoreboard players get @s moon.fph
+execute as @e[type=minecraft:ravager,tag=moon.fbase,limit=1] store result storage moon:dbg qa.bosses.{b}.hp_now int 1 run scoreboard players get @s moon.fhp
+execute store result storage moon:dbg qa.bosses.{b}.hits int 1 run scoreboard players get #qah moon
+execute if entity @e[type=minecraft:ravager,tag=moon.fbase] if score #qah moon matches ..59 run return run schedule function moon:qa/boss_{i}h 10t
+schedule function moon:qa/boss_{i}c 3s
+""")
+        fn(f"qa/boss_{i}c", f"""
+execute store success storage moon:dbg qa.bosses.{b}.killed byte 1 unless entity @e[type=minecraft:ravager,tag=moon.fbase]
+data modify storage moon:dbg qa.bosses.{b}.defeated_flag set from storage moon:boss defeated.{b}
+execute as {B} store result storage moon:dbg qa.bosses.{b}.shards_in_inv int 1 run clear @s minecraft:command_block_minecart[minecraft:custom_data~{{moon:{{core_shard:"{b}"}}}}] 0
+execute as {B} at @s store result storage moon:dbg qa.bosses.{b}.loot_items int 1 if entity @e[type=minecraft:item,distance=..40]
+execute as {B} at @s run kill @e[type=minecraft:item,distance=..40]
+function moon:boss/test/despawn_all
+kill @e[type=minecraft:marker,tag=moon.farena,x=2950,y=100,z=2950,dx=100,dy=100,dz=100]
+{nxt}
+""")
+
+    # ------------------------------------------------------------------ C. Wild Earth (overworld 5000 300 5000; pool at 5020..5031)
+    fn("qa/wild", "\n".join(common) + """
+data remove storage moon:dbg qa.wild
+execute in minecraft:overworld run forceload add 4990 4990 5040 5040
+schedule function moon:qa/wild_go 2s
+""")
+    fn("qa/wild_go", f"""
+execute in minecraft:overworld run fill 4995 299 4995 5035 299 5035 minecraft:grass_block
+execute in minecraft:overworld run fill 4995 300 4995 5035 312 5035 minecraft:air
+execute in minecraft:overworld run fill 5020 295 5020 5031 299 5031 minecraft:stone outline
+execute in minecraft:overworld run fill 5021 296 5021 5030 299 5030 minecraft:water
+execute as {B} in minecraft:overworld run tp @s 5005 300 5005 0 0
+{tough}
+function moon:qa/wild_0
+""")
+    chain("wild", WILD,
+          lambda k: (f"execute as {B} in minecraft:overworld run tp @s 5025 297 5025\nexecute in minecraft:overworld positioned 5028 297 5028 run function wild:spawn/{k}"
+                     if k in AQUA else
+                     f"execute as {B} in minecraft:overworld run tp @s 5005 300 5005\nexecute in minecraft:overworld positioned 5011 300 5005 run function wild:spawn/{k}"),
+          lambda k: (f"execute as {B} store result storage moon:dbg qa.wild.{k}.dmg_x10 int 1 run scoreboard players get @s moon.simdmg\n"
+                     f"execute as {B} store result storage moon:dbg qa.wild.{k}.deaths int 1 run scoreboard players get @s moon.simdth\n"
+                     f"execute in minecraft:overworld positioned 5015 299 5015 store result storage moon:dbg qa.wild.{k}.alive int 1 if entity @e[tag=wild.{k},distance=..40]\n"
+                     f"execute in minecraft:overworld positioned 5015 299 5015 as @e[tag=wild.{k},distance=..40] run damage @s 2000 {HIT}"),
+          lambda k: (f"execute in minecraft:overworld positioned 5015 299 5015 store result storage moon:dbg qa.wild.{k}.drops int 1 if entity @e[type=minecraft:item,distance=..40]\n"
+                     f"execute in minecraft:overworld positioned 5015 299 5015 as @e[type=minecraft:item,distance=..40,limit=1] run data modify storage moon:dbg qa.wild.{k}.item set from entity @s Item\n"
+                     "execute in minecraft:overworld positioned 5015 299 5015 run kill @e[type=minecraft:item,distance=..40]\n"
+                     "function wild:test/clear"),
+          "8s", "wild_end")
+    fn("qa/wild_end", """
+execute in minecraft:overworld run fill 5020 295 5020 5031 299 5031 minecraft:air
+execute in minecraft:overworld run fill 4995 299 4995 5035 299 5035 minecraft:air
+execute in minecraft:overworld run forceload remove 4990 4990 5040 5040
+data modify storage moon:dbg qa.wild_done set value 1b
+""")
+
+    # ------------------------------------------------------------------ D. Stormtalon (bot spawned in the End near the arena)
+    fn("qa/storm", "\n".join(common) + f"""
+data remove storage moon:dbg qa.storm
+execute in minecraft:the_end run forceload add 1848 -2312 2008 -2152
+{tough}
+effect give {B} minecraft:slow_falling 10 0 true
+schedule function moon:qa/storm_a 3s
+""")
+    fn("qa/storm_a", f"""
+execute as {B} in minecraft:the_end positioned 1928 0 -2200 positioned over motion_blocking run tp @s ~ ~ ~
+{reset}
+execute as {B} at @s run function stormtalon:boss/summon_test
+schedule function moon:qa/storm_b 45s
+""")
+    fn("qa/storm_b", f"""
+execute as {B} store result storage moon:dbg qa.storm.dmg_x10 int 1 run scoreboard players get @s moon.simdmg
+execute as {B} store result storage moon:dbg qa.storm.deaths int 1 run scoreboard players get @s moon.simdth
+execute store result storage moon:dbg qa.storm.boss_alive int 1 if entity @e[type=minecraft:ravager,tag=st.boss]
+function stormtalon:dbg/status
+data modify storage moon:dbg qa.storm.status set from storage stormtalon:dbg s
+scoreboard players set #qah moon 0
+function moon:qa/storm_h
+""")
+    fn("qa/storm_h", f"""
+scoreboard players add #qah moon 1
+execute as @e[type=minecraft:ravager,tag=st.boss,limit=1] run damage @s 150 {HIT}
+execute if entity @e[type=minecraft:ravager,tag=st.boss] if score #qah moon matches 20.. run function stormtalon:boss/hurt
+execute store result storage moon:dbg qa.storm.hp_now int 1 run scoreboard players get #hp st.v
+execute store result storage moon:dbg qa.storm.hits int 1 run scoreboard players get #qah moon
+execute if entity @e[type=minecraft:ravager,tag=st.boss] if score #qah moon matches ..120 run return run schedule function moon:qa/storm_h 10t
+schedule function moon:qa/storm_c 4s
+""")
+    fn("qa/storm_c", f"""
+execute store success storage moon:dbg qa.storm.killed byte 1 unless entity @e[type=minecraft:ravager,tag=st.boss]
+function stormtalon:dbg/status
+data modify storage moon:dbg qa.storm.after set from storage stormtalon:dbg s
+execute as {B} at @s store result storage moon:dbg qa.storm.drops int 1 if entity @e[type=minecraft:item,distance=..60]
+execute as {B} store result storage moon:dbg qa.storm.feathers_in_inv int 1 run clear @s minecraft:jigsaw 0
+execute as {B} at @s run kill @e[type=minecraft:item,distance=..60]
+function stormtalon:boss/despawn
+scoreboard players set #test st.v 0
+execute in minecraft:the_end run forceload remove 1848 -2312 2008 -2152
+data modify storage moon:dbg qa.storm_done set value 1b
+""")
+
+    # ------------------------------------------------------------------ E. Rocket round trip (Earth 5100 300 5100 -> Moon -> Earth)
+    import math as _mm
+    rk = dict(PAD); rk.update(R)
+    blk = {p: ("minecraft:" + n, pr) for p, (n, pr) in rk.items()}
+    for x in range(-4, 5):
+        for z in range(-4, 5): blk.setdefault((x, -1, z), ("minecraft:stone", {}))
+    rmn = tuple(min(p[i] for p in blk) for i in range(3))
+    open(os.path.join(OUT, "data/moon/structure/qa_rocket.nbt"), "wb").write(structure_nbt(blk))
+    bx, by, bz = 5100, 200, 5100                     # pad centre (lodestone)
+    fx, fy, fz = 0, 2, -1                            # fuel barrel offset (rotation 0)
+    feather = 'minecraft:jigsaw[minecraft:item_model="stormtalon:stormtalon_feather",minecraft:item_name={text:"Stormtalon Feather",color:"gold"},minecraft:rarity="epic"]'
+    fn("qa/rocket", "\n".join(common) + f"""
+data remove storage moon:dbg qa.rocket
+execute in minecraft:overworld run forceload add {bx - 10} {bz - 10} {bx + 10} {bz + 10}
+schedule function moon:qa/rocket_b 2s
+""")
+    fn("qa/rocket_b", f"""
+execute in minecraft:overworld run fill {bx - 8} {by - 2} {bz - 8} {bx + 8} {by + 20} {bz + 8} minecraft:air
+execute in minecraft:overworld run place template moon:qa_rocket {bx + rmn[0]} {by + rmn[1]} {bz + rmn[2]}
+execute in minecraft:overworld run item replace block {bx + fx} {by + fy} {bz + fz} container.0 with minecraft:blaze_rod 16
+execute in minecraft:overworld run item replace block {bx + fx} {by + fy} {bz + fz} container.1 with minecraft:fire_charge 16
+execute in minecraft:overworld run item replace block {bx + fx} {by + fy} {bz + fz} container.2 with {feather} 1
+execute in minecraft:overworld run item replace block {bx + fx} {by + fy} {bz + fz} container.3 with minecraft:dragon_breath 1
+execute as {B} in minecraft:overworld run tp @s {bx}.5 {by + 10} {bz}.5 0 0
+{tough}
+item replace entity {B} armor.head with {HELMET}
+scoreboard players enable {B} moon.launch
+schedule function moon:qa/rocket_c 2s
+""")
+    fn("qa/rocket_c", f"""
+execute as {B} at @s store result storage moon:dbg qa.rocket.ready int 1 run function moon:rocket/ready
+execute as {B} run trigger moon.launch set 1
+schedule function moon:qa/rocket_d 40s
+""")
+    fn("qa/rocket_d", f"""
+execute as {B} run data modify storage moon:dbg qa.rocket.after_launch.dim set from entity @s Dimension
+execute as {B} run data modify storage moon:dbg qa.rocket.after_launch.pos set from entity @s Pos
+execute store result storage moon:dbg qa.rocket.after_launch.flight int 1 run scoreboard players get #flight moon
+execute in minecraft:overworld store success storage moon:dbg qa.rocket.earth_pad_kept byte 1 if block {bx} {by} {bz} minecraft:lodestone
+execute as {B} at @s store success storage moon:dbg qa.rocket.landed_on_pad byte 1 if block ~ ~-1 ~ minecraft:lodestone
+execute as {B} at @s store success storage moon:dbg qa.rocket.barrel_found byte 1 if block ~{fx} ~{fy - 1} ~{fz} minecraft:barrel
+execute as {B} at @s run item replace block ~{fx} ~{fy - 1} ~{fz} container.0 with minecraft:blaze_rod 8
+execute as {B} at @s run item replace block ~{fx} ~{fy - 1} ~{fz} container.1 with minecraft:fire_charge 8
+execute as {B} at @s run tp @s ~ ~9 ~
+schedule function moon:qa/rocket_d2 1s
+schedule function moon:qa/rocket_e 40s
+""")
+    fn("qa/rocket_d2", f"""
+execute as {B} at @s store result storage moon:dbg qa.rocket.ready_home int 1 run function moon:rocket/ready
+scoreboard players enable {B} moon.launch
+execute as {B} run trigger moon.launch set 1
+""")
+    fn("qa/rocket_e", f"""
+execute as {B} run data modify storage moon:dbg qa.rocket.after_return.dim set from entity @s Dimension
+execute as {B} run data modify storage moon:dbg qa.rocket.after_return.pos set from entity @s Pos
+execute store result storage moon:dbg qa.rocket.after_return.flight int 1 run scoreboard players get #flight moon
+execute in minecraft:overworld run fill {bx - 8} {by - 2} {bz - 8} {bx + 8} {by + 20} {bz + 8} minecraft:air
+execute in minecraft:overworld run forceload remove {bx - 10} {bz - 10} {bx + 10} {bz + 10}
+data modify storage moon:dbg qa.rocket_done set value 1b
+""")
+    for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
+        fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
+    fn("test/qa_bot_home", f"""
+execute as {B} in minecraft:overworld run tp @s 712 64 352
+effect clear {B}
+""")
+_stage_qa(); del _stage_qa

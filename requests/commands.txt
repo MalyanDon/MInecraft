@@ -1,6 +1,22 @@
-# Stormtalon test commands. Claude edits this file; the server runs each line once per change.
-# Only Stormtalon/Blueprints/Moon/Wild commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# unseal the Stormtalon altar (owner approved)
-function stormtalon:ritual/unlock
-function stormtalon:dbg/status
-data get storage stormtalon:dbg s
+# Full QA run with the MoonTester bot (v35). Results are stored in storage moon:dbg qa.
+sleep 20
+datapack list enabled
+player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
+sleep 5
+function moon:test/qa_mobs
+sleep 145
+data get storage moon:dbg qa
+function moon:test/qa_bosses
+sleep 260
+data get storage moon:dbg qa
+function moon:test/qa_wild
+sleep 125
+data get storage moon:dbg qa
+function moon:test/qa_storm
+sleep 125
+data get storage moon:dbg qa
+function moon:test/qa_rocket
+sleep 100
+data get storage moon:dbg qa
+function moon:test/qa_bot_home
+player MoonTester kill
