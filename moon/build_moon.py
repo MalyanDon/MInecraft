@@ -379,12 +379,18 @@ execute in moon:moon as @e[tag=moon.phys,tag=moon.boss] run function moon:physic
 """)
 fn("on_moon", """
 execute unless entity @s[tag=moon.phys] run function moon:physics_on
+execute unless entity @s[tag=moon.boots] run function moon:boots_on
 execute if entity @s[gamemode=!creative,gamemode=!spectator] run function moon:temp/tick
 execute if entity @s[gamemode=!creative,gamemode=!spectator] run function moon:oxygen
 execute unless score @s moon.seen matches 1 run function moon:first_visit
 execute unless score @s moon.story matches -2147483648.. run scoreboard players set @s moon.story 0
 execute if entity @s[gamemode=!spectator] run function moon:story/tick
 function moon:mob/player
+""")
+fn("boots_on", """
+tag @s add moon.boots
+attribute @s minecraft:knockback_resistance modifier add moon:boots 0.7 add_value
+attribute @s minecraft:explosion_knockback_resistance modifier add moon:boots_x 0.7 add_value
 """)
 fn("physics_on", """
 tag @s add moon.phys
@@ -396,6 +402,9 @@ attribute @s minecraft:fall_damage_multiplier modifier add moon:fall_mult -0.5 a
 fn("physics_off", """
 tag @s remove moon.phys
 attribute @s minecraft:gravity modifier remove moon:low_gravity
+attribute @s minecraft:knockback_resistance modifier remove moon:boots
+attribute @s minecraft:explosion_knockback_resistance modifier remove moon:boots_x
+tag @s remove moon.boots
 attribute @s minecraft:jump_strength modifier remove moon:jump
 attribute @s minecraft:safe_fall_distance modifier remove moon:fall
 attribute @s minecraft:fall_damage_multiplier modifier remove moon:fall_mult

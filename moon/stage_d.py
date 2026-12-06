@@ -59,6 +59,7 @@ def _stage_d():
         attrs = [f'{{id:"minecraft:scale",base:{sc}d}}', f'{{id:"minecraft:max_health",base:{hp}d}}', '{id:"minecraft:follow_range",base:32d}']
         if atk: attrs.append(f'{{id:"minecraft:attack_damage",base:{atk}d}}')
         if spd: attrs.append(f'{{id:"minecraft:movement_speed",base:{spd}d}}')
+        if ent in ("ravager", "vindicator", "husk", "wither_skeleton"): attrs.append('{id:"minecraft:attack_knockback",base:0.2d}')
         tags = f'"moon.mob","moon.mob.{kind}"' + (',"moon.odrain"' if kind in O2_DRAINERS else "")
         effects = '{id:"minecraft:invisibility",duration:-1,amplifier:0b,show_particles:0b}'
         if ent in ("phantom", "spider", "silverfish", "ravager", "blaze", "vex"):
@@ -258,7 +259,7 @@ kill @s
 """)
     # Crawler pounce: launches itself at you; in low gravity that's a long, floating leap
     fn("mob/crawler/pounce", """
-execute facing entity @p[distance=..12,gamemode=!creative,gamemode=!spectator] feet positioned 0.0 0.0 0.0 positioned ^ ^ ^1.05 run summon minecraft:marker ~ ~0.45 ~ {Tags:["moon.dvec"]}
+execute facing entity @p[distance=..12,gamemode=!creative,gamemode=!spectator] feet positioned 0.0 0.0 0.0 positioned ^ ^ ^0.8 run summon minecraft:marker ~ ~0.3 ~ {Tags:["moon.dvec"]}
 data modify entity @s Motion set from entity @e[type=minecraft:marker,tag=moon.dvec,limit=1] Pos
 kill @e[type=minecraft:marker,tag=moon.dvec]
 playsound minecraft:entity.spider.ambient hostile @a[distance=..16] ~ ~ ~ 1 0.5
@@ -280,7 +281,8 @@ playsound minecraft:entity.ravager.roar hostile @a[distance=..24] ~ ~ ~ 1 0.7
 playsound minecraft:block.amethyst_cluster.break hostile @a[distance=..24] ~ ~ ~ 1.5 0.6
 particle minecraft:block{block_state:"minecraft:amethyst_block"} ~ ~0.3 ~ 2 0.2 2 0 80
 execute as @a[distance=..5,gamemode=!creative,gamemode=!spectator] run damage @s 6 minecraft:mob_attack by @n[type=minecraft:ravager,tag=moon.mob.golem]
-summon minecraft:breeze_wind_charge ~ ~0.2 ~ {Motion:[0.0d,-1.0d,0.0d]}
+particle minecraft:explosion ~ ~0.3 ~ 1.5 0.1 1.5 0 6
+effect give @a[distance=..5,gamemode=!creative,gamemode=!spectator] minecraft:slowness 3 2 true
 execute rotated 0 0 run function moon:mob/bolt/shard_ring
 """)
     fn("mob/bolt/shard_ring", "\n".join(
@@ -305,7 +307,7 @@ $execute positioned ~$(dx) ~ ~$(dz) positioned over motion_blocking run function
 """)
     # Brute: grabs and hurls you (a wind burst under your feet; low gravity does the rest)
     fn("mob/brute/throw", """
-execute as @p[distance=..2.8,gamemode=!creative,gamemode=!spectator] at @s run summon minecraft:wind_charge ~ ~-0.3 ~ {Motion:[0.0d,-1.0d,0.0d]}
+execute as @p[distance=..2.8,gamemode=!creative,gamemode=!spectator] run effect give @s minecraft:slowness 2 1 true
 execute as @p[distance=..2.8,gamemode=!creative,gamemode=!spectator] run damage @s 6 minecraft:mob_attack by @n[type=minecraft:vindicator,tag=moon.mob.brute]
 playsound minecraft:entity.ravager.attack hostile @a[distance=..16] ~ ~ ~ 1 1.4
 """)

@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 56,
-    "sha1": "865e36c4c09452d204fa72d13ab77cf6865f1ab2",
+    "version": 57,
+    "sha1": "7194d9968fb5e91608c0c6c71e391b2e50226c91",
     "needs_restart": false,
-    "notes": "v56: Moon creatures and bosses keep full gravity (adapted natives - no floating); Void Reaver barely knocks back"
+    "notes": "v57: no more launching on the Moon - mob hits barely knock back, golem/brute shockwaves slow instead of blasting players into the sky, players get grip (70% knockback resistance) while on the Moon"
   },
   "restart": {
     "id": 1,
