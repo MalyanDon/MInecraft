@@ -1,5 +1,12 @@
-# Send Amos to the Overworld (now if online, otherwise as soon as he joins within 60 min)
+# World Bosses QA: real shrine summon -> 20 s fight vs bot -> beaten down -> trophy/loot (3 bosses)
+sleep 15
 list
-function moon:test/amos_home
+player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
 sleep 5
-data get storage moon:dbg amos
+function moon:test/qa_worldbosses
+sleep 200
+data get storage moon:dbg qa.wb
+data get storage moon:dbg qa.wb_done
+function moon:test/qa_bot_home
+sleep 2
+player MoonTester kill

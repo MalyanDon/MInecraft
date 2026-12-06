@@ -564,6 +564,76 @@ execute in moon:moon positioned 3000 151 3000 as @e[type=minecraft:ravager,tag=m
 execute in moon:moon run forceload remove 2990 2990 3010 3010
 data modify storage moon:dbg qa.rr.done set value 1b
 """)
+
+    # ------------------------------------------------------------------ L. World Bosses: real shrine summon (heavy core + foundation + offering), fight, kill
+    WBT = [("thornheart", "minecraft:overworld", 6000, 200, 6000, "moss_block", "golden_apple"),
+           ("infernal", "minecraft:the_nether", 3000, 110, 3000, "gilded_blackstone", "ghast_tear"),
+           ("primordial", "minecraft:overworld", 6100, 200, 6100, "crying_obsidian", None)]
+    for i, (bid, dim, x, y, z, fnd, off) in enumerate(WBT):
+        nxt = f"function moon:qa/wb_{i + 1}" if i + 1 < len(WBT) else "data modify storage moon:dbg qa.wb_done set value 1b"
+        give = (f"item replace entity {B} weapon.mainhand with minecraft:{off}" if off else
+                f"function moon:boss/trophy/thornheart\nfunction moon:boss/trophy/infernal\nexecute as {B} run function moon:boss/colossus/heart_give\nexecute as {B} run function moon:boss/primordial/reaver_give").replace("function moon:boss/trophy", f"execute as {B} run function moon:boss/trophy")
+        fn(f"qa/wb_{i}", f"""
+execute in {dim} run forceload add {x - 40} {z - 40} {x + 40} {z + 40}
+schedule function moon:qa/wb_{i}a 3s
+""")
+        fn(f"qa/wb_{i}a", f"""
+execute in {dim} run fill {x - 30} {y - 1} {z - 30} {x + 30} {y - 1} {z + 30} minecraft:stone
+execute in {dim} run fill {x - 30} {y} {z - 30} {x + 30} {y + 14} {z} minecraft:air
+execute in {dim} run fill {x - 30} {y} {z + 1} {x + 30} {y + 14} {z + 30} minecraft:air
+execute in {dim} run fill {x - 30} {y} {z - 30} {x + 30} {y + 6} {z - 30} minecraft:glass
+execute in {dim} run fill {x - 30} {y} {z + 30} {x + 30} {y + 6} {z + 30} minecraft:glass
+execute in {dim} run fill {x - 30} {y} {z - 30} {x - 30} {y + 6} {z + 30} minecraft:glass
+execute in {dim} run fill {x + 30} {y} {z - 30} {x + 30} {y + 6} {z + 30} minecraft:glass
+execute in {dim} run setblock {x} {y} {z} minecraft:{fnd}
+execute in {dim} run setblock {x} {y + 1} {z} minecraft:heavy_core
+execute as {B} in {dim} run tp @s {x}.5 {y + 2} {z}.5
+{reset}
+{tough}
+effect give {B} minecraft:fire_resistance 900 0 true
+{give}
+schedule function moon:qa/wb_{i}b 2s
+""")
+        fn(f"qa/wb_{i}b", f"""
+execute as {B} in {dim} positioned {x}.5 {y + 2} {z}.5 run function moon:boss/try
+execute store result storage moon:dbg qa.wb.{bid}.summoned int 1 if entity @e[type=minecraft:ravager,tag=moon.boss.{bid}]
+execute as {B} store result storage moon:dbg qa.wb.{bid}.offering_left int 1 run clear @s *[minecraft:custom_data~{{moon:{{}}}}] 0
+execute as {B} run item replace entity @s weapon.mainhand with minecraft:air
+execute as {B} in {dim} run tp @s {x}.5 {y} {z - 12}.5
+schedule function moon:qa/wb_{i}c 20s
+""")
+        fn(f"qa/wb_{i}c", f"""
+execute as {B} store result storage moon:dbg qa.wb.{bid}.dmg_x10 int 1 run scoreboard players get @s moon.simdmg
+execute as {B} store result storage moon:dbg qa.wb.{bid}.deaths int 1 run scoreboard players get @s moon.simdth
+execute as @e[type=minecraft:ravager,tag=moon.boss.{bid},limit=1] store result storage moon:dbg qa.wb.{bid}.hp_start int 1 run scoreboard players get @s moon.fhp
+execute store result storage moon:dbg qa.wb.{bid}.parts int 1 if entity @e[type=minecraft:block_display,tag=moon.fp.{bid}]
+execute as @e[type=minecraft:ravager,tag=moon.boss.{bid},limit=1] store result storage moon:dbg qa.wb.{bid}.atk int 1 run scoreboard players get @s moon.fatk
+effect give {B} minecraft:instant_health 1 10 true
+scoreboard players set #qah moon 0
+function moon:qa/wb_{i}h
+""")
+        fn(f"qa/wb_{i}h", f"""
+scoreboard players add #qah moon 1
+execute as @e[type=minecraft:ravager,tag=moon.boss.{bid},limit=1] run damage @s 150 {HIT}
+execute as @e[type=minecraft:ravager,tag=moon.boss.{bid},limit=1] store result storage moon:dbg qa.wb.{bid}.phase int 1 run scoreboard players get @s moon.fph
+execute store result storage moon:dbg qa.wb.{bid}.hits int 1 run scoreboard players get #qah moon
+execute if entity @e[type=minecraft:ravager,tag=moon.boss.{bid}] if score #qah moon matches ..80 run return run schedule function moon:qa/wb_{i}h 10t
+schedule function moon:qa/wb_{i}d 4s
+""")
+        fn(f"qa/wb_{i}d", f"""
+execute store success storage moon:dbg qa.wb.{bid}.killed byte 1 unless entity @e[type=minecraft:ravager,tag=moon.boss.{bid}]
+data modify storage moon:dbg qa.wb.{bid}.defeated set from storage moon:boss defeated.{bid}
+execute as {B} store result storage moon:dbg qa.wb.{bid}.trophies int 1 run clear @s minecraft:command_block_minecart[minecraft:custom_data~{{moon:{{trophy:"{bid}"}}}}] 0
+execute in {dim} positioned {x} {y} {z} store result storage moon:dbg qa.wb.{bid}.loot_items int 1 if entity @e[type=minecraft:item,distance=..40]
+execute in {dim} positioned {x} {y} {z} store result storage moon:dbg qa.wb.{bid}.worldbreaker int 1 if entity @e[type=minecraft:item,distance=..40,nbt={{Item:{{id:"minecraft:netherite_sword"}}}}]
+execute in {dim} positioned {x} {y} {z} run kill @e[type=minecraft:item,distance=..40]
+execute in {dim} positioned {x} {y} {z} run kill @e[tag=moon.fmin,distance=..60]
+execute in {dim} run fill {x - 30} {y - 1} {z - 30} {x + 30} {y + 14} {z} minecraft:air
+execute in {dim} run fill {x - 30} {y - 1} {z + 1} {x + 30} {y + 14} {z + 30} minecraft:air
+execute in {dim} run forceload remove {x - 40} {z - 40} {x + 40} {z + 40}
+{nxt}
+""")
+    fn("test/qa_worldbosses", "\n".join(common) + "\ndata remove storage moon:dbg qa.wb\ndata remove storage moon:dbg qa.wb_done\nfunction moon:qa/wb_0")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""

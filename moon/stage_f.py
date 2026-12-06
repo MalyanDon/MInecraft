@@ -19,7 +19,11 @@ def _stage_f():
               ("grand_lunar", 2, "THE GRAND LUNAR", "light_purple", 16, 2.4,   900,  350,   10,   4,  "honeycomb_block",        0.0,   0),
               ("monolith", 3, "MONOLITH SENTINEL", "dark_gray",     30, 2.8,   900,  350,   12,   6,  "obsidian",               0.10,  3),
               ("warden", 4, "CITADEL WARDEN", "dark_purple",        14, 2.0,  1100,  400,   16,   8,  "purpur_block",           0.24,  0),
-              ("colossus", 5, "LUNAR COLOSSUS", "aqua",             24, 5.0,  2400,  900,   18,  10,  "reinforced_deepslate",   0.13,  0)]
+              ("colossus", 5, "LUNAR COLOSSUS", "aqua",             24, 5.0,  2400,  900,   18,  10,  "reinforced_deepslate",   0.13,  0),
+              # ---- World Bosses (any dimension; summoned on a heavy core over their foundation block with an offering)
+              ("thornheart", 6, "THORNHEART, THE ELDER ROOT", "dark_green", 18, 2.4, 1400, 450, 14, 6, "moss_block",          0.16,  0),
+              ("infernal", 7, "THE INFERNAL SOVEREIGN", "red",             18, 2.2,  1300,  450,   12,   6,  "gilded_blackstone",      0.18,  4),
+              ("primordial", 8, "THE PRIMORDIAL WORLDBREAKER", "white",    22, 3.2,  3200, 1100,   18,  10,  "crying_obsidian",        0.12,  0)]
     BY = {b[0]: b for b in BOSSES}
     POSE_STORE = []
     RIGS = {k: f() for k, f in br.RIGS.items()}
@@ -293,10 +297,10 @@ tag @e[type=!minecraft:player,type=!minecraft:marker,type=!minecraft:block_displ
         fn(f"boss/m/{kind}_call", f"function moon:mob/{kind}/spawn")
 
     # ------------------------------------------------------------------ per-boss generation
-    def gen_boss(bid, kind, name, color, R, scale, hp0, hpp, armor, tough, tblock, speed, hover, attacks, arena_extra="", tick_extra="", die_extra="", phase_hp=(66, 33)):
+    def gen_boss(bid, kind, name, color, R, scale, hp0, hpp, armor, tough, tblock, speed, hover, attacks, arena_extra="", tick_extra="", die_extra="", phase_hp=(66, 33), pre_try="", reset_extra=""):
         rig = RIGS[bid]
         anim = br.animated_parts(rig)
-        bar = {"gold": "yellow", "light_purple": "pink", "dark_gray": "white", "dark_purple": "purple", "aqua": "blue"}[color]
+        bar = {"gold": "yellow", "light_purple": "pink", "dark_gray": "white", "dark_purple": "purple", "aqua": "blue", "dark_green": "green", "red": "red", "white": "white"}[color]
         # rig parts: summoned tiny, then grow into the rest pose (40 ticks). Pose transforms live in storage
         # moon:boss poses.<bid>.<pose>[part index] (written on load); a pose change = 4 commands per animated part.
         animset = set(anim)
@@ -344,7 +348,7 @@ execute if entity @e[type=minecraft:marker,tag=moon.farena,distance=..1.5,scores
 execute store result score #cool moon.fv run scoreboard players get @e[type=minecraft:marker,tag=moon.farena,distance=..1.5,limit=1] moon.fcool
 scoreboard players operation #cool moon.fv /= #c20 moon.fv
 execute if entity @e[type=minecraft:marker,tag=moon.farena,distance=..1.5,scores={{moon.fst=2}}] run return run function moon:boss/core_cool
-""" + ("execute unless function moon:boss/colossus/shards_ok run return run function moon:boss/colossus/shards_no\nfunction moon:boss/colossus/shards_take\n" if bid == "colossus" else "")
+""" + ("execute unless function moon:boss/colossus/shards_ok run return run function moon:boss/colossus/shards_no\nfunction moon:boss/colossus/shards_take\n" if bid == "colossus" else "") + pre_try
            + f"""execute as @e[type=minecraft:marker,tag=moon.farena,distance=..1.5,limit=1] at @s run function moon:boss/{bid}/start
 """)
         fn(f"boss/{bid}/start", f"""
@@ -484,7 +488,7 @@ function moon:boss/{bid}/cleanup
 # everyone left or died: despawn, re-arm the core right away
 execute as {MARK} run scoreboard players set @s moon.fst 0
 function moon:boss/bar_rm
-""" + ("function moon:boss/colossus/shards_refund\n" if bid == "colossus" else "") + f"function moon:boss/{bid}/cleanup\n")
+""" + ("function moon:boss/colossus/shards_refund\n" if bid == "colossus" else "") + reset_extra + f"function moon:boss/{bid}/cleanup\n")
         fn(f"boss/{bid}/cleanup", f"""
 execute as @e[type=minecraft:block_display,tag=moon.fp,distance=..48] if score @s moon.fuid = #uid moon.fv run kill @s
 kill @e[tag=moon.fmin,distance=..{R + 24}]
@@ -1013,6 +1017,263 @@ execute if score @s moon.ft matches 1 positioned ^-6 ^ ^2 run function moon:boss
 execute if score @s moon.ft matches 16.. run function moon:boss/colossus/end_attack
 """)
 
+    # =====================================================================================  WORLD BOSSES
+    # Shrines: place a Heavy Core on the foundation block (moss block / gilded blackstone / crying obsidian), hold the offering,
+    # sneak on the core for 2 s. Works in any dimension. Trophies from the first two (+ the Colossus and Reaver Hearts) wake the final boss.
+    def ITEMQ(key): return f'minecraft:command_block_minecart[minecraft:custom_data~{{moon:{{trophy:"{key}"}}}}]'
+    TROPHY = {"thornheart": ("Heartwood Trophy", "dark_green", "minecraft:creaking_heart", "Cut from Thornheart, the Elder Root"),
+              "infernal": ("Sovereign's Crown", "red", "minecraft:gold_ingot", "Pried from the Infernal Sovereign's skull"),
+              "primordial": ("Primordial Core", "white", "minecraft:nether_star", "The heart of every realm, beating as one")}
+    def trophy_item(k):
+        n, c, m, l = TROPHY[k]
+        return (f'minecraft:command_block_minecart[minecraft:item_model="{m}",minecraft:item_name={{text:"{n}",color:"{c}"}},minecraft:rarity="epic",'
+                f'minecraft:enchantment_glint_override=true,minecraft:max_stack_size=16,minecraft:custom_data={{moon:{{trophy:"{k}"}}}},'
+                f'minecraft:lore=[{{text:"{l}",color:"gray",italic:false}},{{text:"World Boss trophy",color:"gold",italic:false}}]]')
+    for k in TROPHY: fn(f"boss/trophy/{k}", f"give @s {trophy_item(k)} 1")
+    def offering(bid, item, label):
+        fn(f"boss/{bid}/offer_no", f'title @s actionbar {{text:"The shrine wants an offering: hold {label} while you kneel on the core.",color:"gold"}}\nplaysound minecraft:block.respawn_anchor.deplete master @s ~ ~ ~ 1 0.6\nreturn 0')
+        fn(f"boss/{bid}/offer_refund", f"execute at {MARK} run summon minecraft:item ~ ~1.2 ~ {{Item:{{id:\"minecraft:{item}\",count:1}}}}")
+        return (f"execute unless items entity @s weapon.mainhand minecraft:{item} run return run function moon:boss/{bid}/offer_no\n"
+                f"item modify entity @s weapon.mainhand {{type:\"minecraft:set_count\",count:-1,add:true}}\n"
+                f"playsound minecraft:block.end_portal_frame.fill hostile @a[distance=..32] ~ ~ ~ 2 0.6\n")
+    def fire_hit(name, dmg):
+        fn(f"boss/hit/{name}", f"""
+particle minecraft:flame ~ ~ ~ 0.25 0.25 0.25 0.01 4 force
+execute as @a[distance=..1.7,gamemode=!spectator] unless score @s moon.fhc matches 1.. run function moon:boss/hit/{name}_p
+""")
+        fn(f"boss/hit/{name}_p", f"scoreboard players set @s moon.fhc 10\n{DMG(dmg)}")
+    def void_hit(name, dmg):
+        fn(f"boss/hit/{name}", f"""
+particle minecraft:dust{{color:[0.7,0.3,1.0],scale:2.0}} ~ ~ ~ 0.2 0.2 0.2 0 2 force
+particle minecraft:reverse_portal ~ ~ ~ 0.1 0.1 0.1 0.02 2 force
+execute as @a[distance=..1.7,gamemode=!spectator] unless score @s moon.fhc matches 1.. run function moon:boss/hit/{name}_p
+""")
+        fn(f"boss/hit/{name}_p", f"scoreboard players set @s moon.fhc 10\n{DMG(dmg)}\neffect give @s minecraft:wither 3 1 true")
+    fire_hit("fire_8", 8); void_hit("void_10", 10)
+    def minion_cmd(mob, extra=""):
+        return f'summon minecraft:{mob} ~ ~ ~ {{Tags:["moon.fmin"],PersistenceRequired:1b{extra}}}'
+
+    # ---------------- THORNHEART, THE ELDER ROOT (Overworld)
+    T = BY["thornheart"]; R = T[4]; V = VALID(R)
+    spores = ('summon minecraft:area_effect_cloud ~ ~0.2 ~ {Tags:["moon.ffx","moon.fx_vis"],Radius:3.0f,Duration:120,RadiusPerTick:0f,WaitTime:10,'
+              'ReapplicationDelay:20,custom_particle:{type:"minecraft:spore_blossom_air"},'
+              'potion_contents:{custom_effects:[{id:"minecraft:poison",duration:80,amplifier:1b},{id:"minecraft:weakness",duration:100,amplifier:0b}]}}')
+    gen_boss(*T, attacks=[(1, "roots", (1, 2, 3), 4), (2, "lash", (1, 2, 3), 4), (3, "slam", (1, 2, 3), 3), (4, "spores", (1, 2, 3), 3),
+                          (5, "bind", (2, 3), 2), (6, "thralls", (2, 3), 2), (7, "boulders", (3,), 3)],
+             die_extra=f"execute as {V} run function moon:boss/trophy/thornheart",
+             pre_try=offering("thornheart", "golden_apple", "a Golden Apple"),
+             reset_extra="function moon:boss/thornheart/offer_refund\n")
+    fn("boss/thornheart/phase2", f"scoreboard players set @s moon.fph 2\nplaysound minecraft:entity.ravager.roar hostile @a[distance=..64] ~ ~ ~ 2 0.5\nfunction moon:boss/thornheart/thralls_spawn")
+    fn("boss/thornheart/phase3", "scoreboard players set @s moon.fph 3\nplaysound minecraft:block.big_dripleaf.tilt_down hostile @a[distance=..64] ~ ~ ~ 2 0.4\nparticle minecraft:spore_blossom_air ~ ~6 ~ 4 3 4 0 200 force")
+    fn("boss/thornheart/a/roots", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/thornheart/pose/cast
+execute if score @s moon.ft matches 1 run playsound minecraft:block.rooted_dirt.break hostile @a[distance=..48] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 1 run {spikes_all(R)}
+execute if score @s moon.ft matches 20 if score @s moon.fph matches 2.. run {spikes_all(R)}
+execute if score @s moon.ft matches 40.. run function moon:boss/thornheart/end_attack
+""")
+    fn("boss/thornheart/a/lash", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/thornheart/pose/sweep
+execute if score @s moon.ft matches 1 facing entity @p[tag=moon.fin] feet rotated ~ 0 run rotate @s ~ 0
+execute if score @s moon.ft matches 10 run playsound minecraft:entity.player.attack.sweep hostile @a[distance=..32] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 10 positioned ^ ^ ^3.5 run particle minecraft:sweep_attack ~ ~1.5 ~ 3 0.4 3 0 14 force
+execute if score @s moon.ft matches 10 positioned ^ ^ ^3.5 as @a[distance=..5,gamemode=!spectator] run function moon:boss/thornheart/hit_lash
+execute if score @s moon.ft matches 24.. run function moon:boss/thornheart/end_attack
+""")
+    fn("boss/thornheart/hit_lash", f"{DMG(9)}\neffect give @s minecraft:slowness 3 1 true")
+    fn("boss/thornheart/a/slam", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/thornheart/pose/slam
+execute if score @s moon.ft matches 12 run {slam(R, 7, 8).replace(chr(10), chr(10) + 'execute if score @s moon.ft matches 12 run ')}
+execute if score @s moon.ft matches 12 run {ring()}
+execute if score @s moon.ft matches 30.. run function moon:boss/thornheart/end_attack
+""")
+    fn("boss/thornheart/a/spores", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/thornheart/pose/cast
+execute if score @s moon.ft matches 8 run playsound minecraft:block.azalea.place hostile @a[distance=..40] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 8 as @a[tag=moon.fin,distance=..{2 * R + 12},limit=3,sort=random] at @s run {spores}
+execute if score @s moon.ft matches 26.. run function moon:boss/thornheart/end_attack
+""")
+    fn("boss/thornheart/a/bind", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/thornheart/pose/cast
+execute if score @s moon.ft matches 1..14 as {V} at @s run particle minecraft:block{{block_state:"minecraft:rooted_dirt"}} ~ ~0.2 ~ 0.6 0.1 0.6 0 6 force
+execute if score @s moon.ft matches 15 as {V} run effect give @s minecraft:slowness 3 4 true
+execute if score @s moon.ft matches 15 as {V} run {DMG(4)}
+execute if score @s moon.ft matches 15 run playsound minecraft:block.hanging_roots.break hostile @a[distance=..40] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 30.. run function moon:boss/thornheart/end_attack
+""")
+    fn("boss/thornheart/a/thralls", "execute if score @s moon.ft matches 1 run function moon:boss/thornheart/thralls_spawn\nexecute if score @s moon.ft matches 16.. run function moon:boss/thornheart/end_attack")
+    fn("boss/thornheart/thralls_spawn", f"""
+playsound minecraft:entity.creaking.activate hostile @a[distance=..48] ~ ~ ~ 2 0.6
+execute positioned ^4 ^ ^2 run {minion_cmd("bogged")}
+execute positioned ^-4 ^ ^2 run {minion_cmd("bogged")}
+execute positioned ^ ^ ^-4 run {minion_cmd("zombie", ',CustomName:{text:"Rootbound Thrall",color:"dark_green"},IsBaby:0b')}
+""")
+    fn("boss/thornheart/a/boulders", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/thornheart/pose/slam
+execute if score @s moon.ft matches 1 run {rocks_all(R, "minecraft:mossy_cobblestone")}
+execute if score @s moon.ft matches 20 run {rocks_all(R, "minecraft:mossy_cobblestone")}
+execute if score @s moon.ft matches 44.. run function moon:boss/thornheart/end_attack
+""")
+
+    # ---------------- THE INFERNAL SOVEREIGN (Nether, hovers)
+    I_ = BY["infernal"]; R = I_[4]; V = VALID(R)
+    lava = ('summon minecraft:area_effect_cloud ~ ~0.2 ~ {Tags:["moon.ffx","moon.fx_vis"],Radius:2.4f,Duration:80,RadiusPerTick:0f,WaitTime:20,'
+            'ReapplicationDelay:20,custom_particle:{type:"minecraft:dripping_lava"},'
+            'potion_contents:{custom_effects:[{id:"minecraft:instant_damage",duration:1,amplifier:0b},{id:"minecraft:slowness",duration:40,amplifier:1b}]}}')
+    gen_boss(*I_, attacks=[(1, "lance", (1, 2, 3), 4), (2, "meteors", (1, 2, 3), 3), (3, "nova", (1, 2, 3), 3), (4, "rain", (2, 3), 3),
+                           (5, "blazes", (2, 3), 2), (6, "inferno", (3,), 3)],
+             tick_extra="""execute store result score #m5 moon.fv run scoreboard players get @s moon.ft
+scoreboard players set #c40 moon.fv 40
+scoreboard players operation #m5 moon.fv %= #c40 moon.fv
+execute if score @s moon.fst matches 1 if score #m5 moon.fv matches 0 run function moon:boss/infernal/pose/spin
+execute if score @s moon.fst matches 1 if score #m5 moon.fv matches 20 run function moon:boss/infernal/pose/rest
+execute if score #m5 moon.fv matches 0 run particle minecraft:flame ~ ~3 ~ 1.5 2 1.5 0.02 30 force
+execute if score #m5 moon.fv matches 0 run particle minecraft:lava ~ ~1 ~ 1 0.5 1 0 4 force""",
+             die_extra=f"execute as {V} run function moon:boss/trophy/infernal",
+             pre_try=offering("infernal", "ghast_tear", "a Ghast Tear"),
+             reset_extra="function moon:boss/infernal/offer_refund\n")
+    fn("boss/infernal/phase2", "scoreboard players set @s moon.fph 2\nplaysound minecraft:entity.blaze.death hostile @a[distance=..64] ~ ~ ~ 2 0.4\nfunction moon:boss/infernal/blazes_spawn")
+    fn("boss/infernal/phase3", "scoreboard players set @s moon.fph 3\nplaysound minecraft:entity.ghast.scream hostile @a[distance=..64] ~ ~ ~ 2 0.5\nparticle minecraft:lava ~ ~2 ~ 3 2 3 0 80 force")
+    fn("boss/infernal/a/lance", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/infernal/pose/cast
+execute if score @s moon.ft matches 1 facing entity @p[tag=moon.fin] feet rotated ~ 0 run rotate @s ~ 0
+execute if score @s moon.ft matches 1..14 run particle minecraft:flame ^ ^1 ^2 0.3 0.3 0.3 0.05 6 force
+execute if score @s moon.ft matches 15 run playsound minecraft:entity.blaze.shoot hostile @a[distance=..48] ~ ~ ~ 2 0.5
+""" + "\n".join(f"execute if score @s moon.ft matches 15..18 rotated as @s rotated ~ 0 positioned ^ ^-3.4 ^{k} run function moon:boss/hit/fire_8" for k in range(2, 27, 2)) + """
+execute if score @s moon.ft matches 32.. run function moon:boss/infernal/end_attack
+""")
+    fn("boss/infernal/a/meteors", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/infernal/pose/cast
+execute if score @s moon.ft matches 1 run playsound minecraft:entity.ghast.shoot hostile @a[distance=..48] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 1 run {rocks_all(R, "minecraft:magma_block")}
+execute if score @s moon.ft matches 20 run {rocks_all(R, "minecraft:magma_block")}
+execute if score @s moon.ft matches 40 if score @s moon.fph matches 3 run {rocks_all(R, "minecraft:magma_block")}
+execute if score @s moon.ft matches 56.. run function moon:boss/infernal/end_attack
+""")
+    fn("boss/infernal/a/nova", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/infernal/pose/slam
+execute if score @s moon.ft matches 1..14 run particle minecraft:flame ~ ~-2 ~ 0.5 0.5 0.5 0.1 10 force
+execute if score @s moon.ft matches 15 run playsound minecraft:entity.generic.explode hostile @a[distance=..48] ~ ~ ~ 2 0.6
+execute if score @s moon.ft matches 15 run particle minecraft:flame ~ ~-3 ~ 5 0.3 5 0.15 300 force
+execute if score @s moon.ft matches 15 positioned ~ ~-4 ~ as @a[distance=..9,gamemode=!spectator] run {DMG(8)}
+execute if score @s moon.ft matches 30.. run function moon:boss/infernal/end_attack
+""")
+    fn("boss/infernal/a/rain", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/infernal/pose/cast
+execute if score @s moon.ft matches 6 as @a[tag=moon.fin,distance=..{2 * R + 12},limit=4,sort=random] at @s run {lava}
+execute if score @s moon.ft matches 6 run playsound minecraft:block.lava.extinguish hostile @a[distance=..40] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 30.. run function moon:boss/infernal/end_attack
+""")
+    fn("boss/infernal/a/blazes", "execute if score @s moon.ft matches 1 run function moon:boss/infernal/blazes_spawn\nexecute if score @s moon.ft matches 16.. run function moon:boss/infernal/end_attack")
+    fn("boss/infernal/blazes_spawn", f"""
+playsound minecraft:entity.blaze.ambient hostile @a[distance=..48] ~ ~ ~ 2 0.6
+execute positioned ^4 ^-2 ^2 run {minion_cmd("blaze")}
+execute positioned ^-4 ^-2 ^2 run {minion_cmd("blaze")}
+execute if score @s moon.fph matches 3 positioned ^ ^-3 ^-4 run {minion_cmd("magma_cube", ",Size:2")}
+""")
+    fn("boss/infernal/a/inferno", f"""
+execute if score @s moon.ft matches 1 run playsound minecraft:item.firecharge.use hostile @a[distance=..48] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 1 positioned ~ ~-4 ~ run {ring()}
+execute if score @s moon.ft matches 14 positioned ~ ~-4 ~ run {ring()}
+execute if score @s moon.ft matches 28 positioned ~ ~-4 ~ run {ring()}
+execute if score @s moon.ft matches 40.. run function moon:boss/infernal/end_attack
+""")
+
+    # ---------------- THE PRIMORDIAL WORLDBREAKER (final): needs the Heartwood Trophy, the Sovereign's Crown, the Colossus Heart and a Reaver Heart
+    P = BY["primordial"]; R = P[4]; V = VALID(R)
+    NEED = [("thornheart", ITEMQ("thornheart"), "Heartwood Trophy"), ("infernal", ITEMQ("infernal"), "Sovereign's Crown"),
+            ("colossus", 'minecraft:debug_stick[minecraft:custom_data~{moon:{colossus_heart:1b}}]', "Colossus Heart"),
+            ("reaver", 'minecraft:spawner[minecraft:custom_data~{moon:{reaver_heart:true}}]', "Reaver Heart")]
+    fn("boss/primordial/need_ok", "\n".join(f"execute unless items entity @s container.* {q} run return 0" for k, q, n in NEED) + "\nreturn 1")
+    fn("boss/primordial/need_no", 'title @s actionbar {text:"The rift needs: Heartwood Trophy, Sovereign\'s Crown, Colossus Heart and a Reaver Heart.",color:"light_purple"}\nplaysound minecraft:block.respawn_anchor.deplete master @s ~ ~ ~ 1 0.5\nreturn 0')
+    fn("boss/primordial/need_take", "\n".join(f"clear @s {q} 1" for k, q, n in NEED) + "\nplaysound minecraft:block.end_portal.spawn hostile @a[distance=..64] ~ ~ ~ 1.5 0.6")
+    gen_boss(*P, attacks=[(1, "hammer", (1, 2, 3), 4), (2, "rift", (1, 2, 3), 4), (3, "prism", (1, 2, 3), 3), (4, "strata", (2, 3), 3),
+                          (5, "realms", (2, 3), 2), (6, "collapse", (3,), 3), (7, "void", (3,), 2)],
+             tick_extra="""execute store result score #m5 moon.fv run scoreboard players get @s moon.ft
+scoreboard players set #c40 moon.fv 40
+scoreboard players operation #m5 moon.fv %= #c40 moon.fv
+execute if score @s moon.fst matches 1 if score #m5 moon.fv matches 0 run function moon:boss/primordial/pose/spin
+execute if score @s moon.fst matches 1 if score #m5 moon.fv matches 20 run function moon:boss/primordial/pose/rest""",
+             die_extra=f"execute as {V} run function moon:boss/trophy/primordial\ntellraw @a [{{text:\"[World] \",color:\"gold\"}},{{text:\"The Primordial Worldbreaker has fallen. The realms are quiet again.\",color:\"white\"}}]",
+             pre_try="execute unless function moon:boss/primordial/need_ok run return run function moon:boss/primordial/need_no\nfunction moon:boss/primordial/need_take\n",
+             reset_extra="function moon:boss/primordial/refund\n", phase_hp=(70, 35))
+    fn("boss/primordial/refund", f"execute at {MARK} run function moon:boss/primordial/refund_here")
+    fn("boss/primordial/refund_here", "\n".join([
+        f"summon minecraft:item ~ ~1.2 ~ {{Item:{{id:\"minecraft:command_block_minecart\",count:1}},Tags:[\"moon.wbr\"]}}\nitem replace entity @e[type=minecraft:item,tag=moon.wbr,limit=1,sort=nearest] contents with {trophy_item(k)} 1\ntag @e[type=minecraft:item,tag=moon.wbr] remove moon.wbr"
+        for k in ("thornheart", "infernal")]) + "\nexecute as @p run function moon:boss/colossus/heart_give\nexecute as @p run function moon:boss/primordial/reaver_give")
+    fn("boss/primordial/reaver_give", "loot give @s loot moon:mob/reaver_heart")
+    jdump("moon/loot_table/mob/reaver_heart.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:loot_table", "value": "moon:mob/reaver"}]}]})
+    fn("boss/primordial/phase2", "scoreboard players set @s moon.fph 2\nplaysound minecraft:entity.wither.ambient hostile @a[distance=..80] ~ ~ ~ 2 0.5\nfunction moon:boss/primordial/realms_spawn")
+    fn("boss/primordial/phase3", "scoreboard players set @s moon.fph 3\nplaysound minecraft:entity.ender_dragon.growl hostile @a[distance=..80] ~ ~ ~ 2 0.4\nparticle minecraft:reverse_portal ~ ~8 ~ 4 4 4 0.2 300 force")
+    fn("boss/primordial/a/hammer", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/primordial/pose/slam
+execute if score @s moon.ft matches 1 facing entity @p[tag=moon.fin] feet rotated ~ 0 run rotate @s ~ 0
+execute if score @s moon.ft matches 14 positioned ^ ^ ^4 run particle minecraft:explosion_emitter ~ ~0.5 ~ 2 0.2 2 0 3 force
+execute if score @s moon.ft matches 14 run playsound minecraft:entity.generic.explode hostile @a[distance=..64] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 14 positioned ^ ^ ^4 as @a[distance=..8,gamemode=!spectator] run {DMG(12)}
+execute if score @s moon.ft matches 14 positioned ^ ^ ^4 run {ring()}
+execute if score @s moon.ft matches 34.. run function moon:boss/primordial/end_attack
+""")
+    fn("boss/primordial/a/rift", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/primordial/pose/sweep
+execute if score @s moon.ft matches 1 facing entity @p[tag=moon.fin] feet rotated ~ 0 run rotate @s ~ 0
+execute if score @s moon.ft matches 11 run playsound minecraft:entity.warden.attack_impact hostile @a[distance=..48] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 11 positioned ^ ^ ^4 run particle minecraft:sweep_attack ~ ~2 ~ 3.5 0.4 3.5 0 20 force
+execute if score @s moon.ft matches 11 positioned ^ ^ ^4 as @a[distance=..6,gamemode=!spectator] run function moon:boss/primordial/hit_rift
+execute if score @s moon.ft matches 26.. run function moon:boss/primordial/end_attack
+""")
+    fn("boss/primordial/hit_rift", f"{DMG(10)}\neffect give @s minecraft:wither 4 1 true")
+    fn("boss/primordial/a/prism", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/primordial/pose/cast
+execute if score @s moon.ft matches 1 run playsound minecraft:block.beacon.activate hostile @a[distance=..64] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 8..68 run rotate @s ~6 0
+""" + "\n".join(f"execute if score @s moon.ft matches 8..68 rotated as @s rotated ~ 0 positioned ^ ^0.6 ^{k} run function moon:boss/hit/void_10" for k in range(3, 28, 2)) + """
+execute if score @s moon.ft matches 74.. run function moon:boss/primordial/end_attack
+""")
+    fn("boss/primordial/a/strata", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/primordial/pose/cast
+execute if score @s moon.ft matches 1 run {rocks_all(R, "minecraft:end_stone_bricks")}
+execute if score @s moon.ft matches 18 run {spikes_all(R)}
+execute if score @s moon.ft matches 30 run {rocks_all(R, "minecraft:nether_bricks")}
+execute if score @s moon.ft matches 50.. run function moon:boss/primordial/end_attack
+""")
+    fn("boss/primordial/a/realms", "execute if score @s moon.ft matches 1 run function moon:boss/primordial/realms_spawn\nexecute if score @s moon.ft matches 16.. run function moon:boss/primordial/end_attack")
+    fn("boss/primordial/realms_spawn", f"""
+playsound minecraft:entity.evoker.prepare_summon hostile @a[distance=..64] ~ ~ ~ 2 0.5
+execute positioned ^5 ^ ^2 run {minion_cmd("blaze")}
+execute positioned ^-5 ^2 ^2 run {minion_cmd("vex")}
+execute positioned ^ ^2 ^-5 run {minion_cmd("vex")}
+execute positioned ^-5 ^ ^-3 run {minion_cmd("bogged")}
+execute if score @s moon.fph matches 3 positioned ^5 ^ ^-3 run function moon:boss/m/phase_wraith
+""")
+    fn("boss/primordial/a/collapse", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/primordial/pose/slam
+execute if score @s moon.ft matches 1 run {ring()}
+execute if score @s moon.ft matches 1 run {rubble_all(R)}
+execute if score @s moon.ft matches 16 run {ring()}
+execute if score @s moon.ft matches 24 run {rubble_all(R)}
+execute if score @s moon.ft matches 32 run {ring()}
+execute if score @s moon.ft matches 52.. run function moon:boss/primordial/end_attack
+""")
+    fn("boss/primordial/a/void", f"""
+execute if score @s moon.ft matches 1 run function moon:boss/primordial/pose/cast
+execute if score @s moon.ft matches 1 run playsound minecraft:block.portal.trigger hostile @a[distance=..64] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 1..30 as @a[tag=moon.fin,distance=4..22] at @s facing entity {BASE} feet positioned ^ ^ ^0.3 run tp @s ~ ~ ~
+execute if score @s moon.ft matches 1..30 run particle minecraft:reverse_portal ~ ~2 ~ 8 1 8 0.2 40 force
+execute if score @s moon.ft matches 32 run particle minecraft:sonic_boom ~ ~2 ~ 2 1 2 0 6 force
+execute if score @s moon.ft matches 32 run playsound minecraft:entity.warden.sonic_boom hostile @a[distance=..64] ~ ~ ~ 2 0.5
+execute if score @s moon.ft matches 32 as @a[distance=..6,gamemode=!spectator] run {DMG(12)}
+execute if score @s moon.ft matches 46.. run function moon:boss/primordial/end_attack
+""")
+
+    # Worldbreaker: the final reward (netherite greatsword)
+    WORLDBREAKER = {"minecraft:item_name": {"text": "Worldbreaker", "color": "gold"}, "minecraft:rarity": "epic", "minecraft:enchantment_glint_override": True,
+                    "minecraft:custom_data": {"moon": {"worldbreaker": True}}, "minecraft:unbreakable": {},
+                    "minecraft:attribute_modifiers": [{"type": "minecraft:attack_damage", "id": "moon:wb_dmg", "amount": 15, "operation": "add_value", "slot": "mainhand"},
+                                                      {"type": "minecraft:attack_speed", "id": "moon:wb_spd", "amount": -2.8, "operation": "add_value", "slot": "mainhand"},
+                                                      {"type": "minecraft:entity_interaction_range", "id": "moon:wb_reach", "amount": 1.0, "operation": "add_value", "slot": "mainhand"}],
+                    "minecraft:lore": [{"text": "Forged from the core of every realm.", "color": "gray", "italic": False}]}
+
     # ------------------------------------------------------------------ Lunar Core Shards and the Colossus Heart
     SH = {"harvester": ("Harvester Prime", "gold"), "grand_lunar": ("The Grand Lunar", "light_purple"),
           "monolith": ("Monolith Sentinel", "dark_gray"), "warden": ("Citadel Warden", "dark_purple")}
@@ -1078,12 +1339,21 @@ return 0
     LT("colossus", [MAT("lunarite_ingot", 1, 3, 5), MAT("he3", 1, 6, 10), E("netherite_ingot", 1, 2, 2), E("enchanted_golden_apple", 1, 2, 2), E("totem_of_undying", 1)],
        [E("diamond_block", 6, 1, 3), MAT("meteorite", 8, 4, 8), BOOK(10), E("experience_bottle", 10, 16, 32), E("nether_star", 2)], rolls=(4, 6))
 
+    LT("thornheart", [E("golden_apple", 1, 3, 5), E("emerald_block", 1, 2, 4)],
+       [E("enchanted_golden_apple", 3), E("diamond", 10, 2, 5), E("totem_of_undying", 4), E("mossy_cobblestone", 6, 8, 16), E("experience_bottle", 10, 6, 14), BOOK(10)])
+    LT("infernal", [E("netherite_scrap", 1, 2, 4), E("blaze_rod", 1, 6, 12)],
+       [E("netherite_ingot", 3), E("ancient_debris", 6, 1, 3), E("gold_block", 10, 2, 5), E("magma_cream", 8, 4, 10), E("experience_bottle", 10, 8, 16), BOOK(10)])
+    LT("primordial", [E("netherite_sword", 1, 1, 1, WORLDBREAKER), E("nether_star", 1, 2, 2), E("enchanted_golden_apple", 1, 3, 3), E("totem_of_undying", 1, 2, 2)],
+       [E("netherite_ingot", 6, 1, 3), E("diamond_block", 8, 2, 4), E("elytra", 2), E("experience_bottle", 10, 24, 48), BOOK(10)], rolls=(5, 7))
     # ------------------------------------------------------------------ advancements (branch under moon:story/root)
     ADV = [("harvester", "story/root", "raw_iron_block", "Scrap Metal", "Defeat Harvester Prime in the Helium-3 Mine", "goal"),
            ("grand_lunar", "story/root", "honeycomb_block", "Long Live the King", "Defeat The Grand Lunar in the Selenite Hive", "goal"),
            ("monolith", "story/root", "obsidian", "Sunrise at Tycho", "Silence the Monolith Sentinel", "goal"),
            ("warden", "story/root", "purpur_block", "Breach the Citadel", "Defeat the Citadel Warden", "goal"),
-           ("colossus", "boss/monolith", "heart_of_the_sea", "Heart of the Moon", "Defeat the Lunar Colossus", "challenge")]
+           ("colossus", "boss/monolith", "heart_of_the_sea", "Heart of the Moon", "Defeat the Lunar Colossus", "challenge"),
+           ("thornheart", "story/root", "moss_block", "Timber!", "Fell Thornheart, the Elder Root", "goal"),
+           ("infernal", "story/root", "magma_block", "Dethroned", "Defeat the Infernal Sovereign", "goal"),
+           ("primordial", "boss/colossus", "nether_star", "Worldbreaker", "Defeat the Primordial Worldbreaker", "challenge")]
     for bid, parent, icon, title, desc, frame in ADV:
         jdump(f"moon/advancement/boss/{bid}.json", {"parent": f"moon:{parent}", "criteria": {"c": {"trigger": "minecraft:impossible"}},
               "display": {"icon": {"id": f"minecraft:{icon}"}, "title": {"text": title}, "description": {"text": desc}, "frame": frame,

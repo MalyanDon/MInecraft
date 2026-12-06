@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 58,
-    "sha1": "5a506706c2561672c9885aed7054310b6b0bb9fb",
+    "version": 59,
+    "sha1": "4d7e57f90f27fe03f5ecdd5aa48ae599cf2eacad",
     "needs_restart": false,
-    "notes": "v58: helper to send Amos back to the Overworld"
+    "notes": "v59: World Bosses - Thornheart (Overworld, moss block + golden apple), Infernal Sovereign (Nether, gilded blackstone + ghast tear), Primordial Worldbreaker (final, crying obsidian + 4 trophies) with trophies, loot, Worldbreaker sword"
   },
   "restart": {
     "id": 1,

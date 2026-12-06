@@ -398,5 +398,173 @@ def colossus():
            crystal=((0, 12, -2), X, 70, (0, -10, 1)), core=((0, 9, 2.6), X, 0, (0, -6, 0.5)), veins=((0, 9, 2.6), Y, 0, (0, -5, 0.3)))
     return r
 
-RIGS = {"harvester": harvester, "grand_lunar": grand_lunar, "monolith": monolith, "warden": warden, "colossus": colossus}
-ATTACK_POSE = {"harvester": "charge", "grand_lunar": "cast", "monolith": "open", "warden": "cleave", "colossus": "slam"}
+# =====================================================================================  THORNHEART, THE ELDER ROOT (Overworld world boss)
+def thornheart():
+    r = Rig("thornheart", 9)
+    W, Wd, M, L = "dark_oak_wood", "stripped_dark_oak_wood", "moss_block", "azalea_leaves"
+    rnd = random.Random(31)
+    # root-legs: thick gnarled roots spreading into the ground
+    for sx in (-1, 1):
+        g = "leg_l" if sx < 0 else "leg_r"
+        hip = (sx * 1.0, 3.2, 0)
+        knee = (sx * 1.7, 1.8, 0.5)
+        r.seg(W, hip, knee, 1.0, g=g)
+        r.seg(W, knee, (sx * 1.8, 0.2, 0.7), 0.9, g=g)
+        for k in range(4):
+            ang = math.radians(-60 + k * 40)
+            r.seg("mangrove_roots", (sx * 1.8, 0.3, 0.7), (sx * 1.8 + math.sin(ang) * 1.4, 0.05, 0.7 + math.cos(ang) * 1.4), 0.3, g=g)
+    # trunk torso, bark plates, moss
+    r.add(W, (0, 4.6, 0), (2.6, 3.0, 2.0))
+    for k in range(6):
+        y = 3.4 + k * 0.5
+        r.add(Wd if k % 2 else W, (0, y, 1.0), (2.2 - abs(k - 2.5) * 0.15, 0.45, 0.2), Q((X, 6)))
+    r.add(M, (0, 6.1, -0.2), (2.9, 0.7, 2.3))
+    for k in range(10):
+        x = -1.3 + k * 0.29
+        r.add("moss_carpet" if k % 2 else "hanging_roots", (x, 5.4 - (k % 3) * 0.3, -1.05), (0.3, 1.2 + (k % 3) * 0.4, 0.05), Q((X, 5)), g="moss")
+    # glowing heartwood core (weak point look)
+    r.add("shroomlight", (0, 4.6, 1.02), (0.7, 0.9, 0.1), g="core", glow=True)
+    for sx in (-1, 1): r.add(Wd, (sx * 0.5, 4.6, 1.05), (0.2, 1.3, 0.12), Q((Z, sx * 15)))
+    # head: knotted stump face, amber eyes, jaw of splinters
+    r.add(W, (0, 7.2, 0.3), (1.8, 1.5, 1.6), g="head")
+    r.add(Wd, (0, 6.5, 1.0), (1.4, 0.4, 0.6), Q((X, 20)), g="jaw")
+    for k in range(5): r.spike("stripped_oak_wood", (-0.6 + k * 0.3, 6.45, 1.25), (-0.6 + k * 0.3, 6.0, 1.45), 0.12, n=2, g="jaw")
+    for sx in (-1, 1):
+        r.add("orange_concrete", (sx * 0.45, 7.35, 1.12), (0.3, 0.2, 0.06), g="head", glow=True)
+        r.add("black_concrete", (sx * 0.45, 7.35, 1.14), (0.12, 0.12, 0.04), g="head")
+        r.add(W, (sx * 0.45, 7.6, 1.1), (0.55, 0.15, 0.15), Q((Z, sx * -18)), g="head")
+    # crown: branches and leaf masses with flowering azalea
+    for k in range(7):
+        ang = math.radians(k * 51)
+        tip = (math.sin(ang) * 2.2, 9.3 + (k % 2) * 0.6, math.cos(ang) * 1.6 - 0.3)
+        r.seg(W, (0, 7.8, 0.2), tip, 0.35, g="head")
+        r.add(L if k % 3 else "flowering_azalea_leaves", tip, (1.4, 1.0, 1.4), Q((Y, k * 20)), g="head")
+    # arms: great branch-limbs with thorn clusters and a root-fist
+    for sx in (-1, 1):
+        g = "arm_l" if sx < 0 else "arm_r"
+        sh = (sx * 1.5, 5.6, 0)
+        el = (sx * 2.8, 4.4, 0.8)
+        wr = (sx * 3.1, 2.6, 1.6)
+        r.seg(W, sh, el, 0.8, g=g)
+        r.seg(W, el, wr, 0.7, g=g)
+        r.add(Wd, wr, (1.3, 1.1, 1.3), Q((Y, 20)), g=g)
+        for f in range(4):
+            ang = math.radians(-50 + f * 33)
+            r.spike(W, wr, (wr[0] + sx * 0.4 * math.sin(ang), wr[1] - 1.1, wr[2] + 0.9 * math.cos(ang)), 0.25, n=2, g=g)
+        for t in range(5):
+            a = (sh[0] + (el[0] - sh[0]) * t / 5, sh[1] + (el[1] - sh[1]) * t / 5, sh[2] + (el[2] - sh[2]) * t / 5)
+            r.spike("pointed_dripstone", a, (a[0] + sx * 0.5, a[1] + 0.6, a[2] - 0.2), 0.14, n=2, g=g)
+        r.add(L, (el[0], el[1] + 0.6, el[2]), (1.0, 0.7, 1.0), g=g)
+    r.pose("rest")
+    r.pose("slam", arm_l=((-1.5, 5.6, 0), X, -150, (0, 0.3, 0)), arm_r=((1.5, 5.6, 0), X, -150, (0, 0.3, 0)), head=((0, 6.6, 0), X, -12, (0, 0, 0)))
+    r.pose("sweep", arm_r=((1.5, 5.6, 0), Y, 80, (0, 0.2, 0.4)), arm_l=((-1.5, 5.6, 0), Y, 40, (0, 0, 0)), head=((0, 6.6, 0), Y, 20, (0, 0, 0)))
+    r.pose("cast", head=((0, 6.6, 0), X, -25, (0, 0.2, 0)), jaw=((0, 6.6, 0.8), X, 35, (0, -0.2, 0.1)), core=((0, 4.6, 1), Y, 0, (0, 0, 0.12)),
+           arm_l=((-1.5, 5.6, 0), Z, 45, (0, 0, 0)), arm_r=((1.5, 5.6, 0), Z, -45, (0, 0, 0)), moss=((0, 5.4, -1), X, -20, (0, 0, 0)))
+    r.pose("dead", head=((0, 6.6, 0), X, 60, (0, -3.0, 0.8)), arm_l=((-1.5, 5.6, 0), Z, -70, (0, -2.4, 0)), arm_r=((1.5, 5.6, 0), Z, 70, (0, -2.4, 0)),
+           core=((0, 4.6, 1), Y, 0, (0, -2.5, 0)), jaw=((0, 6.6, 0.8), X, 80, (0, -3.0, 0.8)), moss=((0, 5.4, -1), X, 40, (0, -2.5, 0)))
+    return r
+
+# =====================================================================================  THE INFERNAL SOVEREIGN (Nether world boss, hovering)
+def infernal():
+    r = Rig("infernal", 9)
+    BS, BB, MG, GB = "polished_blackstone", "polished_blackstone_bricks", "magma_block", "gilded_blackstone"
+    # no legs: a tapering tail of burning rock that trails into embers
+    for k in range(5):
+        w = 1.6 - k * 0.28
+        r.add(BS if k % 2 else MG, (0, 2.6 - k * 0.55, -0.1 * k), (w, 0.55, w), Q((Y, k * 18)), g="tail", glow=(k % 2 == 0))
+    # torso: armoured chest plates over a molten core
+    r.add(BB, (0, 4.2, 0), (2.8, 2.4, 1.6))
+    r.add("shroomlight", (0, 4.3, 0.82), (1.0, 1.2, 0.1), g="core", glow=True)
+    for sx in (-1, 1):
+        r.add(GB, (sx * 0.85, 4.4, 0.85), (0.9, 1.9, 0.15), Q((Y, sx * 20)))
+        r.add(BS, (sx * 1.25, 3.3, 0.6), (0.6, 0.6, 0.6), Q((Z, sx * 30)))
+    for k in range(4): r.add(MG, (0, 3.2 + k * 0.05, 0.9 - k * 0.1), (2.2 - k * 0.4, 0.15, 0.1), glow=True)
+    # pauldrons with horns
+    for sx in (-1, 1):
+        r.add(GB, (sx * 1.8, 5.5, 0), (1.3, 0.6, 1.5), Q((Z, sx * -18)))
+        r.spike(BS, (sx * 2.0, 5.8, 0), (sx * 2.9, 7.2, -0.4), 0.45, n=3)
+    # head: crowned skull of blackstone, burning eye sockets, crown of horns
+    r.add(BS, (0, 6.3, 0.15), (1.2, 1.2, 1.2), g="head")
+    r.add(BB, (0, 5.75, 0.55), (1.0, 0.3, 0.5), Q((X, 15)), g="head")
+    for sx in (-1, 1): r.add("orange_concrete", (sx * 0.3, 6.4, 0.76), (0.28, 0.16, 0.04), g="head", glow=True)
+    for k in range(7):
+        ang = math.radians(-90 + k * 30)
+        b = (math.sin(ang) * 0.6, 6.9, math.cos(ang) * 0.6 * 0.8 + 0.15)
+        r.spike(GB if k % 2 else BS, b, (b[0] * 1.6, 8.0 + (0.5 if k == 3 else 0), b[2] * 1.3 - 0.2), 0.22, n=2, g="head")
+    # arms raised with flaming fists
+    for sx in (-1, 1):
+        g = "arm_l" if sx < 0 else "arm_r"
+        sh = (sx * 1.8, 5.2, 0); el = (sx * 2.7, 4.0, 0.6); fs = (sx * 2.9, 3.0, 1.4)
+        r.seg(BS, sh, el, 0.7, g=g)
+        r.seg(BB, el, fs, 0.6, g=g)
+        r.add(MG, fs, (0.9, 0.9, 0.9), Q((Y, 45)), g=g, glow=True)
+        r.add("orange_stained_glass", fs, (1.3, 1.3, 1.3), Q((Y, 20), (X, 20)), g=g, glow=True)
+    # orbiting blaze-armour plates (spin pose rotates them)
+    for k in range(8):
+        a = k * 45
+        rad = 3.6
+        c = (math.sin(math.radians(a)) * rad, 4.4 + (0.6 if k % 2 else -0.6), math.cos(math.radians(a)) * rad)
+        r.add(GB if k % 2 else MG, c, (0.25, 1.2, 0.7), Q((Y, a)), g="orbit", glow=(k % 2 == 0))
+    r.pose("rest")
+    r.pose("spin", orbit=((0, 4.4, 0), Y, 22.5, (0, 0, 0)))
+    r.pose("cast", arm_l=((-1.8, 5.2, 0), X, -140, (0, 0.2, 0)), arm_r=((1.8, 5.2, 0), X, -140, (0, 0.2, 0)), head=((0, 6.0, 0), X, -20, (0, 0, 0)),
+           core=((0, 4.3, 0.8), Y, 0, (0, 0, 0.15)), orbit=((0, 4.4, 0), Y, 45, (0, 0.6, 0)))
+    r.pose("slam", arm_l=((-1.8, 5.2, 0), X, -60, (0, -0.4, 0.6)), arm_r=((1.8, 5.2, 0), X, -60, (0, -0.4, 0.6)), tail=((0, 2.6, 0), X, 20, (0, 0, 0)))
+    r.pose("sweep", arm_r=((1.8, 5.2, 0), Y, 90, (0, 0.2, 0.6)), arm_l=((-1.8, 5.2, 0), Y, 30, (0, 0, 0)), orbit=((0, 4.4, 0), Y, -45, (0, 0, 0)))
+    r.pose("dead", head=((0, 6.0, 0), X, 60, (0, -3.5, 0.8)), arm_l=((-1.8, 5.2, 0), Z, -80, (0, -3, 0)), arm_r=((1.8, 5.2, 0), Z, 80, (0, -3, 0)),
+           orbit=((0, 4.4, 0), X, 90, (0, -3.8, 0)), core=((0, 4.3, 0.8), Y, 0, (0, -3, 0)), tail=((0, 2.6, 0), X, 70, (0, -1.5, 0)))
+    return r
+
+# =====================================================================================  THE PRIMORDIAL WORLDBREAKER (final world boss)
+def primordial():
+    r = Rig("primordial", 13)
+    rnd = random.Random(47)
+    REALMS = ["deepslate_tiles", "end_stone_bricks", "nether_bricks", "moss_block", "purpur_block", "blackstone", "calcite"]
+    # legs: pillars of mixed realms
+    for sx in (-1, 1):
+        g = "leg_l" if sx < 0 else "leg_r"
+        for k in range(5):
+            r.add(REALMS[(k + (sx > 0)) % len(REALMS)], (sx * 1.6, 0.6 + k * 1.0, 0.1 * (k % 2)), (1.6 - k * 0.05, 1.0, 1.6), Q((Y, rnd.uniform(-12, 12))), g=g)
+    # torso: stacked strata (each realm a layer) with a void rift down the middle
+    for k in range(6):
+        r.add(REALMS[k % len(REALMS)], (0, 5.6 + k * 0.75, 0), (4.4 - abs(k - 2.5) * 0.4, 0.75, 2.6), Q((Y, (k % 2) * 6 - 3)))
+    r.add("crying_obsidian", (0, 7.4, 1.32), (0.5, 4.0, 0.1), g="core", glow=True)
+    r.add("end_rod", (0, 7.4, 1.38), (0.12, 3.6, 0.05), g="core", glow=True)
+    # shoulders: floating crystal masses
+    for sx in (-1, 1):
+        r.add("amethyst_block", (sx * 2.9, 9.8, 0), (1.6, 1.4, 1.6), Q((Y, 45), (X, 20)), glow=True)
+        r.spike("amethyst_cluster", (sx * 3.0, 10.4, 0), (sx * 3.6, 12.0, -0.3), 0.5, n=2, glow=True)
+    # head: a cracked stone mask with a single cosmic eye; halo of crystals
+    r.add("deepslate_tiles", (0, 11.0, 0.2), (1.8, 1.8, 1.6), g="head")
+    r.add("chiseled_deepslate", (0, 10.3, 0.85), (1.4, 0.4, 0.3), g="head")
+    r.add("sea_lantern", (0, 11.15, 1.02), (0.7, 0.5, 0.08), g="head", glow=True)
+    r.add("purple_concrete", (0, 11.15, 1.07), (0.25, 0.3, 0.04), g="head", glow=True)
+    for k in range(12):
+        a = math.radians(k * 30)
+        r.add("amethyst_block" if k % 2 else "end_rod", (math.sin(a) * 2.2, 11.4 + math.cos(a) * 2.2, -0.6), (0.3, 0.7, 0.3), Q((Z, -k * 30)), g="halo", glow=True)
+    # arms: right = realm hammer, left = rift claw
+    sh_r, sh_l = (2.6, 9.0, 0), (-2.6, 9.0, 0)
+    r.seg("nether_bricks", sh_r, (3.6, 7.0, 0.6), 1.0, g="arm_r")
+    r.seg("blackstone", (3.6, 7.0, 0.6), (3.9, 5.0, 1.4), 0.9, g="arm_r")
+    r.seg("netherite_block", (3.9, 5.0, 1.4), (3.9, 2.4, 2.4), 0.35, g="arm_r")
+    r.add("obsidian", (3.9, 2.2, 2.5), (2.4, 1.6, 1.6), Q((X, 20)), g="arm_r")
+    r.add("magma_block", (3.9, 2.2, 3.32), (1.8, 1.0, 0.1), Q((X, 20)), g="arm_r", glow=True)
+    r.seg("end_stone_bricks", sh_l, (-3.6, 7.0, 0.6), 1.0, g="arm_l")
+    r.seg("purpur_block", (-3.6, 7.0, 0.6), (-3.9, 5.2, 1.6), 0.85, g="arm_l")
+    for f in range(4):
+        ang = math.radians(-45 + f * 30)
+        r.spike("crying_obsidian", (-3.9, 5.2, 1.6), (-3.9 + math.sin(ang) * 0.8, 4.0, 1.6 + math.cos(ang) * 1.6), 0.3, n=3, g="arm_l", glow=True)
+    r.pose("rest")
+    r.pose("slam", arm_r=(sh_r, X, -150, (0, 0.5, 0)), arm_l=(sh_l, X, -60, (0, 0, 0.4)), head=((0, 10.2, 0), X, -10, (0, 0, 0)))
+    r.pose("sweep", arm_l=(sh_l, Y, -90, (0, 0.2, 0.8)), arm_r=(sh_r, Y, -30, (0, 0, 0)), halo=((0, 11.4, -0.6), Z, 60, (0, 0, 0)))
+    r.pose("cast", arm_l=(sh_l, Z, 110, (0, 0.5, 0)), arm_r=(sh_r, Z, -110, (0, 0.5, 0)), head=((0, 10.2, 0), X, -25, (0, 0.2, 0)),
+           halo=((0, 11.4, -0.6), Z, 90, (0, 0.6, 0)), core=((0, 7.4, 1.3), Y, 0, (0, 0, 0.2)))
+    r.pose("spin", halo=((0, 11.4, -0.6), Z, 30, (0, 0, 0)))
+    r.pose("dead", head=((0, 10.2, 0), X, 70, (0, -5, 1)), arm_l=(sh_l, Z, -60, (0, -4, 0)), arm_r=(sh_r, Z, 60, (0, -4, 0)),
+           halo=((0, 11.4, -0.6), X, 90, (0, -6, 0)), core=((0, 7.4, 1.3), Y, 0, (0, -4, 0)))
+    return r
+
+RIGS = {"harvester": harvester, "grand_lunar": grand_lunar, "monolith": monolith, "warden": warden, "colossus": colossus,
+        "thornheart": thornheart, "infernal": infernal, "primordial": primordial}
+ATTACK_POSE = {"harvester": "charge", "grand_lunar": "cast", "monolith": "open", "warden": "cleave", "colossus": "slam",
+               "thornheart": "slam", "infernal": "cast", "primordial": "slam"}
