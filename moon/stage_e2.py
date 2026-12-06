@@ -198,7 +198,7 @@ playsound minecraft:entity.elder_guardian.curse master @a[distance=..96] ~ ~ ~ 1
 playsound minecraft:block.end_portal.spawn master @a[distance=..96] ~ ~ ~ 0.8 0.7
 summon minecraft:block_display ~ ~-8 ~-1 {{Tags:["moon.e2beam"],block_state:"minecraft:white_stained_glass",brightness:{{block:15,sky:15}},glow_color_override:16777215,Glowing:1b,transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-0.4f,0f,-0.4f],scale:[0.8f,160f,0.8f]}}}}
 particle minecraft:end_rod ~ ~ ~-1 0.6 6 0.6 0.05 200 force
-particle minecraft:flash ~ ~ ~-1 0 0 0 0 1 force
+particle minecraft:end_rod ~ ~ ~-1 0.3 0.3 0.3 0.2 40 force
 execute as @a[distance=..120] run tellraw @s [{RADIO},{{text:"Sunrise on the Monolith... the far-side signal just spiked. It is coming from the black slab next to you.",color:"light_purple"}}]
 execute as @a[distance=..120] run advancement grant @s only moon:e2/monolith_wake
 """)

@@ -1,4 +1,12 @@
 # Stormtalon test commands. Claude edits this file; the server runs each line once per change.
 # Only Stormtalon/Blueprints/Moon commands are allowed (see server/stormtalon-sync.sh). "sleep N" waits N seconds.
-# Moon v21 deploy (tests come after the restart)
-list
+# Moon v22: structure locate tests, residents spawn, then the full mob/boss spawn check
+sleep 30
+function moon:e1/test/locate
+function moon:e2/test/status
+function moon:people/test/spawn_now
+sleep 8
+function moon:people/test/report
+function moon:test/full_check
+sleep 10
+data get storage moon:dbg

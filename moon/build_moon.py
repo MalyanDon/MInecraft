@@ -279,6 +279,8 @@ scoreboard objectives add moon.age dummy
 function moon:e1/load
 function moon:e2/load
 function moon:people/load
+function moon:mob/load
+function moon:boss/load
 scoreboard objectives add moon.story dummy
 scoreboard objectives add moon.st dummy
 scoreboard objectives add moon.q1 dummy
@@ -315,6 +317,8 @@ execute as @a[scores={moon.mhe=1..}] run scoreboard players set @s moon.mhe 0
 execute as @e[type=minecraft:block_display,tag=moon.meteor] at @s run function moon:meteor/tick
 function moon:e2/tick
 function moon:people/tick
+function moon:mob/tick
+function moon:boss/tick
 execute as @a[predicate=moon:sneaking] at @s if block ~ ~-0.2 ~ minecraft:beacon if block ~ ~-9.2 ~ minecraft:lodestone run function moon:rocket/sneak
 execute as @a[scores={moon.sn=1..},predicate=!moon:sneaking] run scoreboard players set @s moon.sn 0
 execute if score #flight moon matches 1.. run function moon:flight/tick
@@ -357,6 +361,8 @@ function moon:meteor/second
 function moon:e1/second
 function moon:e2/second
 function moon:people/second
+function moon:mob/second
+function moon:boss/second
 execute as @a at @s unless dimension moon:moon run function moon:vacuum/reglide
 execute as @a[predicate=moon:on_ground] at @s if dimension moon:moon run function moon:vacuum/reglide
 execute as @a at @s if dimension moon:moon run function moon:vacuum/fire
@@ -371,6 +377,7 @@ execute if entity @s[gamemode=!creative,gamemode=!spectator] run function moon:o
 execute unless score @s moon.seen matches 1 run function moon:first_visit
 execute unless score @s moon.story matches -2147483648.. run scoreboard players set @s moon.story 0
 execute if entity @s[gamemode=!spectator] run function moon:story/tick
+function moon:mob/player
 """)
 fn("physics_on", """
 tag @s add moon.phys
@@ -790,6 +797,7 @@ execute if items entity @s armor.feet {SUIT} run scoreboard players add #pc moon
 scoreboard players set #rate moon 5
 scoreboard players operation #rate moon -= #pc moon
 execute if score #pc moon matches 4 run scoreboard players set #rate moon 0
+function moon:mob/suit_rate
 execute unless score @s moon.heat matches -2147483648.. run scoreboard players set @s moon.heat 0
 execute if score @s moon.envt matches 100.. run scoreboard players operation @s moon.heat += #rate moon
 execute if score @s moon.envt matches ..-100 run scoreboard players operation @s moon.heat -= #rate moon
@@ -874,6 +882,35 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_c.py")
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_e1.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_e2.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_people.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_d.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_f.py")).read())
+
+# ---------------- integration self-test: spawn every mob + one boss far away, count them, clean up
+fn("test/full_check", """
+execute in moon:moon run forceload add 2990 2990 3040 3040
+schedule function moon:test/full_check2 3s
+""")
+fn("test/full_check2", """
+execute in moon:moon run fill 2990 149 2990 3040 149 3040 minecraft:andesite
+execute in moon:moon run fill 2990 150 2990 3040 170 3015 minecraft:air
+execute in moon:moon run fill 2990 150 3016 3040 170 3040 minecraft:air
+execute in moon:moon positioned 3000 150 3000 run function moon:test/mobs_spawn_all
+execute in moon:moon positioned 3028 150 3028 rotated 0 0 run function moon:boss/test/summon_warden
+schedule function moon:test/full_check3 40t
+""")
+fn("test/full_check3", """
+function moon:test/mobs_report
+function moon:boss/test/status
+data modify storage moon:dbg z.mobs set from storage moon:dbg m
+data modify storage moon:dbg z.boss set from storage moon:boss st
+schedule function moon:test/full_check4 20t
+""")
+fn("test/full_check4", """
+function moon:test/mobs_clear
+function moon:boss/test/despawn_all
+execute in moon:moon run fill 2990 149 2990 3040 149 3040 minecraft:air
+execute in moon:moon run forceload remove 2990 2990 3040 3040
+""")
 
 for path, body in FILES.items():
     p = os.path.join(OUT, "data", "moon", "function", path + ".mcfunction"); os.makedirs(os.path.dirname(p), exist_ok=True)

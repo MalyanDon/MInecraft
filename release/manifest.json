@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 21,
-    "sha1": "f4de1a199fcb336bf857806bf2fd8eeb78b94c45",
-    "needs_restart": true,
-    "notes": "v21: Structures I (Helium-3 Mine, harvester wrecks, ruined outposts), Structures II (Selenite Hive, Monolith, Lunar Citadel + Jetpack, Ancient Temple), 13 outpost residents + 3 research stations. Worldgen/dialogs -> restart."
+    "version": 22,
+    "sha1": "7980a32ba870bf85e1c07d6a869f78a7ac3e712d",
+    "needs_restart": false,
+    "notes": "v22: Stage D mobs (14, redesigned rigs) + Stage F bosses (5, redesigned rigs) wired in; monolith wake particle fix"
   },
   "restart": {
     "id": 1,
