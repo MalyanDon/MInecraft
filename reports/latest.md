@@ -1,267 +1,60 @@
 # Stormtalon server report
-time: 2026-12-06 16:24:01 UTC  (21:54 IST)
-## Installed Moon v59 (sha1 4d7e57f90f27fe03f5ecdd5aa48ae599cf2eacad), previous one backed up as Moon_Datapack-20261206-162405.zip
-```
-Traceback (most recent call last):
-  File "/usr/local/bin/mcrcon", line 86, in <module>
-    sys.exit(main(sys.argv))
-             ^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 75, in main
-    _, out = rcon_packet(sock, 2, 2, cmd)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
-    raw_len = sock.recv(4)
-              ^^^^^^^^^^^^
-TimeoutError: timed out
-```
-### log after /reload
-```
-[16:24:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:24:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:24:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-```
-## Blueprints rebuilt from designs/
-```
-Blueprints: 38 design(s)
-  [725791] Carpet Duper: 21x10x40, 2492 blocks, 1843 ghosts  (Carpet_Duper.litematic)
-  [473913] Concrete Converter: 14x29x22, 456 blocks, 332 ghosts  (Concrete_Converter.litematic)
-  [12225] Concrete Converter Compact 90k: 6x8x8, 194 blocks, 140 ghosts  (Concrete_Converter_Compact_90k.litematic)
-  [611850] Digital Clock Giant: 47x19x31, 5548 blocks, 4188 ghosts  (Digital_Clock_Giant.litematic)
-  [336705] Dorm Room Interior: 15x6x8, 473 blocks, 119 ghosts  (Dorm_Room_Interior.litematic)
-  [381753] Enderman XP Farm: 39x52x39, 3453 blocks, 2020 ghosts  (Enderman_XP_Farm.litematic)
-  [862445] Example House: 9x6x6, 163 blocks, 66 ghosts  (Example_House.litematic)
-  [279250] Gold Farm Overworld Part: 18x61x17, 1440 blocks, 1295 ghosts  (Gold_Farm_Overworld_Part.litematic)
-  [495885] Gold Farm Simple: 25x128x27, 3681 blocks, 956 ghosts  (Gold_Farm_Simple.litematic)
-  [653288] Gunpowder Farm: 31x16x32, 1852 blocks, 1335 ghosts  (Gunpowder_Farm.litematic)
-  [604113] Highway Section: 19x3x18, 725 blocks, 117 ghosts  (Highway_Section.litematic)
-  [222613] Hoglin Farm: 26x128x23, 1079 blocks, 707 ghosts  (Hoglin_Farm.litematic)
-  [218188] Iron Farm Portal: 29x42x35, 1927 blocks, 961 ghosts  (Iron_Farm_Portal.litematic)
-  [741675] Iron Farm Simple: 21x11x8, 272 blocks, 236 ghosts  (Iron_Farm_Simple.litematic)
-  [506771] Magma Cube Farm Overworld: 23x17x14, 1614 blocks, 1121 ghosts  (Magma_Cube_Farm_Overworld.litematic)
-  [539762] Medieval House: 39x22x39, 6691 blocks, 4413 ghosts  (Medieval_House.schem)
-  [274839] Minecart Loader: 4x3x4, 25 blocks, 21 ghosts  (Minecart_Loader.litematic)
-  [660738] Mob Farm Tower: 35x37x35, 3939 blocks, 2725 ghosts  (Mob_Farm_Tower.litematic)
-  [62200] Moon Rocket: 7x17x6, 166 blocks, 133 ghosts  (Moon_Rocket.nbt)
-  [570479] Office Building: 15x26x37, 6097 blocks, 1915 ghosts  (Office_Building.litematic)
-  [213976] Railway 128 Blocks: 128x2x7, 1360 blocks, 784 ghosts  (Railway_128_Blocks.litematic)
-  [665587] Redstone 16bit Adder DD16bCCA: 14x26x32, 2894 blocks, 2269 ghosts  (Redstone_16bit_Adder_DD16bCCA.schem)
-  [327038] Redstone Clock 1: 10x8x8, 249 blocks, 201 ghosts  (Redstone_Clock_1.litematic)
-  [125823] Redstone Clock 2: 10x8x9, 300 blocks, 235 ghosts  (Redstone_Clock_2.litematic)
-  [378399] Redstone Clock 3: 9x8x9, 295 blocks, 230 ghosts  (Redstone_Clock_3.litematic)
-  [573084] Redstone Clock 4: 9x8x8, 293 blocks, 227 ghosts  (Redstone_Clock_4.litematic)
-  [189454] Sand Duper: 9x8x6, 145 blocks, 54 ghosts  (Sand_Duper.litematic)
-  [207283] Sand Duper Compact: 9x6x9, 223 blocks, 194 ghosts  (Sand_Duper_Compact.litematic)
-  [577001] Trading Hall: 24x6x10, 285 blocks, 228 ghosts  (Trading_Hall.litematic)
-  [76436] Trading Hall Zombie Discounts: 24x8x10, 345 blocks, 278 ghosts  (Trading_Hall_Zombie_Discounts.litematic)
-  [260605] Train Car: 6x6x7, 141 blocks, 91 ghosts  (Train_Car.litematic)
-  [375442] Tree Farm Compact: 18x20x13, 756 blocks, 572 ghosts  (Tree_Farm_Compact.litematic)
-  [730906] Tree Farm Versatile: 16x52x13, 1170 blocks, 542 ghosts  (Tree_Farm_Versatile.litematic)
-  [161152] Villager Breeder: 13x10x23, 557 blocks, 557 ghosts  (Villager_Breeder.litematic)
-  [296677] Villager Crop Farm: 25x8x11, 766 blocks, 766 ghosts  (Villager_Crop_Farm.litematic)
-  [197079] Witch Farm: 19x14x13, 652 blocks, 508 ghosts  (Witch_Farm.litematic)
-  [252104] Wither Skeleton Farm Nether: 31x23x48, 9267 blocks, 5224 ghosts  (Wither_Skeleton_Farm_Nether.litematic)
-  [435498] Wither Skeleton Farm Overworld: 18x31x21, 902 blocks, 818 ghosts  (Wither_Skeleton_Farm_Overworld.litematic)
-```
-Traceback (most recent call last):
-  File "/usr/local/bin/mcrcon", line 86, in <module>
-    sys.exit(main(sys.argv))
-             ^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 75, in main
-    _, out = rcon_packet(sock, 2, 2, cmd)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
-    raw_len = sock.recv(4)
-              ^^^^^^^^^^^^
-TimeoutError: timed out
-### log after /reload
-```
-[16:24:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:24:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:24:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-```
+time: 2026-12-06 16:40:01 UTC  (22:10 IST)
 ## Commands from requests/commands.txt
-(waited 15 s)
 > list
 ```
-There are 3 of a max of 10 players online: [AFK] Farmbot, BeastGamerX19, Milf_Hunter
-```
-> player MoonTester spawn at 3000 150 3000 facing 0 0 in moon:moon in survival
-```
-
-```
-(waited 5 s)
-> function moon:test/qa_worldbosses
-```
-Running function moon:test/qa_worldbosses
-```
-(waited 200 s)
-> data get storage moon:dbg qa.wb
-```
-Storage moon:dbg has the following contents: {infernal: {parts: 57, hp_start: 13000, worldbreaker: 0, trophies: 1, hits: 16, offering_left: 83, defeated: 1b, atk: 1, phase: 3, summoned: 1, loot_items: 7, deaths: 0, killed: 1b, dmg_x10: 131}, primordial: {parts: 59, hp_start: 32000, worldbreaker: 1, trophies: 0, hits: 31, offering_left: 88, defeated: 1b, atk: 2, phase: 3, summoned: 1, loot_items: 14, deaths: 0, killed: 1b, dmg_x10: 4}, thornheart: {parts: 109, hp_start: 14000, worldbreaker: 0, trophies: 0, hits: 17, offering_left: 85, defeated: 1b, atk: 3, phase: 3, summoned: 1, loot_items: 9, deaths: 0, killed: 1b, dmg_x10: 165}}
-```
-> data get storage moon:dbg qa.wb_done
-```
-Storage moon:dbg has the following contents: 1b
-```
-> function moon:test/qa_bot_home
-```
-Running function moon:test/qa_bot_home
-```
-(waited 2 s)
-> player MoonTester kill
-```
-
+There are 2 of a max of 10 players online: [AFK] Farmbot, BeastGamerX19
 ```
 ### log lines during these commands
 ```
-[16:25:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[16:25:04] [RCON Client /127.0.0.1 #167/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[16:25:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[16:25:04] [RCON Client /127.0.0.1 #168/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[16:25:05] [Server thread/INFO]: MoonTester[local] logged in with entity id 81830 at (3000.5, 150.0, 3000.5)
-[16:25:05] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
-[16:25:05] [Server thread/INFO]: System chat: MoonTester joined the game
-[16:25:05] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
-[16:25:05] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
-[16:25:05] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
-[16:25:05] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
-java.lang.IllegalStateException
-	at knot//eu.pb4.polymer.core.impl.PolymerImplUtils.warnMissingContextChunkPacket(PolymerImplUtils.java:283)
-	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.modifyExpressionValue$dab000$polymer-core$changeNbt(ClientboundLevelChunkPacketData.java:1026)
-	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.create(ClientboundLevelChunkPacketData.java:132)
-	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData.<init>(ClientboundLevelChunkPacketData.java:58)
-	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.mixinextras$bridge$newClientboundLevelChunkPacketData$24(ClientboundLevelChunkWithLightPacket.java)
-	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.mdfd957a$antixray$lambda$setChunkPacketInfoArgument$0$1(ClientboundLevelChunkWithLightPacket.java:566)
-	at java.base/jdk.internal.vm.ScopedValueContainer.callWithoutScope(ScopedValueContainer.java:162)
-	at java.base/jdk.internal.vm.ScopedValueContainer.call(ScopedValueContainer.java:147)
-	at java.base/java.lang.ScopedValue$Carrier.call(ScopedValue.java:419)
-	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.wrapOperation$zzi000$antixray$setChunkPacketInfoArgument(ClientboundLevelChunkWithLightPacket.java:566)
-	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.<init>(ClientboundLevelChunkWithLightPacket.java:31)
-	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$newClientboundLevelChunkWithLightPacket$26(PlayerChunkSender.java)
-	at knot//net.minecraft.server.network.PlayerChunkSender.mdfd957a$polymer-core$lambda$addContext$0$1(PlayerChunkSender.java:2526)
-	at java.base/jdk.internal.vm.ScopedValueContainer.callWithoutScope(ScopedValueContainer.java:162)
-	at java.base/jdk.internal.vm.ScopedValueContainer.call(ScopedValueContainer.java:147)
-	at java.base/java.lang.ScopedValue$Carrier.call(ScopedValue.java:419)
-	at knot//net.fabricmc.fabric.api.networking.v1.context.PacketContext.supplyWithContext(PacketContext.java:175)
-	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$cpo000$polymer-core$addContext(PlayerChunkSender.java:2526)
-	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$cpo000$polymer-core$addContext$mixinextras$bridge$23(PlayerChunkSender.java)
-	at knot//net.minecraft.server.network.PlayerChunkSender.sendChunk(PlayerChunkSender.java:87)
-	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$sendChunk$24(PlayerChunkSender.java)
-	at knot//net.minecraft.server.network.PlayerChunkSender.mdfd957a$antixray$lambda$setBatchStartPacketArgument$0$0(PlayerChunkSender.java:557)
-	at java.base/jdk.internal.vm.ScopedValueContainer.runWithoutScope(ScopedValueContainer.java:112)
-	at java.base/jdk.internal.vm.ScopedValueContainer.run(ScopedValueContainer.java:98)
-	at java.base/java.lang.ScopedValue$Carrier.run(ScopedValue.java:466)
-	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$zzo000$antixray$setBatchStartPacketArgument(PlayerChunkSender.java:557)
-	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$wrapOperation$zzo000$antixray$setBatchStartPacketArgument$25(PlayerChunkSender.java)
-	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$bhe000$fabric-data-attachment-api-v1$sendInitialAttachmentData(PlayerChunkSender.java:1047)
-	at knot//net.minecraft.server.network.PlayerChunkSender.sendNextChunks(PlayerChunkSender.java:80)
-	at knot//net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1143)
-	at knot//net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:980)
-	at knot//net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:278)
-	at knot//net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1013)
-	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
-	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-[16:25:09] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[16:25:10] [RCON Client /127.0.0.1 #169/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[16:25:38] [Server thread/INFO]: System chat: There are 4 of a max of 10 players online: [AFK] Farmbot, BeastGamerX19, Milf_Hunter, MoonTester
-[16:25:51] [Server thread/INFO]: System chat: MoonTester has made the advancement [We Need to Go Deeper]
-[16:25:59] [spark-worker-pool-1-thread-1/INFO]: System chat: [⚡] TPS from last 5s, 10s, 1m, 5m, 15m:
-[16:25:59] [spark-worker-pool-1-thread-1/INFO]: System chat: [⚡]  19.59, 18.76, 19.14, 18.21, 19.36
-[16:25:59] [spark-worker-pool-1-thread-1/INFO]: System chat: [⚡] 
-[16:25:59] [spark-worker-pool-1-thread-1/INFO]: System chat: [⚡] Tick durations (min/med/95%ile/max ms) from last 10s, 1m:
-[16:25:59] [spark-worker-pool-1-thread-1/INFO]: System chat: [⚡]  35.7/43.4/62.3/317.3;  28.9/44.5/60.6/317.3
-[16:25:59] [spark-worker-pool-1-thread-1/INFO]: System chat: [⚡] 
-[16:25:59] [spark-worker-pool-1-thread-1/INFO]: System chat: [⚡] CPU usage from last 10s, 1m, 15m:
-[16:25:59] [spark-worker-pool-1-thread-1/INFO]: System chat: [⚡]  71%, 67%, 30%  (system)
-[16:25:59] [spark-worker-pool-1-thread-1/INFO]: System chat: [⚡]  72%, 67%, 30%  (process)
-[16:26:13] [Server thread/INFO]: Player BeastGamerX19 standing on air - force-sending blocks below
-[16:26:20] [Server thread/INFO]: System chat: BeastGamerX19 has reached the goal [Rhinoceros Hunter]
-[16:26:22] [Server thread/INFO]: System chat: MoonTester has reached the goal [Dethroned]
-[16:26:25] [Server thread/INFO]: Player BeastGamerX19 standing on air - force-sending blocks below
-[16:26:34] [Server thread/INFO]: Player Milf_Hunter standing on air - force-sending blocks below
-[16:27:27] [Server thread/INFO]: Player Milf_Hunter standing on air - force-sending blocks below
-[16:27:38] [Server thread/INFO]: Player Milf_Hunter standing on air - force-sending blocks below
-[16:27:52] [Server thread/INFO]: Player Milf_Hunter standing on air - force-sending blocks below
-[16:28:16] [Server thread/INFO]: System chat: There are 4 of a max of 10 players online: [AFK] Farmbot, BeastGamerX19, Milf_Hunter, MoonTester
-[16:28:19] [Server thread/INFO]: Player Milf_Hunter standing on air - force-sending blocks below
-[16:28:30] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[16:28:30] [RCON Client /127.0.0.1 #170/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[16:28:30] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[16:28:30] [RCON Client /127.0.0.1 #171/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[16:28:30] [Server thread/INFO]: Player Milf_Hunter standing on air - force-sending blocks below
-[16:28:30] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[16:28:30] [RCON Client /127.0.0.1 #172/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[16:28:32] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[16:28:32] [Server thread/INFO]: MoonTester lost connection: Killed
-[16:28:32] [Server thread/INFO]: System chat: MoonTester left the game
-[16:28:32] [RCON Client /127.0.0.1 #173/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[16:40:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[16:40:04] [RCON Client /127.0.0.1 #175/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
-There are 3 of a max of 10 players online: [AFK] Farmbot, BeastGamerX19, Milf_Hunter
+There are 2 of a max of 10 players online: [AFK] Farmbot, BeastGamerX19
 installed datapack: v9
 ```
 ## Last stormtalon/error log lines
 ```
-[15:33:32] [Worker-Main-17/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[15:33:32] [Worker-Main-17/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[16:11:59] [Server thread/INFO]: /198.46.182.214:61169 lost connection: Internal Exception: io.netty.handler.codec.DecoderException: java.io.IOException: Packet login/serverbound/minecraft:hello (ServerboundHelloPacket) was larger than I expected, found 1 bytes extra whilst reading packet serverbound/minecraft:hello
-[16:24:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+>> Errors in element incendium:artifact/weapon/firestorm:
+java.lang.IllegalStateException: Failed to parse incendium:artifact/weapon/firestorm from pack file/hovering_inferno
+Caused by: java.lang.IllegalStateException: Missing tag: 'minecraft:no_knockback' in 'minecraft:damage_type' missed input: {"damage_resistant":{"types":"#minecraft:no_knockback"}}
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+>> Errors in element incendium:artifact/weapon/trailblazer:
+java.lang.IllegalStateException: Failed to parse incendium:artifact/weapon/trailblazer from pack file/hovering_inferno
+Caused by: java.lang.IllegalStateException: Missing tag: 'minecraft:no_knockback' in 'minecraft:damage_type' missed input: {"damage_resistant":{"types":"#minecraft:no_knockback"}}
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+>> Errors in element incendium:entity/sentry:
+java.lang.IllegalStateException: Failed to parse incendium:entity/sentry from pack file/hovering_inferno
+Caused by: java.lang.IllegalStateException: Missing tag: 'minecraft:no_knockback' in 'minecraft:damage_type' missed input: {"damage_resistant":{"types":"#no_knockback"}}
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+> Errors in registry minecraft:root:
+>> Errors in element minecraft:loot_table:
+java.lang.IllegalStateException: Unbound values in registry ResourceKey[minecraft:root / minecraft:loot_table]: [incendium:artifact/shield/necrotic_shield, incendium:artifact/shield/prismatic_shield, incendium:artifact/tool/hazmat_boots, incendium:artifact/tool/hazmat_chest, incendium:artifact/tool/hazmat_helm, incendium:artifact/tool/hazmat_legs, incendium:artifact/tool/infernal_feather, incendium:artifact/weapon/firestorm, incendium:artifact/weapon/trailblazer]
+java.util.concurrent.CompletionException: net.minecraft.ReportedException: Registry Loading
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: net.minecraft.ReportedException: Registry Loading
+	at knot//net.minecraft.resources.RegistryDataLoader.logErrors(RegistryDataLoader.java:294)
+Caused by: java.lang.IllegalStateException: Failed to load registries due to errors
+[16:32:23] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[16:32:23] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[16:32:23] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[16:32:23] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[16:32:23] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[16:32:23] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[16:32:23] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[16:32:23] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[16:32:56] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:24:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[16:32:56] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:24:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[16:32:56] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:24:07] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[16:24:07] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[16:24:07] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[16:24:07] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[16:24:07] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[16:24:07] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[16:24:07] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[16:24:07] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[16:24:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:24:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:24:30] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[16:24:32] [Worker-Main-20/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[16:25:05] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
-[16:25:05] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
-java.lang.IllegalStateException
+[16:32:56] [Server thread/INFO]: System chat: There are 30 data pack(s) enabled: [vanilla (built-in)], [antixray (Fabric mod)], [collective (Fabric mod)], [essential_commands (Fabric mod)], [fabric-convention-tags-v2 (Fabric mod)], [leavesbegone (Fabric mod)], [mr_fullbright_multiplayer (Fabric mod)], [mr_quick_shulker_boxes (Fabric mod)], [mr_sit_anywhere (Fabric mod)], [rightclickharvest (Fabric mod)], [server_translations_api (Fabric mod)], [serverbackpacks (Fabric mod)], [universal-graves (Fabric mod)], [file/nether-cook (world)], [file/farm-load (world)], [file/no-gold-weapon-drop (world)], [file/no-rotten-flesh (world)], [file/shared-rewards (world)], [file/Wither_Ascension_v6-26.3.zip (world)], [file/glow-ink-armor-26.3.zip (world)], [file/TaTesExtraTrimsV2_2_DP.zip (world)], [file/Nullscape_v2.0.1+26.3.zip (world)], [file/qrafty-end-villages.zip (world)], [file/builderswand (world)], [file/Stormtalon_Datapack.zip (world)], [file/Blueprints_Datapack.zip (world)], [file/Moon_Datapack.zip (world)], [file/Wild_Datapack.zip (world)], [file/persist-named (world)], [file/hovering_inferno (world)]
+[16:34:04] [Server thread/INFO]: System chat: Storage stormtalon:dbg has the following contents: {log: [{t: 252, ev: "atk_dash", hp: 9000, players: 2, phase: 1, maxhp: 9000}, {t: 351, ev: "retarget", hp: 9000, players: 2, phase: 1, maxhp: 9000}, {t: 351, ev: "atk_fireball", hp: 9000, players: 2, phase: 1, maxhp: 9000}, {t: 436, ev: "atk_dash", hp: 8872, players: 2, phase: 1, maxhp: 9000}, {t: 448, ev: "stagger", hp: 8746, players: 2, phase: 1, maxhp: 9000}, {t: 564, ev: "retarget", hp: 8278, players: 2, phase: 1, maxhp: 9000}, {t: 564, ev: "atk_fireball", hp: 8278, players: 2, phase: 1, maxhp: 9000}, {t: 649, ev: "atk_dash", hp: 7838, players: 2, phase: 1, maxhp: 9000}, {t: 661, ev: "stagger", hp: 7761, players: 2, phase: 1, maxhp: 9000}, {t: 721, ev: "atk_tail", hp: 7398, players: 2, phase: 1, maxhp: 9000}, {t: 820, ev: "retarget", hp: 7264, players: 2, phase: 1, maxhp: 9000}, {t: 820, ev: "atk_dash", hp: 7264, players: 2, phase: 1, maxhp: 9000}, {t: 1001, ev: "retarget", hp: 6970, players: 2, phase: 1, maxhp: 9000}, {t: 1001, ev: "atk_fireball", hp: 6970, players: 2, phase: 1, maxhp: 9000}, {t: 228, ev: "atk_fireball", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 350, ev: "atk_dive", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 445, ev: "atk_dash", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 228, ev: "atk_dash", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 297, ev: "atk_fireball", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 358, ev: "atk_dash", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 509, ev: "atk_fireball", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 534, ev: "eye_start", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 848, ev: "eye_win", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 910, ev: "atk_dash", hp: 13500, players: 1, phase: 1, maxhp: 15000}, {t: 985, ev: "atk_fireball", hp: 13490, players: 1, phase: 1, maxhp: 15000}, {t: 1046, ev: "atk_dash", hp: 13490, players: 1, phase: 1, maxhp: 15000}, {t: 1195, ev: "atk_fireball", hp: 13490, players: 1, phase: 1, maxhp: 15000}, {t: 1254, ev: "unstick", hp: 13490, players: 1, phase: 1, maxhp: 15000}, {t: 1256, ev: "atk_dash", hp: 13490, players: 1, phase: 1, maxhp: 15000}, {t: 1331, ev: "atk_claw", hp: 13480, players: 1, phase: 1, maxhp: 15000}, {t: 1388, ev: "atk_dash", hp: 13480, players: 1, phase: 1, maxhp: 15000}, {t: 1543, ev: "atk_fireball", hp: 13308, players: 1, phase: 1, maxhp: 15000}, {t: 1602, ev: "unstick", hp: 13308, players: 1, phase: 1, maxhp: 15000}, {t: 1696, ev: "unstick", hp: 13308, players: 1, phase: 1, maxhp: 15000}, {t: 1733, ev: "atk_dash", hp: 13298, players: 1, phase: 1, maxhp: 15000}, {t: 1866, ev: "atk_fireball", hp: 13184, players: 1, phase: 1, maxhp: 15000}, {t: 1972, ev: "atk_dash", hp: 13184, players: 1, phase: 1, maxhp: 15000}, {t: 2047, ev: "atk_claw", hp: 13184, players: 1, phase: 1, maxhp: 15000}, {t: 2104, ev: "atk_tail", hp: 13184, players: 1, phase: 1, maxhp: 15000}, {t: 2179, ev: "atk_claw", hp: 13184, players: 1, phase: 1, maxhp: 15000}, {t: 2236, ev: "atk_dash", hp: 13080, players: 1, phase: 1, maxhp: 15000}, {t: 2375, ev: "atk_dive", hp: 12775, players: 1, phase: 1, maxhp: 15000}, {t: 2470, ev: "atk_claw", hp: 12678, players: 1, phase: 1, maxhp: 15000}, {t: 2527, ev: "atk_dash", hp: 12451, players: 1, phase: 1, maxhp: 15000}, {t: 2602, ev: "atk_fireball", hp: 12346, players: 1, phase: 1, maxhp: 15000}, {t: 2763, ev: "unstick", hp: 12266, players: 1, phase: 1, maxhp: 15000}, {t: 2800, ev: "atk_dash", hp: 12266, players: 1, phase: 1, maxhp: 15000}, {t: 2875, ev: "atk_fireball", hp: 12266, players: 1, phase: 1, maxhp: 15000}, {t: 2936, ev: "atk_dash", hp: 12266, players: 1, phase: 1, maxhp: 15000}, {t: 3095, ev: "atk_fireball", hp: 12214, players: 1, phase: 1, maxhp: 15000}, {t: 3154, ev: "unstick", hp: 12214, players: 1, phase: 1, maxhp: 15000}, {t: 3156, ev: "atk_dash", hp: 12214, players: 1, phase: 1, maxhp: 15000}, {t: 3231, ev: "atk_fireball", hp: 12214, players: 1, phase: 1, maxhp: 15000}, {t: 3292, ev: "atk_dash", hp: 12214, players: 1, phase: 1, maxhp: 15000}, {t: 3433, ev: "atk_fireball", hp: 12214, players: 1, phase: 1, maxhp: 15000}, {t: 3492, ev: "unstick", hp: 12214, players: 1, phase: 1, maxhp: 15000}, {t: 3568, ev: "atk_dive", hp: 11464, players: 1, phase: 1, maxhp: 15000}, {t: 3663, ev: "atk_dash", hp: 11372, players: 1, phase: 1, maxhp: 15000}, {t: 3738, ev: "atk_fireball", hp: 11362, players: 1, phase: 1, maxhp: 15000}, {t: 3864, ev: "atk_dive", hp: 11310, players: 1, phase: 1, maxhp: 15000}, {t: 3956, ev: "atk_tail", hp: 11161, players: 1, phase: 1, maxhp: 15000}, {t: 4031, ev: "atk_dash", hp: 11064, players: 1, phase: 1, maxhp: 15000}, {t: 4088, ev: "atk_fireball", hp: 11064, players: 1, phase: 1, maxhp: 15000}, {t: 4149, ev: "atk_tail", hp: 10987, players: 1, phase: 1, maxhp: 15000}, {t: 4224, ev: "atk_claw", hp: 10470, players: 1, phase: 1, maxhp: 15000}, {t: 4281, ev: "atk_fireball", hp: 10096, players: 1, phase: 1, maxhp: 15000}, {t: 4304, ev: "phase2", hp: 9978, players: 1, phase: 1, maxhp: 15000}, {t: 228, ev: "atk_dash", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 284, ev: "atk_fireball", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 345, ev: "atk_dash", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 430, ev: "unstick", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 465, ev: "atk_dash", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 521, ev: "atk_fireball", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 582, ev: "atk_dash", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 664, ev: "unstick", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 699, ev: "atk_fireball", hp: 11076, players: 1, phase: 1, maxhp: 15000}, {t: 708, ev: "phase2", hp: 9768, players: 1, phase: 1, maxhp: 15000}, {t: 798, ev: "eye_start", hp: 7152, players: 1, phase: 2, maxhp: 15000}, {t: 908, ev: "death", hp: -1178, players: 1, phase: 2, maxhp: 15000}, {t: 228, ev: "atk_fireball", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 289, ev: "atk_dash", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 347, ev: "atk_fireball", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 431, ev: "unstick", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 489, ev: "unstick", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 524, ev: "atk_dash", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 580, ev: "atk_fireball", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 641, ev: "atk_dash", hp: 15000, players: 1, phase: 1, maxhp: 15000}, {t: 700, ev: "atk_fireball", hp: 11076, players: 1, phase: 1, maxhp: 15000}, {t: 708, ev: "phase2", hp: 9768, players: 1, phase: 1, maxhp: 15000}, {t: 798, ev: "eye_start", hp: 7152, players: 1, phase: 2, maxhp: 15000}, {t: 908, ev: "death", hp: -1178, players: 1, phase: 2, maxhp: 15000}], e: {t: 908, ev: "death", hp: -1178, players: 1, phase: 2, maxhp: 15000}, s: {state: 10, boss_alive: 0, anim: "death", attack: 0, maxhp: 15000, targets: 0, minions: 0, phase: 2, arena_centre: 0, cooldown: 0, rig_parts: 0, test_mode: 0, locked: 0, ritual_tick: 0, hp: -14506}}
 ```
