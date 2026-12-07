@@ -16,7 +16,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +36,7 @@ public class BossModel extends Mob implements GeoEntity {
 		super(type, level);
 		this.setNoAi(true);
 		this.setNoGravity(true);
-		this.setInvulnerable(true);
+		this.setPermanentlyInvulnerable(true);
 		this.setSilent(true);
 		this.noPhysics = true;
 		this.setPersistenceRequired();
@@ -55,14 +54,14 @@ public class BossModel extends Mob implements GeoEntity {
 		this.setYHeadRot(this.getYRot());
 		if (this.level() instanceof ServerLevel) {
 			List<String> play = new ArrayList<>();
-			for (String t : this.getTags()) if (t.startsWith("bsa.")) play.add(t);
+			for (String t : this.entityTags()) if (t.startsWith("bsa.")) play.add(t);
 			for (String t : play) {
 				this.removeTag(t);
 				this.triggerAnim("pose", "pose." + t.substring(4));
 			}
-			if (this.getTags().contains("moon.fp") && this.tickCount % 20 == 0) {
+			if (this.entityTags().contains("moon.fp") && this.tickCount % 20 == 0) {
 				boolean hasBoss = !this.level().getEntities(this, this.getBoundingBox().inflate(16),
-						e -> e.getTags().contains("moon.fbase")).isEmpty();
+						e -> e.entityTags().contains("moon.fbase")).isEmpty();
 				this.orphanChecks = hasBoss ? 0 : this.orphanChecks + 1;
 				if (this.orphanChecks >= 5) this.discard();
 			}
@@ -76,11 +75,6 @@ public class BossModel extends Mob implements GeoEntity {
 	@Override public boolean canBeCollidedWith(Entity other) { return false; }
 	@Override public boolean removeWhenFarAway(double distance) { return false; }
 	@Override public boolean shouldShowName() { return false; }
-
-	@Override
-	public AABB getBoundingBoxForCulling() {
-		return this.getBoundingBox().inflate(8.0, 14.0, 8.0);
-	}
 
 	@Override
 	public void registerControllers(final AnimatableManager.ControllerRegistrar controllers) {

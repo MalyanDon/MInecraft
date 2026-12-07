@@ -24,9 +24,9 @@ public final class ModEntities {
 			.build(VOID_REAVER_KEY);
 
 	// animated bodies for the datapack bosses (World Bosses)
-	public static final EntityType<BossModel> THORNHEART = boss("thornheart", 3.0f, 9.0f);
-	public static final EntityType<BossModel> INFERNAL = boss("infernal", 3.0f, 9.0f);
-	public static final EntityType<BossModel> PRIMORDIAL = boss("primordial", 4.0f, 13.0f);
+	public static final EntityType<BossModel> THORNHEART = boss("thornheart", 6.0f, 9.0f);
+	public static final EntityType<BossModel> INFERNAL = boss("infernal", 6.0f, 9.0f);
+	public static final EntityType<BossModel> PRIMORDIAL = boss("primordial", 8.0f, 13.0f);
 	public static final List<EntityType<BossModel>> BOSS_MODELS = List.of(THORNHEART, INFERNAL, PRIMORDIAL);
 
 	private static EntityType<BossModel> boss(String id, float w, float h) {
