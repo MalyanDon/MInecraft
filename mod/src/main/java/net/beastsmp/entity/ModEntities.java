@@ -60,9 +60,11 @@ public final class ModEntities {
 		for (WildBeast.Kind k : WildBeast.Kind.values()) {
 			ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BeastSMP.MOD_ID, k.id));
 			float[] s = size[k.ordinal()];
-			WILD.put(k, Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
-					FabricEntityType.Builder.<WildBeast>createMob((t, l) -> new WildBeast(t, l, k), MobCategory.MONSTER,
-							b -> b.defaultAttributes(() -> WildBeast.attributes(k))).sized(s[0], s[1]).clientTrackingRange(10).build(key)));
+			EntityType<WildBeast> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+					FabricEntityType.Builder.<WildBeast>createMob(WildBeast::new, MobCategory.MONSTER,
+							b -> b.defaultAttributes(() -> WildBeast.attributes(k))).sized(s[0], s[1]).clientTrackingRange(10).build(key));
+			WILD.put(k, type);
+			WildBeast.KIND_BY_TYPE.put(type, k);
 		}
 	}
 

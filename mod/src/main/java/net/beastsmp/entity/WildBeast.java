@@ -63,13 +63,15 @@ public class WildBeast extends Monster implements GeoEntity {
 
 	private static final EntityDataAccessor<Boolean> SPECIAL = SynchedEntityData.defineId(WildBeast.class, EntityDataSerializers.BOOLEAN);
 	private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
-	public final Kind kind;
+	/** filled at registration; the kind must come from the type because Mob's constructor builds the goals before our fields exist */
+	public static final java.util.Map<EntityType<?>, Kind> KIND_BY_TYPE = new java.util.HashMap<>();
 
-	public WildBeast(EntityType<? extends Monster> type, Level level, Kind kind) {
+	public WildBeast(EntityType<? extends Monster> type, Level level) {
 		super(type, level);
-		this.kind = kind;
 		this.xpReward = 10;
 	}
+
+	public Kind kind() { return KIND_BY_TYPE.get(this.getType()); }
 
 	public static AttributeSupplier.Builder attributes(Kind k) {
 		AttributeSupplier.Builder b = Monster.createMonsterAttributes()
@@ -89,23 +91,23 @@ public class WildBeast extends Monster implements GeoEntity {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
-		if (this.kind.leaps) this.goalSelector.addGoal(2, new LeapAtTargetGoal(this, 0.42f));
+		if (this.kind().leaps) this.goalSelector.addGoal(2, new LeapAtTargetGoal(this, 0.42f));
 		this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, true));
 		this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
 		this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0f));
 		this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 		HurtByTargetGoal hurt = new HurtByTargetGoal(this);
-		if (this.kind.pack) hurt.setAlertOthers();
+		if (this.kind().pack) hurt.setAlertOthers();
 		this.targetSelector.addGoal(1, hurt);
-		if (!this.kind.neutral) this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+		if (!this.kind().neutral) this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
 	}
 
 	@Override
 	public void tick() {
 		super.tick();
 		if (this.level() instanceof ServerLevel && this.tickCount % 5 == 0) {
-			boolean sp = this.kind.special != null && (this.entityTags().contains("wild.sp")
-					|| (this.kind == Kind.GORILLA && this.getTarget() != null && this.tickCount % 100 < 25));
+			boolean sp = this.kind().special != null && (this.entityTags().contains("wild.sp")
+					|| (this.kind() == Kind.GORILLA && this.getTarget() != null && this.tickCount % 100 < 25));
 			if (sp != this.entityData.get(SPECIAL)) this.entityData.set(SPECIAL, sp);
 		}
 	}
@@ -114,8 +116,8 @@ public class WildBeast extends Monster implements GeoEntity {
 	public boolean doHurtTarget(ServerLevel level, Entity target) {
 		boolean hit = super.doHurtTarget(level, target);
 		if (hit && target instanceof LivingEntity living) {
-			if (this.kind == Kind.COBRA) living.addEffect(new MobEffectInstance(MobEffects.POISON, 160, 1), this);
-			if (this.kind == Kind.SCORPION) {
+			if (this.kind() == Kind.COBRA) living.addEffect(new MobEffectInstance(MobEffects.POISON, 160, 1), this);
+			if (this.kind() == Kind.SCORPION) {
 				living.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0), this);
 				living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 1), this);
 			}
@@ -125,7 +127,7 @@ public class WildBeast extends Monster implements GeoEntity {
 
 	@Override protected SoundEvent getAmbientSound() { return null; }
 	@Override protected SoundEvent getHurtSound(DamageSource source) {
-		return switch (this.kind) {
+		return switch (this.kind()) {
 			case LION, LIONESS, TIGER -> SoundEvents.HOGLIN_HURT;
 			case HIPPO, RHINO -> SoundEvents.RAVAGER_HURT;
 			case GRIZZLY, GORILLA -> SoundEvents.POLAR_BEAR_HURT;
@@ -134,7 +136,7 @@ public class WildBeast extends Monster implements GeoEntity {
 		};
 	}
 	@Override protected SoundEvent getDeathSound() {
-		return switch (this.kind) {
+		return switch (this.kind()) {
 			case LION, LIONESS, TIGER -> SoundEvents.HOGLIN_DEATH;
 			case HIPPO, RHINO -> SoundEvents.RAVAGER_DEATH;
 			case GRIZZLY, GORILLA -> SoundEvents.POLAR_BEAR_DEATH;
@@ -148,8 +150,8 @@ public class WildBeast extends Monster implements GeoEntity {
 	public void registerControllers(final AnimatableManager.ControllerRegistrar controllers) {
 		controllers.add(DefaultAnimations.genericWalkIdleController());
 		controllers.add(DefaultAnimations.genericAttackAnimation(DefaultAnimations.ATTACK_SWING));
-		if (this.kind.special != null) {
-			RawAnimation pose = RawAnimation.begin().thenPlayAndHold("pose." + this.kind.special);
+		if (this.kind().special != null) {
+			RawAnimation pose = RawAnimation.begin().thenPlayAndHold("pose." + this.kind().special);
 			controllers.add(new AnimationController<WildBeast>("special", 4,
 					test -> test.animatable().entityData.get(SPECIAL) ? test.setAndContinue(pose) : PlayState.STOP));
 		}
