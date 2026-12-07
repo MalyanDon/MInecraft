@@ -157,7 +157,9 @@ def rot_xz(x, z, k):
 
 # ---------------------------------------------------------------- one design
 class Design:
-    def __init__(self, path):
+    def __init__(self, path, part=None):
+        """part = (index, count, y_from, y_to): one horizontal band of an oversized design. Every band keeps the
+        WHOLE design's anchor corner and size, so all parts are placed at the same spot with the same rotation."""
         self.path = path; self.file = os.path.basename(path)
         self.name = re.sub(r"[_\-]+", " ", os.path.splitext(self.file)[0]).strip()[:32] or "design"
         self.id = zlib.crc32(self.file.encode()) % 900000 + 1000
@@ -175,6 +177,12 @@ class Design:
         mn = (min(xs), min(ys), min(zs))
         self.blocks = {(x - mn[0], y - mn[1], z - mn[2]): v for (x, y, z), v in self.blocks.items()}
         self.W, self.H, self.L = max(xs) - mn[0] + 1, max(ys) - mn[1] + 1, max(zs) - mn[2] + 1
+        self.all_blocks = len(self.blocks)
+        if part is not None:
+            i, n, y0, y1 = part
+            self.blocks = {p: v for p, v in self.blocks.items() if y0 <= p[1] <= y1}
+            self.name = (self.name[:20] + f" part {i}of{n}")[:32]
+            self.id = zlib.crc32(f"{self.file}#{i}".encode()) % 900000 + 1000
         if len(self.blocks) > MAX_BLOCKS: raise ValueError(f"too big: {len(self.blocks)} blocks (max {MAX_BLOCKS})")
         if max(self.W, self.H, self.L) > MAX_DIM: raise ValueError(f"too big: {self.W}x{self.H}x{self.L} (max {MAX_DIM} per side)")
 
@@ -219,11 +227,34 @@ def world_off(d, x, y, z, k):
     return wx, y, wz
 
 
+def split_design(path, budget=MAX_BLOCKS - 500):
+    """oversized design -> horizontal bands of whole layers, each under the projection limit"""
+    global MAX_BLOCKS
+    keep, MAX_BLOCKS = MAX_BLOCKS, 10 ** 9
+    try: whole = Design(path)
+    finally: MAX_BLOCKS = keep
+    per = {}
+    for (x, y, z) in whole.blocks: per[y] = per.get(y, 0) + 1
+    bands, cur, y0 = [], 0, 0
+    for y in range(whole.H):
+        c = per.get(y, 0)
+        if c > budget: raise ValueError(f"layer {y} alone has {c} blocks (max {budget})")
+        if cur + c > budget: bands.append((y0, y - 1)); y0, cur = y, 0
+        cur += c
+    bands.append((y0, whole.H - 1))
+    return [Design(path, (i + 1, len(bands), a, b)) for i, (a, b) in enumerate(bands)]
+
+
 def build(designs_dir, out, report):
     designs, errors = [], []
     for f in sorted(os.listdir(designs_dir)):
         if not f.lower().endswith((".litematic", ".schem", ".schematic", ".nbt")): continue
-        try: designs.append(Design(os.path.join(designs_dir, f)))
+        path = os.path.join(designs_dir, f)
+        try: designs.append(Design(path))
+        except ValueError as e:
+            if "blocks (max" not in str(e): errors.append(f"{f}: {e}"); continue
+            try: designs.extend(split_design(path))
+            except Exception as e2: errors.append(f"{f}: {e2}")
         except Exception as e: errors.append(f"{f}: {e}")
     ids = {}
     for d in designs:
