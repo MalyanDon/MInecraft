@@ -1,0 +1,4 @@
+Stormtalon model, texture and animations (assets/beastsmp/geckolib/*/entity/stormtalon.*, textures/entity/stormtalon.png)
+are derived from the Hippogryph in Ice and Fire by Raptorfarian and Alexthe666, licensed under the
+GNU Lesser General Public License v3.0 (https://github.com/AlexModGuy/Ice_and_Fire). Modified for the Beast SMP server.
+These Stormtalon assets are distributed under the same LGPL-3.0 licence: https://www.gnu.org/licenses/lgpl-3.0.html

@@ -46,6 +46,13 @@ public final class ModEntities {
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type);
 	}
 
+	// Stormtalon (End griffin): original Blockbench model + animations; scaled 3.6x by its renderer
+	public static final ResourceKey<EntityType<?>> STORMTALON_KEY =
+			ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BeastSMP.MOD_ID, "stormtalon"));
+	public static final EntityType<StormtalonModel> STORMTALON = Registry.register(BuiltInRegistries.ENTITY_TYPE, STORMTALON_KEY,
+			FabricEntityType.Builder.createMob(StormtalonModel::new, MobCategory.MISC, b -> b.defaultAttributes(BossModel::createAttributes))
+					.sized(6.0f, 6.0f).clientTrackingRange(16).fireImmune().build(STORMTALON_KEY));
+
 	private ModEntities() {}
 
 	public static void init() {

@@ -13,6 +13,8 @@ public final class BeastSMPClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		EntityRendererRegistry.register(ModEntities.VOID_REAVER,
 				context -> new GeoEntityRenderer<>(context, ModEntities.VOID_REAVER).withRenderLayer(AutoGlowingGeoLayer::new));
+		EntityRendererRegistry.register(ModEntities.STORMTALON,
+				context -> new GeoEntityRenderer<>(context, ModEntities.STORMTALON).withScale(3.6f));
 		for (EntityType<BossModel> type : ModEntities.BOSS_MODELS)
 			EntityRendererRegistry.register(type, context -> new GeoEntityRenderer<>(context, type).withRenderLayer(AutoGlowingGeoLayer::new));
 	}
