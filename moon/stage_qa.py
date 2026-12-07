@@ -186,6 +186,9 @@ schedule function moon:qa/storm_b 45s
 execute as {B} store result storage moon:dbg qa.storm.dmg_x10 int 1 run scoreboard players get @s moon.simdmg
 execute as {B} store result storage moon:dbg qa.storm.deaths int 1 run scoreboard players get @s moon.simdth
 execute store result storage moon:dbg qa.storm.boss_alive int 1 if entity @e[type=minecraft:ravager,tag=st.boss]
+execute store result storage moon:dbg qa.storm.body int 1 if entity @e[type=beastsmp:stormtalon,tag=st.body]
+execute as @e[type=minecraft:ravager,tag=st.base,limit=1] at @s store result storage moon:dbg qa.storm.body_on_boss int 1 if entity @e[type=beastsmp:stormtalon,distance=..1]
+execute store result storage moon:dbg qa.storm.old_parts int 1 if entity @e[type=minecraft:item_display,tag=st.part]
 function stormtalon:dbg/status
 data modify storage moon:dbg qa.storm.status set from storage stormtalon:dbg s
 scoreboard players set #qah moon 0
@@ -202,6 +205,7 @@ schedule function moon:qa/storm_c 4s
 """)
     fn("qa/storm_c", f"""
 execute store success storage moon:dbg qa.storm.killed byte 1 unless entity @e[type=minecraft:ravager,tag=st.boss]
+execute store result storage moon:dbg qa.storm.body_left int 1 if entity @e[type=beastsmp:stormtalon]
 function stormtalon:dbg/status
 data modify storage moon:dbg qa.storm.after set from storage stormtalon:dbg s
 execute as {B} at @s store result storage moon:dbg qa.storm.drops int 1 if entity @e[type=minecraft:item,distance=..60]
