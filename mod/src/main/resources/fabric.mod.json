@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "beastsmp",
+	"version": "${version}",
+	"name": "Beast SMP Creatures",
+	"description": "Bosses and creatures of the Beast SMP server (Moon, Wild Earth, World Bosses).",
+	"authors": ["Beastgamerx19"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["net.beastsmp.BeastSMP"],
+		"client": ["net.beastsmp.client.BeastSMPClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"geckolib": ">=5.5.7"
+	}
+}

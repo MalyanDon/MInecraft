@@ -231,6 +231,23 @@ if [ -n "$bq" ] && [ "$bq" != "$(cat "$STATE_DIR/backup_done_id" 2>/dev/null)" ]
   CHANGED=1
 fi
 
+# ---------------- Beast SMP mod (built by GitHub Actions into release/mods/beastsmp.jar, sha1 in manifest "beastsmp_mod") ----
+ms=$(python3 -c "import json;print(json.load(open('release/manifest.json')).get('beastsmp_mod',{}).get('sha1',''))")
+if [ -n "$ms" ] && [ -f release/mods/beastsmp.jar ] && [ "$ms" != "$(cat "$STATE_DIR/mod_installed_sha" 2>/dev/null)" ]; then
+  if [ "$(sha1sum release/mods/beastsmp.jar | cut -c1-40)" = "$ms" ]; then
+    mdir="$(dirname "$WORLD_DIR")/mods"
+    if [ -f "$mdir/beastsmp.jar" ]; then cp "$mdir/beastsmp.jar" "$BACKUP_DIR/beastsmp-prev.jar"; echo "$BACKUP_DIR/beastsmp-prev.jar" > "$STATE_DIR/restart_rollback_mod"; else echo "none" > "$STATE_DIR/restart_rollback_mod"; fi
+    cp release/mods/beastsmp.jar "$mdir/beastsmp.jar"
+    echo "$ms" > "$STATE_DIR/mod_installed_sha"
+    mv_=$(python3 -c "import json;print(json.load(open('release/manifest.json'))['beastsmp_mod'].get('version','?'))")
+    echo "Beast SMP mod $mv_" >> "$STATE_DIR/restart_reasons"
+    say "## Beast SMP mod $mv_ copied into mods/ - takes effect at the next safe restart"
+    CHANGED=1
+  else
+    say "## Beast SMP mod jar sha1 does not match the manifest - not installed"; CHANGED=1
+  fi
+fi
+
 # ---------------- safe restart (queued by installs or by release/manifest.json "restart") ----------------
 # Only when RESTART_ENABLED=1 in the conf. Never with real players online (BOT_NAMES are ignored).
 # If the server is not answering RCON within 6 minutes, the Moon pack is rolled back and the server restarted again.
@@ -268,21 +285,24 @@ if [ -s "$STATE_DIR/restart_reasons" ]; then
         say "Server is back up after $((i * 10)) s."
         say "### startup lines (moon / errors)"; say '```'
         # a restart starts a new latest.log, so read it from the beginning
-        grep -iE "moon|stormtalon|bp:|failed to load|exception|Done \(" "$SERVER_DIR/logs/latest.log" | grep -v "mr_sit_anywhere" | tail -n 60 >> "$REPORT" || true
+        grep -iE "moon|stormtalon|bp:|beastsmp|beast smp|geckolib|failed to load|exception|Done \(" "$SERVER_DIR/logs/latest.log" | grep -v "mr_sit_anywhere" | tail -n 60 >> "$REPORT" || true
         say '```'
         IFS=';' read -ra bc <<< "${BOT_RESPAWN:-}"; for c in "${bc[@]}"; do [ -n "$c" ] && mc "$c" >/dev/null; done
         sleep 10   # let the bots finish joining before listing players
         say '```'; mc "time of moon:lunar query time" >> "$REPORT"; mc "list" >> "$REPORT"; say '```'
-        rm -f "$STATE_DIR/restart_reasons" "$STATE_DIR/restart_waitmsg" "$STATE_DIR/restart_rollback_moon" "$STATE_DIR/restart_nag"
+        rm -f "$STATE_DIR/restart_reasons" "$STATE_DIR/restart_waitmsg" "$STATE_DIR/restart_rollback_moon" "$STATE_DIR/restart_rollback_mod" "$STATE_DIR/restart_nag"
       else
         say "**Server did not come back within 6 minutes - rolling back the Moon pack and restarting again.**"
         rb=$(cat "$STATE_DIR/restart_rollback_moon" 2>/dev/null || true)
         if [ -n "$rb" ] && [ -f "$rb" ]; then cp "$rb" "$WORLD_DIR/datapacks/Moon_Datapack.zip"; echo "rolledback" > "$STATE_DIR/moon_installed_version"; say "restored $rb"; fi
+        rbm=$(cat "$STATE_DIR/restart_rollback_mod" 2>/dev/null || true)
+        if [ "$rbm" = none ]; then rm -f "$(dirname "$WORLD_DIR")/mods/beastsmp.jar"; say "removed the new Beast SMP mod"; elif [ -n "$rbm" ] && [ -f "$rbm" ]; then cp "$rbm" "$(dirname "$WORLD_DIR")/mods/beastsmp.jar"; say "restored the previous Beast SMP mod"; fi
+        [ -n "$rbm" ] && echo "rolledback" > "$STATE_DIR/mod_installed_sha"
         bash -c "$RESTART_CMD" >> "$REPORT" 2>&1 || true
         for i in $(seq 1 36); do sleep 10; if mc "list" | grep -q "players online"; then say "Server back up after rollback."; break; fi; done
         IFS=';' read -ra bc <<< "${BOT_RESPAWN:-}"; for c in "${bc[@]}"; do [ -n "$c" ] && mc "$c" >/dev/null; done
         say '### last 80 log lines'; say '```'; tail -n 80 "$SERVER_DIR/logs/latest.log" | grep -v "^	at " >> "$REPORT" || true; say '```'
-        rm -f "$STATE_DIR/restart_reasons" "$STATE_DIR/restart_waitmsg" "$STATE_DIR/restart_rollback_moon"
+        rm -f "$STATE_DIR/restart_reasons" "$STATE_DIR/restart_waitmsg" "$STATE_DIR/restart_rollback_moon" "$STATE_DIR/restart_rollback_mod"
       fi
       CHANGED=1
     fi
