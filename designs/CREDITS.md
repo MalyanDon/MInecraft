@@ -10,4 +10,4 @@ From https://github.com/Jokerxzy/minecraft-schematics: Medieval House (casa medi
 From https://github.com/NaCl-5844/redstone_schematics: DD CCA 16-bit redstone circuit. MIT License, Copyright (c) 2024 NaCl-5844.
 
 Storage Room: supplied by BeastGamerX19 (litematic "shulkercrafts-storage-room"; design credit: shulkercrafts). Over the 12,000-block limit, so it is projected in 3 layer parts that share one anchor.
-Portrait / Friend / Snow Portrait Statue 3D: 3D statues from photos supplied by BeastGamerX19 (builds/pixelart/statue.py; person cut-out with rembg u2net_human_seg, depth from Depth Anything V2 Small, Apache-2.0).
+Portrait / Friend / Snow Portrait Pixel Art: walls from photos supplied by BeastGamerX19 (builds/pixelart/flat.py).
