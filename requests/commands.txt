@@ -1,4 +1,4 @@
-# Beast SMP 0.2.0 test: Void Reaver abilities (rend/lance/rage) vs the bot
+# Beast SMP 0.2.0 test (rerun for rage speed)
 sleep 40
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5

@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 61,
-    "sha1": "d663301b361420775c8c7f18cef63a2d9f9a3141",
+    "version": 62,
+    "sha1": "10e6df042d3393cdb71f3b6149a72cb738fff191",
     "needs_restart": false,
-    "notes": "v61: natural Void Reavers are the Beast SMP mod creature; QA checks rage"
+    "notes": "v62: rage speed readout fix"
   },
   "restart": {
     "id": 1,
