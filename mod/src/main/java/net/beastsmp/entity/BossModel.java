@@ -10,6 +10,7 @@ import com.geckolib.constant.DefaultAnimations;
 import com.geckolib.util.GeckoLibUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -68,7 +69,12 @@ public class BossModel extends Mob implements GeoEntity {
 		}
 	}
 
-	@Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) { return false; }
+	@Override
+	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+		// only /kill (and the void) removes it; players' weapons hit the boss's real hitbox, not the body
+		if (source.is(DamageTypes.GENERIC_KILL) || source.is(DamageTypes.FELL_OUT_OF_WORLD)) { this.discard(); return true; }
+		return false;
+	}
 	@Override public boolean isPickable() { return false; }
 	@Override public boolean isPushable() { return false; }
 	@Override protected void doPush(Entity entity) {}
