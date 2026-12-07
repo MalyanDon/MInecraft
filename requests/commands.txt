@@ -1,11 +1,5 @@
-# A/B: five Moon mobs with and without the Beast SMP body riding them
-sleep 40
-player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
-sleep 5
-function moon:test/qa_ab
-sleep 140
-data get storage moon:dbg qa.ab
-data get storage moon:dbg qa.ab_done
-function moon:test/qa_bot_home
-sleep 2
-player MoonTester kill
+# owner request: teleport Beastgamerx19 to the Moon
+list
+function moon:test/beast_moon
+data get storage moon:dbg beast_tp
+data get storage moon:dbg beast_dim

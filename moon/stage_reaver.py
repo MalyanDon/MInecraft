@@ -187,4 +187,14 @@ execute in minecraft:overworld run tp @s 712 64 352
 data modify storage moon:dbg amos.done set value "hub"
 """)
     fn("test/amos_tp", "$execute in minecraft:overworld run tp @s $(x) $(y) $(z)\ndata modify storage moon:dbg amos.done set value \"bed\"\ntellraw @s {text:\"[Selene radio] Back on Earth.\",color:\"aqua\"}")
+def _beast_tp():
+    fn("test/beast_moon", """
+# owner request: send Beastgamerx19 to the Moon (Selene Outpost plaza), safe ground found by spreadplayers
+execute unless entity @a[name=Beastgamerx19,limit=1] run return run data modify storage moon:dbg beast_tp set value "not online"
+effect give @a[name=Beastgamerx19,limit=1] minecraft:slow_falling 10 0 true
+execute in moon:moon run spreadplayers 900 520 0 6 false @a[name=Beastgamerx19,limit=1]
+execute as @a[name=Beastgamerx19,limit=1] run data modify storage moon:dbg beast_tp set from entity @s Pos
+execute as @a[name=Beastgamerx19,limit=1] run data modify storage moon:dbg beast_dim set from entity @s Dimension
+""")
+_beast_tp(); del _beast_tp
 _stage_reaver(); del _stage_reaver
