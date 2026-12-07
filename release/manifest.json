@@ -24,5 +24,9 @@
   },
   "inventory": {
     "id": 1
+  },
+  "beastsmp_mod": {
+    "sha1": "05d2d64acc9b5dc63365dc22714e7284162b8734",
+    "version": "0.1.0"
   }
 }
