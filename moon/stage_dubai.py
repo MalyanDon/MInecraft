@@ -33,8 +33,8 @@ execute if dimension minecraft:the_nether run scoreboard players set @s dubai.d 
 execute if dimension minecraft:the_end run scoreboard players set @s dubai.d 2
 execute if dimension moon:moon run scoreboard players set @s dubai.d 3
 effect give @s minecraft:resistance 5 4 true
-execute in dubai:dubai run tp @s 0.5 0 -90.5 0 0
-tellraw @s [{"text":"Welcome to Dubai. ","color":"gold"},{"text":"Build height up to y=1023. Place the Burj Khalifa schematic with its corner at 0 0 0 (centre of the tower = 59 0 59). /trigger dubai again to go back.","color":"gray"}]
+execute in dubai:dubai run tp @s 0.5 0 -100.5 0 0
+tellraw @s [{"text":"Welcome to Dubai. ","color":"gold"},{"text":"Build height up to y=1023. Place the Burj Khalifa schematic with its corner at -110 0 -110 so the tower stands at 0 0. /trigger dubai again to go back.","color":"gray"}]
 """)
     fn("dubai/leave", """
 execute store result storage moon:dubai r.x int 1 run scoreboard players get @s dubai.x
