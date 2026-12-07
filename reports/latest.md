@@ -1,6 +1,6 @@
 # Stormtalon server report
-time: 2026-12-07 05:27:01 UTC  (10:57 IST)
-## Installed Moon v64 (sha1 a076c9d762a8b895da5f0ce97b35878c971af15c), previous one backed up as Moon_Datapack-20261207-052704.zip
+time: 2026-12-07 05:34:01 UTC  (11:04 IST)
+## Installed Moon v65 (sha1 cdf8ee57cd4cf59343b22ee1e6e58704a15078f1), previous one backed up as Moon_Datapack-20261207-053405.zip
 ```
 Traceback (most recent call last):
   File "/usr/local/bin/mcrcon", line 86, in <module>
@@ -16,13 +16,13 @@ TimeoutError: timed out
 ```
 ### log after /reload
 ```
-[05:27:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[05:34:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:27:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[05:34:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:27:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[05:34:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 ```
@@ -81,23 +81,23 @@ Traceback (most recent call last):
 TimeoutError: timed out
 ### log after /reload
 ```
-[05:27:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[05:34:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:27:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[05:34:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:27:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[05:34:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 ```
 ## Commands from requests/commands.txt
 (waited 40 s)
@@ -113,12 +113,12 @@ Running function moon:test/qa_worldbosses
 (waited 150 s)
 > data get storage moon:dbg qa.wb
 ```
-Storage moon:dbg has the following contents: {infernal: {parts: 0, body_on_boss: 1, hp_start: 13000, worldbreaker: 0, trophies: 0, hits: 8, offering_left: 0, defeated: 1b, atk: 2, phase: 2, summoned: 1, loot_items: 5, deaths: 0, killed: 1b, body: 1, dmg_x10: 178, body_left: 1}, primordial: {parts: 0, body_on_boss: 1, hp_start: 32000, worldbreaker: 1, trophies: 0, hits: 31, offering_left: 5, defeated: 1b, atk: 1, phase: 3, summoned: 1, loot_items: 12, deaths: 0, killed: 1b, body: 1, dmg_x10: 104, body_left: 1}, thornheart: {parts: 0, body_on_boss: 1, hp_start: 14000, worldbreaker: 0, trophies: 1, hits: 17, offering_left: 0, defeated: 1b, atk: 3, phase: 3, summoned: 1, loot_items: 7, deaths: 0, killed: 1b, body: 1, dmg_x10: 108, body_left: 1}}
+Storage moon:dbg has the following contents: {infernal: {parts: 0, body_on_boss: 1, hp_start: 12983, worldbreaker: 0, trophies: 0, hits: 16, offering_left: 5, defeated: 1b, atk: 1, phase: 3, summoned: 1, loot_items: 9, deaths: 0, killed: 1b, body: 1, dmg_x10: 212, body_left: 1}, primordial: {parts: 0, body_on_boss: 1, hp_start: 32000, worldbreaker: 1, trophies: 0, hits: 31, offering_left: 9, defeated: 1b, atk: 3, phase: 3, summoned: 1, loot_items: 12, deaths: 0, killed: 1b, body: 1, dmg_x10: 68, body_left: 1}, thornheart: {parts: 0, body_on_boss: 1, hp_start: 14000, worldbreaker: 0, trophies: 0, hits: 17, offering_left: 5, defeated: 1b, atk: 2, phase: 3, summoned: 1, loot_items: 8, deaths: 0, killed: 1b, body: 1, dmg_x10: 148, body_left: 1}}
 ```
 (waited 90 s)
 > data get storage moon:dbg qa.wb
 ```
-Storage moon:dbg has the following contents: {infernal: {parts: 0, body_on_boss: 1, hp_start: 13000, worldbreaker: 0, trophies: 0, hits: 8, offering_left: 0, defeated: 1b, atk: 2, phase: 2, summoned: 1, loot_items: 5, deaths: 0, killed: 1b, body: 1, dmg_x10: 178, body_left: 1}, primordial: {parts: 0, body_on_boss: 1, hp_start: 32000, worldbreaker: 1, trophies: 0, hits: 31, offering_left: 5, defeated: 1b, atk: 1, phase: 3, summoned: 1, loot_items: 12, deaths: 0, killed: 1b, body: 1, dmg_x10: 104, body_left: 1}, thornheart: {parts: 0, body_on_boss: 1, hp_start: 14000, worldbreaker: 0, trophies: 1, hits: 17, offering_left: 0, defeated: 1b, atk: 3, phase: 3, summoned: 1, loot_items: 7, deaths: 0, killed: 1b, body: 1, dmg_x10: 108, body_left: 1}}
+Storage moon:dbg has the following contents: {infernal: {parts: 0, body_on_boss: 1, hp_start: 12983, worldbreaker: 0, trophies: 0, hits: 16, offering_left: 5, defeated: 1b, atk: 1, phase: 3, summoned: 1, loot_items: 9, deaths: 0, killed: 1b, body: 1, dmg_x10: 212, body_left: 1}, primordial: {parts: 0, body_on_boss: 1, hp_start: 32000, worldbreaker: 1, trophies: 0, hits: 31, offering_left: 9, defeated: 1b, atk: 3, phase: 3, summoned: 1, loot_items: 12, deaths: 0, killed: 1b, body: 1, dmg_x10: 68, body_left: 1}, thornheart: {parts: 0, body_on_boss: 1, hp_start: 14000, worldbreaker: 0, trophies: 0, hits: 17, offering_left: 5, defeated: 1b, atk: 2, phase: 3, summoned: 1, loot_items: 8, deaths: 0, killed: 1b, body: 1, dmg_x10: 148, body_left: 1}}
 ```
 > data get storage moon:dbg qa.wb_done
 ```
@@ -131,19 +131,19 @@ Running function moon:test/qa_bot_home
 (waited 2 s)
 > player MoonTester kill
 ```
-
+Can only manipulate existing players
 ```
 ### log lines during these commands
 ```
-[05:28:28] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[05:28:28] [RCON Client /127.0.0.1 #19/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[05:28:28] [Server thread/INFO]: MoonTester[local] logged in with entity id 3680 at (3000.5, 150.0, 2990.5)
-[05:28:28] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
-[05:28:28] [Server thread/INFO]: System chat: MoonTester joined the game
-[05:28:28] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
-[05:28:28] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
-[05:28:28] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
-[05:28:28] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+[05:35:28] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[05:35:28] [RCON Client /127.0.0.1 #29/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[05:35:28] [Server thread/INFO]: MoonTester[local] logged in with entity id 6825 at (3000.5, 150.0, 2990.5)
+[05:35:28] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[05:35:28] [Server thread/INFO]: System chat: MoonTester joined the game
+[05:35:28] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[05:35:28] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
+[05:35:28] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[05:35:28] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
 java.lang.IllegalStateException
 	at knot//eu.pb4.polymer.core.impl.PolymerImplUtils.warnMissingContextChunkPacket(PolymerImplUtils.java:283)
 	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.modifyExpressionValue$dah000$polymer-core$changeNbt(ClientboundLevelChunkPacketData.java:1026)
@@ -181,68 +181,68 @@ java.lang.IllegalStateException
 	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
 	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[05:28:33] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[05:28:33] [RCON Client /127.0.0.1 #20/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[05:29:06] [Server thread/INFO]: System chat: MoonTester has reached the goal [Timber!]
-[05:29:45] [Server thread/INFO]: System chat: MoonTester has reached the goal [Fusion Fuel]
-[05:31:03] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[05:31:03] [RCON Client /127.0.0.1 #21/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[05:32:33] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[05:32:33] [RCON Client /127.0.0.1 #22/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[05:32:33] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[05:32:33] [RCON Client /127.0.0.1 #23/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[05:32:33] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[05:32:33] [RCON Client /127.0.0.1 #24/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[05:32:35] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[05:32:36] [Server thread/INFO]: MoonTester lost connection: Killed
-[05:32:36] [Server thread/INFO]: System chat: MoonTester left the game
-[05:32:36] [RCON Client /127.0.0.1 #25/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[05:35:33] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[05:35:33] [RCON Client /127.0.0.1 #30/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[05:35:34] [Server thread/INFO]: System chat: Farmbot is now AFK.
+[05:38:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[05:38:04] [RCON Client /127.0.0.1 #31/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[05:39:06] [Server thread/INFO]: System chat: MoonTester was slain by Great White Shark
+[05:39:06] [Server thread/INFO]: MoonTester lost connection: MoonTester died
+[05:39:06] [Server thread/INFO]: System chat: MoonTester left the game
+[05:39:34] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[05:39:34] [RCON Client /127.0.0.1 #32/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[05:39:34] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[05:39:34] [RCON Client /127.0.0.1 #33/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[05:39:34] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[05:39:34] [RCON Client /127.0.0.1 #34/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[05:39:36] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[05:39:36] [RCON Client /127.0.0.1 #35/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
-There are 1 of a max of 10 players online: Farmbot
+There are 1 of a max of 10 players online: [AFK] Farmbot
 installed datapack: v9
 ```
 ## Last stormtalon/error log lines
 ```
-[05:20:33] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[05:20:33] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[05:20:33] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[05:27:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:27:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:27:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:27:07] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[05:27:07] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[05:27:07] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[05:27:07] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[05:27:07] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[05:27:07] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[05:27:07] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[05:27:07] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[05:27:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:27:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:27:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[05:27:32] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 [05:28:28] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
 [05:28:28] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+java.lang.IllegalStateException
+[05:34:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[05:34:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[05:34:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[05:34:07] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[05:34:07] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[05:34:07] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[05:34:07] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[05:34:07] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[05:34:07] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[05:34:07] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[05:34:07] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[05:34:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[05:34:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[05:34:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[05:34:31] [Worker-Main-3/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[05:35:28] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[05:35:28] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
 java.lang.IllegalStateException
 ```
