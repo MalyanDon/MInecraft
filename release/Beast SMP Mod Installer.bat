@@ -49,7 +49,7 @@ Say "  Mods folder: $mods" 'Green'
 
 # ---------- move old copies of these three mods out of the way
 $old = Join-Path $mods 'old-versions'
-Get-ChildItem $mods -Filter *.jar | Where-Object { $_.Name -match '^(world-bosses|geckolib|fabric-api|beastsmp)' } | ForEach-Object {
+Get-ChildItem $mods -Filter *.jar | Where-Object { $_.Name -match '^(world-bosses|geckolib|fabric-api|beastsmp|litematica|malilib)' } | ForEach-Object {
   New-Item -ItemType Directory -Force -Path $old | Out-Null
   Move-Item -Force $_.FullName (Join-Path $old $_.Name)
   Say "  moved old $($_.Name) -> old-versions\" 'DarkGray'
@@ -73,6 +73,9 @@ function Get-Modrinth($slug, $want) {
 }
 try { Get-Modrinth 'fabric-api' $null } catch { Say "  Fabric API failed: $_" 'Red'; Start-Process 'https://modrinth.com/mod/fabric-api/versions?g=26.3&l=fabric' }
 try { Get-Modrinth 'geckolib' $GECKO_WANT } catch { Say "  GeckoLib failed: $_" 'Red'; Start-Process 'https://www.curseforge.com/minecraft/mc-mods/geckolib/files/all?version=26.3' }
+# Litematica (+ MaLiLib): load, place, edit and save schematics in game (client side)
+try { Get-Modrinth 'malilib' $null } catch { Say "  MaLiLib failed: $_" 'Red'; Start-Process 'https://modrinth.com/mod/malilib/versions?g=26.3&l=fabric' }
+try { Get-Modrinth 'litematica' $null } catch { Say "  Litematica failed: $_" 'Red'; Start-Process 'https://modrinth.com/mod/litematica/versions?g=26.3&l=fabric' }
 
 # ---------- Beast SMP Creatures (our own mod, from the server's GitHub repo; checked against the server's manifest)
 try {
