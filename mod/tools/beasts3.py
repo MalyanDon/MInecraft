@@ -12,9 +12,8 @@ def rbox(bone, c, s, paint, r=1.0, rot=(0, 0, 0)):
     cx, cy, cz = c; sx, sy, sz = s
     r = min(r, sx / 3, sy / 3, sz / 3)
     kw = dict(rot=rot, pivot=c) if any(rot) else {}
-    bone.box(c, (sx, sy - 2 * r, sz - 2 * r), paint, **kw)
-    bone.box(c, (sx - 2 * r, sy, sz - 2 * r), paint, **kw)
-    bone.box(c, (sx - 2 * r, sy - 2 * r, sz), paint, **kw)
+    for d in ((sx, sy - 2 * r, sz - 2 * r), (sx - 2 * r, sy, sz - 2 * r), (sx - 2 * r, sy - 2 * r, sz)):
+        bone.cube(tuple(c[i] - d[i] / 2 for i in range(3)), d, paint, **kw)     # cube(), never the (patchable) box()
 
 def with_anims(m, src):
     """copy the v2 animation set (same bone names)"""
@@ -339,7 +338,7 @@ def grizzly():
 # ====================================================================== GORILLA v3: huge silverback
 def gorilla():
     m = Model("gorilla", seed=43)
-    fur = Fur((52, 48, 50), belly=(40, 36, 38), back=(44, 40, 42), strand=0.85, light=1.2, dark=0.78, tip=(28, 26, 28))
+    fur = Fur((68, 64, 66), belly=(52, 48, 50), back=(58, 54, 56), strand=0.85, light=1.22, dark=0.78, tip=(34, 32, 34))
     silver = Fur((188, 186, 188), back=(150, 148, 152), strand=0.85, tip=(120, 118, 122))
     skin_ = Fur((46, 42, 44), belly=(38, 34, 36), strand=0.04, dark=0.9); dark = Paint((14, 12, 14), noise=0)
     body = m.bone("body", (0, 22, 4), rot=(22, 0, 0))
@@ -533,6 +532,57 @@ ALL = dict(beasts2.ALL)
 ALL.update({"kraken": kraken, "cobra": cobra, "crocodile": crocodile, "grizzly": grizzly, "gorilla": gorilla,
             "rhino": rhino, "hippo": hippo, "scorpion": scorpion})
 V3 = ["kraken", "cobra", "crocodile", "grizzly", "gorilla", "rhino", "hippo", "scorpion"]
+
+
+
+
+# ====================================================================== BIG CATS v3: same proven rig, bevelled forms + face detail
+import beastkit as _bk
+
+def _bevelled(build, min_dim=2.6):
+    """run a v2 builder with every chunky box bevelled (rounded edges)"""
+    orig = _bk.Bone.box
+    def box(self, center, size, paint, **kw):
+        if min(size) >= min_dim and not any(kw.get("rot", (0, 0, 0))):
+            r = min(1.2, min(size) / 4)
+            rbox(self, center, size, paint, r=r)
+            return self
+        return orig(self, center, size, paint, **kw)
+    _bk.Bone.box = box
+    try: return build()
+    finally: _bk.Bone.box = orig
+
+def _cat_face(m, k, whisker=(246, 242, 232), stripes_c=None, ruff=None):
+    h = m.by["head"]
+    S = lambda *v: tuple(x * k for x in v)
+    wp = Paint(whisker, noise=0.02)
+    for sx in (-1, 1):
+        for q in range(3):                                                   # whiskers
+            h.box(S(sx * 5.4, 23.6 + q * 0.7, -30.5), S(4.2, 0.2, 0.2), wp, rot=(0, sx * (12 - q * 8), sx * (q - 1) * 8))
+        h.box(S(sx * 3.4, 22.2, -31.6), S(1.2, 0.5, 0.4), Paint((60, 40, 32), noise=0.02))   # mouth corners
+        if ruff:                                                             # white cheek ruffs (tiger)
+            h.box(S(sx * 4.9, 22.9, -24.8), S(1.4, 3.4, 3.6), Fur(ruff, strand=0.8, tip=(200, 196, 188)), rot=(0, sx * 8, sx * -10))
+    if stripes_c:
+        sp = Paint(stripes_c, noise=0.03)
+        for q, (x, w) in enumerate(((0, 1.0), (-1.6, 0.8), (1.6, 0.8))):     # forehead stripes
+            h.box(S(x, 30.05, -24 - q * 0.6), S(w, 0.2, 3.4 - q * 0.8), sp)
+        for sx in (-1, 1):
+            for q in range(3):                                               # side-of-face stripes
+                h.box(S(sx * 4.56, 27.5 - q * 1.6, -22 - q * 0.4), S(0.2, 0.6, 3.6 - q * 0.6), sp, rot=(0, 0, sx * 20))
+    return m
+
+def lion():
+    return _cat_face(_bevelled(beasts2.lion), 1.0)
+
+def lioness():
+    return _cat_face(_bevelled(beasts2.lioness), 0.92)
+
+def tiger():
+    return _cat_face(_bevelled(beasts2.tiger), 1.1, stripes_c=(26, 18, 14), ruff=(244, 240, 230))
+
+ALL.update({"lion": lion, "lioness": lioness, "tiger": tiger})
+V3 += ["lion", "lioness", "tiger"]
+
 
 if __name__ == "__main__":
     out = sys.argv[1]
