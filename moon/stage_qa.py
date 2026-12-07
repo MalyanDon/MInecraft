@@ -585,6 +585,7 @@ execute in {dim} run fill {x - 30} {y} {z - 30} {x + 30} {y + 6} {z - 30} minecr
 execute in {dim} run fill {x - 30} {y} {z + 30} {x + 30} {y + 6} {z + 30} minecraft:glass
 execute in {dim} run fill {x - 30} {y} {z - 30} {x - 30} {y + 6} {z + 30} minecraft:glass
 execute in {dim} run fill {x + 30} {y} {z - 30} {x + 30} {y + 6} {z + 30} minecraft:glass
+execute in {dim} positioned {x} {y} {z} run kill @e[type=minecraft:marker,tag=moon.farena,distance=..6]
 execute in {dim} run setblock {x} {y} {z} minecraft:{fnd}
 execute in {dim} run setblock {x} {y + 1} {z} minecraft:heavy_core
 execute as {B} in {dim} run tp @s {x}.5 {y + 2} {z}.5
@@ -631,6 +632,7 @@ execute in {dim} positioned {x} {y} {z} store result storage moon:dbg qa.wb.{bid
 execute in {dim} positioned {x} {y} {z} store result storage moon:dbg qa.wb.{bid}.worldbreaker int 1 if entity @e[type=minecraft:item,distance=..40,nbt={{Item:{{id:"minecraft:netherite_sword"}}}}]
 execute in {dim} positioned {x} {y} {z} run kill @e[type=minecraft:item,distance=..40]
 execute in {dim} positioned {x} {y} {z} run kill @e[tag=moon.fmin,distance=..60]
+execute in {dim} positioned {x} {y} {z} run kill @e[type=minecraft:marker,tag=moon.farena,distance=..6]
 execute in {dim} run fill {x - 30} {y - 1} {z - 30} {x + 30} {y + 14} {z} minecraft:air
 execute in {dim} run fill {x - 30} {y - 1} {z + 1} {x + 30} {y + 14} {z + 30} minecraft:air
 execute in {dim} run forceload remove {x - 40} {z - 40} {x + 40} {z + 40}

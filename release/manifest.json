@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 63,
-    "sha1": "5820648b8e2a88119f80e9786e34ddc48c344797",
+    "version": 64,
+    "sha1": "a076c9d762a8b895da5f0ce97b35878c971af15c",
     "needs_restart": false,
-    "notes": "v63: World Bosses use the Beast SMP GeckoLib bodies"
+    "notes": "v64: World Bosses QA clears stale shrine cooldown markers"
   },
   "restart": {
     "id": 1,

@@ -1,4 +1,4 @@
-# World Bosses with Beast SMP 0.3.0 bodies: shrine summon, fight, kill (all three)
+# World Bosses (rerun, stale cooldown markers cleared)
 sleep 40
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
