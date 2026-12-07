@@ -4,19 +4,19 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v10: Stormtalon body is the Beast SMP GeckoLib entity (original model + animations)",
   "moon": {
-    "version": 68,
-    "sha1": "2468e561111349a00c611dfb97e8fce053ac2c87",
+    "version": 69,
+    "sha1": "48173fcd631300d5b13df55cc921286d9c7b9628",
     "needs_restart": false,
-    "notes": "v68: Stormtalon QA checks the mod body"
+    "notes": "v69: Wild QA checks mod creatures, chase and kill credit"
   },
   "restart": {
     "id": 1,
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 13,
-    "sha1": "c640e272e7e934e61eb21599d19cc5556b943cd2",
-    "notes": "v13: hitbox debug counters"
+    "version": 14,
+    "sha1": "1c8a81ea672a9f1d5b828bcb6610d3e2b85c0499",
+    "notes": "v14: land animals are Beast SMP mod creatures (real AI + GeckoLib models)"
   },
   "backup": {
     "id": 4,

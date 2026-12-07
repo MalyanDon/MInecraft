@@ -39,8 +39,9 @@ A = {
  "cobra":    dict(base="endermite", name="King Cobra", hp=16, dmg=4, spd=0.30, kb=0.0, scale=1.6, follow=16),
  "scorpion": dict(base="cave_spider", name="Giant Scorpion", hp=30, dmg=5, spd=0.32, kb=0.2, scale=2.4, follow=24),
 }
+MOD = {"lion", "lioness", "tiger", "hippo", "rhino", "grizzly", "gorilla", "cobra", "scorpion"}   # Beast SMP mod creatures (real AI + GeckoLib model)
 BASES = sorted({a["base"] for a in A.values()})
-jdump("wild/tags/entity_type/bases.json", {"values": [f"minecraft:{b}" for b in BASES]})
+jdump("wild/tags/entity_type/bases.json", {"values": [f"minecraft:{b}" for b in BASES] + [f"beastsmp:{k}" for k in sorted(MOD)]})
 jdump("wild/tags/entity_type/farm.json", {"values": ["minecraft:" + x for x in ("cow", "sheep", "pig", "chicken", "horse", "donkey", "mule", "goat", "llama", "rabbit", "mooshroom", "camel")]})
 jdump("wild/tags/block/passable.json", {"values": ["#minecraft:replaceable", "minecraft:water", "minecraft:seagrass", "minecraft:tall_seagrass", "minecraft:lily_pad", "#minecraft:small_flowers", "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern"]})
 jdump("wild/tags/entity_type/guarded.json", {"values": ["minecraft:villager", "minecraft:iron_golem"]})
@@ -172,6 +173,19 @@ for kind, a in A.items():
                      f'interpolation_duration:4,view_range:1.6f,brightness:{{block:12,sky:15}},transformation:{mat(pose_matrix(kind, p, "idle"))}}}' if p.get("bright")
                      else f'summon minecraft:block_display ~ ~ ~ {{Tags:{json.dumps(tags)},block_state:"minecraft:{p["block"]}",teleport_duration:2,'
                      f'interpolation_duration:4,view_range:1.6f,transformation:{mat(pose_matrix(kind, p, "idle"))}}}')
+    if kind in MOD:
+        fn(f"spawn/{kind}", f"""
+# a {a['name']}: Beast SMP mod creature (its own AI, hitbox and animated model)
+summon beastsmp:{kind} ~ ~ ~ {{Tags:["wild.animal","wild.{kind}","wild.mod","wild.new"],PersistenceRequired:1b,DeathLootTable:"wild:entities/{kind}"}}
+execute as @e[type=beastsmp:{kind},tag=wild.new,limit=1,sort=nearest] at @s run function wild:spawn/{kind}_init
+""")
+        fn(f"spawn/{kind}_init", """
+tag @s remove wild.new
+scoreboard players add #next wild.id 1
+scoreboard players operation @s wild.id = #next wild.id
+scoreboard players set @s wild.pose 0
+""")
+        continue
     fn(f"spawn/{kind}", f"""
 # a {a['name']}: invisible {base} (AI, hitbox, stats) + display-block model glued on every tick
 summon minecraft:{base} ~ ~ ~ {nbt}
@@ -327,11 +341,11 @@ scoreboard players add #clock wild 1
 scoreboard players operation #m wild = #clock wild
 scoreboard players operation #m wild %= #c20 wild
 execute if score #m wild matches 0 run function wild:second
-execute as @e[type=#wild:bases,tag=wild.animal] at @s run function wild:follow
+execute as @e[type=#wild:bases,tag=wild.animal,tag=!wild.mod] at @s run function wild:follow
 scoreboard players operation #m4 wild = #clock wild
 scoreboard players set #c4 wild 4
 scoreboard players operation #m4 wild %= #c3 wild
-execute if score #m4 wild matches 0 as @e[type=#wild:bases,tag=wild.animal] at @s run function wild:animate
+execute if score #m4 wild matches 0 as @e[type=#wild:bases,tag=wild.animal,tag=!wild.mod] at @s run function wild:animate
 """)
 fn("follow", """
 scoreboard players operation #cur wild.id = @s wild.id
@@ -358,9 +372,10 @@ scoreboard players add #hb_do wild 1
 $data modify storage wild:dbg hb_last set value "$(d)"
 $damage @e[tag=wild.cur,limit=1] $(d) minecraft:player_attack by @s
 """)
-ANIM = "\n".join(f"execute if entity @s[tag=wild.{k}] run return run function wild:anim/{k}" for k in A)
+ANIM = "\n".join(f"execute if entity @s[tag=wild.{k}] run return run function wild:anim/{k}" for k in A if k not in MOD)
 fn("animate", ANIM)
 for kind, a in A.items():
+    if kind in MOD: continue
     m = MODELS[kind]
     poses = m["poses"]
     attack = "attack" if "attack" in poses else "idle"
@@ -409,7 +424,7 @@ scoreboard players operation #cur wild.id = @s wild.id
 # despawn if nobody is near, or if it wandered close to a village
 execute unless entity @a[distance=..128] run return run function wild:despawn
 execute if entity @e[type=#wild:guarded,distance=..32] run return run function wild:despawn
-function wild:unstick
+execute unless entity @s[tag=wild.mod] run function wild:unstick
 execute if entity @s[tag=wild.shark] run function wild:b/shark
 execute if entity @s[tag=wild.kraken] run function wild:b/kraken
 execute if entity @s[tag=wild.crocodile] run function wild:b/crocodile
@@ -458,6 +473,7 @@ execute as @e[type=minecraft:interaction,tag=wild.hit,distance=..12] if score @s
 """)
 CREDIT = "\n".join(f"execute if entity @e[type=minecraft:block_display,tag=wild.p.{k}.{MODELS[k]['core']},tag=wild.core,distance=..24,limit=1,sort=nearest] run advancement grant @s only wild:kill/{k}" for k in A)
 fn("credit", "scoreboard players add @s wild.kills 1\n" + CREDIT)
+fn("credit_mod", "scoreboard players add @s wild.kills 1")
 
 # ---------------------------------------------------------------- behaviours
 NEAR = lambda r: f"@a[{ANY_SURV},distance=..{r},limit=1,sort=nearest]"
@@ -628,6 +644,11 @@ def adv(name, parent, icon, title, desc, frame="task", crit=None):
                      "show_toast": True, "announce_to_chat": True, "hidden": False}}
     if parent: a["parent"] = f"wild:{parent}"
     else: a["display"]["background"] = "minecraft:block/grass_block_top"
+    k = name.split("/")[-1]
+    if name.startswith("kill/") and k in MOD:   # mod creatures: a real kill counts
+        a["criteria"]["m"] = {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": {"type": f"beastsmp:{k}"}}}
+        a["requirements"] = [["c", "m"]]
+        a["rewards"] = {"function": "wild:credit_mod"}
     jdump(f"wild/advancement/{name}.json", a)
 adv("root", None, "bone", "Wild Earth", "The big animals are back. Some of them are hungry.", crit={"c": {"trigger": "minecraft:tick"}})
 ICON = {"shark": "ghast_tear", "kraken": "nautilus_shell", "crocodile": "turtle_scute", "lion": "rabbit_hide", "lioness": "rabbit_hide",

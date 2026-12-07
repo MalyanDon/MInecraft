@@ -155,10 +155,14 @@ function moon:qa/wild_0
           lambda k: (f"execute as {B} store result storage moon:dbg qa.wild.{k}.dmg_x10 int 1 run scoreboard players get @s moon.simdmg\n"
                      f"execute as {B} store result storage moon:dbg qa.wild.{k}.deaths int 1 run scoreboard players get @s moon.simdth\n"
                      f"execute in minecraft:overworld positioned 5015 299 5015 store result storage moon:dbg qa.wild.{k}.alive int 1 if entity @e[tag=wild.{k},distance=..40]\n"
+                     f"execute in minecraft:overworld positioned 5015 299 5015 store result storage moon:dbg qa.wild.{k}.is_mod int 1 if entity @e[tag=wild.{k},tag=wild.mod,distance=..40]\n"
+                     f"execute as {B} at @s store result storage moon:dbg qa.wild.{k}.near_bot int 1 if entity @e[tag=wild.{k},distance=..4]\n"
+                     f"advancement revoke {B} only wild:kill/{k}\n"
                      f"execute in minecraft:overworld positioned 5015 299 5015 as @e[tag=wild.{k},distance=..40] run damage @s 2000 {HIT}"),
           lambda k: (f"execute in minecraft:overworld positioned 5015 299 5015 store result storage moon:dbg qa.wild.{k}.drops int 1 if entity @e[type=minecraft:item,distance=..40]\n"
                      f"execute in minecraft:overworld positioned 5015 299 5015 as @e[type=minecraft:item,distance=..40,limit=1] run data modify storage moon:dbg qa.wild.{k}.item set from entity @s Item\n"
                      "execute in minecraft:overworld positioned 5015 299 5015 run kill @e[type=minecraft:item,distance=..40]\n"
+                     f"execute store result storage moon:dbg qa.wild.{k}.credit int 1 if entity {B[:-1]},advancements={{wild:kill/{k}=true}}]\n"
                      "function wild:test/clear"),
           "8s", "wild_end")
     fn("qa/wild_end", """
