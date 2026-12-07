@@ -6,7 +6,7 @@
   "moon": {
     "version": 76,
     "sha1": "320176d7aedab15eb00c945839fc0537d0f02ee2",
-    "needs_restart": true,
+    "needs_restart": false,
     "notes": "v76: Dubai arrival point + placement text for the 220-wide Burj schematic"
   },
   "restart": {
