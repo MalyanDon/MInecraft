@@ -83,9 +83,11 @@ public class WildBeast extends Monster implements GeoEntity {
 	private static final EntityDataAccessor<Boolean> SPECIAL = SynchedEntityData.defineId(WildBeast.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> AGGRO = SynchedEntityData.defineId(WildBeast.class, EntityDataSerializers.BOOLEAN);
 	/** redesigned (v2) models: own run, signature moves and attack animations */
-	public static final java.util.Set<String> V2 = java.util.Set.of("lion", "kraken");
+	public static final java.util.Set<String> V2 = java.util.Set.of("lion", "lioness", "tiger", "hippo", "rhino", "grizzly", "gorilla", "cobra", "scorpion", "crocodile", "kraken");
 	/** set by a move once it has landed its hit (pounce) */
 	public boolean moveHit;
+	/** direction locked at the start of a charge */
+	public net.minecraft.world.phys.Vec3 moveDir = net.minecraft.world.phys.Vec3.ZERO;
 	private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 	/** filled at registration; the kind must come from the type because Mob's constructor builds the goals before our fields exist */
 	public static final java.util.Map<EntityType<?>, Kind> KIND_BY_TYPE = new java.util.HashMap<>();
@@ -218,6 +220,7 @@ public class WildBeast extends Monster implements GeoEntity {
 					? test.setAndContinue(test.animatable().entityData.get(AGGRO) ? run : walk) : test.setAndContinue(idle)));
 			AnimationController<WildBeast> mv = new AnimationController<>("moves", 3, test -> PlayState.STOP);
 			for (BeastMoves.Move m : BeastMoves.movesFor(this.kind())) mv.triggerableAnim(m.anim(), RawAnimation.begin().thenPlay("attack." + m.anim()));
+			for (String a : BeastMoves.extraAnims(this.kind())) mv.triggerableAnim(a, RawAnimation.begin().thenPlay("attack." + a));
 			controllers.add(mv);
 		} else controllers.add(DefaultAnimations.genericWalkIdleController());
 		controllers.add(DefaultAnimations.genericAttackAnimation(DefaultAnimations.ATTACK_SWING));

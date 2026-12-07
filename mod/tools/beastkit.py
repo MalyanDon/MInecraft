@@ -248,6 +248,8 @@ class Model:
         a = self.anims.setdefault(name, {"length": length, "loop": loop, "bones": {}})
         for k, frames in tracks.items():
             bn, ch = (k[:-5], "position") if k.endswith("__pos") else ((k[:-7], "scale") if k.endswith("__scale") else (k, "rotation"))
+            if bn == "jaw" and ch == "rotation":          # jaws are authored as "how far open": open = lower jaw tips DOWN
+                frames = [(t, (-v[0], v[1], v[2])) for t, v in frames]
             a["bones"].setdefault(bn, {})[ch] = sorted(frames, key=lambda f: f[0])
         return a
 

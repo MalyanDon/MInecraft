@@ -148,12 +148,177 @@ public final class BeastMoves {
 		if (t % 20 == 10) sound(self, level, SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT, 2.0f, 0.6f);
 	});
 
+
+	// ------------------------------------------------------------------ charge helper: run straight along the direction locked at 'start'
+	static void charge(WildBeast self, ServerLevel level, LivingEntity target, int t, int start, int stop, double speed, double mult, double knock, double lift) {
+		if (t == start) {
+			Vec3 d = target.position().subtract(self.position()).multiply(1, 0, 1);
+			self.moveDir = d.lengthSqr() > 1e-4 ? d.normalize() : Vec3.directionFromRotation(0, self.getYRot());
+			sound(self, level, SoundEvents.RAVAGER_ROAR, 1.6f, 1.2f);
+		}
+		if (t < start || t > stop || self.moveHit) return;
+		Vec3 v = self.moveDir.scale(speed);
+		self.setDeltaMovement(v.x, self.getDeltaMovement().y, v.z);
+		self.setYRot((float) (Math.toDegrees(Math.atan2(-self.moveDir.x, self.moveDir.z))));
+		if (t % 3 == 0) level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, self.getX(), self.getY() + 0.2, self.getZ(), 3, 0.5, 0.1, 0.5, 0.01);
+		for (Player p : players(self, 1.6 + self.getBbWidth() / 2)) {
+			self.moveHit = true;
+			if (p.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, mult))) {
+				p.push(self.moveDir.x * knock, lift, self.moveDir.z * knock); p.syncVelocity = true;
+			}
+			sound(self, level, SoundEvents.ANVIL_LAND, 0.8f, 0.6f);
+		}
+	}
+	/** keep the target pinned in front of the jaws (death roll / maul) */
+	static void hold(WildBeast self, LivingEntity target, double reach) {
+		Vec3 mouth = self.position().add(Vec3.directionFromRotation(0, self.getYRot()).scale(reach + self.getBbWidth() / 2)).add(0, 0.2, 0);
+		Vec3 pull = mouth.subtract(target.position());
+		target.setDeltaMovement(pull.x * 0.6, Math.min(0.1, pull.y * 0.5), pull.z * 0.6);
+		target.syncVelocity = true;
+	}
+
+	// ------------------------------------------------------------------ the rest of the wild
+	static final Move MAUL = new Move("bite", 0.0, 3.2, 70, 24, 0.5f, (self, level, target, t, m) -> {
+		if (t == 4 && self.distanceTo(target) < 3.2 + self.getBbWidth() / 2) self.moveHit = true;
+		if (self.moveHit && t >= 4 && t <= 20) {
+			hold(self, target, 1.2);
+			if (t % 6 == 4) { target.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, 0.55)); sound(self, level, SoundEvents.HOGLIN_ATTACK, 1f, 0.7f); }
+		}
+	});
+	static final Move POUNCE_BIG = new Move("pounce", 4.0, 12.0, 90, 22, 0.6f, (self, level, target, t, m) -> {
+		if (t == 8) { leap(self, target, 1.45, 0.5); sound(self, level, SoundEvents.HOGLIN_ATTACK, 1.3f, 0.5f); }
+		if (t > 8 && !self.moveHit && self.distanceTo(target) < 2.6 + self.getBbWidth() / 2) {
+			self.moveHit = true;
+			if (target.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, 1.6)))
+				target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 2), self);
+		}
+	});
+	static final Move CHOMP = new Move("chomp", 0.0, 4.2, 60, 20, 0.6f, (self, level, target, t, m) -> {
+		if (t == 3) sound(self, level, SoundEvents.RAVAGER_AMBIENT, 1.5f, 0.6f);
+		if (t == 11) { arc(self, level, 4.2, 45, dmg(self, 1.7), 0.6, 0.2); sound(self, level, SoundEvents.RAVAGER_ATTACK, 1.5f, 0.6f); }
+	});
+	static final Move HIPPO_CHARGE = new Move("charge", 5.0, 14.0, 160, 32, 0.5f, (self, level, target, t, m) ->
+			charge(self, level, target, t, 6, 30, 0.6, 1.3, 1.8, 0.5));
+	static final Move RHINO_CHARGE = new Move("scrape", 6.0, 20.0, 140, 56, 0.6f, (self, level, target, t, m) -> {
+		if (t % 5 == 1 && t < 20) level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, self.getX(), self.getY() + 0.1, self.getZ(), 4, 0.6, 0.05, 0.6, 0.01);
+		if (t == 20) self.triggerAnim("moves", "charge");
+		charge(self, level, target, t, 20, 54, 0.75, 1.7, 2.4, 0.7);
+	});
+	static final Move GORE = new Move("gore", 0.0, 3.6, 70, 16, 0.6f, (self, level, target, t, m) -> {
+		if (t == 8) arc(self, level, 3.6, 40, dmg(self, 1.2), 0.5, 1.0);
+	});
+	static final Move BEAR_SLAM = new Move("slam", 0.0, 4.5, 110, 28, 0.5f, (self, level, target, t, m) -> {
+		if (t == 4) sound(self, level, SoundEvents.POLAR_BEAR_WARNING, 1.8f, 0.6f);
+		if (t == 19) {
+			for (Player p : players(self, 4.8)) if (p.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, 1.5))) { p.push(0, 0.7, 0); p.syncVelocity = true; }
+			level.sendParticles(ParticleTypes.EXPLOSION, self.getX(), self.getY() + 0.2, self.getZ(), 3, 1.5, 0.1, 1.5, 0);
+			sound(self, level, SoundEvents.GENERIC_EXPLODE.value(), 0.8f, 0.7f);
+		}
+	});
+	static final Move BEAR_SWIPE = new Move("swipe", 0.0, 3.8, 50, 20, 0.6f, (self, level, target, t, m) -> {
+		if (t == 6 || t == 11) { arc(self, level, 3.8, 60, dmg(self, 0.8), 0.7, 0.2); sound(self, level, SoundEvents.PLAYER_ATTACK_SWEEP, 1f, 0.6f); }
+	});
+	static final Move BEAR_ROAR = new Move("roar", 0.0, 14.0, 360, 32, 0.3f, (self, level, target, t, m) -> {
+		if (t == 6) {
+			sound(self, level, SoundEvents.POLAR_BEAR_WARNING, 2.4f, 0.5f);
+			for (Player p : players(self, 10)) p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0), self);
+			self.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 160, 0)); self.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 160, 0));
+		}
+	});
+	static final Move CHEST_BEAT = new Move("beat", 0.0, 14.0, 300, 34, 0.35f, (self, level, target, t, m) -> {
+		if (t >= 6 && t <= 28 && t % 4 == 2) sound(self, level, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 2.0f, 0.55f);
+		if (t == 28) { self.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 1)); self.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 200, 0));
+			for (Player p : players(self, 10)) p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0), self); }
+	});
+	static final Move POUND = new Move("pound", 0.0, 5.0, 90, 24, 0.5f, (self, level, target, t, m) -> {
+		if (t == 13) {
+			for (Player p : players(self, 5.2)) if (p.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, 1.3))) {
+				Vec3 a = p.position().subtract(self.position()).multiply(1, 0, 1); a = a.lengthSqr() > 1e-4 ? a.normalize() : Vec3.ZERO;
+				p.push(a.x * 0.8, 0.8, a.z * 0.8); p.syncVelocity = true; }
+			level.sendParticles(ParticleTypes.EXPLOSION, self.getX(), self.getY() + 0.2, self.getZ(), 4, 2, 0.1, 2, 0);
+			sound(self, level, SoundEvents.GENERIC_EXPLODE.value(), 0.9f, 0.6f);
+		}
+	});
+	static final Move THROW = new Move("throw", 0.0, 3.2, 120, 22, 0.5f, (self, level, target, t, m) -> {
+		if (t == 6 && self.distanceTo(target) < 3.2 + self.getBbWidth() / 2) self.moveHit = true;
+		if (self.moveHit && t > 6 && t < 12) hold(self, target, 0.8);
+		if (self.moveHit && t == 12) {
+			target.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, 1.0));
+			Vec3 l = Vec3.directionFromRotation(0, self.getYRot() + 40);
+			target.setDeltaMovement(l.x * 2.0, 0.9, l.z * 2.0); target.syncVelocity = true;
+			sound(self, level, SoundEvents.RAVAGER_ROAR, 1.2f, 1.4f);
+		}
+	});
+	static final Move STRIKE = new Move("strike", 1.5, 6.0, 40, 12, 0.7f, (self, level, target, t, m) -> {
+		if (t == 4) { leap(self, target, 0.9, 0.15); sound(self, level, SoundEvents.SILVERFISH_AMBIENT, 1.2f, 0.5f); }
+		if (t > 4 && !self.moveHit && self.distanceTo(target) < 1.8 + self.getBbWidth() / 2) {
+			self.moveHit = true;
+			if (target.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, 1.3))) target.addEffect(new MobEffectInstance(MobEffects.POISON, 160, 1), self);
+		}
+	});
+	static final Move SPIT = new Move("spit", 3.0, 9.0, 140, 18, 0.5f, (self, level, target, t, m) -> {
+		if (t == 9) {
+			Vec3 from = self.getEyePosition(); Vec3 dir = target.getEyePosition().subtract(from).normalize();
+			for (int k = 1; k < 18; k++) { Vec3 q = from.add(dir.scale(k * 0.5)); level.sendParticles(ParticleTypes.ITEM_SLIME, q.x, q.y, q.z, 2, 0.05, 0.05, 0.05, 0); }
+			for (Player p : players(self, 9.5)) {
+				Vec3 to = p.getEyePosition().subtract(from);
+				if (to.normalize().dot(dir) < 0.93) continue;
+				p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 70, 0), self);
+				p.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1), self);
+				p.hurtServer(level, self.damageSources().mobAttack(self), 2.0f);
+			}
+			sound(self, level, SoundEvents.LLAMA_SPIT, 1.2f, 0.7f);
+		}
+	});
+	static final Move PINCH = new Move("pinch", 0.0, 3.6, 50, 16, 0.6f, (self, level, target, t, m) -> {
+		if (t == 6) {
+			arc(self, level, 3.6, 50, dmg(self, 1.0), 0.0, 0.0);
+			if (self.distanceTo(target) < 3.6 + self.getBbWidth() / 2) target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 3), self);
+			sound(self, level, SoundEvents.SPIDER_HURT, 1f, 0.5f);
+		}
+	});
+	static final Move STING = new Move("sting", 0.0, 4.6, 80, 18, 0.5f, (self, level, target, t, m) -> {
+		if (t == 10 && self.distanceTo(target) < 4.6 + self.getBbWidth() / 2 && target.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, 1.25))) {
+			target.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 1), self);
+			target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0), self);
+			sound(self, level, SoundEvents.BEE_STING, 1.2f, 0.5f);
+		}
+	});
+	static final Move CROC_LUNGE = new Move("lunge", 1.5, 7.0, 50, 14, 0.7f, (self, level, target, t, m) -> {
+		if (t == 4) { leap(self, target, 1.1, 0.2); sound(self, level, SoundEvents.TURTLE_AMBIENT_LAND, 1.4f, 0.5f); }
+		if (t > 4 && !self.moveHit && self.distanceTo(target) < 2.0 + self.getBbWidth() / 2) {
+			self.moveHit = true; target.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, 1.4));
+		}
+	});
+	static final Move DEATH_ROLL = new Move("roll", 0.0, 2.6, 160, 42, 0.5f, (self, level, target, t, m) -> {
+		if (t == 2 && self.distanceTo(target) < 2.6 + self.getBbWidth() / 2) { self.moveHit = true; sound(self, level, SoundEvents.GENERIC_SPLASH, 1.5f, 0.6f); }
+		if (!self.moveHit || t < 2 || t > 40) return;
+		hold(self, target, 0.9);
+		target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 10, 4), self);
+		if (t % 10 == 0) { target.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, 0.55));
+			level.sendParticles(ParticleTypes.SPLASH, self.getX(), self.getY() + 0.6, self.getZ(), 30, 0.8, 0.3, 0.8, 0.2); }
+	});
+
 	public static List<Move> movesFor(WildBeast.Kind k) {
 		return switch (k) {
 			case LION -> List.of(POUNCE, SWIPE, ROAR);
+			case LIONESS -> List.of(POUNCE, SWIPE, MAUL);
+			case TIGER -> List.of(POUNCE_BIG, SWIPE, MAUL);
+			case HIPPO -> List.of(CHOMP, HIPPO_CHARGE);
+			case RHINO -> List.of(RHINO_CHARGE, GORE);
+			case GRIZZLY -> List.of(BEAR_SLAM, BEAR_SWIPE, BEAR_ROAR);
+			case GORILLA -> List.of(CHEST_BEAT, POUND, THROW);
+			case COBRA -> List.of(STRIKE, SPIT);
+			case SCORPION -> List.of(PINCH, STING);
+			case CROCODILE -> List.of(CROC_LUNGE, DEATH_ROLL);
 			case KRAKEN -> List.of(GRAB, SLAM, INK, WHIRL);
 			default -> List.of();
 		};
+	}
+
+	/** animations a move switches to mid-way (registered as triggerable too) */
+	public static List<String> extraAnims(WildBeast.Kind k) {
+		return k == WildBeast.Kind.RHINO ? List.of("charge") : List.of();
 	}
 
 	/** runs one move at a time; higher priority than plain melee so moves interrupt the chase */
