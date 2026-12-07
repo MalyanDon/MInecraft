@@ -5,13 +5,16 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "burj"))
 TEX = "/home/claude/mcmeta/a/assets/minecraft/textures/block"
 CANDIDATES = []
 for c in ("white","orange","magenta","light_blue","yellow","lime","pink","gray","light_gray","cyan","purple","blue","brown","green","red","black"):
-    CANDIDATES += [f"{c}_concrete", f"{c}_wool", f"{c}_terracotta"]
+    CANDIDATES += [f"{c}_concrete", f"{c}_wool", f"{c}_terracotta", f"{c}_concrete_powder"]
 CANDIDATES += ["terracotta","smooth_sandstone","sandstone_top","sand","birch_planks","oak_planks","spruce_planks","dark_oak_planks","jungle_planks",
                "acacia_planks","mangrove_planks","cherry_planks","stripped_birch_log","stripped_oak_log","smooth_stone","stone","andesite","polished_andesite",
                "diorite","polished_diorite","granite","polished_granite","mud_bricks","packed_mud","deepslate","polished_deepslate","blackstone",
                "polished_blackstone","coal_block","brown_mushroom_block","mushroom_stem","bone_block_side","quartz_block_side","calcite","tuff",
-               "dripstone_block","clay","soul_soil","netherrack","nether_wart_block","dirt","coarse_dirt","honeycomb_block","pale_oak_planks"]
-NAME = {"sandstone_top": "smooth_sandstone", "bone_block_side": "bone_block", "quartz_block_side": "quartz_block"}
+               "dripstone_block","clay","dirt","honeycomb_block","pale_oak_planks","snow","quartz_block_top","smooth_basalt","white_concrete_powder","cut_sandstone","red_sandstone_top","mud","resin_block","pale_oak_log_top","lapis_block","blue_ice","packed_ice","dark_prismarine","warped_wart_block","sculk"]
+NOISY = {"brown_mushroom_block", "netherrack", "soul_soil", "coarse_dirt", "granite", "diorite", "andesite", "nether_wart_block", "bone_block_side", "dirt"}
+CANDIDATES = [c for c in CANDIDATES if c not in NOISY]
+NAME = {"sandstone_top": "smooth_sandstone", "bone_block_side": "bone_block", "quartz_block_side": "quartz_block", "snow": "snow_block",
+        "quartz_block_top": "quartz_block", "red_sandstone_top": "smooth_red_sandstone", "pale_oak_log_top": "pale_oak_wood"}
 
 def to_lab(rgb):
     c = rgb / 255.0
@@ -28,6 +31,7 @@ def palette():
         if not os.path.exists(p): continue
         im = np.asarray(Image.open(p).convert("RGBA"), float)[:16, :16]
         if im[..., 3].min() < 250: continue
+        if im[..., :3].reshape(-1, 3).std(0).mean() > 22: continue          # skip busy textures (they read as noise)
         names.append("minecraft:" + NAME.get(n, n)); cols.append(im[..., :3].reshape(-1, 3).mean(0))
     return names, np.array(cols)
 
@@ -45,10 +49,11 @@ def convert(src, width, out, name):
     small = np.asarray(im.resize((width, h), Image.LANCZOS), float)
     # Floyd-Steinberg dithering in Lab for smooth gradients
     L = to_lab(small); idx = np.zeros((h, width), int)
+    W8 = np.array([1.0, 0.8, 0.8])                      # weight lightness over chroma, like the eye
     for y in range(h):
         for x in range(width):
-            d = ((lab - L[y, x]) ** 2).sum(1); k = int(d.argmin()); idx[y, x] = k
-            err = (L[y, x] - lab[k]) * 0.4
+            d = (((lab - L[y, x]) * W8) ** 2).sum(1); k = int(d.argmin()); idx[y, x] = k
+            err = (L[y, x] - lab[k]) * 0.25
             if x + 1 < width: L[y, x + 1] += err * 7 / 16
             if y + 1 < h:
                 if x > 0: L[y + 1, x - 1] += err * 3 / 16
@@ -64,7 +69,8 @@ def convert(src, width, out, name):
     burj.A = A
     total = burj.write_litematic(out, name=name)
     prev = (cols[idx]).astype(np.uint8)
-    Image.fromarray(prev).resize((width * 8, h * 8), Image.NEAREST).save(out.rsplit(".", 1)[0] + " preview.png")
+    sc = max(2, 900 // max(width, h))
+    Image.fromarray(prev).resize((width * sc, h * sc), Image.NEAREST).save(out.rsplit(".", 1)[0] + " preview.png")
     used = sorted(set(names[i] for i in idx.flat))
     return width, h, total, used
 
