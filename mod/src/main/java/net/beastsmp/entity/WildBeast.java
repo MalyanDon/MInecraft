@@ -62,7 +62,7 @@ public class WildBeast extends Monster implements GeoEntity {
 		SCORPION("scorpion", 30, 5, 0.32, 0.2, 24, 0, null, false, false, false),
 		// water: 1 = water only, 2 = amphibious
 		SHARK("shark", 60, 9, 1.2, 0.6, 40, 0, null, false, false, false, 1),
-		KRAKEN("kraken", 90, 7, 0.9, 0.9, 32, 0, null, false, false, false, 1),
+		KRAKEN("kraken", 400, 14, 1.15, 1.0, 40, 0, null, false, false, false, 1),
 		CROCODILE("crocodile", 50, 8, 0.48, 0.5, 24, 0, "lurk", false, false, false, 2);
 
 		public final String id, special;
@@ -81,13 +81,18 @@ public class WildBeast extends Monster implements GeoEntity {
 	}
 
 	private static final EntityDataAccessor<Boolean> SPECIAL = SynchedEntityData.defineId(WildBeast.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Boolean> AGGRO = SynchedEntityData.defineId(WildBeast.class, EntityDataSerializers.BOOLEAN);
+	/** redesigned (v2) models: own run, signature moves and attack animations */
+	public static final java.util.Set<String> V2 = java.util.Set.of("lion", "kraken");
+	/** set by a move once it has landed its hit (pounce) */
+	public boolean moveHit;
 	private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 	/** filled at registration; the kind must come from the type because Mob's constructor builds the goals before our fields exist */
 	public static final java.util.Map<EntityType<?>, Kind> KIND_BY_TYPE = new java.util.HashMap<>();
 
 	public WildBeast(EntityType<? extends Monster> type, Level level) {
 		super(type, level);
-		this.xpReward = 10;
+		this.xpReward = this.kind() == Kind.KRAKEN ? 150 : 10;
 		if (this.kind().water > 0) {
 			this.moveControl = this.kind().water == 1 ? new SmoothSwimmingMoveControl(this, 85, 10, 0.02f, 0.1f, true)   // dolphin
 					: new SmoothSwimmingMoveControl(this, 85, 10, 0.2f, 0.5f, false);                    // axolotl-like
@@ -125,6 +130,7 @@ public class WildBeast extends Monster implements GeoEntity {
 				.add(Attributes.KNOCKBACK_RESISTANCE, k.kbRes).add(Attributes.FOLLOW_RANGE, k.follow)
 				.add(Attributes.STEP_HEIGHT, 1.1);
 		if (k.attackKb > 0) b.add(Attributes.ATTACK_KNOCKBACK, k.attackKb);
+		if (k == Kind.KRAKEN) b.add(Attributes.ARMOR, 14.0).add(Attributes.ARMOR_TOUGHNESS, 8.0);
 		return b;
 	}
 
@@ -132,12 +138,14 @@ public class WildBeast extends Monster implements GeoEntity {
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
 		builder.define(SPECIAL, false);
+		builder.define(AGGRO, false);
 	}
 
 	@Override
 	protected void registerGoals() {
 		if (this.kind().water == 0) this.goalSelector.addGoal(0, new FloatGoal(this));
-		if (this.kind().leaps) this.goalSelector.addGoal(2, new LeapAtTargetGoal(this, 0.42f));
+		if (!BeastMoves.movesFor(this.kind()).isEmpty()) this.goalSelector.addGoal(1, new BeastMoves.MovesGoal(this));
+		else if (this.kind().leaps) this.goalSelector.addGoal(2, new LeapAtTargetGoal(this, 0.42f));
 		this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, true));
 		if (this.kind().water > 0) this.goalSelector.addGoal(5, new RandomSwimmingGoal(this, 1.0, 10));
 		if (this.kind().water != 1) this.goalSelector.addGoal(6, this.kind().water == 2 ? new RandomStrollGoal(this, 0.8) : new WaterAvoidingRandomStrollGoal(this, 0.8));
@@ -156,6 +164,8 @@ public class WildBeast extends Monster implements GeoEntity {
 			boolean sp = this.kind().special != null && (this.entityTags().contains("wild.sp")
 					|| (this.kind() == Kind.GORILLA && this.getTarget() != null && this.tickCount % 100 < 25));
 			if (sp != this.entityData.get(SPECIAL)) this.entityData.set(SPECIAL, sp);
+			boolean aggro = this.getTarget() != null;
+			if (aggro != this.entityData.get(AGGRO)) this.entityData.set(AGGRO, aggro);
 		}
 	}
 
@@ -201,7 +211,15 @@ public class WildBeast extends Monster implements GeoEntity {
 
 	@Override
 	public void registerControllers(final AnimatableManager.ControllerRegistrar controllers) {
-		controllers.add(DefaultAnimations.genericWalkIdleController());
+		if (V2.contains(this.kind().id)) {
+			RawAnimation idle = RawAnimation.begin().thenLoop("misc.idle"), walk = RawAnimation.begin().thenLoop("move.walk"),
+					run = RawAnimation.begin().thenLoop("move.run");
+			controllers.add(new AnimationController<WildBeast>("base", 4, test -> test.isMoving()
+					? test.setAndContinue(test.animatable().entityData.get(AGGRO) ? run : walk) : test.setAndContinue(idle)));
+			AnimationController<WildBeast> mv = new AnimationController<>("moves", 3, test -> PlayState.STOP);
+			for (BeastMoves.Move m : BeastMoves.movesFor(this.kind())) mv.triggerableAnim(m.anim(), RawAnimation.begin().thenPlay("attack." + m.anim()));
+			controllers.add(mv);
+		} else controllers.add(DefaultAnimations.genericWalkIdleController());
 		controllers.add(DefaultAnimations.genericAttackAnimation(DefaultAnimations.ATTACK_SWING));
 		if (this.kind().special != null) {
 			RawAnimation pose = RawAnimation.begin().thenPlayAndHold("pose." + this.kind().special);

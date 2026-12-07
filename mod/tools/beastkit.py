@@ -53,6 +53,37 @@ class Paint:
         if self.overlay: self.overlay(im, face, rng, cube)
         return im
 
+class Fur(Paint):
+    """realistic fur: dorsal->flank->belly gradient, short directional strands, darker edges (ambient occlusion)"""
+    def __init__(self, base, belly=None, back=None, strand=0.45, dark=0.86, light=1.09, tip=None, **kw):
+        super().__init__(base, belly, back, noise=0.035, **kw)
+        self.strand, self.dark, self.light, self.tip = strand, dark, light, tip
+    def __call__(self, face, w, h, rng, cube):
+        ov, self.overlay = self.overlay, None
+        im = super().__call__(face, w, h, rng, cube); px = im.load()
+        self.overlay = ov
+        # strands: short streaks flowing down (sides) / back-to-front (top)
+        for _ in range(int(w * h * self.strand / 3)):
+            x, y = rng.randrange(w), rng.randrange(h)
+            f = self.light if rng.random() < 0.5 else self.dark
+            L = rng.randint(2, 4)
+            for k in range(L):
+                yy = y + k if face != "up" else y
+                xx = x if face != "up" else x + k
+                if 0 <= xx < w and 0 <= yy < h:
+                    c = px[xx, yy]; px[xx, yy] = clamp([v * (1 + (f - 1) * (1 - k / L)) for v in c[:3]]) + (255,)
+        # ambient occlusion on the lower edge of side faces, soft rim light on the top edge
+        if face in ("north", "south", "east", "west") and h >= 4:
+            for x in range(w):
+                for k, f in ((h - 1, 0.78), (h - 2, 0.88), (0, 1.08)):
+                    c = px[x, k]; px[x, k] = clamp([v * f for v in c[:3]]) + (255,)
+        if self.tip and face in ("north", "south", "east", "west"):
+            for x in range(w):
+                for y in range(h - max(1, h // 4), h):
+                    if rng.random() < 0.55: px[x, y] = clamp(mix(px[x, y][:3], self.tip, 0.6)) + (255,)
+        if self.overlay: self.overlay(im, face, rng, cube)
+        return im
+
 def stripes(color, every=4, width=1, wobble=1, faces=("east", "west", "up"), axis="v"):
     """dark stripes across a face (tiger)"""
     def f(im, face, rng, cube):
@@ -97,6 +128,56 @@ def eyes(iris, pupil=(10, 8, 8), y=None, gap=None, size=2, glow=False, brow=None
     f.glow_rgb = iris if glow else None
     return f
 
+def cat_face(iris=(226, 170, 40), line=(40, 26, 20)):
+    """big-cat eyes on a cranium front face: almond eye, dark eye-line, black slit pupil, light patch above"""
+    def f(im, face, rng, cube):
+        if face != "north": return
+        w, h = im.size; px = im.load()
+        ey = int(h * 0.55)
+        for side in (-1, 1):
+            cx = w // 2 + side * int(w * 0.24)
+            for dx in range(-2, 3):
+                for dy in range(-1, 2):
+                    X, Y = cx + dx, ey + dy
+                    if not (0 <= X < w and 0 <= Y < h): continue
+                    if abs(dx) == 2 and dy != 0: continue
+                    px[X, Y] = clamp(iris) + (255,)
+            for dy in (-1, 0, 1):
+                if 0 <= ey + dy < h: px[cx, ey + dy] = (12, 8, 6, 255)
+            for dx in range(-3, 4):          # eye-line below + outer corner flick
+                X = cx + dx
+                if 0 <= X < w and 0 <= ey + 2 < h: px[X, ey + 2] = clamp(line) + (255,)
+            X = cx + side * 3
+            if 0 <= X < w and 0 <= ey + 1 < h: px[X, ey + 1] = clamp(line) + (255,)
+            for dx in range(-2, 3):          # light brow patch
+                X = cx + dx
+                if 0 <= X < w and 0 <= ey - 3 < h: px[X, ey - 3] = clamp(mix(px[X, ey - 3][:3], (250, 236, 200), 0.5)) + (255,)
+        for y in range(h):                  # dark tear line from inner corner down
+            pass
+    return f
+
+def muzzle_face(nose_c=(54, 32, 28), mouth=(70, 44, 36), spots_c=(120, 92, 70)):
+    def f(im, face, rng, cube):
+        if face != "north": return
+        w, h = im.size; px = im.load()
+        nw = max(2, w // 3)
+        for dx in range(nw):                 # nose pad at the top
+            for dy in range(2):
+                X = w // 2 - nw // 2 + dx
+                if 0 <= X < w and dy < h: px[X, dy] = clamp(nose_c) + (255,)
+        cx = w // 2
+        for y in range(2, max(3, h // 2)):    # philtrum
+            px[cx, y] = clamp(mouth) + (255,)
+        my = h // 2
+        for dx in range(-w // 3, w // 3 + 1):   # mouth line
+            X = cx + dx; Y = my + (1 if abs(dx) > w // 5 else 0)
+            if 0 <= X < w and 0 <= Y < h: px[X, Y] = clamp(mouth) + (255,)
+        for side in (-1, 1):                  # whisker spots
+            for k in range(3):
+                X = cx + side * (2 + k * 2); Y = my - 2 + (k % 2)
+                if 0 <= X < w and 0 <= Y < h: px[X, Y] = clamp(spots_c) + (255,)
+    return f
+
 def nose(color, y_from_bottom=2, width=2):
     def f(im, face, rng, cube):
         if face != "north": return
@@ -137,13 +218,18 @@ class Model:
         self.by = {}
     def bone(self, name, pivot, parent=None, rot=(0, 0, 0)):
         b = Bone(self, name, pivot, parent, rot); self.bones.append(b); self.by[name] = b; return b
-    def mirror(self, prefix_from="_l", prefix_to="_r"):
-        """mirror every bone whose name ends with _l into a _r twin (x -> -x)"""
+    def mirror(self, pairs=(("_fl", "_fr"), ("_ml", "_mr"), ("_bl", "_br"), ("_l", "_r"))):
+        """mirror every left bone (suffix _fl/_ml/_bl/_l) into its right twin (x -> -x)"""
+        def twin(name):
+            for a, b in pairs:
+                if name.endswith(a): return name[:-len(a)] + b
+            return None
         for b in list(self.bones):
-            if not b.name.endswith(prefix_from): continue
+            tn = twin(b.name)
+            if tn is None or tn in self.by: continue
             par = b.parent
-            if par is not None and par.name.endswith(prefix_from): par = self.by[par.name[:-len(prefix_from)] + prefix_to]
-            nb = self.bone(b.name[:-len(prefix_from)] + prefix_to, b.pivot * [-1, 1, 1], parent=par, rot=b.rot * [1, -1, -1])
+            if par is not None and twin(par.name): par = self.by[twin(par.name)]
+            nb = self.bone(tn, b.pivot * [-1, 1, 1], parent=par, rot=b.rot * [1, -1, -1])
             for c in b.cubes:
                 o = c.origin.copy(); o[0] = -(c.origin[0] + c.size[0])
                 nb.cubes.append(Cube(o, c.size, c.paint, rot=c.rot * [1, -1, -1], pivot=c.pivot * [-1, 1, 1], inflate=c.inflate, glow=c.glow))
@@ -166,13 +252,13 @@ class Model:
         return a
 
     # -------------------------------------------------------------- export
-    def export(self, outdir, modid="beastsmp", tex_w=256):
+    def export(self, outdir, modid="beastsmp", tex_w=256, density=1):
         rng = random.Random(self.seed)
         # 1) paint every face, pack into atlas
         faces = []
         for b in self.bones:
             for ci, c in enumerate(b.cubes):
-                sx, sy, sz = [max(1, int(round(v))) for v in c.size]
+                sx, sy, sz = [max(1, int(round(v * density))) for v in c.size]
                 dims = {"north": (sx, sy), "south": (sx, sy), "east": (sz, sy), "west": (sz, sy), "up": (sx, sz), "down": (sx, sz)}
                 for fname, (w, h) in dims.items():
                     faces.append((b, ci, fname, w, h, c.paint(fname, w, h, rng, c)))
@@ -182,6 +268,7 @@ class Model:
         for i in order:
             w, h = faces[i][3], faces[i][4]
             if x + w > tex_w: x = 0; y += rowh; rowh = 0
+            if w > tex_w: raise ValueError(f"face {w}px wider than atlas")
             place[i] = (x, y); x += w; rowh = max(rowh, h)
         H = 1 << max(4, (y + rowh - 1).bit_length())
         tex = Image.new("RGBA", (tex_w, H), (0, 0, 0, 0)); glow = Image.new("RGBA", (tex_w, H), (0, 0, 0, 0))
