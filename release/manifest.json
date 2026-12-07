@@ -4,14 +4,14 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v10: Stormtalon body is the Beast SMP GeckoLib entity (original model + animations)",
   "moon": {
-    "version": 74,
-    "sha1": "19c3d1417ce932b58482bb46c75a713037ed1f7d",
-    "needs_restart": false,
-    "notes": "v74: owner request, Void Reaver in front of BeastGamerX19"
+    "version": 75,
+    "sha1": "a5594ea631d562af7414764f896ca8d0f1590998",
+    "needs_restart": true,
+    "notes": "v75: Dubai dimension (flat desert, build height 1023) + /trigger dubai"
   },
   "restart": {
-    "id": 1,
-    "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
+    "id": 2,
+    "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
   },
   "wild": {
     "version": 17,
