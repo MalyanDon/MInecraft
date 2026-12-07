@@ -23,7 +23,10 @@ def B(state):
 AIR = 0
 GLASS = B("minecraft:light_blue_stained_glass")
 GLASS2 = B("minecraft:light_gray_stained_glass")
-FIN = B("minecraft:light_gray_concrete")
+GLASS3 = B("minecraft:cyan_stained_glass")
+FIN = B("minecraft:smooth_quartz")
+FIN2 = B("minecraft:white_concrete")
+MULLION = B("minecraft:light_gray_concrete")
 STEEL = B("minecraft:iron_block")
 SPANDREL = B("minecraft:smooth_stone")
 SLAB = B("minecraft:polished_andesite")
@@ -113,17 +116,30 @@ def plaza():
         A[:, 0, :][(d <= 9)] = WATER
         A[:, 0, :][(d > 9) & (d <= 10)] = RIM
 
-def facade(mask, y0, h, kind):
+def dilate(m):
+    e = m.copy()
+    e[1:, :] |= m[:-1, :]; e[:-1, :] |= m[1:, :]; e[:, 1:] |= m[:, :-1]; e[:, :-1] |= m[:, 1:]
+    return e
+
+THETA = np.arctan2(Z, X)
+FIN_PAT = (np.floor((THETA + math.pi) * 46 / 1.0).astype(int) % 3 == 0)          # thin fins, two glass columns between
+def facade(mask, y0, h, kind, next_mask=None):
+    """continuous glass skin (slab edges hidden), bright stainless fins standing 1 block proud of the glass"""
     edge = mask & ~erode(mask)
-    fin = ((X + 2 * Z) % 4 == 0)
-    A[:, y0 - 1, :][edge] = SPANDREL if kind != "mech" else FIN
-    for yy in range(y0, y0 + h - 1):
-        if kind == "mech":
-            A[:, yy, :][edge] = LOUVRE
-            A[:, yy, :][edge & fin] = FIN
-        else:
-            A[:, yy, :][edge] = GLASS if kind not in ("deck", "restaurant") or (yy - y0) % 3 else GLASS2
-            A[:, yy, :][edge & fin] = FIN
+    outer = dilate(mask) & ~mask
+    fins = outer & FIN_PAT
+    g = GLASS2 if kind == "mech" else GLASS
+    for yy in range(y0 - 1, y0 + h - 1):
+        A[:, yy, :][edge] = g if (yy - y0) % 4 != 3 or kind == "mech" else GLASS3
+        A[:, yy, :][fins] = FIN
+    if next_mask is not None:
+        # setback terrace: glass parapet + the fins run up past the roof like the real tower's stepped tips
+        ledge = mask & ~next_mask
+        if ledge.any():
+            ledge_edge = edge & ledge
+            ledge_fins = fins & dilate(ledge)
+            for k in range(0, 2): A[:, y0 + h - 1 + k, :][ledge_edge] = GLASS
+            for k in range(0, 6): A[:, y0 + h - 1 + k, :][ledge_fins] = FIN
     return edge
 
 def core(y0, h, kind, slab_mask):
@@ -224,45 +240,63 @@ def lounge(inside, edge, y0, kind):
         cols = inside & (X % 9 == 0) & (Z % 9 == 0)
         for yy in range(y0, y0 + 7): A[:, yy, :][cols] = CORE
 
+def pavilions():
+    """glass entrance pavilions at the three wing tips (like the real ground-level entries)"""
+    for i in range(3):
+        dx, dz = DIRS[i]
+        for k in range(46, 56):
+            for w in range(-6, 7):
+                x, z = int(round(C + k * dx + w * dz)), int(round(C + k * dz - w * dx))
+                if not (0 <= x < N and 0 <= z < N): continue
+                for yy in range(1, 6):
+                    edge = abs(w) == 6 or k == 55
+                    if yy == 5: A[x, yy, z] = FIN
+                    elif edge: A[x, yy, z] = GLASS if (k + w) % 3 else FIN
+                if A[x, 0, z] in (PLAZA,): A[x, 0, z] = FLOOR_LOBBY
+
 def crown(y0, y1):
-    """the core rises out of the wings as a glass-and-fin crown, tapering, then the steel spire"""
+    """the core rises out of the wings: inner glass shaft, then an open lattice of stainless fins tapering to the spire"""
     for yy in range(y0, y1):
         t = (yy - y0) / max(1, y1 - y0)
-        r = CORE_R * (1 - 0.55 * t)
+        r = CORE_R * (1 - 0.62 * t)
         m = hexagon(r)
-        edge = m & ~erode(m)
-        fin = ((X + 2 * Z) % 3 == 0)
-        A[:, yy, :][edge] = GLASS
-        A[:, yy, :][edge & fin] = FIN
-        if (yy - y0) % 12 == 0: A[:, yy, :][m] = SLAB                 # service platforms
-        A[C, yy, C] = STEEL                                           # central mast
-        A[C, yy, C + 1] = ladder("south")
+        ring = dilate(m) & ~m
+        A[:, yy, :][ring & FIN_PAT] = FIN
+        if t < 0.55:
+            inner = hexagon(max(2.0, r - 3)); e = inner & ~erode(inner)
+            A[:, yy, :][e] = GLASS
+            if (yy - y0) % 4 == 0: A[:, yy, :][erode(inner)] = SLAB
+        if (yy - y0) % 10 == 0: A[:, yy, :][ring] = FIN2                  # horizontal ring beams
+        A[C, yy, C] = STEEL
+        if t < 0.55: A[C, yy, C + 1] = ladder("south")
 
 def spire(y0, y1):
     for yy in range(y0, y1):
         t = (yy - y0) / max(1, y1 - y0)
-        r = 4.2 * (1 - t) + 0.6
+        r = 3.6 * (1 - t) + 0.7
         m = hexagon(r)
-        edge = m & ~erode(m) if r > 1.5 else m
-        band = (yy // 6) % 2
-        A[:, yy, :][edge] = STEEL if band else FIN
-        if r > 1.5 and (yy - y0) % 30 == 0: A[:, yy, :][m] = STEEL
+        edge = m & ~erode(m) if r > 1.6 else m
+        A[:, yy, :][edge] = STEEL if (yy // 8) % 3 else FIN
     for yy in range(y1, H - 1): A[C, yy, C] = TIP if yy == H - 2 else STEEL
     A[C, H - 1, C] = AIR
 
 def build():
     plaza()
+    masks = []
     for (y0, h, kind, num) in FLOORS:
         mid = y0 + h / 2
-        Ls = wing_lengths(mid); W = wing_width(mid)
-        m = plan(Ls, W)
-        edge = facade(m, y0, h, kind)
+        masks.append((plan(wing_lengths(mid), wing_width(mid)), wing_width(mid)))
+    for fi, (y0, h, kind, num) in enumerate(FLOORS):
+        m, W = masks[fi]
+        nxt = masks[fi + 1][0] if fi + 1 < len(FLOORS) else hexagon(CORE_R)
+        edge = facade(m, y0, h, kind, nxt)
         interior(m, edge, y0, h, kind, W)
         core(y0, h, kind, m)
         # roof terraces of setback ledges: slab on top of the floor (next floor's slab covers the rest)
     A[:, TOP - 1, :][plan(wing_lengths(TOP), wing_width(TOP))] = SLAB
-    crown(TOP, TOP + 60)
-    spire(TOP + 60, H - 22)
+    pavilions()
+    crown(TOP, TOP + 70)
+    spire(TOP + 70, H - 18)
 
 # ------------------------------------------------------------------ litematic writer
 def nbt_str(s): b = s.encode("utf-8"); return struct.pack(">H", len(b)) + b
