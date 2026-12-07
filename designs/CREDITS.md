@@ -11,3 +11,4 @@ From https://github.com/NaCl-5844/redstone_schematics: DD CCA 16-bit redstone ci
 
 Storage Room: supplied by BeastGamerX19 (litematic "shulkercrafts-storage-room"; design credit: shulkercrafts). Over the 12,000-block limit, so it is projected in 3 layer parts that share one anchor.
 Pixel Art Portrait: from a photo supplied by BeastGamerX19 (128x93 wall, made with builds/pixelart/pixelart.py).
+Pixel Art Friend: from a photo supplied by BeastGamerX19 (66x128 wall).
