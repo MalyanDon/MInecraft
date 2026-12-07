@@ -108,7 +108,7 @@ _stage_sim(); del _stage_sim
 fn("test/hy_probe", "data modify storage moon:dbg vis[-1].hy set from entity @s Pos[1]\nkill @s")
 fn("test/hy_probe2", "data modify storage moon:dbg vis[-1].hy_surface set from entity @s Pos[1]\nkill @s")
 def _stage_visit():
-    V = "@a[name=!Beastgamerx19,name=!Farmbot,name=!FarmBot,name=!MoonTester,gamemode=!spectator]"
+    V = "@a[name=!BeastGamerX19,name=!Farmbot,name=!FarmBot,name=!MoonTester,gamemode=!spectator]"
     fn("test/visitor_tp", f"""
 # bring every online visitor (not the owner, not bots) safely into Selene Outpost's pressurised command dome
 execute as {V} in moon:moon run tp @s 903 56 529 -150 0
@@ -142,7 +142,7 @@ execute store result storage moon:dbg vis[-1].gravity double 1000 run attribute 
 _stage_visit(); del _stage_visit
 
 def _stage_rescue():
-    V = "@a[name=!Beastgamerx19,name=!Farmbot,name=!FarmBot,name=!MoonTester]"
+    V = "@a[name=!BeastGamerX19,name=!Farmbot,name=!FarmBot,name=!MoonTester]"
     fn("test/rescue", f"""
 # visitors: back to where they died (to collect their items) with 5 minutes of god mode
 execute as {V} run function moon:test/rescue_one
@@ -168,7 +168,7 @@ _stage_rescue(); del _stage_rescue
 
 def _stage_sim2():
     B = "@a[name=MoonTester,limit=1]"
-    V = "@a[name=!Beastgamerx19,name=!Farmbot,name=!FarmBot,name=!MoonTester]"
+    V = "@a[name=!BeastGamerX19,name=!Farmbot,name=!FarmBot,name=!MoonTester]"
     fn("test/visitor_home", f"""
 execute as {V} in minecraft:overworld run tp @s 712 64 352
 gamemode survival {V}

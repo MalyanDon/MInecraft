@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v10: Stormtalon body is the Beast SMP GeckoLib entity (original model + animations)",
   "moon": {
-    "version": 72,
-    "sha1": "1e1429116c7c815fb1b1e00bcac4711401e4f185",
+    "version": 73,
+    "sha1": "cf587465d96a9f88d56431b1a2e9b0ca63aad014",
     "needs_restart": false,
-    "notes": "v72: owner teleport to the Moon"
+    "notes": "v73: owner name is BeastGamerX19 (case-sensitive)"
   },
   "restart": {
     "id": 1,

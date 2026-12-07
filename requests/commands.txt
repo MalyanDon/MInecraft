@@ -1,4 +1,4 @@
-# owner request: teleport Beastgamerx19 to the Moon
+# owner request: teleport BeastGamerX19 to the Moon (name fixed)
 list
 function moon:test/beast_moon
 data get storage moon:dbg beast_tp
