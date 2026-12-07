@@ -136,11 +136,14 @@ def build(name, parts, outdir, modid, classify):
     for bn in anims_idle:
         walk.setdefault(bn, {})["position"] = walk.get(bn, {}).get("position") or {"0.0": [0, 0, 0], "0.4": [0, 0.5, 0], "0.8": [0, 0, 0]}
     atk = cyc(anims_atk, 0.6)
+    cast = {bn: {"rotation": {"0.0": [0, 0, 0], "0.35": k["rotation"], "1.0": k["rotation"]},
+                 "position": {"0.0": [0, 0, 0], "0.35": k["position"], "1.0": k["position"]}} for bn, k in anims_atk.items()}
     death = {bn: {"rotation": {"0.0": [0, 0, 0], "1.2": [0, 0, 80]}, "position": {"0.0": [0, 0, 0], "1.2": [0, -10, 0]}} for bn in [b["name"] for b in bones]}
     anim = {"format_version": "1.8.0", "animations": {
         "misc.idle": {"loop": True, "animation_length": 3.0, "bones": idle},
         "move.walk": {"loop": True, "animation_length": 0.8, "bones": walk},
         "attack.swing": {"loop": False, "animation_length": 0.6, "bones": atk},
+        "attack.cast": {"loop": False, "animation_length": 1.0, "bones": cast},
         "misc.die": {"loop": "hold_on_last_frame", "animation_length": 1.2, "bones": death}}}
     base = os.path.join(outdir, "assets", modid)
     for sub in ("geckolib/models/entity", "geckolib/animations/entity", "textures/entity"):
