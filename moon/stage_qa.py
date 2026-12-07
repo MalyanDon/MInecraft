@@ -55,9 +55,13 @@ function moon:qa/mob_0
           lambda k: (f"execute as {B} store result storage moon:dbg qa.mobs.{k}.dmg_x10 int 1 run scoreboard players get @s moon.simdmg\n"
                      f"execute as {B} store result storage moon:dbg qa.mobs.{k}.o2 int 1 run scoreboard players get @s moon.o2\n"
                      f"execute as {B} at @s store result storage moon:dbg qa.mobs.{k}.alive int 1 if entity @e[tag=moon.mob.{k},distance=..30]\n"
+                     f"execute as {B} at @s store result storage moon:dbg qa.mobs.{k}.body int 1 if entity @e[type=beastsmp:moon_{k},tag=moon.dbody,distance=..30]\n"
+                     f"execute as {B} at @s as @e[tag=moon.mob.{k},distance=..30,limit=1] store result storage moon:dbg qa.mobs.{k}.body_riding int 1 on passengers if entity @s[type=beastsmp:moon_{k}]\n"
+                     f"execute as {B} at @s store result storage moon:dbg qa.mobs.{k}.near_bot int 1 if entity @e[tag=moon.mob.{k},distance=..4]\n"
                      f"execute as {B} at @s as @e[tag=moon.mob.{k},distance=..30] run damage @s 2000 {HIT}"),
           lambda k: (f"execute as {B} at @s store result storage moon:dbg qa.mobs.{k}.drops int 1 if entity @e[type=minecraft:item,distance=..20]\n"
                      f"execute as {B} at @s as @e[type=minecraft:item,distance=..20,limit=1] run data modify storage moon:dbg qa.mobs.{k}.item set from entity @s Item.components.\"minecraft:item_name\"\n"
+                     f"execute as {B} at @s store result storage moon:dbg qa.mobs.{k}.body_left int 1 if entity @e[type=beastsmp:moon_{k},distance=..30]\n"
                      f"execute as {B} at @s run kill @e[type=minecraft:item,distance=..20]\n"
                      "function moon:test/mobs_clear"),
           "8s", "mobs_end")

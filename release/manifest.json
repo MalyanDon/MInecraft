@@ -4,19 +4,19 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v10: Stormtalon body is the Beast SMP GeckoLib entity (original model + animations)",
   "moon": {
-    "version": 69,
-    "sha1": "48173fcd631300d5b13df55cc921286d9c7b9628",
+    "version": 70,
+    "sha1": "bc9f3758c2e48780d542c2ee0fe00a87733c9b3b",
     "needs_restart": false,
-    "notes": "v69: Wild QA checks mod creatures, chase and kill credit"
+    "notes": "v70: Moon mobs carry Beast SMP GeckoLib bodies"
   },
   "restart": {
     "id": 1,
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 16,
-    "sha1": "b6e406b93e5918b059527d9b6bb884fad0a62d80",
-    "notes": "v16: kill-credit advancement in the vanilla 26.3 form"
+    "version": 17,
+    "sha1": "ce4048203edda4d1ac9129309940f37c52e0ac63",
+    "notes": "v17: shark, kraken and crocodile are Beast SMP creatures too"
   },
   "backup": {
     "id": 4,

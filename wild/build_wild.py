@@ -39,7 +39,7 @@ A = {
  "cobra":    dict(base="endermite", name="King Cobra", hp=16, dmg=4, spd=0.30, kb=0.0, scale=1.6, follow=16),
  "scorpion": dict(base="cave_spider", name="Giant Scorpion", hp=30, dmg=5, spd=0.32, kb=0.2, scale=2.4, follow=24),
 }
-MOD = {"lion", "lioness", "tiger", "hippo", "rhino", "grizzly", "gorilla", "cobra", "scorpion"}   # Beast SMP mod creatures (real AI + GeckoLib model)
+MOD = {"lion", "lioness", "tiger", "hippo", "rhino", "grizzly", "gorilla", "cobra", "scorpion", "shark", "kraken", "crocodile"}   # Beast SMP mod creatures (real AI + GeckoLib model)
 BASES = sorted({a["base"] for a in A.values()})
 jdump("wild/tags/entity_type/bases.json", {"values": [f"minecraft:{b}" for b in BASES] + [f"beastsmp:{k}" for k in sorted(MOD)]})
 jdump("wild/tags/entity_type/farm.json", {"values": ["minecraft:" + x for x in ("cow", "sheep", "pig", "chicken", "horse", "donkey", "mule", "goat", "llama", "rabbit", "mooshroom", "camel")]})
@@ -507,7 +507,7 @@ playsound minecraft:entity.dolphin.splash hostile @a[distance=..32] ~ ~ ~ 1.4 0.
 fn("blood", """
 # a hurt swimmer: sharks within 64 go into a frenzy; deep ocean may call one in
 particle minecraft:dust{color:[0.6,0.0,0.0],scale:1.4} ~ ~0.6 ~ 0.6 0.4 0.6 0 16
-tag @e[type=minecraft:drowned,tag=wild.shark,distance=..64] add wild.frenzy
+tag @e[tag=wild.shark,distance=..64] add wild.frenzy
 execute if biome ~ ~ ~ #minecraft:is_ocean if data storage wild:config {spawning:1b} if predicate {type:"minecraft:random_chance",chance:0.15} unless entity @e[tag=wild.shark,distance=..64] positioned ~12 ~-3 ~8 if block ~ ~ ~ minecraft:water unless entity @e[type=#wild:guarded,distance=..64] run function wild:spawn/shark
 """)
 fn("b/kraken", f"""
@@ -524,7 +524,7 @@ effect give @s minecraft:slowness 3 2 true
 effect give @s minecraft:blindness 2 0 true
 particle minecraft:squid_ink ~ ~1 ~ 1 1 1 0.05 40
 playsound minecraft:entity.squid.squirt hostile @a[distance=..24] ~ ~ ~ 1.5 0.5
-execute as @e[type=minecraft:drowned,tag=wild.kraken,distance=..8] run scoreboard players set @s wild.t 0
+execute as @e[tag=wild.kraken,distance=..8] run scoreboard players set @s wild.t 0
 """)
 fn("b/crocodile", f"""
 # lurks submerged (eyes at the surface); grabs and death-rolls swimmers or bank-walkers next to the water
@@ -540,7 +540,7 @@ effect give @s minecraft:slowness 1 1 true
 execute if predicate wild:in_water run effect give @s minecraft:levitation 1 254 true
 playsound minecraft:entity.generic.splash hostile @a[distance=..24] ~ ~ ~ 1.2 0.7
 particle minecraft:splash ~ ~0.8 ~ 0.8 0.3 0.8 0.3 30
-execute as @e[type=minecraft:drowned,tag=wild.crocodile,distance=..4] run tag @s add wild.roll
+execute as @e[tag=wild.crocodile,distance=..4] run tag @s add wild.roll
 """)
 fn("b/big_cat", f"""
 # crouch-stalk from far, roar once in range, pounce from close

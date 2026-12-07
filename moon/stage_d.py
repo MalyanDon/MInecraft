@@ -36,6 +36,7 @@ def _stage_d():
         "reaver": ("ravager", 1.3, 320, 18, 0.31, 2.86, "Void Reaver", "dark_purple", ""),
     }
     O2_DRAINERS = ("drifter", "wraith")
+    MOD_BODY = {"mite", "crawler", "stalker", "drifter", "golem", "mooncalf", "selenite", "spitter", "brute", "mdrone", "turret", "miner", "sentinel", "wraith"}
     VIEW = {"stalker": 0.12}                # near-invisible until close
 
     def fq(v): return "[" + ",".join(q(x) for x in v) + "]"
@@ -65,6 +66,8 @@ def _stage_d():
         if ent in ("phantom", "spider", "silverfish", "ravager", "blaze", "vex"):
             effects += ',{id:"minecraft:fire_resistance",duration:-1,amplifier:0b,show_particles:0b}'
         passengers = ",".join(part_nbt(kind, i, p, att) for i, p in enumerate(rig))
+        if kind in MOD_BODY:   # Beast SMP mod: one animated GeckoLib body rides the base instead of the display rig
+            passengers = f'{{id:"beastsmp:moon_{kind}",Tags:["moon.dpart","moon.dcore","moon.dk.{kind}","moon.dbody"]}}'
         fn(f"mob/{kind}/spawn", f"""
 # {name}: invisible {ent} (AI + hitbox) carrying a {len(rig)}-part display rig
 summon minecraft:{ent} ~ ~ ~ {{Tags:[{tags}],CustomName:{{text:"{name}",color:"{col}"}},Silent:1b,Health:{hp}f,attributes:[{",".join(attrs)}],active_effects:[{effects}],Passengers:[{passengers}]{extra}}}
@@ -112,6 +115,7 @@ scoreboard players operation #dc moon.d = #da moon.d
 scoreboard players set #c3 moon.d 3
 scoreboard players operation #dc moon.d %= #c3 moon.d
 execute if score #dc moon.d matches 0 as @e[type=minecraft:block_display,tag=moon.dpart] unless function moon:mob/hasveh at @s run function moon:mob/orphan
+execute if score #dc moon.d matches 0 as @e[tag=moon.dbody] unless function moon:mob/hasveh at @s run function moon:mob/orphan
 """)
     fn("mob/hasveh", "execute on vehicle run return 1\nreturn 0")
 
