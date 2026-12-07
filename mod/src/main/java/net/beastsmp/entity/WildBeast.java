@@ -129,7 +129,7 @@ public class WildBeast extends Monster implements GeoEntity {
 			case LION, LIONESS, TIGER -> SoundEvents.HOGLIN_HURT;
 			case HIPPO, RHINO -> SoundEvents.RAVAGER_HURT;
 			case GRIZZLY, GORILLA -> SoundEvents.POLAR_BEAR_HURT;
-			case COBRA -> SoundEvents.CAT_HISS;
+			case COBRA -> SoundEvents.SILVERFISH_HURT;
 			case SCORPION -> SoundEvents.SPIDER_HURT;
 		};
 	}
