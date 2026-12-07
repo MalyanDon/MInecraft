@@ -44,7 +44,7 @@ public class MoonBody extends BossModel {
 	public void registerControllers(final AnimatableManager.ControllerRegistrar controllers) {
 		controllers.add(new AnimationController<MoonBody>("body", 4, test -> {
 			Entity v = test.animatable().getVehicle();
-			if (v instanceof LivingEntity le && le.getAttackAnim(0.0f) > 0.0f) return test.setAndContinue(ATTACK);
+			if (v instanceof LivingEntity le && le.isSwinging()) return test.setAndContinue(ATTACK);
 			if (v != null) {
 				double dx = v.getX() - v.xo, dz = v.getZ() - v.zo;
 				if (dx * dx + dz * dz > 0.0004) return test.setAndContinue(WALK);
