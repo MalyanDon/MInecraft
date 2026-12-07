@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v10: Stormtalon body is the Beast SMP GeckoLib entity (original model + animations)",
   "moon": {
-    "version": 76,
-    "sha1": "320176d7aedab15eb00c945839fc0537d0f02ee2",
+    "version": 77,
+    "sha1": "cc6872685b688dc1faa305f0411153cc6ba120bc",
     "needs_restart": false,
-    "notes": "v76: Dubai arrival point + placement text for the 220-wide Burj schematic"
+    "notes": "v77: remove the broken A/B test functions"
   },
   "restart": {
     "id": 2,

@@ -1,12 +1,12 @@
-# Beast SMP 0.10.0: redesigned animals with signature moves vs the bot
+# Beast SMP 0.11.0: redesigned Moon mob bodies vs the bot
 sleep 40
 list
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_wild
-sleep 180
-data get storage moon:dbg qa.wild
-data get storage moon:dbg qa.wild_done
+function moon:test/qa_mobs
+sleep 190
+data get storage moon:dbg qa.mobs
+data get storage moon:dbg qa.mobs_done
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill
