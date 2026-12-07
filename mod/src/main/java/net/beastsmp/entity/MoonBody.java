@@ -38,6 +38,9 @@ public class MoonBody extends BossModel {
 			this.setYBodyRot(v.yBodyRot);
 			this.setYHeadRot(v.yBodyRot);
 		}
+		// Lunar Stalker: near-invisible until you're close
+		if (!this.level().isClientSide() && this.tickCount % 5 == 0 && this.getType() == ModEntities.MOON_BODIES.get(2))
+			this.setInvisible(this.level().getNearestPlayer(this, 7.0) == null);
 	}
 
 	@Override
