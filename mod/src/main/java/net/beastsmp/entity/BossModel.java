@@ -62,9 +62,7 @@ public class BossModel extends Mob implements GeoEntity {
 				this.playAnim(t.substring(4));
 			}
 			if (this.entityTags().contains(this.bodyTag()) && this.tickCount % 20 == 0) {
-				boolean hasBoss = !this.level().getEntities(this, this.getBoundingBox().inflate(16),
-						e -> e.entityTags().contains(this.ownerTag())).isEmpty();
-				this.orphanChecks = hasBoss ? 0 : this.orphanChecks + 1;
+				this.orphanChecks = this.orphaned() ? this.orphanChecks + 1 : 0;
 				if (this.orphanChecks >= 5) this.discard();
 			}
 		}
@@ -74,6 +72,11 @@ public class BossModel extends Mob implements GeoEntity {
 	protected String bodyTag() { return "moon.fp"; }
 	/** tag of the datapack's boss base mob */
 	protected String ownerTag() { return "moon.fbase"; }
+	/** true while this body has lost its boss (checked once a second; 5 in a row removes it) */
+	protected boolean orphaned() {
+		return this.level().getEntities(this, this.getBoundingBox().inflate(16), e -> e.entityTags().contains(this.ownerTag())).isEmpty();
+	}
+
 	/** server side: play a named animation requested by the datapack */
 	protected void playAnim(String name) { this.triggerAnim("pose", "pose." + name); }
 

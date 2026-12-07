@@ -20,5 +20,19 @@
  "entity.beastsmp.scorpion": "Giant Scorpion",
  "entity.beastsmp.shark": "Great White Shark",
  "entity.beastsmp.kraken": "Kraken",
- "entity.beastsmp.crocodile": "Crocodile"
+ "entity.beastsmp.crocodile": "Crocodile",
+ "entity.beastsmp.moon_mite": "Regolith Mite",
+ "entity.beastsmp.moon_crawler": "Moon Crawler",
+ "entity.beastsmp.moon_stalker": "Lunar Stalker",
+ "entity.beastsmp.moon_drifter": "Void Drifter",
+ "entity.beastsmp.moon_golem": "Crystal Golem",
+ "entity.beastsmp.moon_mooncalf": "Mooncalf",
+ "entity.beastsmp.moon_selenite": "Selenite Drone",
+ "entity.beastsmp.moon_spitter": "Selenite Spitter",
+ "entity.beastsmp.moon_brute": "Selenite Brute",
+ "entity.beastsmp.moon_mdrone": "Mining Drone",
+ "entity.beastsmp.moon_turret": "Sentry Turret",
+ "entity.beastsmp.moon_miner": "Mutated Miner",
+ "entity.beastsmp.moon_sentinel": "Citadel Sentinel",
+ "entity.beastsmp.moon_wraith": "Phase Wraith"
 }

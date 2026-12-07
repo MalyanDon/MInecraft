@@ -68,6 +68,19 @@ public final class ModEntities {
 		}
 	}
 
+	// Moon mob bodies (ride the vanilla base in place of the display rig)
+	public static final String[] MOON_MOBS = {"mite", "crawler", "stalker", "drifter", "golem", "mooncalf", "selenite", "spitter", "brute",
+			"mdrone", "turret", "miner", "sentinel", "wraith"};
+	public static final List<EntityType<MoonBody>> MOON_BODIES = new java.util.ArrayList<>();
+	static {
+		for (String id : MOON_MOBS) {
+			ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BeastSMP.MOD_ID, "moon_" + id));
+			MOON_BODIES.add(Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+					FabricEntityType.Builder.createMob(MoonBody::new, MobCategory.MISC, b -> b.defaultAttributes(BossModel::createAttributes))
+							.sized(1.0f, 1.0f).clientTrackingRange(10).build(key)));
+		}
+	}
+
 	private ModEntities() {}
 
 	public static void init() {

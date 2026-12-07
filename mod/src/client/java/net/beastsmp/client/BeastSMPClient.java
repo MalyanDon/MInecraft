@@ -4,6 +4,7 @@ import com.geckolib.renderer.GeoEntityRenderer;
 import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 import net.beastsmp.entity.BossModel;
 import net.beastsmp.entity.ModEntities;
+import net.beastsmp.entity.MoonBody;
 import net.beastsmp.entity.WildBeast;
 import net.minecraft.world.entity.EntityType;
 import net.fabricmc.api.ClientModInitializer;
@@ -15,6 +16,8 @@ public final class BeastSMPClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.VOID_REAVER,
 				context -> new GeoEntityRenderer<>(context, ModEntities.VOID_REAVER).withRenderLayer(AutoGlowingGeoLayer::new));
 		for (EntityType<WildBeast> type : ModEntities.WILD.values())
+			EntityRendererRegistry.register(type, context -> new GeoEntityRenderer<>(context, type).withRenderLayer(AutoGlowingGeoLayer::new));
+		for (EntityType<MoonBody> type : ModEntities.MOON_BODIES)
 			EntityRendererRegistry.register(type, context -> new GeoEntityRenderer<>(context, type).withRenderLayer(AutoGlowingGeoLayer::new));
 		EntityRendererRegistry.register(ModEntities.STORMTALON,
 				context -> new GeoEntityRenderer<>(context, ModEntities.STORMTALON).withScale(3.6f));
