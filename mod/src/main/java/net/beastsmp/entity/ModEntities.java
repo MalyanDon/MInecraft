@@ -53,6 +53,19 @@ public final class ModEntities {
 			FabricEntityType.Builder.createMob(StormtalonModel::new, MobCategory.MISC, b -> b.defaultAttributes(BossModel::createAttributes))
 					.sized(6.0f, 6.0f).clientTrackingRange(16).fireImmune().build(STORMTALON_KEY));
 
+	// Wild Earth land animals
+	public static final java.util.Map<WildBeast.Kind, EntityType<WildBeast>> WILD = new java.util.EnumMap<>(WildBeast.Kind.class);
+	static {
+		float[][] size = {{1.4f, 1.6f}, {1.2f, 1.4f}, {1.4f, 1.5f}, {1.8f, 1.6f}, {1.8f, 1.8f}, {1.4f, 1.6f}, {1.4f, 2.2f}, {0.8f, 0.9f}, {1.8f, 1.0f}};
+		for (WildBeast.Kind k : WildBeast.Kind.values()) {
+			ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BeastSMP.MOD_ID, k.id));
+			float[] s = size[k.ordinal()];
+			WILD.put(k, Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+					FabricEntityType.Builder.<WildBeast>createMob((t, l) -> new WildBeast(t, l, k), MobCategory.MONSTER,
+							b -> b.defaultAttributes(() -> WildBeast.attributes(k))).sized(s[0], s[1]).clientTrackingRange(10).build(key)));
+		}
+	}
+
 	private ModEntities() {}
 
 	public static void init() {
