@@ -1,5 +1,5 @@
 # Beast SMP mod build
-commit: 4cd06ec   result: failure   run: 47772702623
+commit: 12e8cd5   result: failure   run: 47772803164
 ```
 /home/runner/work/MInecraft/MInecraft/mod/src/main/java/net/beastsmp/entity/MoonBody.java:47: error: cannot find symbol
 FAILURE: Build failed with an exception.
@@ -209,7 +209,7 @@ FAILURE: Build failed with an exception.
 	... 25 more
 
 
-BUILD FAILED in 9s
+BUILD FAILED in 11s
 3 actionable tasks: 3 executed
 Configuration cache entry stored.
 ```
