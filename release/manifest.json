@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v10: Stormtalon body is the Beast SMP GeckoLib entity (original model + animations)",
   "moon": {
-    "version": 73,
-    "sha1": "cf587465d96a9f88d56431b1a2e9b0ca63aad014",
+    "version": 74,
+    "sha1": "19c3d1417ce932b58482bb46c75a713037ed1f7d",
     "needs_restart": false,
-    "notes": "v73: owner name is BeastGamerX19 (case-sensitive)"
+    "notes": "v74: owner request, Void Reaver in front of BeastGamerX19"
   },
   "restart": {
     "id": 1,

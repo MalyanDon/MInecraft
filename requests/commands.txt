@@ -1,5 +1,3 @@
-# owner request: teleport BeastGamerX19 to the Moon (name fixed)
-list
-function moon:test/beast_moon
-data get storage moon:dbg beast_tp
-data get storage moon:dbg beast_dim
+# owner request: summon a Void Reaver in front of BeastGamerX19
+function moon:test/beast_reaver
+data get storage moon:dbg beast_rv

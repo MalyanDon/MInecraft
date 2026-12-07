@@ -196,5 +196,11 @@ execute in moon:moon run spreadplayers 900 520 0 6 false @a[name=BeastGamerX19,l
 execute as @a[name=BeastGamerX19,limit=1] run data modify storage moon:dbg beast_tp set from entity @s Pos
 execute as @a[name=BeastGamerX19,limit=1] run data modify storage moon:dbg beast_dim set from entity @s Dimension
 """)
+    fn("test/beast_reaver", """
+# owner request: a Void Reaver 8 blocks in front of BeastGamerX19 (on the ground)
+execute unless entity @a[name=BeastGamerX19,limit=1] run return run data modify storage moon:dbg beast_rv set value "not online"
+execute as @a[name=BeastGamerX19,limit=1] at @s rotated ~ 0 positioned ^ ^ ^8 positioned over motion_blocking_no_leaves run summon beastsmp:void_reaver ~ ~ ~ {Tags:["moon.mob","moon.mob.reaver"]}
+execute as @a[name=BeastGamerX19,limit=1] at @s store result storage moon:dbg beast_rv int 1 if entity @e[type=beastsmp:void_reaver,distance=..14]
+""")
 _beast_tp(); del _beast_tp
 _stage_reaver(); del _stage_reaver
