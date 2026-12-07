@@ -50,7 +50,7 @@ public final class BeastMoves {
 			if (p.hurtServer(level, self.damageSources().mobAttack(self), damage) && knock > 0) {
 				Vec3 push = to.lengthSqr() > 1e-4 ? to.normalize().scale(knock) : look.scale(knock);
 				p.push(push.x, lift, push.z);
-				p.hurtMarked = true;
+				p.syncVelocity = true;
 			}
 		}
 	}
@@ -60,7 +60,7 @@ public final class BeastMoves {
 		if (d.lengthSqr() < 1e-4) return;
 		d = d.normalize().scale(speed);
 		self.setDeltaMovement(d.x, up, d.z);
-		self.hurtMarked = true;
+		self.syncVelocity = true;
 	}
 
 	// ------------------------------------------------------------------ big cats
@@ -104,7 +104,7 @@ public final class BeastMoves {
 			Vec3 pull = self.position().add(0, 1.0, 0).subtract(target.position());
 			Vec3 v = pull.normalize().scale(Math.min(1.6, 0.25 * pull.length()));
 			target.setDeltaMovement(v.x, v.y - 0.25, v.z);
-			target.hurtMarked = true;
+			target.syncVelocity = true;
 			target.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, 0.6));
 			target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 2), self);
 			target.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 80, 1), self);
@@ -117,7 +117,7 @@ public final class BeastMoves {
 				if (!p.hurtServer(level, self.damageSources().mobAttack(self), dmg(self, 1.15))) continue;
 				Vec3 away = p.position().subtract(self.position()).multiply(1, 0, 1);
 				away = away.lengthSqr() > 1e-4 ? away.normalize().scale(1.3) : Vec3.ZERO;
-				p.push(away.x, 0.7, away.z); p.hurtMarked = true;
+				p.push(away.x, 0.7, away.z); p.syncVelocity = true;
 			}
 			level.sendParticles(ParticleTypes.SPLASH, self.getX(), self.getY() + 1, self.getZ(), 140, 3, 1, 3, 0.4);
 			level.sendParticles(ParticleTypes.BUBBLE, self.getX(), self.getY() + 1, self.getZ(), 80, 3, 1, 3, 0.3);
@@ -141,7 +141,7 @@ public final class BeastMoves {
 			Vec3 to = self.position().subtract(p.position());
 			Vec3 tang = new Vec3(-to.z, 0, to.x).normalize().scale(0.06);
 			Vec3 v = to.normalize().scale(0.07).add(tang);
-			p.push(v.x, -0.03, v.z); p.hurtMarked = true;
+			p.push(v.x, -0.03, v.z); p.syncVelocity = true;
 			if (t % 20 == 0) p.hurtServer(level, self.damageSources().drown(), 4.0f);
 		}
 		if (t % 4 == 0) level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, self.getX(), self.getY(), self.getZ(), 60, 6, 2, 6, 0.2);
