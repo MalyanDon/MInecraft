@@ -634,6 +634,32 @@ execute in {dim} run forceload remove {x - 40} {z - 40} {x + 40} {z + 40}
 {nxt}
 """)
     fn("test/qa_worldbosses", "\n".join(common) + "\ndata remove storage moon:dbg qa.wb\ndata remove storage moon:dbg qa.wb_done\nfunction moon:qa/wb_0")
+
+    # ------------------------------------------------------------------ M. Beast SMP mod: real GeckoLib Void Reaver entity
+    fn("test/qa_mod_reaver", "\n".join(common) + f"""
+data remove storage moon:dbg qa.mr
+execute in moon:moon run forceload add 2960 2960 3040 3040
+execute as {B} in moon:moon run tp @s 3000 150 2990 0 0
+function moon:test/sim_equip
+{reset}
+{tough}
+execute in moon:moon run summon beastsmp:void_reaver 3000 150 3002 {{Tags:["moon.qa_mr"]}}
+schedule function moon:qa/mr_b 15s
+""")
+    fn("qa/mr_b", f"""
+execute store result storage moon:dbg qa.mr.exists int 1 if entity @e[type=beastsmp:void_reaver,tag=moon.qa_mr]
+execute as @e[type=beastsmp:void_reaver,tag=moon.qa_mr,limit=1] store result storage moon:dbg qa.mr.hp float 1 run data get entity @s Health
+execute as @e[type=beastsmp:void_reaver,tag=moon.qa_mr,limit=1] run data modify storage moon:dbg qa.mr.pos set from entity @s Pos
+execute as {B} store result storage moon:dbg qa.mr.bot_dmg_x10 int 1 run scoreboard players get @s moon.simdmg
+execute as {B} store result storage moon:dbg qa.mr.bot_deaths int 1 run scoreboard players get @s moon.simdth
+execute as {B} run data modify storage moon:dbg qa.mr.bot_pos set from entity @s Pos
+execute as @e[type=beastsmp:void_reaver,tag=moon.qa_mr] run damage @s 400 {HIT}
+schedule function moon:qa/mr_c 3s
+""")
+    fn("qa/mr_c", """
+execute store success storage moon:dbg qa.mr.killed byte 1 unless entity @e[type=beastsmp:void_reaver,tag=moon.qa_mr]
+data modify storage moon:dbg qa.mr.done set value 1b
+""")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""
