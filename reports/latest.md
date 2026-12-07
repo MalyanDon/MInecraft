@@ -1,6 +1,6 @@
 # Stormtalon server report
-time: 2026-12-07 07:39:01 UTC  (13:09 IST)
-## Installed Moon v70 (sha1 bc9f3758c2e48780d542c2ee0fe00a87733c9b3b), previous one backed up as Moon_Datapack-20261207-073905.zip
+time: 2026-12-07 07:52:01 UTC  (13:22 IST)
+## Installed Moon v71 (sha1 d7504e63efa411e79924f76d42fa285d9b8efcec), previous one backed up as Moon_Datapack-20261207-075205.zip
 ```
 Traceback (most recent call last):
   File "/usr/local/bin/mcrcon", line 86, in <module>
@@ -16,41 +16,35 @@ TimeoutError: timed out
 ```
 ### log after /reload
 ```
-[07:39:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[07:52:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[07:52:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[07:52:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-```
-## Installed Wild v17 (sha1 ce4048203edda4d1ac9129309940f37c52e0ac63)
-```
-Traceback (most recent call last):
-  File "/usr/local/bin/mcrcon", line 86, in <module>
-    sys.exit(main(sys.argv))
-             ^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 75, in main
-    _, out = rcon_packet(sock, 2, 2, cmd)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
-    raw_len = sock.recv(4)
-              ^^^^^^^^^^^^
-TimeoutError: timed out
-```
-### log after /reload
-```
-[07:39:23] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:23] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:23] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[07:52:17] [Server thread/ERROR]: Failed to load function moon:mob/wraith/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 479: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 479: ...cles:0b}]}<--[HERE]
+[07:52:17] [Server thread/ERROR]: Failed to load function moon:mob/spitter/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 435: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 435: ...cles:0b}]}<--[HERE]
+[07:52:17] [Server thread/ERROR]: Failed to load function moon:mob/mdrone/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 503: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 503: ...cles:0b}]}<--[HERE]
+[07:52:17] [Server thread/ERROR]: Failed to load function moon:mob/miner/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 470: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 470: ...cles:0b}]}<--[HERE]
+[07:52:17] [Server thread/ERROR]: Failed to load function moon:mob/sentinel/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 488: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 488: ...cles:0b}]}<--[HERE]
 ```
 ## Blueprints rebuilt from designs/
 ```
@@ -107,23 +101,43 @@ Traceback (most recent call last):
 TimeoutError: timed out
 ### log after /reload
 ```
-[07:39:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[07:52:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[07:52:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[07:52:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[07:52:43] [Server thread/ERROR]: Failed to load function moon:mob/wraith/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 479: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 479: ...cles:0b}]}<--[HERE]
+[07:52:43] [Server thread/ERROR]: Failed to load function moon:mob/spitter/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 435: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 435: ...cles:0b}]}<--[HERE]
+[07:52:43] [Server thread/ERROR]: Failed to load function moon:mob/mdrone/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 503: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 503: ...cles:0b}]}<--[HERE]
+[07:52:43] [Server thread/ERROR]: Failed to load function moon:mob/miner/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 470: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 470: ...cles:0b}]}<--[HERE]
+[07:52:43] [Server thread/ERROR]: Failed to load function moon:mob/sentinel/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 488: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 488: ...cles:0b}]}<--[HERE]
 ```
 ## Commands from requests/commands.txt
 (waited 40 s)
@@ -132,29 +146,16 @@ com.google.gson.JsonParseException: Multi-version packs cannot support minimum v
 
 ```
 (waited 5 s)
-> function moon:test/qa_mobs
+> function moon:test/qa_ab
 ```
-Running function moon:test/qa_mobs
+Running function moon:test/qa_ab
 ```
-(waited 190 s)
-> data get storage moon:dbg qa.mobs
+(waited 140 s)
+> data get storage moon:dbg qa.ab
 ```
-Storage moon:dbg has the following contents: {brute: {body_left: 0, body_riding: 1, item: {color: "gray", text: "Regolith Chitin"}, alive: 1, o2: 292, near_bot: 0, drops: 3, body: 1, dmg_x10: 215}, mdrone: {body_left: 0, body_riding: 1, alive: 1, o2: 292, near_bot: 0, drops: 2, body: 1, dmg_x10: 24}, crawler: {body_left: 1, body_riding: 1, alive: 1, o2: 292, near_bot: 1, drops: 1, body: 1, dmg_x10: 36}, selenite: {body_left: 1, body_riding: 1, alive: 1, o2: 292, near_bot: 1, drops: 0, body: 1, dmg_x10: 72}, sentinel: {body_left: 1, body_riding: 1, alive: 1, o2: 292, near_bot: 0, drops: 1, body: 1, dmg_x10: 0}, golem: {body_left: 1, body_riding: 1, alive: 1, o2: 292, near_bot: 1, drops: 1, body: 1, dmg_x10: 130}, turret: {body_left: 0, alive: 1, o2: 292, near_bot: 0, drops: 1, body: 0, dmg_x10: 28}, drifter: {body_left: 1, body_riding: 1, alive: 1, o2: 272, near_bot: 0, drops: 0, body: 1, dmg_x10: 9}, wraith: {body_left: 0, body_riding: 1, alive: 1, o2: 292, near_bot: 0, drops: 4, body: 1, dmg_x10: 0}, miner: {body_left: 1, body_riding: 1, alive: 1, o2: 292, near_bot: 0, drops: 1, body: 1, dmg_x10: 24}, spitter: {body_left: 0, body_riding: 1, item: {color: "gray", text: "Regolith Chitin"}, alive: 1, o2: 292, near_bot: 0, drops: 3, body: 1, dmg_x10: 16}, stalker: {body_left: 0, body_riding: 1, item: {color: "dark_purple", text: "Void Essence"}, alive: 1, o2: 292, near_bot: 1, drops: 2, body: 1, dmg_x10: 102}, mite: {body_left: 0, body_riding: 1, item: {color: "gray", text: "Regolith Chitin"}, alive: 1, o2: 272, near_bot: 1, drops: 1, body: 1, dmg_x10: 24}, mooncalf: {body_left: 0, body_riding: 1, item: {color: "gold", text: "Mooncalf Meat"}, alive: 1, o2: 292, near_bot: 0, drops: 4, body: 1, dmg_x10: 0}}
+Storage moon:dbg has the following contents: {wraith_body: {near_bot: 1, dmg_x10: 12}, spitter_body: {near_bot: 0, dmg_x10: 36}, miner_none: {near_bot: 0, dmg_x10: 33}, spitter_none: {near_bot: 0, dmg_x10: 4}, miner_body: {near_bot: 1, dmg_x10: 84}, sentinel_body: {near_bot: 1, dmg_x10: 182}, mdrone_none: {near_bot: 0, dmg_x10: 0}, wraith_none: {near_bot: 0, dmg_x10: 24}, sentinel_none: {near_bot: 0, dmg_x10: 28}, mdrone_body: {near_bot: 0, dmg_x10: 49}}
 ```
-> data get storage moon:dbg qa.mobs_done
-```
-Storage moon:dbg has the following contents: 1b
-```
-> function moon:test/qa_wild
-```
-Running function moon:test/qa_wild
-```
-(waited 180 s)
-> data get storage moon:dbg qa.wild
-```
-Storage moon:dbg has the following contents: {lion: {item: {id: "minecraft:rabbit_hide", count: 1, components: {"minecraft:item_model": "minecraft:leather", "minecraft:custom_data": {wild: {lion_pelt: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "Golden fur from the savanna."}], "minecraft:item_name": {color: "gold", text: "Lion Pelt"}}}, credit: 1, alive: 1, is_mod: 1, near_bot: 1, deaths: 0, drops: 3, dmg_x10: 136}, crocodile: {item: {id: "minecraft:rabbit", count: 3, components: {"minecraft:item_name": "Crocodile Tail"}}, credit: 1, alive: 1, is_mod: 1, near_bot: 1, deaths: 0, drops: 2, dmg_x10: 165}, rhino: {item: {id: "minecraft:bone", count: 1, components: {"minecraft:item_model": "minecraft:goat_horn", "minecraft:custom_data": {wild: {rhino_horn: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "Tip it on a spear."}], "minecraft:item_name": {color: "white", text: "Rhino Horn"}}}, credit: 1, alive: 1, is_mod: 1, near_bot: 1, deaths: 0, drops: 2, dmg_x10: 200}, hippo: {item: {id: "minecraft:bone", count: 1, components: {"minecraft:item_model": "minecraft:goat_horn", "minecraft:custom_data": {wild: {hippo_tusk: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "Ivory-white and very heavy."}], "minecraft:item_name": {color: "white", text: "Hippo Tusk"}}}, credit: 1, alive: 1, is_mod: 1, near_bot: 1, deaths: 0, drops: 2, dmg_x10: 240}, tiger: {item: {id: "minecraft:rabbit_hide", count: 1, components: {"minecraft:item_model": "minecraft:leather", "minecraft:custom_data": {wild: {tiger_pelt: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "Striped fur from the jungle."}], "minecraft:item_name": {color: "gold", text: "Tiger Pelt"}}}, credit: 1, alive: 1, is_mod: 1, near_bot: 1, deaths: 0, drops: 2, dmg_x10: 252}, lioness: {credit: 1, alive: 1, is_mod: 1, near_bot: 1, deaths: 0, drops: 0, dmg_x10: 168}, gorilla: {item: {id: "minecraft:rabbit_hide", count: 2, components: {"minecraft:item_model": "minecraft:gray_dye", "minecraft:custom_data": {wild: {silverback_fur: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "From the jungle's king."}], "minecraft:item_name": {color: "gray", text: "Silverback Fur"}}}, credit: 1, alive: 1, is_mod: 1, near_bot: 0, deaths: 0, drops: 1, dmg_x10: 0}, shark: {credit: 1, alive: 1, is_mod: 1, near_bot: 1, deaths: 0, drops: 0, dmg_x10: 96}, grizzly: {item: {id: "minecraft:porkchop", count: 1, components: {"minecraft:item_name": "Bear Haunch"}}, credit: 1, alive: 1, is_mod: 1, near_bot: 1, deaths: 0, drops: 1, dmg_x10: 240}, scorpion: {credit: 1, alive: 1, is_mod: 1, near_bot: 1, deaths: 0, drops: 0, dmg_x10: 160}, cobra: {item: {id: "minecraft:spider_eye", count: 2, components: {"minecraft:item_model": "minecraft:prismarine_shard", "minecraft:custom_data": {wild: {cobra_fang: 1b}}, "minecraft:lore": [{italic: 0b, color: "gray", text: "Still drips venom."}], "minecraft:item_name": {color: "dark_green", text: "Cobra Fang"}}}, credit: 1, alive: 1, is_mod: 1, near_bot: 1, deaths: 0, drops: 1, dmg_x10: 112}, kraken: {item: {id: "minecraft:cod", count: 3, components: {"minecraft:item_name": "Kraken Tentacle"}}, credit: 1, alive: 1, is_mod: 1, near_bot: 1, deaths: 0, drops: 3, dmg_x10: 79}}
-```
-> data get storage moon:dbg qa.wild_done
+> data get storage moon:dbg qa.ab_done
 ```
 Storage moon:dbg has the following contents: 1b
 ```
@@ -169,91 +170,111 @@ Running function moon:test/qa_bot_home
 ```
 ### log lines during these commands
 ```
-[07:40:47] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:40:47] [RCON Client /127.0.0.1 #10/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[07:40:48] [Server thread/INFO]: MoonTester[local] logged in with entity id 757 at (3000.5, 150.0, 2990.5)
-[07:40:48] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
-[07:40:48] [Server thread/INFO]: System chat: MoonTester joined the game
-[07:40:48] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
-[07:40:48] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
-[07:40:52] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:40:52] [RCON Client /127.0.0.1 #11/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[07:41:32] [Server thread/INFO]: System chat: MoonTester has made the advancement [Void Drifter]
-[07:42:48] [Server thread/INFO]: System chat: MoonTester has made the advancement [Mutated Miner]
-[07:44:02] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:44:02] [RCON Client /127.0.0.1 #12/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[07:44:02] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:44:02] [RCON Client /127.0.0.1 #13/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[07:44:02] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:44:02] [RCON Client /127.0.0.1 #14/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[07:44:12] [Server thread/INFO]: System chat: MoonTester has reached the goal [Great White Shark Hunter]
-[07:44:22] [Server thread/INFO]: System chat: MoonTester has completed the challenge [Kraken Hunter]
-[07:44:31] [Server thread/INFO]: System chat: MoonTester has made the advancement [Crocodile Hunter]
-[07:44:41] [Server thread/INFO]: System chat: MoonTester has made the advancement [Lion Hunter]
-[07:44:50] [Server thread/INFO]: System chat: MoonTester has made the advancement [Lioness Hunter]
-[07:45:00] [Server thread/INFO]: System chat: MoonTester has reached the goal [Tiger Hunter]
-[07:45:09] [Server thread/INFO]: System chat: MoonTester has made the advancement [Hippopotamus Hunter]
-[07:45:19] [Server thread/INFO]: System chat: MoonTester has reached the goal [Rhinoceros Hunter]
-[07:45:28] [Server thread/INFO]: System chat: MoonTester has reached the goal [Grizzly Bear Hunter]
-[07:45:38] [Server thread/INFO]: System chat: MoonTester has made the advancement [Gorilla Hunter]
-[07:45:47] [Server thread/INFO]: System chat: MoonTester has made the advancement [King Cobra Hunter]
-[07:45:57] [Server thread/INFO]: System chat: MoonTester has made the advancement [Giant Scorpion Hunter]
-[07:47:02] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:47:02] [RCON Client /127.0.0.1 #15/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[07:47:02] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:47:02] [RCON Client /127.0.0.1 #16/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[07:47:02] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:47:02] [RCON Client /127.0.0.1 #17/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[07:47:05] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:47:05] [RCON Client /127.0.0.1 #18/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[07:47:05] [Server thread/INFO]: MoonTester lost connection: Killed
-[07:47:05] [Server thread/INFO]: System chat: MoonTester left the game
+[07:53:28] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:53:28] [RCON Client /127.0.0.1 #22/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:53:29] [Server thread/INFO]: MoonTester[local] logged in with entity id 2151 at (3000.5, 150.0, 2990.5)
+[07:53:29] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[07:53:29] [Server thread/INFO]: System chat: MoonTester joined the game
+[07:53:29] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[07:53:29] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
+[07:53:29] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[07:53:29] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+java.lang.IllegalStateException
+	at knot//eu.pb4.polymer.core.impl.PolymerImplUtils.warnMissingContextChunkPacket(PolymerImplUtils.java:283)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.modifyExpressionValue$dah000$polymer-core$changeNbt(ClientboundLevelChunkPacketData.java:1026)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.create(ClientboundLevelChunkPacketData.java:132)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData.<init>(ClientboundLevelChunkPacketData.java:58)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.mixinextras$bridge$newClientboundLevelChunkPacketData$24(ClientboundLevelChunkWithLightPacket.java)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.mda0c291$antixray$lambda$setChunkPacketInfoArgument$0$1(ClientboundLevelChunkWithLightPacket.java:566)
+	at java.base/jdk.internal.vm.ScopedValueContainer.callWithoutScope(ScopedValueContainer.java:162)
+	at java.base/jdk.internal.vm.ScopedValueContainer.call(ScopedValueContainer.java:147)
+	at java.base/java.lang.ScopedValue$Carrier.call(ScopedValue.java:419)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.wrapOperation$zzi000$antixray$setChunkPacketInfoArgument(ClientboundLevelChunkWithLightPacket.java:566)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.<init>(ClientboundLevelChunkWithLightPacket.java:31)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$newClientboundLevelChunkWithLightPacket$26(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mda0c291$polymer-core$lambda$addContext$0$1(PlayerChunkSender.java:2526)
+	at java.base/jdk.internal.vm.ScopedValueContainer.callWithoutScope(ScopedValueContainer.java:162)
+	at java.base/jdk.internal.vm.ScopedValueContainer.call(ScopedValueContainer.java:147)
+	at java.base/java.lang.ScopedValue$Carrier.call(ScopedValue.java:419)
+	at knot//net.fabricmc.fabric.api.networking.v1.context.PacketContext.supplyWithContext(PacketContext.java:175)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$dae000$polymer-core$addContext(PlayerChunkSender.java:2526)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$dae000$polymer-core$addContext$mixinextras$bridge$23(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.sendChunk(PlayerChunkSender.java:87)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$sendChunk$24(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mda0c291$antixray$lambda$setBatchStartPacketArgument$0$0(PlayerChunkSender.java:557)
+	at java.base/jdk.internal.vm.ScopedValueContainer.runWithoutScope(ScopedValueContainer.java:112)
+	at java.base/jdk.internal.vm.ScopedValueContainer.run(ScopedValueContainer.java:98)
+	at java.base/java.lang.ScopedValue$Carrier.run(ScopedValue.java:466)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$zzo000$antixray$setBatchStartPacketArgument(PlayerChunkSender.java:557)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$wrapOperation$zzo000$antixray$setBatchStartPacketArgument$25(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$bhe000$fabric-data-attachment-api-v1$sendInitialAttachmentData(PlayerChunkSender.java:1047)
+	at knot//net.minecraft.server.network.PlayerChunkSender.sendNextChunks(PlayerChunkSender.java:80)
+	at knot//net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1143)
+	at knot//net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:980)
+	at knot//net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:278)
+	at knot//net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1013)
+	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
+	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[07:53:33] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:53:33] [RCON Client /127.0.0.1 #23/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:54:09] [Server thread/INFO]: System chat: Farmbot is now AFK.
+[07:55:53] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:55:53] [RCON Client /127.0.0.1 #24/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:55:53] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:55:53] [RCON Client /127.0.0.1 #25/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:55:53] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:55:53] [RCON Client /127.0.0.1 #26/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:55:56] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:55:56] [Server thread/INFO]: MoonTester lost connection: Killed
+[07:55:56] [Server thread/INFO]: System chat: MoonTester left the game
+[07:55:56] [RCON Client /127.0.0.1 #27/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
-There are 1 of a max of 10 players online: Farmbot
+There are 1 of a max of 10 players online: [AFK] Farmbot
 installed datapack: v10
 ```
 ## Last stormtalon/error log lines
 ```
-[07:39:08] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[07:39:08] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[07:39:08] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[07:39:08] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[07:39:08] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[07:39:08] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[07:39:23] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[07:52:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:23] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[07:52:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:23] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+[07:52:29] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:26] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[07:39:26] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[07:39:26] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[07:39:26] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[07:39:26] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[07:39:26] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[07:39:26] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[07:39:26] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
-[07:39:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:48] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[07:39:50] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[07:52:33] [Worker-Main-2/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[07:52:43] [Server thread/ERROR]: Failed to load function moon:mob/wraith/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 479: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 479: ...cles:0b}]}<--[HERE]
+[07:52:43] [Server thread/ERROR]: Failed to load function moon:mob/spitter/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 435: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 435: ...cles:0b}]}<--[HERE]
+[07:52:43] [Server thread/ERROR]: Failed to load function moon:mob/mdrone/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 503: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 503: ...cles:0b}]}<--[HERE]
+[07:52:43] [Server thread/ERROR]: Failed to load function moon:mob/miner/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 470: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 470: ...cles:0b}]}<--[HERE]
+[07:52:43] [Server thread/ERROR]: Failed to load function moon:mob/sentinel/spawn_nobody
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 488: ...cles:0b}]}<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Expected whitespace to end one argument, but found trailing data at position 488: ...cles:0b}]}<--[HERE]
+[07:53:29] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[07:53:29] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+java.lang.IllegalStateException
 ```
