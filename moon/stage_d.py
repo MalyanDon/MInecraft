@@ -36,7 +36,7 @@ def _stage_d():
         "reaver": ("ravager", 1.3, 320, 18, 0.31, 2.86, "Void Reaver", "dark_purple", ""),
     }
     O2_DRAINERS = ("drifter", "wraith")
-    MOD_BODY = {"mite", "crawler", "stalker", "drifter", "golem", "mooncalf", "selenite", "spitter", "brute", "mdrone", "turret", "miner", "sentinel", "wraith"}
+    MOD_BODY = {"mite", "crawler", "stalker", "drifter", "golem", "mooncalf", "selenite", "spitter", "brute", "mdrone", "miner", "sentinel", "wraith"}   # turret: shulkers drop riders
     VIEW = {"stalker": 0.12}                # near-invisible until close
 
     def fq(v): return "[" + ",".join(q(x) for x in v) + "]"
@@ -493,7 +493,7 @@ execute store result storage moon:dbg m.mobs int 1 if entity @e[tag=moon.mob]
 execute store result storage moon:dbg m.parts int 1 if entity @e[type=minecraft:block_display,tag=moon.dpart]
 execute store result storage moon:dbg m.cores int 1 if entity @e[type=minecraft:block_display,tag=moon.dcore]
 """)
-    fn("test/mobs_clear", "execute as @e[tag=moon.mob] run function moon:mob/despawn\nkill @e[type=minecraft:block_display,tag=moon.dpart]\nkill @e[type=minecraft:item_display,tag=moon.dbolt]")
+    fn("test/mobs_clear", "execute as @e[tag=moon.mob] run function moon:mob/despawn\nkill @e[type=minecraft:block_display,tag=moon.dpart]\nkill @e[tag=moon.dbody]\nkill @e[type=minecraft:item_display,tag=moon.dbolt]")
     return RIGS, BASE
 
 _STAGE_D_RIGS, _STAGE_D_BASE = _stage_d()

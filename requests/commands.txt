@@ -1,15 +1,11 @@
-# Beast SMP 0.8.1: Moon mobs with GeckoLib bodies, then all 12 Wild animals
+# A/B: five Moon mobs with and without the Beast SMP body riding them
 sleep 40
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_mobs
-sleep 190
-data get storage moon:dbg qa.mobs
-data get storage moon:dbg qa.mobs_done
-function moon:test/qa_wild
-sleep 180
-data get storage moon:dbg qa.wild
-data get storage moon:dbg qa.wild_done
+function moon:test/qa_ab
+sleep 140
+data get storage moon:dbg qa.ab
+data get storage moon:dbg qa.ab_done
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill
