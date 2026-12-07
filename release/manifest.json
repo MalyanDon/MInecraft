@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 62,
-    "sha1": "10e6df042d3393cdb71f3b6149a72cb738fff191",
+    "version": 63,
+    "sha1": "5820648b8e2a88119f80e9786e34ddc48c344797",
     "needs_restart": false,
-    "notes": "v62: rage speed readout fix"
+    "notes": "v63: World Bosses use the Beast SMP GeckoLib bodies"
   },
   "restart": {
     "id": 1,

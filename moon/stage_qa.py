@@ -607,6 +607,8 @@ execute as {B} store result storage moon:dbg qa.wb.{bid}.dmg_x10 int 1 run score
 execute as {B} store result storage moon:dbg qa.wb.{bid}.deaths int 1 run scoreboard players get @s moon.simdth
 execute as @e[type=minecraft:ravager,tag=moon.boss.{bid},limit=1] store result storage moon:dbg qa.wb.{bid}.hp_start int 1 run scoreboard players get @s moon.fhp
 execute store result storage moon:dbg qa.wb.{bid}.parts int 1 if entity @e[type=minecraft:block_display,tag=moon.fp.{bid}]
+execute store result storage moon:dbg qa.wb.{bid}.body int 1 if entity @e[type=beastsmp:{bid},tag=moon.fpm]
+execute as @e[type=minecraft:ravager,tag=moon.boss.{bid},limit=1] at @s store result storage moon:dbg qa.wb.{bid}.body_on_boss int 1 if entity @e[type=beastsmp:{bid},tag=moon.fpm,distance=..1]
 execute as @e[type=minecraft:ravager,tag=moon.boss.{bid},limit=1] store result storage moon:dbg qa.wb.{bid}.atk int 1 run scoreboard players get @s moon.fatk
 effect give {B} minecraft:instant_health 1 10 true
 scoreboard players set #qah moon 0
@@ -622,6 +624,7 @@ schedule function moon:qa/wb_{i}d 4s
 """)
         fn(f"qa/wb_{i}d", f"""
 execute store success storage moon:dbg qa.wb.{bid}.killed byte 1 unless entity @e[type=minecraft:ravager,tag=moon.boss.{bid}]
+execute store result storage moon:dbg qa.wb.{bid}.body_left int 1 if entity @e[type=beastsmp:{bid}]
 data modify storage moon:dbg qa.wb.{bid}.defeated set from storage moon:boss defeated.{bid}
 execute as {B} store result storage moon:dbg qa.wb.{bid}.trophies int 1 run clear @s minecraft:command_block_minecart[minecraft:custom_data~{{moon:{{trophy:"{bid}"}}}}] 0
 execute in {dim} positioned {x} {y} {z} store result storage moon:dbg qa.wb.{bid}.loot_items int 1 if entity @e[type=minecraft:item,distance=..40]

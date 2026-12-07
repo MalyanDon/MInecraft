@@ -119,6 +119,7 @@ scoreboard players operation @s moon.fhp -= #d moon.fv
 execute if score #d moon.fv matches 1.. run particle minecraft:damage_indicator ~ ~3 ~ 1 1 1 0.1 4 force
 execute if score #d moon.fv matches 1.. run scoreboard players set @s moon.fnd 0
 execute if score #par moon.fv matches 0 as @e[type=minecraft:block_display,tag=moon.fp,distance=..48] if score @s moon.fuid = #uid moon.fv run tp @s ~ ~ ~ ~ 0
+execute as @e[tag=moon.fpm,distance=..48] if score @s moon.fuid = #uid moon.fv run tp @s ~ ~ ~ ~ 0
 """ + "\n".join(f"execute if score @s moon.fkind matches {b[1]} run return run function moon:boss/{b[0]}/tick" for b in BOSSES))
 
     # bossbar: one per fight (id from the fight uid)
@@ -297,6 +298,7 @@ tag @e[type=!minecraft:player,type=!minecraft:marker,type=!minecraft:block_displ
         fn(f"boss/m/{kind}_call", f"function moon:mob/{kind}/spawn")
 
     # ------------------------------------------------------------------ per-boss generation
+    MOD_BODIES = {"thornheart", "infernal", "primordial"}
     def gen_boss(bid, kind, name, color, R, scale, hp0, hpp, armor, tough, tblock, speed, hover, attacks, arena_extra="", tick_extra="", die_extra="", phase_hp=(66, 33), pre_try="", reset_extra=""):
         rig = RIGS[bid]
         anim = br.animated_parts(rig)
@@ -318,7 +320,15 @@ tag @e[type=!minecraft:player,type=!minecraft:marker,type=!minecraft:block_displ
                          f'block_state:{bs}{br_},transformation:{tiny}}}')
             parts.append(f"scoreboard players set @e[type=minecraft:block_display,tag=moon.fp_new,limit=1,sort=nearest] moon.fpi {i}")
             parts.append("tag @e[type=minecraft:block_display,tag=moon.fp_new,limit=1,sort=nearest] remove moon.fp_new")
-        fn(f"boss/{bid}/rig_spawn", "\n".join(parts) + f"""
+        if bid in MOD_BODIES:
+            # Beast SMP mod: one animated GeckoLib body instead of block displays
+            fn(f"boss/{bid}/rig_spawn", f"""
+summon beastsmp:{bid} ~ ~ ~ {{Tags:["moon.fp","moon.fpm","moon.fp.{bid}","moon.fp_new"]}}
+execute as @e[type=beastsmp:{bid},tag=moon.fp_new,distance=..6] run scoreboard players operation @s moon.fuid = #uid moon.fv
+tag @e[type=beastsmp:{bid},tag=moon.fp_new,distance=..6] remove moon.fp_new
+""")
+        else:
+            fn(f"boss/{bid}/rig_spawn", "\n".join(parts) + f"""
 execute as @e[type=minecraft:block_display,tag=moon.fp.{bid},distance=..6] unless score @s moon.fuid matches 1.. run scoreboard players operation @s moon.fuid = #uid moon.fv
 schedule function moon:boss/{bid}/rig_grow 2t append
 """)
@@ -335,7 +345,7 @@ execute as @e[type=minecraft:block_display,tag=moon.fp.{bid}] run function moon:
             fn(f"boss/{bid}/pose/{pname}", f"""
 data modify storage moon:boss pa set value {{b:"{bid}",p:"{pname}",d:{dur}}}
 execute as @e[type=minecraft:block_display,tag={sel},distance=..48] if score @s moon.fuid = #uid moon.fv run function moon:boss/pose_part
-""")
+""" + (f"execute as @e[type=beastsmp:{bid},tag=moon.fpm,distance=..48] if score @s moon.fuid = #uid moon.fv run tag @s add bsa.{pname}\n" if bid in MOD_BODIES else ""))
 
         V = VALID(R)
         # ---- try: arm the arena and start (as the summoning player, positioned on the core)
@@ -491,6 +501,7 @@ function moon:boss/bar_rm
 """ + ("function moon:boss/colossus/shards_refund\n" if bid == "colossus" else "") + reset_extra + f"function moon:boss/{bid}/cleanup\n")
         fn(f"boss/{bid}/cleanup", f"""
 execute as @e[type=minecraft:block_display,tag=moon.fp,distance=..48] if score @s moon.fuid = #uid moon.fv run kill @s
+execute as @e[tag=moon.fpm,distance=..48] if score @s moon.fuid = #uid moon.fv run kill @s
 kill @e[tag=moon.fmin,distance=..{R + 24}]
 kill @e[tag=moon.ffx,distance=..{R + 24}]
 tag @a[distance=..{R + 30}] remove moon.fin

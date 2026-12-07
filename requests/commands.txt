@@ -1,10 +1,13 @@
-# Beast SMP 0.2.0 test (rerun for rage speed)
+# World Bosses with Beast SMP 0.3.0 bodies: shrine summon, fight, kill (all three)
 sleep 40
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_mod_reaver
-sleep 26
-data get storage moon:dbg qa.mr
+function moon:test/qa_worldbosses
+sleep 150
+data get storage moon:dbg qa.wb
+sleep 90
+data get storage moon:dbg qa.wb
+data get storage moon:dbg qa.wb_done
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill
