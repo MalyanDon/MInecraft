@@ -27,7 +27,13 @@ public final class ModEntities {
 	public static final EntityType<BossModel> THORNHEART = boss("thornheart", 6.0f, 9.0f);
 	public static final EntityType<BossModel> INFERNAL = boss("infernal", 6.0f, 9.0f);
 	public static final EntityType<BossModel> PRIMORDIAL = boss("primordial", 8.0f, 13.0f);
-	public static final List<EntityType<BossModel>> BOSS_MODELS = List.of(THORNHEART, INFERNAL, PRIMORDIAL);
+	// Moon bosses
+	public static final EntityType<BossModel> HARVESTER = boss("harvester", 6.0f, 7.0f);
+	public static final EntityType<BossModel> GRAND_LUNAR = boss("grand_lunar", 6.0f, 10.0f);
+	public static final EntityType<BossModel> MONOLITH = boss("monolith", 6.0f, 12.0f);
+	public static final EntityType<BossModel> WARDEN = boss("warden", 5.0f, 7.0f);
+	public static final EntityType<BossModel> COLOSSUS = boss("colossus", 9.0f, 16.0f);
+	public static final List<EntityType<BossModel>> BOSS_MODELS = List.of(THORNHEART, INFERNAL, PRIMORDIAL, HARVESTER, GRAND_LUNAR, MONOLITH, WARDEN, COLOSSUS);
 
 	private static EntityType<BossModel> boss(String id, float w, float h) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BeastSMP.MOD_ID, id));

@@ -10,7 +10,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from rig2geo import to_model, pos_model, bedrock_rot, qmul, qinv  # verified conversions
 
 P = 16.0
-POSES = ["rest", "slam", "sweep", "cast", "spin", "dead"]
+POSES = ["rest", "dead", "slam", "sweep", "cast", "spin", "spin2", "charge", "vent", "pulse", "open", "tilt",
+         "bash", "cleave", "shield", "strike", "laser", "raise", "shatter", "step_l", "step_r", "throw"]
+ALL = ["thornheart", "infernal", "primordial", "harvester", "grand_lunar", "monolith", "warden", "colossus"]
 
 # ------------------------------------------------------------------ painting
 def _noise(rng, base, var, S=64):
@@ -56,6 +58,23 @@ STYLE = {  # block -> (style, base colour, accent colour)
     "sea_lantern": ("glow", (190, 230, 220), (240, 255, 250)),
     "purple_concrete": ("glow", (120, 40, 170), (190, 100, 240)),
     "netherite_block": ("metal", (66, 60, 64), (110, 102, 108)),
+    "iron_block": ("metal", (200, 200, 204), (236, 236, 240)),
+    "iron_chain": ("metal", (60, 64, 76), (100, 104, 118)),
+    "lightning_rod": ("metal", (190, 110, 70), (230, 150, 100)),
+    "polished_deepslate": ("smooth", (70, 70, 76), (50, 50, 56)),
+    "cobbled_deepslate": ("rough", (74, 74, 80), (46, 46, 52)),
+    "redstone_block": ("glow", (190, 20, 10), (255, 80, 60)),
+    "yellow_concrete": ("glow", (240, 190, 30), (255, 230, 120)),
+    "cyan_stained_glass": ("glow", (60, 200, 220), (180, 250, 255)),
+    "light_blue_stained_glass": ("glow", (110, 180, 240), (210, 240, 255)),
+    "tinted_glass": ("smooth", (44, 36, 50), (70, 60, 80)),
+    "dark_prismarine": ("tiles", (52, 92, 76), (32, 62, 50)),
+    "black_wool": ("rough", (24, 22, 28), (40, 36, 44)),
+    "purple_wool": ("rough", (110, 40, 150), (140, 60, 180)),
+    "basalt": ("streaks", (80, 80, 86), (56, 56, 62)),
+    "budding_amethyst": ("crystal", (140, 90, 200), (220, 170, 255)),
+    "calcite": ("smooth", (222, 224, 220), (200, 202, 198)),
+    "tuff": ("rough", (108, 110, 100), (84, 86, 78)),
 }
 
 def paint(block, seed):
@@ -218,5 +237,5 @@ if __name__ == "__main__":
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "moon"))
     import boss_rigs as br
     out = sys.argv[1]
-    for n in (sys.argv[2:] or ["thornheart", "infernal", "primordial"]):
+    for n in (sys.argv[2:] or ALL):
         print(n, build(br, n, br.RIGS[n](), out))

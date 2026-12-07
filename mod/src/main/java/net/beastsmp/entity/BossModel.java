@@ -29,7 +29,8 @@ import java.util.List;
  * It cannot be hit, pushed or targeted. Spawned by the datapack (tag moon.fp) it removes itself if its boss is gone.
  */
 public class BossModel extends Mob implements GeoEntity {
-	public static final String[] POSES = {"rest", "slam", "sweep", "cast", "spin", "dead"};
+	public static final String[] POSES = {"rest", "dead", "slam", "sweep", "cast", "spin", "spin2", "charge", "vent", "pulse", "open", "tilt",
+			"bash", "cleave", "shield", "strike", "laser", "raise", "shatter", "step_l", "step_r", "throw"};
 	private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 	private int orphanChecks = 0;
 
