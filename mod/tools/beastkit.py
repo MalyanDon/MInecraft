@@ -254,7 +254,8 @@ class Model:
         return a
 
     # -------------------------------------------------------------- export
-    def export(self, outdir, modid="beastsmp", tex_w=256, density=1):
+    def export(self, outdir, modid="beastsmp", tex_w=256, density=1, yoff=0.0):
+        """yoff (px): shift the whole model vertically (bodies that ride a mob sit at its seat height)"""
         rng = random.Random(self.seed)
         # 1) paint every face, pack into atlas
         faces = []
@@ -289,17 +290,17 @@ class Model:
         # bedrock east/west are mirrored with x: swap so painting stays on the intended side
         bones = []
         for b in self.bones:
-            jb = {"name": b.name, "pivot": [round(-b.pivot[0], 4), round(b.pivot[1], 4), round(b.pivot[2], 4)]}
+            jb = {"name": b.name, "pivot": [round(-b.pivot[0], 4), round(b.pivot[1] + yoff, 4), round(b.pivot[2], 4)]}
             if b.parent is not None: jb["parent"] = b.parent.name
             if np.any(np.abs(b.rot) > 1e-6): jb["rotation"] = [round(-b.rot[0], 3), round(-b.rot[1], 3), round(b.rot[2], 3)]
             cubes = []
             for ci, c in enumerate(b.cubes):
                 o, s = c.origin, c.size
-                jc = {"origin": [round(-(o[0] + s[0]), 4), round(o[1], 4), round(o[2], 4)], "size": [round(v, 4) for v in s],
+                jc = {"origin": [round(-(o[0] + s[0]), 4), round(o[1] + yoff, 4), round(o[2], 4)], "size": [round(v, 4) for v in s],
                       "uv": {k: v for k, v in uv[(b.name, ci)].items()}}
                 if c.inflate: jc["inflate"] = c.inflate
                 if np.any(np.abs(c.rot) > 1e-6):
-                    jc["pivot"] = [round(-c.pivot[0], 4), round(c.pivot[1], 4), round(c.pivot[2], 4)]
+                    jc["pivot"] = [round(-c.pivot[0], 4), round(c.pivot[1] + yoff, 4), round(c.pivot[2], 4)]
                     jc["rotation"] = [round(-c.rot[0], 3), round(-c.rot[1], 3), round(c.rot[2], 3)]
                 cubes.append(jc)
             if cubes: jb["cubes"] = cubes

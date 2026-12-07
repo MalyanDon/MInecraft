@@ -691,23 +691,6 @@ schedule function moon:qa/mr_c 3s
 execute store success storage moon:dbg qa.mr.killed byte 1 unless entity @e[type=beastsmp:void_reaver,tag=moon.qa_mr]
 data modify storage moon:dbg qa.mr.done set value 1b
 """)
-    # ------------------------------------------------------------------ N. A/B: Moon mobs with vs without the Beast SMP body riding them
-    import re as _re
-    AB = ["sentinel", "wraith", "miner", "spitter", "mdrone"]
-    for k in AB:
-        FILES[f"mob/{k}/spawn_nobody"] = _re.sub(r',Passengers:\[\{id:"beastsmp:[^\]]*\]', "", FILES[f"mob/{k}/spawn"])
-    ABL = [f"{k}_body" for k in AB] + [f"{k}_none" for k in AB]
-    fn("test/qa_ab", "\n".join(common) + "\ndata remove storage moon:dbg qa.ab\nfunction moon:qa/mobs_go_ab")
-    fn("qa/mobs_go_ab", FILES["qa/mobs_go"].replace("function moon:qa/mob_0", "function moon:qa/ab_0"))
-    chain("ab", ABL,
-          lambda k: f"execute as {B} at @s positioned ~5 ~ ~ run function moon:mob/{k.rsplit('_', 1)[0]}/{'spawn' if k.endswith('_body') else 'spawn_nobody'}",
-          lambda k: (f"execute as {B} store result storage moon:dbg qa.ab.{k}.dmg_x10 int 1 run scoreboard players get @s moon.simdmg\n"
-                     f"execute as {B} at @s store result storage moon:dbg qa.ab.{k}.near_bot int 1 if entity @e[tag=moon.mob.{k.rsplit('_', 1)[0]},distance=..4]\n"
-                     f"execute as @e[tag=moon.mob.{k.rsplit('_', 1)[0]},limit=1] run data modify storage moon:dbg qa.ab.{k}.target set from entity @s Brain.memories.\"minecraft:attack_target\"\n"
-                     f"execute as {B} at @s as @e[tag=moon.mob.{k.rsplit('_', 1)[0]},distance=..30] run damage @s 2000 {HIT}"),
-          lambda k: "function moon:test/mobs_clear\nkill @e[tag=moon.dbody]",
-          "8s", "ab_end")
-    fn("qa/ab_end", "data modify storage moon:dbg qa.ab_done set value 1b")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""

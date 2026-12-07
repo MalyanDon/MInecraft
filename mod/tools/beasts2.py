@@ -434,22 +434,28 @@ ALL.update({"hippo": hippo, "rhino": rhino, "grizzly": grizzly})
 # ====================================================================== GORILLA (knuckle-walking silverback)
 def gorilla():
     m = Model("gorilla", seed=43)
-    fur = Fur((40, 38, 42), belly=(30, 28, 32), back=(34, 32, 36), strand=0.6, light=1.12)
-    silver = Fur((150, 150, 156), back=(120, 120, 126), strand=0.7)
-    skin_ = Paint((58, 54, 56), noise=0.05); dark = Paint((18, 16, 18), noise=0)
+    fur = Fur((58, 54, 56), belly=(44, 40, 42), back=(48, 44, 46), strand=0.8, light=1.18, dark=0.8, tip=(30, 28, 30))
+    silver = Fur((170, 168, 170), back=(136, 134, 138), strand=0.8, tip=(110, 108, 112))
+    skin_ = Fur((78, 72, 72), belly=(66, 60, 60), strand=0.05, dark=0.92); dark = Paint((18, 16, 18), noise=0)
     body = m.bone("body", (0, 22, 4), rot=(22, 0, 0))                     # torso pitched up: knuckle-walking stance
     body.box((0, 22, 2), (15, 14, 16), fur)
     body.box((0, 26.5, -3), (20, 8, 9), fur)                               # massive shoulders
-    body.box((0, 28.6, 4), (13, 3, 12), silver)                           # silver saddle
-    body.box((0, 22, 11), (13, 12, 6), silver)
-    body.box((0, 18, -4.8), (12, 10, 2), skin_)                           # bare chest
+    body.box((0, 28.9, 4), (15.2, 1.2, 15.2), silver)                     # silver saddle, flush with the back
+    body.box((0, 22, 11), (14, 12, 6), fur)
+    body.box((0, 28.1, 12.5), (14.2, 0.6, 6.2), silver)
+    for sx in (-1, 1): body.box((sx * 7.55, 26.5, 5), (0.4, 4, 13), silver)
+    for sx in (-1, 1): body.box((sx * 3.2, 21, -5.6), (6, 6, 2), skin_)      # pectorals
     head = body.bone("head", (0, 29, -6), rot=(-26, 0, 0))
     head.box((0, 31, -9), (9, 10, 9), fur)
-    head.box((0, 36.6, -7.5), (5, 3, 7), fur)                              # sagittal crest
-    head.box((0, 31.5, -13.8), (8, 5.5, 1.6), Paint((52, 48, 50), noise=0.04, overlay=eyes((60, 34, 20), pupil=(8, 6, 6), y=2, gap=2, size=2)))
+    head.box((0, 36.8, -7.2), (6, 4, 8), fur)                              # sagittal crest
+    head.box((0, 39.2, -6.6), (3.6, 2, 6), fur)
+    for sx in (-1, 1):
+        head.box((sx * 5.2, 30.5, -8), (1.6, 6, 6), fur)                   # cheek fur
+        body.box((sx * 9.5, 27.5, -2), (4, 7, 9), fur, rot=(0, 0, sx * 12))  # shaggy shoulders
+    head.box((0, 31.5, -13.8), (8, 5.5, 1.6), Paint((76, 70, 70), noise=0.04, overlay=eyes((96, 52, 24), pupil=(8, 6, 6), y=3, gap=2, size=2, brow=(30, 28, 28))))
     head.box((0, 34.6, -13.9), (9, 1.6, 2.2), skin_)                       # brow ridge
-    head.box((0, 28.4, -14.4), (6.4, 4.6, 3), skin_)                       # muzzle
-    head.box((0, 29.8, -15.95), (3, 1, 0.3), dark)                         # nostrils
+    head.box((0, 28.4, -14.6), (7, 4.6, 3.4), skin_)                       # muzzle
+    for sx in (-1, 1): head.box((sx * 1.3, 29.9, -16.35), (1.4, 1.2, 0.3), dark)   # flared nostrils
     jaw = head.bone("jaw", (0, 27, -11))
     jaw.box((0, 26, -13.4), (6, 2, 4), skin_)
     for sx in (-1, 1): head.box((sx * 4.8, 31, -9), (1, 2.4, 2), skin_)  # ears
