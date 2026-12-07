@@ -56,7 +56,7 @@ public final class ModEntities {
 	// Wild Earth land animals
 	public static final java.util.Map<WildBeast.Kind, EntityType<WildBeast>> WILD = new java.util.EnumMap<>(WildBeast.Kind.class);
 	static {
-		float[][] size = {{1.4f, 1.6f}, {1.2f, 1.4f}, {1.4f, 1.5f}, {1.8f, 1.6f}, {1.8f, 1.8f}, {1.4f, 1.6f}, {1.4f, 2.2f}, {0.8f, 0.9f}, {1.8f, 1.0f}};
+		float[][] size = {{1.4f, 1.6f}, {1.2f, 1.4f}, {1.4f, 1.5f}, {1.8f, 1.6f}, {1.8f, 1.8f}, {1.4f, 1.6f}, {1.4f, 2.2f}, {0.8f, 0.9f}, {1.8f, 1.0f}, {2.0f, 1.2f}, {2.4f, 2.0f}, {1.8f, 0.8f}};
 		for (WildBeast.Kind k : WildBeast.Kind.values()) {
 			ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BeastSMP.MOD_ID, k.id));
 			float[] s = size[k.ordinal()];

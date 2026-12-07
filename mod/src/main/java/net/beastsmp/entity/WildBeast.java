@@ -22,7 +22,17 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.ai.goal.LeapAtTargetGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -49,15 +59,24 @@ public class WildBeast extends Monster implements GeoEntity {
 		GRIZZLY("grizzly", 70, 10, 0.27, 0.8, 24, 1.2, "stand", false, false, false),
 		GORILLA("gorilla", 60, 11, 0.28, 0.8, 20, 1.2, "beat", false, true, false),
 		COBRA("cobra", 16, 4, 0.30, 0.0, 16, 0, "hood", false, false, false),
-		SCORPION("scorpion", 30, 5, 0.32, 0.2, 24, 0, null, false, false, false);
+		SCORPION("scorpion", 30, 5, 0.32, 0.2, 24, 0, null, false, false, false),
+		// water: 1 = water only, 2 = amphibious
+		SHARK("shark", 60, 9, 1.2, 0.6, 40, 0, null, false, false, false, 1),
+		KRAKEN("kraken", 90, 7, 0.9, 0.9, 32, 0, null, false, false, false, 1),
+		CROCODILE("crocodile", 50, 8, 0.48, 0.5, 24, 0, "lurk", false, false, false, 2);
 
 		public final String id, special;
 		final double hp, dmg, speed, kbRes, follow, attackKb;
 		final boolean leaps, neutral, pack;
+		final int water;
 		Kind(String id, double hp, double dmg, double speed, double kbRes, double follow, double attackKb, String special,
 			 boolean leaps, boolean neutral, boolean pack) {
+			this(id, hp, dmg, speed, kbRes, follow, attackKb, special, leaps, neutral, pack, 0);
+		}
+		Kind(String id, double hp, double dmg, double speed, double kbRes, double follow, double attackKb, String special,
+			 boolean leaps, boolean neutral, boolean pack, int water) {
 			this.id = id; this.hp = hp; this.dmg = dmg; this.speed = speed; this.kbRes = kbRes; this.follow = follow;
-			this.attackKb = attackKb; this.special = special; this.leaps = leaps; this.neutral = neutral; this.pack = pack;
+			this.attackKb = attackKb; this.special = special; this.leaps = leaps; this.neutral = neutral; this.pack = pack; this.water = water;
 		}
 	}
 
@@ -69,6 +88,33 @@ public class WildBeast extends Monster implements GeoEntity {
 	public WildBeast(EntityType<? extends Monster> type, Level level) {
 		super(type, level);
 		this.xpReward = 10;
+		if (this.kind().water > 0) {
+			this.moveControl = this.kind().water == 1 ? new SmoothSwimmingMoveControl(this, 85, 10, 0.02f, 0.1f, true)   // dolphin
+					: new SmoothSwimmingMoveControl(this, 85, 10, 0.2f, 0.5f, false);                    // axolotl-like
+			this.lookControl = new SmoothSwimmingLookControl(this, 10);
+			this.setPathfindingMalus(PathType.WATER, 0.0f);
+		}
+	}
+
+	@Override
+	protected PathNavigation createNavigation(Level level) {
+		Kind k = this.kind();
+		if (k != null && k.water == 1) return new WaterBoundPathNavigation(this, level);
+		if (k != null && k.water == 2) return new AmphibiousPathNavigation(this, level);
+		return super.createNavigation(level);
+	}
+
+	@Override public boolean canBreatheUnderwater() { return this.kind().water > 0; }
+	@Override public boolean isPushedByFluid() { return this.kind().water == 0; }
+
+	@Override
+	public void travel(Vec3 input) {
+		if (this.kind().water > 0 && this.isInWater()) {
+			this.moveRelative(this.getSpeed(), input);
+			this.move(MoverType.SELF, this.getDeltaMovement());
+			this.setDeltaMovement(this.getDeltaMovement().scale(0.9));
+			if (this.getTarget() == null) this.setDeltaMovement(this.getDeltaMovement().add(0.0, -0.005, 0.0));
+		} else super.travel(input);
 	}
 
 	public Kind kind() { return KIND_BY_TYPE.get(this.getType()); }
@@ -90,10 +136,11 @@ public class WildBeast extends Monster implements GeoEntity {
 
 	@Override
 	protected void registerGoals() {
-		this.goalSelector.addGoal(0, new FloatGoal(this));
+		if (this.kind().water == 0) this.goalSelector.addGoal(0, new FloatGoal(this));
 		if (this.kind().leaps) this.goalSelector.addGoal(2, new LeapAtTargetGoal(this, 0.42f));
 		this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, true));
-		this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
+		if (this.kind().water > 0) this.goalSelector.addGoal(5, new RandomSwimmingGoal(this, 1.0, 10));
+		if (this.kind().water != 1) this.goalSelector.addGoal(6, this.kind().water == 2 ? new RandomStrollGoal(this, 0.8) : new WaterAvoidingRandomStrollGoal(this, 0.8));
 		this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0f));
 		this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 		HurtByTargetGoal hurt = new HurtByTargetGoal(this);
@@ -133,6 +180,9 @@ public class WildBeast extends Monster implements GeoEntity {
 			case GRIZZLY, GORILLA -> SoundEvents.POLAR_BEAR_HURT;
 			case COBRA -> SoundEvents.SILVERFISH_HURT;
 			case SCORPION -> SoundEvents.SPIDER_HURT;
+			case SHARK -> SoundEvents.GUARDIAN_HURT;
+			case KRAKEN -> SoundEvents.SQUID_HURT;
+			case CROCODILE -> SoundEvents.TURTLE_HURT;
 		};
 	}
 	@Override protected SoundEvent getDeathSound() {
@@ -142,6 +192,9 @@ public class WildBeast extends Monster implements GeoEntity {
 			case GRIZZLY, GORILLA -> SoundEvents.POLAR_BEAR_DEATH;
 			case COBRA -> SoundEvents.SILVERFISH_DEATH;
 			case SCORPION -> SoundEvents.SPIDER_DEATH;
+			case SHARK -> SoundEvents.GUARDIAN_DEATH;
+			case KRAKEN -> SoundEvents.SQUID_DEATH;
+			case CROCODILE -> SoundEvents.TURTLE_DEATH;
 		};
 	}
 	@Override public float getVoicePitch() { return super.getVoicePitch() * 0.75f; }

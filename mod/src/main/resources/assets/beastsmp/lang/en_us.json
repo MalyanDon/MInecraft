@@ -17,5 +17,8 @@
  "entity.beastsmp.grizzly": "Grizzly Bear",
  "entity.beastsmp.gorilla": "Gorilla",
  "entity.beastsmp.cobra": "King Cobra",
- "entity.beastsmp.scorpion": "Giant Scorpion"
+ "entity.beastsmp.scorpion": "Giant Scorpion",
+ "entity.beastsmp.shark": "Great White Shark",
+ "entity.beastsmp.kraken": "Kraken",
+ "entity.beastsmp.crocodile": "Crocodile"
 }
