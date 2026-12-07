@@ -646,7 +646,7 @@ def adv(name, parent, icon, title, desc, frame="task", crit=None):
     else: a["display"]["background"] = "minecraft:block/grass_block_top"
     k = name.split("/")[-1]
     if name.startswith("kill/") and k in MOD:   # mod creatures: a real kill counts
-        a["criteria"]["m"] = {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": {"minecraft:entity_type": f"beastsmp:{k}"}}}
+        a["criteria"]["m"] = {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:entity_type": f"beastsmp:{k}"}}}}
         a["requirements"] = [["c", "m"]]
         a["rewards"] = {"function": "wild:credit_mod"}
     jdump(f"wild/advancement/{name}.json", a)

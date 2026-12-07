@@ -14,9 +14,9 @@
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 15,
-    "sha1": "1febaf6f766619dc248f2be719556b49cedef322",
-    "notes": "v15: kill-credit advancements use 26.3 entity_type key"
+    "version": 16,
+    "sha1": "b6e406b93e5918b059527d9b6bb884fad0a62d80",
+    "notes": "v16: kill-credit advancement in the vanilla 26.3 form"
   },
   "backup": {
     "id": 4,

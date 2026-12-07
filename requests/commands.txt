@@ -1,4 +1,4 @@
-# Wild Earth (v15) with Beast SMP 0.6.0 animals
+# Wild Earth (v16) with Beast SMP 0.6.0 animals
 sleep 40
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
