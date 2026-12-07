@@ -92,6 +92,9 @@ execute as {B} store result storage moon:dbg qa.bosses.{b}.dmg_x10 int 1 run sco
 execute as {B} store result storage moon:dbg qa.bosses.{b}.deaths int 1 run scoreboard players get @s moon.simdth
 execute as {B} store result storage moon:dbg qa.bosses.{b}.o2 int 1 run scoreboard players get @s moon.o2
 execute as @e[type=minecraft:ravager,tag=moon.fbase,limit=1] store result storage moon:dbg qa.bosses.{b}.hp_start int 1 run scoreboard players get @s moon.fhp
+execute store result storage moon:dbg qa.bosses.{b}.body int 1 if entity @e[type=beastsmp:{b},tag=moon.fpm]
+execute as @e[type=minecraft:ravager,tag=moon.fbase,limit=1] at @s store result storage moon:dbg qa.bosses.{b}.body_on_boss int 1 if entity @e[type=beastsmp:{b},tag=moon.fpm,distance=..1]
+execute store result storage moon:dbg qa.bosses.{b}.old_parts int 1 if entity @e[type=minecraft:block_display,tag=moon.fp.{b}]
 effect give {B} minecraft:instant_health 1 10 true
 function moon:qa/boss_{i}h
 """)
@@ -112,6 +115,7 @@ schedule function moon:qa/boss_{i}c 3s
 """)
         fn(f"qa/boss_{i}c", f"""
 execute store success storage moon:dbg qa.bosses.{b}.killed byte 1 unless entity @e[type=minecraft:ravager,tag=moon.fbase]
+execute store result storage moon:dbg qa.bosses.{b}.body_left int 1 if entity @e[type=beastsmp:{b}]
 data modify storage moon:dbg qa.bosses.{b}.defeated_flag set from storage moon:boss defeated.{b}
 execute as {B} store result storage moon:dbg qa.bosses.{b}.shards_in_inv int 1 run clear @s minecraft:command_block_minecart[minecraft:custom_data~{{moon:{{core_shard:"{b}"}}}}] 0
 execute as {B} at @s store result storage moon:dbg qa.bosses.{b}.loot_items int 1 if entity @e[type=minecraft:item,distance=..40]

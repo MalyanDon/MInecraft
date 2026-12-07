@@ -298,7 +298,7 @@ tag @e[type=!minecraft:player,type=!minecraft:marker,type=!minecraft:block_displ
         fn(f"boss/m/{kind}_call", f"function moon:mob/{kind}/spawn")
 
     # ------------------------------------------------------------------ per-boss generation
-    MOD_BODIES = {"thornheart", "infernal", "primordial"}
+    MOD_BODIES = {"thornheart", "infernal", "primordial", "harvester", "grand_lunar", "monolith", "warden", "colossus"}
     def gen_boss(bid, kind, name, color, R, scale, hp0, hpp, armor, tough, tblock, speed, hover, attacks, arena_extra="", tick_extra="", die_extra="", phase_hp=(66, 33), pre_try="", reset_extra=""):
         rig = RIGS[bid]
         anim = br.animated_parts(rig)
@@ -1390,6 +1390,7 @@ data modify storage moon:boss st.defeated set from storage moon:boss defeated
 execute as @e[type=minecraft:ravager,tag=moon.fbase] run function moon:boss/bar_rm
 kill @e[type=minecraft:ravager,tag=moon.fbase]
 kill @e[type=minecraft:block_display,tag=moon.fp]
+kill @e[tag=moon.fpm]
 kill @e[tag=moon.ffx]
 kill @e[tag=moon.fmin]
 scoreboard players set @e[type=minecraft:marker,tag=moon.farena] moon.fst 0

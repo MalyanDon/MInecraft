@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 65,
-    "sha1": "cdf8ee57cd4cf59343b22ee1e6e58704a15078f1",
+    "version": 66,
+    "sha1": "69efe123bbe660272b011ab11fd365c835e59b5b",
     "needs_restart": false,
-    "notes": "v65: boss cleanup removes the mod body reliably"
+    "notes": "v66: Moon bosses use Beast SMP GeckoLib bodies"
   },
   "restart": {
     "id": 1,
