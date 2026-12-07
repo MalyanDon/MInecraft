@@ -19,8 +19,8 @@
     "notes": "v13: hitbox debug counters"
   },
   "backup": {
-    "id": 2,
-    "reason": "full backup (retry)"
+    "id": 3,
+    "reason": "full backup (background job)"
   },
   "inventory": {
     "id": 1

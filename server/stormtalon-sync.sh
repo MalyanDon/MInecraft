@@ -13,7 +13,20 @@ source "$CONF"
 export GIT_SSH_COMMAND="ssh -i ${DEPLOY_KEY:-$HOME/.ssh/stormtalon_deploy} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
 LOG="$SERVER_DIR/logs/latest.log"
 mkdir -p "$STATE_DIR" "$BACKUP_DIR"
-exec 9>"$STATE_DIR/lock"; flock -n 9 || exit 0
+exec 9>"$STATE_DIR/lock"
+if ! flock -n 9; then
+  # another run holds the lock: if it has been running for more than 40 minutes it is hung - kill it and take over
+  owner=$(cat "$STATE_DIR/lock.pid" 2>/dev/null || true); started=$(cat "$STATE_DIR/lock.since" 2>/dev/null || echo 0)
+  if [ -n "$owner" ] && [ $(( $(date +%s) - started )) -gt 2400 ] && kill -0 "$owner" 2>/dev/null; then
+    pkill -TERM -g "$(ps -o pgid= -p "$owner" | tr -d ' ')" 2>/dev/null || kill -TERM "$owner" 2>/dev/null || true
+    sleep 5; kill -KILL "$owner" 2>/dev/null || true
+    echo "$(date -u '+%F %T') killed hung sync run $owner (started $(date -u -d @"$started" '+%T'))" >> "$STATE_DIR/watchdog.log"
+    flock -w 30 9 || exit 0
+  else
+    exit 0
+  fi
+fi
+echo $$ > "$STATE_DIR/lock.pid"; date +%s > "$STATE_DIR/lock.since"
 
 mc() {   # send one console command; prints its output when RCON is used
   if [ "${CMD_METHOD:-rcon}" = rcon ]; then
@@ -27,6 +40,11 @@ mc() {   # send one console command; prints its output when RCON is used
   fi
 }
 
+on_exit() {
+  if [ -f "$STATE_DIR/saving_off" ]; then mc "save-on" >/dev/null; rm -f "$STATE_DIR/saving_off"; fi
+}
+trap on_exit EXIT
+trap 'echo "$(date -u "+%F %T") sync run failed at line $LINENO: $BASH_COMMAND" >> "$STATE_DIR/errors.log"' ERR
 REPORT="$STATE_DIR/report.md"; : > "$REPORT"
 say() { echo "$*" >> "$REPORT"; }
 say "# Stormtalon server report"
@@ -204,48 +222,40 @@ if [ -n "$iq" ] && [ "$iq" != "$(cat "$STATE_DIR/inventory_done_id" 2>/dev/null)
 fi
 
 # ---------------- full server backup (requested by release/manifest.json "backup": {"id": N}) ----------------
-# Saves the world to disk with saving paused, then archives the whole server install (everything under the folder that holds the
-# server: world, mods, config, server.properties, datapacks, resource packs) except earlier backups. Checks free space first.
+# Started as a separate background job so a long or stuck archive can never block the sync. Saving is paused only while the
+# world folder is archived, and always switched back on (trap). Its result is reported by the next sync run.
 bq=$(python3 -c "import json;print(json.load(open('release/manifest.json')).get('backup',{}).get('id',''))")
-if [ -n "$bq" ] && [ "$bq" != "$(cat "$STATE_DIR/backup_done_id" 2>/dev/null)" ]; then
+if [ -n "$bq" ] && [ "$bq" != "$(cat "$STATE_DIR/backup_done_id" 2>/dev/null)" ] && [ ! -f "$STATE_DIR/backup_running" ]; then
   echo "$bq" > "$STATE_DIR/backup_done_id"
-  root=$(dirname "$(dirname "$WORLD_DIR")")            # e.g. /opt/minecraft
-  fdir="$root/backups/full"; mkdir -p "$fdir"
-  need=$(du -sk --exclude="$root/backups" "$root" 2>/dev/null | cut -f1)
-  avail=$(df -k --output=avail "$fdir" | tail -1)
-  say "## Full backup requested (#$bq)"
-  if [ "$avail" -lt "$need" ]; then
-    say "NOT done: not enough free disk space (need up to $((need / 1024)) MB, free $((avail / 1024)) MB)."
-  else
-    mc "save-off" >/dev/null; mc "save-all flush" >/dev/null; sleep 8
-    out="$fdir/full-$(date -u +%Y%m%d-%H%M%S).tar.gz"
-    if tar -czf "$out" -C "$(dirname "$root")" --exclude="$(basename "$root")/backups" "$(basename "$root")" 2>"$STATE_DIR/backup_err"; then ok=1; else ok=0; fi
-    mc "save-on" >/dev/null
-    say '```'
-    say "archive: $out"
-    say "size: $(du -h "$out" | cut -f1)   files: $(tar -tzf "$out" | wc -l)   sha256: $(sha256sum "$out" | cut -c1-16)..."
-    say "world level.dat inside: $(tar -tzf "$out" | grep -c 'world/level.dat$')   tar status: $([ $ok = 1 ] && echo OK || echo "warnings: $(tail -3 "$STATE_DIR/backup_err" | tr '\n' ' ')")"
-    say "disk free after: $(df -h --output=avail "$fdir" | tail -1)"
-    say '```'
-  fi
-  CHANGED=1
+  root=$(dirname "$(dirname "$WORLD_DIR")"); fdir="$root/backups/full"; mkdir -p "$fdir"
+  cat > "$STATE_DIR/backup_job.sh" <<JOB
+#!/usr/bin/env bash
+source "$CONF"
+mc() { mcrcon -H 127.0.0.1 -P "\${RCON_PORT:-25575}" -p "\$RCON_PASS" "\$1" 2>&1 || true; }
+out="$fdir/full-\$(date -u +%Y%m%d-%H%M%S).tar.gz"
+trap 'mc "save-on" >/dev/null; rm -f "$STATE_DIR/backup_running"' EXIT
+echo "started \$(date -u '+%F %T')" > "$STATE_DIR/backup_result"
+avail=\$(df -k --output=avail "$fdir" | tail -1); need=\$(du -sk --exclude="$root/backups" "$root" 2>/dev/null | cut -f1 || echo 0)
+if [ "\$avail" -lt "\${need:-0}" ]; then echo "NOT done: not enough disk (need \$((need/1024)) MB, free \$((avail/1024)) MB)" > "$STATE_DIR/backup_result"; exit 0; fi
+mc "save-off" >/dev/null; mc "save-all flush" >/dev/null; sleep 10
+timeout 3h nice -n 10 tar -czf "\$out" -C "$(dirname "$root")" --exclude="$(basename "$root")/backups" --warning=no-file-changed "$(basename "$root")" 2>"$STATE_DIR/backup_err"; rc=\$?
+mc "save-on" >/dev/null
+{ echo "finished \$(date -u '+%F %T')  exit=\$rc  (0 = ok, 1 = files changed while reading, 124 = timed out)"
+  echo "archive: \$out"; echo "size: \$(du -h "\$out" | cut -f1)   files: \$(tar -tzf "\$out" | wc -l)"
+  echo "world level.dat inside: \$(tar -tzf "\$out" | grep -c 'world/level.dat\$')"
+  echo "disk free after: \$(df -h --output=avail "$fdir" | tail -1)"; } > "$STATE_DIR/backup_result"
+JOB
+  chmod +x "$STATE_DIR/backup_job.sh"; touch "$STATE_DIR/backup_running"
+  setsid nohup bash "$STATE_DIR/backup_job.sh" > /dev/null 2>&1 < /dev/null &
+  say "## Full backup #$bq started in the background (result in a later report)"; CHANGED=1
 fi
-
-# ---------------- Beast SMP mod (built by GitHub Actions into release/mods/beastsmp.jar, sha1 in manifest "beastsmp_mod") ----
-ms=$(python3 -c "import json;print(json.load(open('release/manifest.json')).get('beastsmp_mod',{}).get('sha1',''))")
-if [ -n "$ms" ] && [ -f release/mods/beastsmp.jar ] && [ "$ms" != "$(cat "$STATE_DIR/mod_installed_sha" 2>/dev/null)" ]; then
-  if [ "$(sha1sum release/mods/beastsmp.jar | cut -c1-40)" = "$ms" ]; then
-    mdir="$(dirname "$WORLD_DIR")/mods"
-    if [ -f "$mdir/beastsmp.jar" ]; then cp "$mdir/beastsmp.jar" "$BACKUP_DIR/beastsmp-prev.jar"; echo "$BACKUP_DIR/beastsmp-prev.jar" > "$STATE_DIR/restart_rollback_mod"; else echo "none" > "$STATE_DIR/restart_rollback_mod"; fi
-    cp release/mods/beastsmp.jar "$mdir/beastsmp.jar"
-    echo "$ms" > "$STATE_DIR/mod_installed_sha"
-    mv_=$(python3 -c "import json;print(json.load(open('release/manifest.json'))['beastsmp_mod'].get('version','?'))")
-    echo "Beast SMP mod $mv_" >> "$STATE_DIR/restart_reasons"
-    say "## Beast SMP mod $mv_ copied into mods/ - takes effect at the next safe restart"
-    CHANGED=1
-  else
-    say "## Beast SMP mod jar sha1 does not match the manifest - not installed"; CHANGED=1
-  fi
+if [ -f "$STATE_DIR/backup_result" ] && [ ! -f "$STATE_DIR/backup_running" ] && grep -q "^finished\|^NOT" "$STATE_DIR/backup_result" && [ "$(cat "$STATE_DIR/backup_reported" 2>/dev/null)" != "$(md5sum < "$STATE_DIR/backup_result")" ]; then
+  say "## Full backup result"; say '```'; cat "$STATE_DIR/backup_result" >> "$REPORT"; tail -3 "$STATE_DIR/backup_err" 2>/dev/null >> "$REPORT" || true; say '```'
+  md5sum < "$STATE_DIR/backup_result" > "$STATE_DIR/backup_reported"; CHANGED=1
+fi
+# a heartbeat every 6 hours so a silent server is noticed
+if [ $(( $(date +%s) - $(stat -c %Y reports/latest.md 2>/dev/null || echo 0) )) -gt 21600 ]; then
+  say "## Heartbeat (no other changes)"; tail -5 "$STATE_DIR/errors.log" 2>/dev/null | sed 's/^/    /' >> "$REPORT" || true; tail -3 "$STATE_DIR/watchdog.log" 2>/dev/null | sed 's/^/    /' >> "$REPORT" || true; CHANGED=1
 fi
 
 # ---------------- safe restart (queued by installs or by release/manifest.json "restart") ----------------
