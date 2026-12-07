@@ -14,9 +14,9 @@
     "reason": "activate Moon Stage A (lunar clock + timeline, Moon v7)"
   },
   "wild": {
-    "version": 14,
-    "sha1": "1c8a81ea672a9f1d5b828bcb6610d3e2b85c0499",
-    "notes": "v14: land animals are Beast SMP mod creatures (real AI + GeckoLib models)"
+    "version": 15,
+    "sha1": "1febaf6f766619dc248f2be719556b49cedef322",
+    "notes": "v15: kill-credit advancements use 26.3 entity_type key"
   },
   "backup": {
     "id": 4,
