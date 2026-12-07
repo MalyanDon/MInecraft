@@ -64,17 +64,21 @@ function moon:qa/mob_0
     fn("qa/mobs_end", "data modify storage moon:dbg qa.mobs_done set value 1b")
 
     # ------------------------------------------------------------------ B. Moon bosses (same platform)
-    fn("qa/bosses", "\n".join(common) + f"""
-data remove storage moon:dbg qa.bosses
+    fn("qa/bosses_arena", """
 execute in moon:moon run forceload add 2960 2960 3040 3040
 execute in moon:moon run fill 2970 149 2970 3030 149 2999 minecraft:andesite
 execute in moon:moon run fill 2970 149 3000 3030 149 3030 minecraft:andesite
 execute in moon:moon run fill 2971 150 2971 3029 165 2999 minecraft:air
 execute in moon:moon run fill 2971 150 3000 3029 165 3029 minecraft:air
-execute in moon:moon run fill 2970 150 2970 3030 157 2970 minecraft:glass
-execute in moon:moon run fill 2970 150 3030 3030 157 3030 minecraft:glass
-execute in moon:moon run fill 2970 150 2970 2970 157 3030 minecraft:glass
-execute in moon:moon run fill 3030 150 2970 3030 157 3030 minecraft:glass
+execute in moon:moon run fill 2970 150 2970 3030 166 2970 minecraft:glass
+execute in moon:moon run fill 2970 150 3030 3030 166 3030 minecraft:glass
+execute in moon:moon run fill 2970 150 2970 2970 166 3030 minecraft:glass
+execute in moon:moon run fill 3030 150 2970 3030 166 3030 minecraft:glass
+execute in moon:moon run fill 2970 167 2970 3030 167 3030 minecraft:glass
+""")
+    fn("qa/bosses", "\n".join(common) + f"""
+data remove storage moon:dbg qa.bosses
+function moon:qa/bosses_arena
 execute as {B} in moon:moon run tp @s 3000 150 3000 0 0
 function moon:test/sim_equip
 {tough}
@@ -277,7 +281,7 @@ execute in minecraft:overworld run forceload remove {bx - 10} {bz - 10} {bx + 10
 data modify storage moon:dbg qa.rocket_done set value 1b
 """)
     fn("test/qa_colossus", "\n".join(common) + f"""
-execute in moon:moon run forceload add 2960 2960 3040 3040
+function moon:qa/bosses_arena
 execute as {B} in moon:moon run tp @s 3000 150 3000 0 0
 function moon:test/sim_equip
 {tough}

@@ -1,13 +1,11 @@
-# Moon bosses with Beast SMP 0.4.0 bodies
+# Colossus rerun in the walled + roofed test arena
 sleep 40
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_bosses
-sleep 170
-data get storage moon:dbg qa.bosses
-sleep 120
-data get storage moon:dbg qa.bosses
-data get storage moon:dbg qa.bosses_done
+data remove storage moon:dbg qa.bosses
+function moon:test/qa_colossus
+sleep 60
+data get storage moon:dbg qa.bosses.colossus
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill

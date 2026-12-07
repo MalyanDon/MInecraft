@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 66,
-    "sha1": "69efe123bbe660272b011ab11fd365c835e59b5b",
+    "version": 67,
+    "sha1": "30a1ae69a013620ad22ee25d15bf49d2e884d8e3",
     "needs_restart": false,
-    "notes": "v66: Moon bosses use Beast SMP GeckoLib bodies"
+    "notes": "v67: boss QA arena walls + roof"
   },
   "restart": {
     "id": 1,
