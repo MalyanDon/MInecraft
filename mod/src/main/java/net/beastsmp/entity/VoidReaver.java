@@ -9,7 +9,6 @@ import com.geckolib.animation.object.PlayState;
 import com.geckolib.constant.DefaultAnimations;
 import com.geckolib.util.GeckoLibUtil;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -157,8 +156,6 @@ public class VoidReaver extends Monster implements GeoEntity {
 		if (speed != null) speed.setBaseValue(0.38);
 		level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 2.0f, 0.7f);
 		level.sendParticles(ParticleTypes.SCULK_SOUL, this.getX(), this.getY() + 2, this.getZ(), 40, 1.2, 1, 1.2, 0.05);
-		for (Player p : playersNear(32.0))
-			p.displayClientMessage(Component.literal("The Void Reaver is enraged!").withStyle(s -> s.withColor(0xAA00AA).withBold(true)), true);
 	}
 
 	@Override protected SoundEvent getAmbientSound() { return null; }
