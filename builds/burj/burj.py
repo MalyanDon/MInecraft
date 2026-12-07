@@ -9,7 +9,7 @@ import gzip, io, math, struct, sys, time
 import numpy as np
 
 H = 830
-N = 118                      # plan size (x, z)
+N = 220                      # plan size (x, z): tower + plaza, lake, palms, ring road
 C = N // 2                   # tower axis
 CORE_R = 12                  # hexagonal hub radius (centre to vertex)
 WINGS = [0.0, 120.0, 240.0]  # wing directions (degrees from +z)
@@ -54,6 +54,25 @@ def bed(f, part): return B(f"minecraft:white_bed[facing={f},occupied=false,part=
 def door(f, half): return B(f"minecraft:dark_oak_door[facing={f},half={half},hinge=left,open=false,powered=false]")
 def ladder(f): return B(f"minecraft:ladder[facing={f},waterlogged=false]")
 TIP = B("minecraft:lightning_rod[facing=up,powered=false,waterlogged=false]")
+COUNTER = B("minecraft:smooth_quartz")
+SINK = B("minecraft:water_cauldron[level=3]")
+STOVE = B("minecraft:smoker[facing=north,lit=false]")
+FRIDGE = B("minecraft:iron_block")
+TV = B("minecraft:black_concrete")
+SOFA = {f: B(f"minecraft:gray_wool") for f in ("north",)}
+SOFA_S = {f: B(f"minecraft:spruce_stairs[facing={f},half=bottom,shape=straight,waterlogged=false]") for f in ("north", "south", "east", "west")}
+TABLE = B("minecraft:dark_oak_slab[type=top,waterlogged=false]")
+GOLD = B("minecraft:gold_block")
+CHANDELIER = B("minecraft:lantern[hanging=true,waterlogged=false]")
+CHAIN_V = B("minecraft:iron_chain[axis=y,waterlogged=false]")
+LOG = B("minecraft:stripped_jungle_log[axis=y]")
+LEAF = B("minecraft:jungle_leaves[distance=7,persistent=true,waterlogged=false]")
+ROAD = B("minecraft:gray_concrete")
+LINE = B("minecraft:white_concrete")
+GRASS = B("minecraft:grass_block[snowy=false]")
+POOL_FLOOR = B("minecraft:prismarine")
+POOL_LIGHT = B("minecraft:sea_lantern")
+FOUNTAIN = B("minecraft:light_blue_stained_glass")
 BEACON_LIGHT = B("minecraft:redstone_lamp[lit=true]")
 
 A = np.zeros((N, H, N), dtype=np.uint8)          # [x, y, z]
@@ -107,14 +126,49 @@ def wing_lengths(yy):
 def wing_width(yy): return 32 - 6 * min(1.0, yy / 600)
 
 # ------------------------------------------------------------------ build
+def palm(x, z, h):
+    if not (2 <= x < N - 2 and 2 <= z < N - 2): return
+    for yy in range(1, h + 1): A[x, yy, z] = LOG
+    top = h + 1
+    A[x, top, z] = LEAF
+    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+        for k in range(1, 4):
+            xx, zz, yy = x + dx * k, z + dz * k, top - (1 if k == 3 else 0)
+            if 0 <= xx < N and 0 <= zz < N: A[xx, yy, zz] = LEAF
+
 def plaza():
-    A[:, 0, :] = PLAZA
     r = np.sqrt(X ** 2 + Z ** 2)
-    for i in range(3):                                   # reflecting pools between the wings
+    A[:, 0, :] = PLAZA
+    A[:, 0, :][(r > 72) & (r <= 82)] = ROAD                                 # ring road
+    A[:, 0, :][(r > 76.6) & (r <= 77.4) & (np.floor(np.degrees(np.arctan2(Z, X))) % 6 < 3)] = LINE
+    A[:, 0, :][r > 82] = GRASS
+    # the lake in front of the tower (south), with a lit fountain basin
+    lake = ((X / 46.0) ** 2 + ((Z - 86) / 20.0) ** 2 <= 1.0) & (Z > 58)
+    A[:, 0, :][lake] = WATER
+    rim = dilate(lake) & ~lake
+    A[:, 0, :][rim] = RIM
+    sub = lake.copy()
+    A[:, 0, :][sub] = WATER
+    # fountain jets: thin glass columns of varying height in an arc
+    for k in range(-8, 9):
+        x = C + k * 4; z = C + 82 + int(abs(k) * 0.8)
+        if 0 <= x < N and 0 <= z < N:
+            hgt = 3 + (8 - abs(k)) // 2
+            for yy in range(1, hgt + 1): A[x, yy, z] = FOUNTAIN
+            A[x, 0, z] = POOL_LIGHT
+    # reflecting pools between the wings
+    for i in range(3):
         a = math.radians(60 + 120 * i); dx, dz = math.sin(a), math.cos(a)
         d = np.sqrt((X - dx * 44) ** 2 + (Z - dz * 44) ** 2)
         A[:, 0, :][(d <= 9)] = WATER
         A[:, 0, :][(d > 9) & (d <= 10)] = RIM
+    # palms: ring around the plaza + boulevard along the lake
+    for k in range(36):
+        a = 2 * math.pi * k / 36
+        x, z = int(round(C + 66 * math.sin(a))), int(round(C + 66 * math.cos(a)))
+        if A[x, 0, z] == PLAZA: palm(x, z, 7 + (k * 7) % 4)
+    for k in range(-5, 6):
+        palm(C + k * 9, C + 108, 8 + (k * 3) % 3)
 
 def dilate(m):
     e = m.copy()
@@ -216,6 +270,26 @@ def rooms(inside, y0, h, kind, W):
                 if inside[sx, sz] and A[sx, y0, sz] == AIR: A[sx, y0, sz] = SHELF; A[sx, y0 + 1, sz] = SHELF
                 qx, qz = int(round(C + (al + 3) * dx + side * (depth - 1) * dz)), int(round(C + (al + 3) * dz - side * (depth - 1) * dx))
                 if inside[qx, qz] and A[qx, y0, qz] == AIR: A[qx, y0, qz] = PLANT
+                if kind == "res":
+                    # kitchen run along the partition wall nearest the corridor: counter, sink, stove, fridge
+                    for kk, blk in enumerate((COUNTER, SINK, STOVE, COUNTER, FRIDGE)):
+                        kx, kz = int(round(C + (al - 3) * dx + side * (3.5 + kk) * dz)), int(round(C + (al - 3) * dz - side * (3.5 + kk) * dx))
+                        if 0 <= kx < N and 0 <= kz < N and inside[kx, kz] and A[kx, y0, kz] == AIR:
+                            A[kx, y0, kz] = blk
+                            if blk == FRIDGE: A[kx, y0 + 1, kz] = FRIDGE
+                    # living: TV on the far partition, sofa facing it, dining table + chairs
+                    tx, tz = int(round(C + (al + 3) * dx + side * 4.5 * dz)), int(round(C + (al + 3) * dz - side * 4.5 * dx))
+                    if inside[tx, tz] and A[tx, y0 + 1, tz] == AIR: A[tx, y0 + 1, tz] = TV
+                    fs = nearest_face(dx, dz)
+                    for kk in (-1, 0, 1):
+                        sx_, sz_ = int(round(C + (al - 0.5) * dx + side * (4.5 + kk) * dz)), int(round(C + (al - 0.5) * dz - side * (4.5 + kk) * dx))
+                        if inside[sx_, sz_] and A[sx_, y0, sz_] == AIR: A[sx_, y0, sz_] = SOFA_S[opposite(fs)]
+                    tbx, tbz = int(round(C + al * dx + side * 7 * dz)), int(round(C + al * dz - side * 7 * dx))
+                    if inside[tbx, tbz] and A[tbx, y0, tbz] == AIR:
+                        A[tbx, y0, tbz] = TABLE
+                        for ddx, ddz, f in ((1, 0, "west"), (-1, 0, "east"), (0, 1, "north"), (0, -1, "south")):
+                            if inside[tbx + ddx, tbz + ddz] and A[tbx + ddx, y0, tbz + ddz] == AIR:
+                                A[tbx + ddx, y0, tbz + ddz] = CHAIR[f]
 
 def offices(inside, y0):
     for i in range(3):
@@ -239,6 +313,16 @@ def lounge(inside, edge, y0, kind):
     if kind == "lobby":
         cols = inside & (X % 9 == 0) & (Z % 9 == 0)
         for yy in range(y0, y0 + 7): A[:, yy, :][cols] = CORE
+        A[:, y0, :][cols] = GOLD; A[:, y0 + 6, :][cols] = GOLD
+        # reception desk in front of the core on the south wing, fountain basin, chandeliers
+        for k in range(-4, 5):
+            A[C + k, y0, C + 16] = GOLD if abs(k) == 4 else COUNTER
+        r = np.sqrt(X ** 2 + (Z - 26) ** 2)
+        A[:, y0, :][inside & (r <= 3.2) & (r > 2.2)] = RIM
+        A[:, y0, :][inside & (r <= 2.2)] = WATER
+        A[C, y0, C + 26] = RIM; A[C, y0 + 1, C + 26] = FOUNTAIN; A[C, y0 + 2, C + 26] = FOUNTAIN
+        chand = inside & (X % 9 == 4) & (Z % 9 == 4)
+        A[:, y0 + 6, :][chand] = CHAIN_V; A[:, y0 + 5, :][chand] = CHANDELIER
 
 def pavilions():
     """glass entrance pavilions at the three wing tips (like the real ground-level entries)"""
