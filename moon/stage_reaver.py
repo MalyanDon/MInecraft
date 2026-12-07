@@ -77,6 +77,12 @@ execute if score #rvs moon.rv matches ..26 positioned ^ ^ ^2 if block ~ ~ ~ #min
     # heavy and grounded: barely any knockback (in low gravity a normal ravager hit launches players out of the arena)
     FILES["mob/reaver/spawn"] = FILES["mob/reaver/spawn"].replace('{id:"minecraft:movement_speed",base:0.31d}]',
         '{id:"minecraft:movement_speed",base:0.31d},{id:"minecraft:attack_knockback",base:0.2d},{id:"minecraft:knockback_resistance",base:1.0d}]', 1)
+    # Beast SMP mod is on the server: natural Reavers are now the real GeckoLib creature (abilities live in Java).
+    # The block-display version stays available as mob/reaver/spawn_dp.
+    FILES["mob/reaver/spawn_dp"] = FILES["mob/reaver/spawn"]
+    FILES["mob/reaver/spawn"] = 'summon beastsmp:void_reaver ~ ~ ~ {Tags:["moon.mob","moon.mob.reaver"],CustomName:{text:"Void Reaver",color:"dark_purple"}}\n'
+    for k in ("mob/nat_surface", "den/pop"):
+        FILES[k] = FILES[k].replace("@e[type=minecraft:ravager,tag=moon.mob.reaver,distance=..150]", "@e[tag=moon.mob.reaver,distance=..150]")
     fn("test/summon_reaver", "execute positioned ^ ^ ^10 run function moon:mob/reaver/spawn")
 
     # ---------------- live showcase: bring a player (Shini) safely in front of a Void Reaver, then back where they were

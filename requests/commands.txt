@@ -1,9 +1,9 @@
-# Beast SMP mod test: real GeckoLib Void Reaver vs the bot
-sleep 15
+# Beast SMP 0.2.0 test: Void Reaver abilities (rend/lance/rage) vs the bot
+sleep 40
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
 function moon:test/qa_mod_reaver
-sleep 22
+sleep 26
 data get storage moon:dbg qa.mr
 function moon:test/qa_bot_home
 sleep 2

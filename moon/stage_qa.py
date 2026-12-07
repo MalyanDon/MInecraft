@@ -653,6 +653,12 @@ execute as @e[type=beastsmp:void_reaver,tag=moon.qa_mr,limit=1] run data modify 
 execute as {B} store result storage moon:dbg qa.mr.bot_dmg_x10 int 1 run scoreboard players get @s moon.simdmg
 execute as {B} store result storage moon:dbg qa.mr.bot_deaths int 1 run scoreboard players get @s moon.simdth
 execute as {B} run data modify storage moon:dbg qa.mr.bot_pos set from entity @s Pos
+execute as @e[type=beastsmp:void_reaver,tag=moon.qa_mr] run damage @s 220 {HIT}
+schedule function moon:qa/mr_r 3s
+""")
+    fn("qa/mr_r", f"""
+execute as @e[type=beastsmp:void_reaver,tag=moon.qa_mr,limit=1] store result storage moon:dbg qa.mr.rage_hp float 1 run data get entity @s Health
+execute as @e[type=beastsmp:void_reaver,tag=moon.qa_mr,limit=1] store result storage moon:dbg qa.mr.rage_speed_x100 int 100 run attribute @s minecraft:movement_speed base get
 execute as @e[type=beastsmp:void_reaver,tag=moon.qa_mr] run damage @s 400 {HIT}
 schedule function moon:qa/mr_c 3s
 """)
