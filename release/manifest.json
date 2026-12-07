@@ -19,11 +19,11 @@
     "notes": "v13: hitbox debug counters"
   },
   "backup": {
-    "id": 3,
-    "reason": "full backup (background job)"
+    "id": 4,
+    "reason": "full backup (fixed paths)"
   },
   "inventory": {
-    "id": 1
+    "id": 2
   },
   "beastsmp_mod": {
     "sha1": "05d2d64acc9b5dc63365dc22714e7284162b8734",

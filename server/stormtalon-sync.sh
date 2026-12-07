@@ -216,7 +216,7 @@ if [ -n "$iq" ] && [ "$iq" != "$(cat "$STATE_DIR/inventory_done_id" 2>/dev/null)
   say "## Server inventory (#$iq)"
   say '### mods/'; say '```'; ls -1 "$sroot/mods" 2>/dev/null >> "$REPORT" || say "(no mods folder at $sroot/mods)"; say '```'
   say '### world datapacks/'; say '```'; ls -1 "$WORLD_DIR/datapacks" >> "$REPORT"; say '```'
-  say '### full backups'; say '```'; ls -lh "$root/backups/full" 2>/dev/null >> "$REPORT" || say "(none)"; say "free disk: $(df -h --output=avail "$root" | tail -1)"; say '```'
+  say '### full backups'; say '```'; ls -lh "$BACKUP_DIR/full" 2>/dev/null >> "$REPORT" || say "(none)"; say "free disk: $(df -h --output=avail "$SERVER_DIR" | tail -1)"; say '```'
   say '### loader'; say '```'; grep -m3 -iE "Loading Minecraft|Fabric Loader|Loading [0-9]+ mods" "$sroot/logs/latest.log" "$LOG" 2>/dev/null >> "$REPORT"; say '```'
   CHANGED=1
 fi
@@ -227,7 +227,7 @@ fi
 bq=$(python3 -c "import json;print(json.load(open('release/manifest.json')).get('backup',{}).get('id',''))")
 if [ -n "$bq" ] && [ "$bq" != "$(cat "$STATE_DIR/backup_done_id" 2>/dev/null)" ] && [ ! -f "$STATE_DIR/backup_running" ]; then
   echo "$bq" > "$STATE_DIR/backup_done_id"
-  root=$(dirname "$(dirname "$WORLD_DIR")"); fdir="$root/backups/full"; mkdir -p "$fdir"
+  root="$SERVER_DIR"; fdir="$BACKUP_DIR/full"; mkdir -p "$fdir"
   cat > "$STATE_DIR/backup_job.sh" <<JOB
 #!/usr/bin/env bash
 source "$CONF"
@@ -235,10 +235,10 @@ mc() { mcrcon -H 127.0.0.1 -P "\${RCON_PORT:-25575}" -p "\$RCON_PASS" "\$1" 2>&1
 out="$fdir/full-\$(date -u +%Y%m%d-%H%M%S).tar.gz"
 trap 'mc "save-on" >/dev/null; rm -f "$STATE_DIR/backup_running"' EXIT
 echo "started \$(date -u '+%F %T')" > "$STATE_DIR/backup_result"
-avail=\$(df -k --output=avail "$fdir" | tail -1); need=\$(du -sk --exclude="$root/backups" "$root" 2>/dev/null | cut -f1 || echo 0)
+avail=\$(df -k --output=avail "$fdir" | tail -1); need=\$(du -sk --exclude="$root/backups" --exclude="$BACKUP_DIR" "$root" 2>/dev/null | cut -f1 || echo 0)
 if [ "\$avail" -lt "\${need:-0}" ]; then echo "NOT done: not enough disk (need \$((need/1024)) MB, free \$((avail/1024)) MB)" > "$STATE_DIR/backup_result"; exit 0; fi
 mc "save-off" >/dev/null; mc "save-all flush" >/dev/null; sleep 10
-timeout 3h nice -n 10 tar -czf "\$out" -C "$(dirname "$root")" --exclude="$(basename "$root")/backups" --warning=no-file-changed "$(basename "$root")" 2>"$STATE_DIR/backup_err"; rc=\$?
+timeout 3h nice -n 10 tar -czf "\$out" -C "$(dirname "$root")" --exclude="$(basename "$root")/backups" --exclude="\${BACKUP_DIR#/}" --exclude="$(basename "$root")/\${BACKUP_DIR#$root/}" --warning=no-file-changed "$(basename "$root")" 2>"$STATE_DIR/backup_err"; rc=\$?
 mc "save-on" >/dev/null
 { echo "finished \$(date -u '+%F %T')  exit=\$rc  (0 = ok, 1 = files changed while reading, 124 = timed out)"
   echo "archive: \$out"; echo "size: \$(du -h "\$out" | cut -f1)   files: \$(tar -tzf "\$out" | wc -l)"
@@ -256,6 +256,31 @@ fi
 # a heartbeat every 6 hours so a silent server is noticed
 if [ $(( $(date +%s) - $(stat -c %Y reports/latest.md 2>/dev/null || echo 0) )) -gt 21600 ]; then
   say "## Heartbeat (no other changes)"; tail -5 "$STATE_DIR/errors.log" 2>/dev/null | sed 's/^/    /' >> "$REPORT" || true; tail -3 "$STATE_DIR/watchdog.log" 2>/dev/null | sed 's/^/    /' >> "$REPORT" || true; CHANGED=1
+fi
+
+# ---------------- Beast SMP mod (built by GitHub Actions into release/mods/beastsmp.jar, sha1 in manifest "beastsmp_mod") ----
+ms=$(python3 -c "import json;print(json.load(open('release/manifest.json')).get('beastsmp_mod',{}).get('sha1',''))")
+if [ -n "$ms" ] && [ -f release/mods/beastsmp.jar ] && [ "$ms" != "$(cat "$STATE_DIR/mod_installed_sha" 2>/dev/null)" ]; then
+  if [ "$(sha1sum release/mods/beastsmp.jar | cut -c1-40)" = "$ms" ]; then
+    mdir="$(dirname "$WORLD_DIR")/mods"
+    # mods/ belongs to the minecraft user: try a normal copy, then sudo -n (never blocks), else report once
+    put_mod() { cp "$1" "$mdir/beastsmp.jar" 2>/dev/null || sudo -n install -m 644 -o "$(stat -c %U "$mdir")" -g "$(stat -c %G "$mdir")" "$1" "$mdir/beastsmp.jar" 2>/dev/null; }
+    if [ -f "$mdir/beastsmp.jar" ]; then cp "$mdir/beastsmp.jar" "$BACKUP_DIR/beastsmp-prev.jar" 2>/dev/null || true; prev="$BACKUP_DIR/beastsmp-prev.jar"; else prev=none; fi
+    mv_=$(python3 -c "import json;print(json.load(open('release/manifest.json'))['beastsmp_mod'].get('version','?'))")
+    if put_mod release/mods/beastsmp.jar; then
+      echo "$prev" > "$STATE_DIR/restart_rollback_mod"
+      echo "$ms" > "$STATE_DIR/mod_installed_sha"
+      echo "Beast SMP mod $mv_" >> "$STATE_DIR/restart_reasons"
+      say "## Beast SMP mod $mv_ copied into mods/ - takes effect at the next safe restart"; CHANGED=1
+    elif [ "$(cat "$STATE_DIR/mod_perm_nag" 2>/dev/null)" != "$ms" ]; then
+      echo "$ms" > "$STATE_DIR/mod_perm_nag"
+      say "## Beast SMP mod NOT installed: $mdir is not writable by $(whoami) and sudo -n is not allowed for it."
+      say "One-time fix on the server: sudo setfacl -m u:$(whoami):rwx $mdir   (or: sudo chgrp $(whoami) $mdir && sudo chmod g+w $mdir)"
+      CHANGED=1
+    fi
+  else
+    say "## Beast SMP mod jar sha1 does not match the manifest - not installed"; CHANGED=1
+  fi
 fi
 
 # ---------------- safe restart (queued by installs or by release/manifest.json "restart") ----------------
@@ -306,7 +331,7 @@ if [ -s "$STATE_DIR/restart_reasons" ]; then
         rb=$(cat "$STATE_DIR/restart_rollback_moon" 2>/dev/null || true)
         if [ -n "$rb" ] && [ -f "$rb" ]; then cp "$rb" "$WORLD_DIR/datapacks/Moon_Datapack.zip"; echo "rolledback" > "$STATE_DIR/moon_installed_version"; say "restored $rb"; fi
         rbm=$(cat "$STATE_DIR/restart_rollback_mod" 2>/dev/null || true)
-        if [ "$rbm" = none ]; then rm -f "$(dirname "$WORLD_DIR")/mods/beastsmp.jar"; say "removed the new Beast SMP mod"; elif [ -n "$rbm" ] && [ -f "$rbm" ]; then cp "$rbm" "$(dirname "$WORLD_DIR")/mods/beastsmp.jar"; say "restored the previous Beast SMP mod"; fi
+        if [ "$rbm" = none ]; then { rm -f "$(dirname "$WORLD_DIR")/mods/beastsmp.jar" 2>/dev/null || sudo -n rm -f "$(dirname "$WORLD_DIR")/mods/beastsmp.jar"; } && say "removed the new Beast SMP mod" || say "could NOT remove mods/beastsmp.jar"; elif [ -n "$rbm" ] && [ -f "$rbm" ]; then { cp "$rbm" "$(dirname "$WORLD_DIR")/mods/beastsmp.jar" 2>/dev/null || sudo -n cp "$rbm" "$(dirname "$WORLD_DIR")/mods/beastsmp.jar"; } && say "restored the previous Beast SMP mod" || say "could NOT restore the previous mod"; fi
         [ -n "$rbm" ] && echo "rolledback" > "$STATE_DIR/mod_installed_sha"
         bash -c "$RESTART_CMD" >> "$REPORT" 2>&1 || true
         for i in $(seq 1 36); do sleep 10; if mc "list" | grep -q "players online"; then say "Server back up after rollback."; break; fi; done
