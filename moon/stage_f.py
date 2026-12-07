@@ -501,6 +501,7 @@ function moon:boss/bar_rm
 """ + ("function moon:boss/colossus/shards_refund\n" if bid == "colossus" else "") + reset_extra + f"function moon:boss/{bid}/cleanup\n")
         fn(f"boss/{bid}/cleanup", f"""
 execute as @e[type=minecraft:block_display,tag=moon.fp,distance=..48] if score @s moon.fuid = #uid moon.fv run kill @s
+scoreboard players operation #uid moon.fv = @s moon.fuid
 execute as @e[tag=moon.fpm,distance=..48] if score @s moon.fuid = #uid moon.fv run kill @s
 kill @e[tag=moon.fmin,distance=..{R + 24}]
 kill @e[tag=moon.ffx,distance=..{R + 24}]

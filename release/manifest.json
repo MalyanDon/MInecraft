@@ -4,10 +4,10 @@
   "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
   "notes": "v9: display blocks use the 26.x block-state string (Eye crystals and entrance meteors were invisible)",
   "moon": {
-    "version": 64,
-    "sha1": "a076c9d762a8b895da5f0ce97b35878c971af15c",
+    "version": 65,
+    "sha1": "cdf8ee57cd4cf59343b22ee1e6e58704a15078f1",
     "needs_restart": false,
-    "notes": "v64: World Bosses QA clears stale shrine cooldown markers"
+    "notes": "v65: boss cleanup removes the mod body reliably"
   },
   "restart": {
     "id": 1,
