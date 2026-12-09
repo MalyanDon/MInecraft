@@ -1,14 +1,12 @@
 package net.beastsmp.item;
 
 import net.beastsmp.BeastSMP;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 
@@ -56,13 +54,5 @@ public final class ModItems {
 		food("raw_tentacle", 2, 0.2f);
 		food("calamari", 7, 0.7f);
 
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
-			for (String id : MATERIALS) entries.accept(ITEMS.get(id));
-		});
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(entries -> {
-			for (Map.Entry<String, Item> e : ITEMS.entrySet()) if (e.getKey().contains("meat") || e.getKey().contains("steak")
-					|| e.getKey().contains("haunch") || e.getKey().contains("tail") || e.getKey().contains("tentacle") || e.getKey().equals("calamari"))
-				entries.accept(e.getValue());
-		});
 	}
 }
