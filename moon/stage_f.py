@@ -81,6 +81,7 @@ scoreboard players operation #par moon.fv = #ftk moon.fv
 scoreboard players set #c2 moon.fv 2
 scoreboard players operation #par moon.fv %= #c2 moon.fv
 execute as @a[predicate=moon:sneaking] at @s if block ~ ~-0.2 ~ minecraft:heavy_core run function moon:boss/sneak
+execute as @a[predicate=moon:sneaking] at @s if block ~ ~-0.2 ~ minecraft:lodestone unless block ~ ~-9.2 ~ minecraft:lodestone run function moon:boss/sneak_ws
 execute as @a[scores={moon.fsn=1..},predicate=!moon:sneaking] run scoreboard players set @s moon.fsn 0
 execute as @a[scores={moon.fhc=1..}] run scoreboard players remove @s moon.fhc 1
 execute as @e[type=minecraft:ravager,tag=moon.fbase] at @s run function moon:boss/tick_as
@@ -101,6 +102,15 @@ scoreboard players add @s moon.fsn 1
 execute if score @s moon.fsn matches 10 run particle minecraft:reverse_portal ~ ~0.2 ~ 0.6 0.1 0.6 0.02 20
 execute if score @s moon.fsn matches 40 align xz positioned ~0.5 ~ ~0.5 run function moon:boss/try
 """)
+    fn("boss/sneak_ws", """
+scoreboard players add @s moon.fsn 1
+execute if score @s moon.fsn matches 10 if block ~ ~-1.2 ~ #moon:ws_foundation run particle minecraft:reverse_portal ~ ~0.2 ~ 0.6 0.1 0.6 0.02 20
+execute if score @s moon.fsn matches 40 align xz positioned ~0.5 ~ ~0.5 run function moon:boss/try_ws
+""")
+    # a Lodestone works as the shrine core for the three World Bosses (only on their foundation blocks; silent elsewhere)
+    jdump("moon/tags/block/ws_foundation.json", {"values": ["minecraft:moss_block", "minecraft:gilded_blackstone", "minecraft:crying_obsidian"]})
+    fn("boss/try_ws", "\n".join(
+        f"execute if block ~ ~-1.2 ~ minecraft:{b[10]} run return run function moon:boss/{b[0]}/try" for b in BOSSES if b[0] in ("thornheart", "infernal", "primordial")))
     fn("boss/try", "\n".join(
         f"execute if block ~ ~-1.2 ~ minecraft:{b[10]} run return run function moon:boss/{b[0]}/try" for b in BOSSES) + """
 title @s actionbar {text:"The core is inert - it sits on the wrong foundation.",color:"gray"}
@@ -465,7 +475,7 @@ scoreboard players set @s moon.ft 0
         GAP = max(9, int(R * 0.5)) if (speed > 0 and hover == 0) else 0
         gap_lines = (f"""execute if score @s moon.fst matches 1 if entity @p[tag=moon.ftgt,distance={GAP}..] run scoreboard players add @s moon.fgap 1
 execute if score @s moon.fst matches 1 unless entity @p[tag=moon.ftgt,distance={GAP}..] run scoreboard players set @s moon.fgap 0
-execute if score @s moon.fst matches 1 if score @s moon.fgap matches 50.. run function moon:boss/{bid}/gap_start
+execute if score @s moon.fst matches 1 if score @s moon.fgap matches 50.. unless entity @s[tag=moon.finv] run function moon:boss/{bid}/gap_start
 execute if score @s moon.fst matches 5 run return run function moon:boss/{bid}/gap""" if GAP else "")
         fn(f"boss/{bid}/to2", f"function moon:boss/{bid}/phase2\nfunction moon:boss/{bid}/ptrans")
         fn(f"boss/{bid}/to3", f"function moon:boss/{bid}/phase3\nfunction moon:boss/{bid}/ptrans\nexecute store result storage moon:boss b.uid int 1 run scoreboard players get @s moon.fuid\nfunction moon:boss/bar_red with storage moon:boss b")
@@ -556,9 +566,9 @@ scoreboard players operation #thr moon.fv = @s moon.fmax
 scoreboard players set #c6 moon.fv 6
 scoreboard players operation #thr moon.fv *= #c6 moon.fv
 scoreboard players operation #thr moon.fv /= #c100 moon.fv
-execute if score @s moon.fst matches 1 unless score @s moon.fsc matches 1.. if score @s moon.fstg >= #thr moon.fv run function moon:boss/stagger
+execute if score @s moon.fst matches 1 unless score @s moon.fsc matches 1.. if score @s moon.fstg >= #thr moon.fv unless entity @s[tag=moon.finv] run function moon:boss/stagger
 execute if entity @s[tag=moon.fstag] run return run function moon:boss/stagger_tick
-execute if score @s moon.fst matches 1 if score @s moon.fnd matches 600.. if entity {V} run function moon:boss/{bid}/drag
+execute if score @s moon.fst matches 1 if score @s moon.fnd matches 600.. if entity {V} unless entity @s[tag=moon.finv] run function moon:boss/{bid}/drag
 {gap_lines}
 # leash: never leave the arena
 execute if entity {MARK.replace("limit=1]", f"limit=1,distance={R - 2}..]")} facing entity {MARK} feet rotated ~ 0 positioned ^ ^ ^0.8 run tp @s ~ ~ ~

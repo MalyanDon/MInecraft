@@ -1,14 +1,18 @@
-# Moon v78: boss engagement layer - Moon bosses vs the bot
+# Moon v79: Survey Scanner + World Bosses with the engagement layer
 sleep 40
 list
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_bosses
-sleep 170
-data get storage moon:dbg qa.bosses
-sleep 120
-data get storage moon:dbg qa.bosses
-data get storage moon:dbg qa.bosses_done
+function moon:test/qa_scan
+sleep 25
+data get storage moon:dbg qa.scan
+data get storage moon:dbg qa.scan_done
+function moon:test/qa_worldbosses
+sleep 150
+data get storage moon:dbg qa.wb
+sleep 90
+data get storage moon:dbg qa.wb
+data get storage moon:dbg qa.wb_done
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill

@@ -4,10 +4,10 @@
  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
  "notes": "v10: Stormtalon body is the Beast SMP GeckoLib entity (original model + animations)",
  "moon": {
-  "version": 78,
-  "sha1": "0e47c4b5d2f56e2bf9d291f368f309f0e2c437ff",
+  "version": 79,
+  "sha1": "bcbbe5d421f71127f0a3ddf6fa217b4410a3cc98",
   "needs_restart": false,
-  "notes": "v78: boss engagement layer - soundtrack, aggro rotation, stagger, phase roar, gap-closer leap, anti-hiding drag"
+  "notes": "v79: Survey Scanner (finds boss sites), Hunter's Codex (every boss + how to wake it), Lodestone shrines for World Bosses, engagement guards"
  },
  "restart": {
   "id": 2,
