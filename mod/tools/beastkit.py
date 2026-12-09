@@ -249,7 +249,7 @@ class Model:
         for k, frames in tracks.items():
             bn, ch = (k[:-5], "position") if k.endswith("__pos") else ((k[:-7], "scale") if k.endswith("__scale") else (k, "rotation"))
             if bn == "jaw" and ch == "rotation":          # jaws are authored as "how far open": open = lower jaw tips DOWN
-                frames = [(t, (-v[0], v[1], v[2])) for t, v in frames]
+                frames = [(f[0], (-f[1][0], f[1][1], f[1][2])) + tuple(f[2:]) for f in frames]
             a["bones"].setdefault(bn, {})[ch] = sorted(frames, key=lambda f: f[0])
         return a
 
@@ -317,11 +317,14 @@ class Model:
                 jb = {}
                 for ch, frames in chs.items():
                     d = {}
-                    for t, v in frames:
-                        v = list(v)
+                    for fr in frames:
+                        t, v = fr[0], list(fr[1])
                         if ch == "rotation": v = [-v[0], -v[1], v[2]]
                         elif ch == "position": v = [-v[0], v[1], v[2]]
-                        d[f"{t:.3f}".rstrip("0").rstrip(".") or "0"] = [round(x, 3) for x in v]
+                        vec = [round(x, 3) for x in v]
+                        key = f"{t:.3f}".rstrip("0").rstrip(".") or "0"
+                        # optional 3rd element: GeckoLib easing for the transition INTO this keyframe
+                        d[key] = {"vector": vec, "easing": fr[2]} if len(fr) > 2 and fr[2] else vec
                     jb[ch] = d
                 jbones[bn] = jb
             loop = a["loop"]

@@ -761,6 +761,134 @@ for _n, _fn, _a in (("lion", cat_combat, (True,)), ("lioness", cat_combat, ()), 
     ALL[_n] = _with_combat(ALL[_n], _fn, *_a)
 
 
+
+# ====================================================================== v5 ANIMATION POLISH (attack movement quality)
+# Classic animation principles applied to every attack: anticipation (wind-ups pushed further and held a beat),
+# snappy strikes (accelerate into the hit), follow-through (overshoot and settle), smooth everything else,
+# and tails/necks that lag behind the body (secondary motion).
+def _mag(a, b): return max(abs(x - y) for x, y in zip(a, b))
+
+def _polish_track(frames, ch, length):
+    fr = [list(f[:2]) + [None] for f in sorted(frames, key=lambda f: f[0])]
+    if len(fr) < 2: return [tuple(f[:2]) for f in fr]
+    if len(fr) >= 5:                                                 # continuous spins / rolls stay linear
+        for ax in range(3):
+            ds = [fr[i][1][ax] - fr[i - 1][1][ax] for i in range(1, len(fr))]
+            big = [d for d in ds if abs(d) > 1e-6]
+            if len(big) >= 4 and (all(d > 0 for d in big) or all(d < 0 for d in big)) and max(abs(d) for d in big) >= 30:
+                return [tuple(f[:2]) for f in fr]
+    fast_rot, fast_pos = (150.0, 14.0), (20.0, 2.0)
+    thr_speed, thr_size = fast_rot if ch == "rotation" else fast_pos
+    if ch == "scale": thr_speed, thr_size = 3.0, 0.25
+    n = len(fr)
+    fast = [False] * n; speed = [0.0] * n
+    for i in range(1, n):
+        dt = max(1e-3, fr[i][0] - fr[i - 1][0]); d = _mag(fr[i][1], fr[i - 1][1])
+        speed[i] = d / dt
+        fast[i] = speed[i] > thr_speed and d >= thr_size
+    def rev(i):   # does segment i+1 go back the way segment i came?
+        a = [x - y for x, y in zip(fr[i][1], fr[i - 1][1])]; b = [x - y for x, y in zip(fr[i + 1][1], fr[i][1])]
+        return sum(x * y for x, y in zip(a, b)) < 0
+    windup = [False] * n
+    for i in range(1, n - 1):
+        windup[i] = fast[i + 1] and speed[i] < speed[i + 1] and rev(i)
+    out = []
+    for i in range(n):
+        t, v, _ = fr[i]
+        ease = None
+        if i > 0:
+            if windup[i]: ease = "easeOutQuad"                      # wind-up decelerates into the cocked pose
+            elif fast[i]: ease = "easeInCubic"                      # accelerate into the hit, stop dead on contact
+            elif fast[i - 1]: ease = "easeOutBack"                  # follow-through: overshoot then settle
+            else: ease = "easeInOutSine"                            # everything else eases in and out
+        if 0 < i < n - 1 and fast[i + 1] and (windup[i] or not fast[i]) and ch != "scale":
+            # anticipation: wind further back, and reach the wind-up a beat early so it holds
+            nxt = fr[i + 1][1]
+            v2 = tuple(a + 0.14 * (a - b) for a, b in zip(v, nxt))
+            hold = min(0.07, (t - fr[i - 1][0]) * 0.35)
+            if hold > 0.02:
+                out.append((round(t - hold, 3), v2, ease))
+                out.append((t, v2, "linear"))
+                continue
+            v = v2
+        out.append((t, tuple(v), ease))
+    # dedupe times
+    res, seen = [], set()
+    for f in out:
+        if f[0] in seen or f[0] < 0 or f[0] > length + 1e-6: continue
+        seen.add(f[0]); res.append(f)
+    return sorted(res, key=lambda f: f[0])
+
+def _secondary(a, chain, src="body", lag=0.06, k=(-0.9, -1.2)):
+    """tails trail the body: delayed, opposed copy of the body's swing, plus a whip on each fast body move"""
+    bones = a["bones"]
+    if any(c in bones for c in chain) or src not in bones or "rotation" not in bones[src]: return
+    body = sorted(bones[src]["rotation"], key=lambda f: f[0]); L = a["length"]
+    for j, c in enumerate(chain, 1):
+        d = lag * j; s = 1 + 0.25 * (j - 1)
+        fr = [(0, Z0)]
+        for f in body:
+            t = round(min(L, f[0] + d), 3)
+            if 0 < t < L: fr.append((t, (k[0] * f[1][0] * s, k[1] * f[1][1] * s, 0)))
+        fr.append((L, Z0))
+        bones[c] = {"rotation": sorted({f[0]: f for f in fr}.values(), key=lambda f: f[0])}
+
+TAILS = {"lion": ["tail1", "tail2", "tail3"], "lioness": ["tail1", "tail2", "tail3"], "tiger": ["tail1", "tail2", "tail3"],
+         "crocodile": [f"tail{i}" for i in range(1, 7)], "scorpion": [], "hippo": ["tail1"], "rhino": ["tail1"], "grizzly": ["tail1"]}
+
+# whole-body involvement for attacks that only moved the head/limbs: the body lunges, braces and recoils
+BODY_EXTRA = {
+    ("hippo", "attack.chomp"): dict(body__pos=[(0, Z0), (0.35, (0, 0.5, 2)), (0.55, (0, -1, -4)), (1.0, Z0)],
+                                    leg_fl=[(0, Z0), (0.35, (-8, 0, 0)), (0.55, (16, 0, 0)), (1.0, Z0)], leg_fr=[(0, Z0), (0.35, (-8, 0, 0)), (0.55, (16, 0, 0)), (1.0, Z0)]),
+    ("hippo", "attack.charge"): dict(body=[(0, Z0), (0.3, (-6, 0, 0)), (1.4, (-6, 0, 0)), (1.6, Z0)]),
+    ("rhino", "attack.gore"): dict(body__pos=[(0, Z0), (0.25, (0, -1, 2)), (0.45, (0, 0.5, -4)), (0.8, Z0)],
+                                   leg_fl=[(0, Z0), (0.25, (-10, 0, 0)), (0.45, (18, 0, 0)), (0.8, Z0)], leg_fr=[(0, Z0), (0.25, (-10, 0, 0)), (0.45, (18, 0, 0)), (0.8, Z0)]),
+    ("rhino", "attack.charge"): dict(body=[(0, Z0), (0.2, (-8, 0, 0)), (1.6, (-8, 0, 0)), (1.8, Z0)]),
+    ("rhino", "attack.toss"): dict(body__pos=[(0, Z0), (0.3, (0, -1, 1)), (0.5, (0, 1, -3)), (0.9, Z0)]),
+    ("scorpion", "attack.sting"): dict(body__pos=[(0, Z0), (0.35, (0, 0.5, 2)), (0.5, (0, -0.5, -3)), (0.9, Z0)],
+                                       arm_l=[(0, Z0), (0.35, (0, -25, 0)), (0.6, (0, -25, 0)), (0.9, Z0)], arm_r=[(0, Z0), (0.35, (0, 25, 0)), (0.6, (0, 25, 0)), (0.9, Z0)]),
+    ("scorpion", "attack.pinch"): dict(body__pos=[(0, Z0), (0.25, (0, 0, 1.5)), (0.4, (0, 0, -2.5)), (0.8, Z0)],
+                                       tail1=[(0, Z0), (0.25, (-10, 0, 0)), (0.4, (8, 0, 0)), (0.8, Z0)]),
+    ("cobra", "attack.strike"): dict(seg1=[(0, Z0), (0.2, (0, 14, 0)), (0.32, (0, -8, 0)), (0.6, Z0)], seg2=[(0, Z0), (0.2, (0, -14, 0)), (0.32, (0, 8, 0)), (0.6, Z0)],
+                                     hood_l__scale=[(0, (0.55, 1, 0.85)), (0.18, (1.3, 1, 1.05)), (0.45, (1.3, 1, 1.05)), (0.6, (0.55, 1, 0.85))],
+                                     hood_r__scale=[(0, (0.55, 1, 0.85)), (0.18, (1.3, 1, 1.05)), (0.45, (1.3, 1, 1.05)), (0.6, (0.55, 1, 0.85))]),
+    ("grizzly", "attack.swipe"): dict(body__pos=[(0, Z0), (0.2, (0, 1, 1)), (0.35, (0, 1, -2)), (0.6, (0, 1, -3)), (1.0, Z0)]),
+    ("gorilla", "attack.throw"): dict(body__pos=[(0, Z0), (0.3, (0, -2, 1)), (0.6, (0, 1, -2)), (1.1, Z0)],
+                                      leg_bl=[(0, Z0), (0.3, (20, 0, 0)), (0.6, (-15, 0, 0)), (1.1, Z0)], leg_br=[(0, Z0), (0.3, (20, 0, 0)), (0.6, (-15, 0, 0)), (1.1, Z0)]),
+    ("gorilla", "attack.pound"): dict(body__pos=[(0, Z0), (0.45, (0, 3, 1)), (0.65, (0, -2.5, -1)), (0.8, (0, -1.5, 0)), (1.2, Z0)],
+                                      leg_bl=[(0, Z0), (0.45, (-15, 0, 0)), (0.65, (25, 0, 0)), (1.2, Z0)], leg_br=[(0, Z0), (0.45, (-15, 0, 0)), (0.65, (25, 0, 0)), (1.2, Z0)]),
+    ("crocodile", "attack.lunge"): dict(**{f"tail{i}": [(0, Z0), (0.2, (0, 10 + 3 * i, 0)), (0.35, (0, -12 - 3 * i, 0)), (0.7, Z0)] for i in range(1, 7)}),
+    ("lion", "attack.bite"): dict(leg_fl=[(0, Z0), (0.2, (-10, 0, 0)), (0.32, (22, 0, 0)), (0.6, Z0)], leg_fr=[(0, Z0), (0.2, (-10, 0, 0)), (0.32, (22, 0, 0)), (0.6, Z0)],
+                                  body__pos=[(0, Z0), (0.2, (0, 0, 1)), (0.32, (0, -0.5, -2.5)), (0.6, Z0)]),
+}
+BODY_EXTRA[("lioness", "attack.bite")] = BODY_EXTRA[("lion", "attack.bite")]
+BODY_EXTRA[("tiger", "attack.bite")] = BODY_EXTRA[("lion", "attack.bite")]
+
+def polish(m):
+    for (mn, an), tracks in BODY_EXTRA.items():
+        if mn != m.name or an not in m.anims: continue
+        a = m.anims[an]
+        for k, frames in tracks.items():
+            bn, ch = (k[:-5], "position") if k.endswith("__pos") else ((k[:-7], "scale") if k.endswith("__scale") else (k, "rotation"))
+            a["bones"].setdefault(bn, {}).setdefault(ch, list(frames))
+    done = set()
+    for an, a in m.anims.items():
+        if not an.startswith("attack.") or id(a) in done: continue
+        done.add(id(a))
+        _secondary(a, TAILS.get(m.name, []))
+        for bn, chs in a["bones"].items():
+            for ch in list(chs):
+                chs[ch] = _polish_track(chs[ch], ch, a["length"])
+    return m
+
+def _with_polish(build):
+    def go(): return polish(build())
+    return go
+
+for _n in ("lion", "lioness", "tiger", "hippo", "rhino", "grizzly", "gorilla", "cobra", "scorpion", "crocodile", "kraken"):
+    ALL[_n] = _with_polish(ALL[_n])
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     for n in (sys.argv[2:] or V3):
