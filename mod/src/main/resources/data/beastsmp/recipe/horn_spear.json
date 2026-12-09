@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "  H",
+  " S ",
+  "S  "
+ ],
+ "key": {
+  "H": "beastsmp:rhino_horn",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "minecraft:iron_spear",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "text": "Horn Spear",
+    "color": "white"
+   },
+   "minecraft:rarity": "rare",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "weapon": "horn_spear"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Charges like a rhino.",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:item_model": "beastsmp:horn_spear",
+   "minecraft:enchantments": {
+    "minecraft:knockback": 2,
+    "minecraft:sharpness": 2
+   }
+  }
+ }
+}

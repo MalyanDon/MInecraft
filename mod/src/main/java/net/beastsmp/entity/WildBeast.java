@@ -50,20 +50,21 @@ import net.minecraft.world.level.Level;
  * The datapack's "wild.sp" tag (stalking / standing / hood up / chest beat) plays the animal's special pose.
  */
 public class WildBeast extends Monster implements GeoEntity {
+	/** follow = territory: how close you must get before it notices you (and how far it chases) */
 	public enum Kind {
-		LION("lion", 50, 8, 0.33, 0.6, 32, 0, "crouch", true, false, true),
-		LIONESS("lioness", 40, 7, 0.36, 0.5, 32, 0, "crouch", true, false, true),
-		TIGER("tiger", 55, 9, 0.34, 0.6, 32, 0, "crouch", true, false, false),
-		HIPPO("hippo", 80, 10, 0.27, 0.9, 20, 2.0, null, false, false, false),
-		RHINO("rhino", 90, 10, 0.25, 1.0, 24, 2.0, null, false, false, false),
-		GRIZZLY("grizzly", 70, 10, 0.27, 0.8, 24, 1.2, "stand", false, false, false),
-		GORILLA("gorilla", 60, 11, 0.28, 0.8, 20, 1.2, "beat", false, true, false),
-		COBRA("cobra", 16, 4, 0.30, 0.0, 16, 0, "hood", false, false, false),
-		SCORPION("scorpion", 30, 5, 0.32, 0.2, 24, 0, null, false, false, false),
+		LION("lion", 50, 8, 0.33, 0.6, 14, 0, "crouch", true, false, true),
+		LIONESS("lioness", 40, 7, 0.36, 0.5, 14, 0, "crouch", true, false, true),
+		TIGER("tiger", 55, 9, 0.34, 0.6, 16, 0, "crouch", true, false, false),
+		HIPPO("hippo", 80, 10, 0.27, 0.9, 10, 2.0, null, false, false, false),
+		RHINO("rhino", 90, 10, 0.25, 1.0, 12, 2.0, null, false, false, false),
+		GRIZZLY("grizzly", 70, 10, 0.27, 0.8, 12, 1.2, "stand", false, false, false),
+		GORILLA("gorilla", 60, 11, 0.28, 0.8, 16, 1.2, "beat", false, true, false),
+		COBRA("cobra", 16, 4, 0.30, 0.0, 7, 0, "hood", false, false, false),
+		SCORPION("scorpion", 30, 5, 0.32, 0.2, 9, 0, null, false, false, false),
 		// water: 1 = water only, 2 = amphibious
-		SHARK("shark", 60, 9, 1.2, 0.6, 40, 0, null, false, false, false, 1),
-		KRAKEN("kraken", 400, 14, 1.15, 1.0, 40, 0, null, false, false, false, 1),
-		CROCODILE("crocodile", 50, 8, 0.48, 0.5, 24, 0, "lurk", false, false, false, 2);
+		SHARK("shark", 60, 9, 1.2, 0.6, 20, 0, null, false, false, false, 1),
+		KRAKEN("kraken", 400, 14, 1.15, 1.0, 32, 0, null, false, false, false, 1),
+		CROCODILE("crocodile", 50, 8, 0.48, 0.5, 10, 0, "lurk", false, false, false, 2);
 
 		public final String id, special;
 		final double hp, dmg, speed, kbRes, follow, attackKb;

@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "AAA",
+  "ASA",
+  "AAA"
+ ],
+ "key": {
+  "A": "minecraft:arrow",
+  "S": "beastsmp:scorpion_stinger"
+ },
+ "result": {
+  "id": "minecraft:tipped_arrow",
+  "count": 8,
+  "components": {
+   "minecraft:item_name": {
+    "text": "Stinger Arrow",
+    "color": "gold"
+   },
+   "minecraft:potion_contents": {
+    "custom_color": 13542464,
+    "custom_effects": [
+     {
+      "id": "minecraft:poison",
+      "duration": 100,
+      "amplifier": 1
+     },
+     {
+      "id": "minecraft:slowness",
+      "duration": 100,
+      "amplifier": 1
+     }
+    ]
+   }
+  }
+ }
+}

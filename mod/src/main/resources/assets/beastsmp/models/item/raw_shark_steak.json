@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "beastsmp:item/raw_shark_steak"
+ }
+}

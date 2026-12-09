@@ -1,0 +1,42 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "IBI",
+  "IPI",
+  " P "
+ ],
+ "key": {
+  "I": "beastsmp:kraken_ink",
+  "B": "beastsmp:kraken_beak",
+  "P": "minecraft:prismarine_shard"
+ },
+ "result": {
+  "id": "minecraft:trident",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "text": "Abyssal Trident",
+    "color": "dark_purple"
+   },
+   "minecraft:rarity": "rare",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "weapon": "abyssal_trident"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Torn from the Kraken's maw.",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:enchantments": {
+    "beastsmp:abyss": 1,
+    "minecraft:impaling": 3,
+    "minecraft:loyalty": 3
+   }
+  }
+ }
+}

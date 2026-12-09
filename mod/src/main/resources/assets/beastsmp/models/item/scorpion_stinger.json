@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "beastsmp:item/scorpion_stinger"
+ }
+}

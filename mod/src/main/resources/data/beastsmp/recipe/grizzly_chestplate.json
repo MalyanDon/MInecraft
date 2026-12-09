@@ -1,0 +1,67 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "M M",
+  "MMM",
+  "MMM"
+ ],
+ "key": {
+  "M": "#beastsmp:heavy_furs"
+ },
+ "result": {
+  "id": "minecraft:leather_chestplate",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "translate": "item.beastsmp.grizzly_chestplate"
+   },
+   "minecraft:item_model": "beastsmp:grizzly_chestplate",
+   "minecraft:equippable": {
+    "slot": "chest",
+    "asset_id": "beastsmp:grizzly",
+    "equip_sound": "minecraft:item.armor.equip_leather"
+   },
+   "minecraft:attribute_modifiers": [
+    {
+     "type": "minecraft:armor",
+     "id": "beastsmp:grizzly_chestplate_armor",
+     "amount": 7,
+     "operation": "add_value",
+     "slot": "chest"
+    },
+    {
+     "type": "minecraft:armor_toughness",
+     "id": "beastsmp:grizzly_chestplate_tough",
+     "amount": 1,
+     "operation": "add_value",
+     "slot": "chest"
+    },
+    {
+     "type": "minecraft:max_health",
+     "id": "beastsmp:grizzly_chestplate_x0",
+     "amount": 2,
+     "operation": "add_value",
+     "slot": "chest"
+    }
+   ],
+   "minecraft:max_damage": 400,
+   "minecraft:rarity": "uncommon",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "set": "grizzly"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Set: +4 hearts",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:repairable": {
+    "items": "#beastsmp:heavy_furs"
+   }
+  }
+ }
+}

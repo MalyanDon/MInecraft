@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:bowl",
+  "beastsmp:shark_fin",
+  "minecraft:dried_kelp",
+  "minecraft:brown_mushroom"
+ ],
+ "result": {
+  "id": "minecraft:suspicious_stew",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "text": "Shark Fin Soup",
+    "color": "aqua"
+   },
+   "minecraft:item_model": "beastsmp:shark_fin_soup",
+   "minecraft:suspicious_stew_effects": [
+    {
+     "id": "minecraft:water_breathing",
+     "duration": 1800
+    },
+    {
+     "id": "minecraft:dolphins_grace",
+     "duration": 600
+    }
+   ],
+   "minecraft:lore": [
+    {
+     "text": "Water breathing 90 s, Dolphin's Grace 30 s",
+     "color": "gray",
+     "italic": false
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "M M",
+  "M M"
+ ],
+ "key": {
+  "M": "beastsmp:croc_scale"
+ },
+ "result": {
+  "id": "minecraft:leather_boots",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "translate": "item.beastsmp.scale_boots"
+   },
+   "minecraft:item_model": "beastsmp:scale_boots",
+   "minecraft:equippable": {
+    "slot": "feet",
+    "asset_id": "beastsmp:scale",
+    "equip_sound": "minecraft:item.armor.equip_leather"
+   },
+   "minecraft:attribute_modifiers": [
+    {
+     "type": "minecraft:armor",
+     "id": "beastsmp:scale_boots_armor",
+     "amount": 2,
+     "operation": "add_value",
+     "slot": "feet"
+    },
+    {
+     "type": "minecraft:water_movement_efficiency",
+     "id": "beastsmp:scale_boots_x0",
+     "amount": 0.1,
+     "operation": "add_value",
+     "slot": "feet"
+    },
+    {
+     "type": "minecraft:oxygen_bonus",
+     "id": "beastsmp:scale_boots_x1",
+     "amount": 0.5,
+     "operation": "add_value",
+     "slot": "feet"
+    }
+   ],
+   "minecraft:max_damage": 234,
+   "minecraft:rarity": "uncommon",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "set": "scale"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Set: swim faster, breathe longer",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:repairable": {
+    "items": "beastsmp:croc_scale"
+   }
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:glass_bottle",
+  "beastsmp:kraken_ink",
+  "beastsmp:kraken_ink"
+ ],
+ "result": {
+  "id": "minecraft:potion",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "text": "Abyssal Draught",
+    "color": "dark_purple"
+   },
+   "minecraft:potion_contents": {
+    "custom_color": 3412040,
+    "custom_effects": [
+     {
+      "id": "minecraft:night_vision",
+      "duration": 9600
+     },
+     {
+      "id": "minecraft:water_breathing",
+      "duration": 4800
+     }
+    ]
+   }
+  }
+ }
+}

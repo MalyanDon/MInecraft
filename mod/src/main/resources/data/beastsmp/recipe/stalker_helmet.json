@@ -1,0 +1,66 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "MMM",
+  "M M"
+ ],
+ "key": {
+  "M": "beastsmp:tiger_pelt"
+ },
+ "result": {
+  "id": "minecraft:leather_helmet",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "translate": "item.beastsmp.stalker_helmet"
+   },
+   "minecraft:item_model": "beastsmp:stalker_helmet",
+   "minecraft:equippable": {
+    "slot": "head",
+    "asset_id": "beastsmp:stalker",
+    "equip_sound": "minecraft:item.armor.equip_leather"
+   },
+   "minecraft:attribute_modifiers": [
+    {
+     "type": "minecraft:armor",
+     "id": "beastsmp:stalker_helmet_armor",
+     "amount": 2,
+     "operation": "add_value",
+     "slot": "head"
+    },
+    {
+     "type": "minecraft:movement_speed",
+     "id": "beastsmp:stalker_helmet_x0",
+     "amount": 0.03,
+     "operation": "add_multiplied_base",
+     "slot": "head"
+    },
+    {
+     "type": "minecraft:sneaking_speed",
+     "id": "beastsmp:stalker_helmet_x1",
+     "amount": 0.08,
+     "operation": "add_value",
+     "slot": "head"
+    }
+   ],
+   "minecraft:max_damage": 198,
+   "minecraft:rarity": "uncommon",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "set": "stalker"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Set: +12% speed, faster sneaking",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:repairable": {
+    "items": "beastsmp:tiger_pelt"
+   }
+  }
+ }
+}

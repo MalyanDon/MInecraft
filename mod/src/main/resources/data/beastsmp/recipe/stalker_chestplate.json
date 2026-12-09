@@ -1,0 +1,67 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "M M",
+  "MMM",
+  "MMM"
+ ],
+ "key": {
+  "M": "beastsmp:tiger_pelt"
+ },
+ "result": {
+  "id": "minecraft:leather_chestplate",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "translate": "item.beastsmp.stalker_chestplate"
+   },
+   "minecraft:item_model": "beastsmp:stalker_chestplate",
+   "minecraft:equippable": {
+    "slot": "chest",
+    "asset_id": "beastsmp:stalker",
+    "equip_sound": "minecraft:item.armor.equip_leather"
+   },
+   "minecraft:attribute_modifiers": [
+    {
+     "type": "minecraft:armor",
+     "id": "beastsmp:stalker_chestplate_armor",
+     "amount": 6,
+     "operation": "add_value",
+     "slot": "chest"
+    },
+    {
+     "type": "minecraft:movement_speed",
+     "id": "beastsmp:stalker_chestplate_x0",
+     "amount": 0.03,
+     "operation": "add_multiplied_base",
+     "slot": "chest"
+    },
+    {
+     "type": "minecraft:sneaking_speed",
+     "id": "beastsmp:stalker_chestplate_x1",
+     "amount": 0.08,
+     "operation": "add_value",
+     "slot": "chest"
+    }
+   ],
+   "minecraft:max_damage": 288,
+   "minecraft:rarity": "uncommon",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "set": "stalker"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Set: +12% speed, faster sneaking",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:repairable": {
+    "items": "beastsmp:tiger_pelt"
+   }
+  }
+ }
+}

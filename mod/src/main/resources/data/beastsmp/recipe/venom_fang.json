@@ -1,0 +1,57 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "  F",
+  " V ",
+  "S  "
+ ],
+ "key": {
+  "F": "beastsmp:cobra_fang",
+  "V": "beastsmp:venom_gland",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "minecraft:iron_sword",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "text": "Venom Fang",
+    "color": "dark_green"
+   },
+   "minecraft:rarity": "rare",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "weapon": "venom_fang"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Fast. Every cut poisons.",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:item_model": "beastsmp:venom_fang",
+   "minecraft:attribute_modifiers": [
+    {
+     "type": "minecraft:attack_damage",
+     "id": "minecraft:base_attack_damage",
+     "amount": 5,
+     "operation": "add_value",
+     "slot": "mainhand"
+    },
+    {
+     "type": "minecraft:attack_speed",
+     "id": "minecraft:base_attack_speed",
+     "amount": -1.8,
+     "operation": "add_value",
+     "slot": "mainhand"
+    }
+   ],
+   "minecraft:enchantments": {
+    "beastsmp:venom": 1
+   }
+  }
+ }
+}

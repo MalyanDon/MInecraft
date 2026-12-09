@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "category": "food",
+ "ingredient": "beastsmp:raw_bear_haunch",
+ "result": {
+  "id": "beastsmp:roast_bear_haunch"
+ },
+ "experience": 0.35,
+ "cookingtime": 600
+}

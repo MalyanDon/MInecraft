@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smoking",
+ "category": "food",
+ "ingredient": "beastsmp:raw_croc_tail",
+ "result": {
+  "id": "beastsmp:grilled_croc_tail"
+ },
+ "experience": 0.35,
+ "cookingtime": 100
+}

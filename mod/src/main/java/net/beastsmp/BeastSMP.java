@@ -1,6 +1,7 @@
 package net.beastsmp;
 
 import net.beastsmp.entity.ModEntities;
+import net.beastsmp.item.ModItems;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,6 +12,7 @@ public final class BeastSMP implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModItems.init();
 		ModEntities.init();
 		LOGGER.info("[Beast SMP] creatures registered");
 	}

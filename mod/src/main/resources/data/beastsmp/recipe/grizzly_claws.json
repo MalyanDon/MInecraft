@@ -1,0 +1,56 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "CCC",
+  "LHL"
+ ],
+ "key": {
+  "C": "beastsmp:bear_claw",
+  "L": "minecraft:leather",
+  "H": "beastsmp:bear_hide"
+ },
+ "result": {
+  "id": "minecraft:iron_sword",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "text": "Grizzly Claws",
+    "color": "gold"
+   },
+   "minecraft:rarity": "rare",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "weapon": "grizzly_claws"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Rake everything around you.",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:item_model": "beastsmp:grizzly_claws",
+   "minecraft:attribute_modifiers": [
+    {
+     "type": "minecraft:attack_damage",
+     "id": "minecraft:base_attack_damage",
+     "amount": 4.5,
+     "operation": "add_value",
+     "slot": "mainhand"
+    },
+    {
+     "type": "minecraft:attack_speed",
+     "id": "minecraft:base_attack_speed",
+     "amount": -1.2,
+     "operation": "add_value",
+     "slot": "mainhand"
+    }
+   ],
+   "minecraft:enchantments": {
+    "minecraft:sweeping_edge": 3
+   }
+  }
+ }
+}

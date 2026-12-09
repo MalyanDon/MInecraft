@@ -1,0 +1,67 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "MMM",
+  "M M",
+  "M M"
+ ],
+ "key": {
+  "M": "beastsmp:thick_hide"
+ },
+ "result": {
+  "id": "minecraft:leather_leggings",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "translate": "item.beastsmp.ironhide_leggings"
+   },
+   "minecraft:item_model": "beastsmp:ironhide_leggings",
+   "minecraft:equippable": {
+    "slot": "legs",
+    "asset_id": "beastsmp:ironhide",
+    "equip_sound": "minecraft:item.armor.equip_leather"
+   },
+   "minecraft:attribute_modifiers": [
+    {
+     "type": "minecraft:armor",
+     "id": "beastsmp:ironhide_leggings_armor",
+     "amount": 6,
+     "operation": "add_value",
+     "slot": "legs"
+    },
+    {
+     "type": "minecraft:armor_toughness",
+     "id": "beastsmp:ironhide_leggings_tough",
+     "amount": 2,
+     "operation": "add_value",
+     "slot": "legs"
+    },
+    {
+     "type": "minecraft:knockback_resistance",
+     "id": "beastsmp:ironhide_leggings_x0",
+     "amount": 0.1,
+     "operation": "add_value",
+     "slot": "legs"
+    }
+   ],
+   "minecraft:max_damage": 375,
+   "minecraft:rarity": "uncommon",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "set": "ironhide"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Set: 40% knockback resistance",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:repairable": {
+    "items": "beastsmp:thick_hide"
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "CIC",
+  "CCC",
+  " C "
+ ],
+ "key": {
+  "C": "beastsmp:chitin_plate",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "minecraft:shield",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "text": "Chitin Shield",
+    "color": "gold"
+   },
+   "minecraft:rarity": "rare",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "weapon": "chitin_shield"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Twice as tough as wood.",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:max_damage": 900
+  }
+ }
+}

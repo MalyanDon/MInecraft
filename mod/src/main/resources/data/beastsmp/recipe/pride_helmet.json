@@ -1,0 +1,59 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "MMM",
+  "M M"
+ ],
+ "key": {
+  "M": "#beastsmp:lion_pelts"
+ },
+ "result": {
+  "id": "minecraft:leather_helmet",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "translate": "item.beastsmp.pride_helmet"
+   },
+   "minecraft:item_model": "beastsmp:pride_helmet",
+   "minecraft:equippable": {
+    "slot": "head",
+    "asset_id": "beastsmp:pride",
+    "equip_sound": "minecraft:item.armor.equip_leather"
+   },
+   "minecraft:attribute_modifiers": [
+    {
+     "type": "minecraft:armor",
+     "id": "beastsmp:pride_helmet_armor",
+     "amount": 2,
+     "operation": "add_value",
+     "slot": "head"
+    },
+    {
+     "type": "minecraft:attack_damage",
+     "id": "beastsmp:pride_helmet_x0",
+     "amount": 0.5,
+     "operation": "add_value",
+     "slot": "head"
+    }
+   ],
+   "minecraft:max_damage": 198,
+   "minecraft:rarity": "uncommon",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "set": "pride"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Set: +2 attack damage",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:repairable": {
+    "items": "#beastsmp:lion_pelts"
+   }
+  }
+ }
+}

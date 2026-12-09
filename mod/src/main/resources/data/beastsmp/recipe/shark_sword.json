@@ -1,0 +1,56 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " T ",
+  " T ",
+  " S "
+ ],
+ "key": {
+  "T": "beastsmp:shark_tooth",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "minecraft:iron_sword",
+  "count": 1,
+  "components": {
+   "minecraft:item_name": {
+    "text": "Serrated Shark Sword",
+    "color": "white"
+   },
+   "minecraft:rarity": "rare",
+   "minecraft:custom_data": {
+    "beastsmp": {
+     "weapon": "shark_sword"
+    }
+   },
+   "minecraft:lore": [
+    {
+     "text": "Every cut bleeds (withers).",
+     "color": "gray",
+     "italic": false
+    }
+   ],
+   "minecraft:item_model": "beastsmp:shark_sword",
+   "minecraft:attribute_modifiers": [
+    {
+     "type": "minecraft:attack_damage",
+     "id": "minecraft:base_attack_damage",
+     "amount": 6.5,
+     "operation": "add_value",
+     "slot": "mainhand"
+    },
+    {
+     "type": "minecraft:attack_speed",
+     "id": "minecraft:base_attack_speed",
+     "amount": -2.4,
+     "operation": "add_value",
+     "slot": "mainhand"
+    }
+   ],
+   "minecraft:enchantments": {
+    "beastsmp:bleed": 1
+   }
+  }
+ }
+}

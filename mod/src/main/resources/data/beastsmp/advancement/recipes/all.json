@@ -1,0 +1,58 @@
+{
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:tick"
+  }
+ },
+ "rewards": {
+  "recipes": [
+   "beastsmp:abyssal_trident",
+   "beastsmp:calamari_campfire_cooking",
+   "beastsmp:calamari_smelting",
+   "beastsmp:calamari_smoking",
+   "beastsmp:chitin_shield",
+   "beastsmp:grilled_croc_tail_campfire_cooking",
+   "beastsmp:grilled_croc_tail_smelting",
+   "beastsmp:grilled_croc_tail_smoking",
+   "beastsmp:grizzly_boots",
+   "beastsmp:grizzly_chestplate",
+   "beastsmp:grizzly_claws",
+   "beastsmp:grizzly_helmet",
+   "beastsmp:grizzly_leggings",
+   "beastsmp:hide_to_leather",
+   "beastsmp:horn_spear",
+   "beastsmp:ink_night_vision",
+   "beastsmp:ink_to_dye",
+   "beastsmp:ironhide_boots",
+   "beastsmp:ironhide_chestplate",
+   "beastsmp:ironhide_helmet",
+   "beastsmp:ironhide_leggings",
+   "beastsmp:pride_boots",
+   "beastsmp:pride_chestplate",
+   "beastsmp:pride_helmet",
+   "beastsmp:pride_leggings",
+   "beastsmp:roast_bear_haunch_campfire_cooking",
+   "beastsmp:roast_bear_haunch_smelting",
+   "beastsmp:roast_bear_haunch_smoking",
+   "beastsmp:savanna_steak_campfire_cooking",
+   "beastsmp:savanna_steak_smelting",
+   "beastsmp:savanna_steak_smoking",
+   "beastsmp:scale_boots",
+   "beastsmp:scale_chestplate",
+   "beastsmp:scale_helmet",
+   "beastsmp:scale_leggings",
+   "beastsmp:seared_shark_steak_campfire_cooking",
+   "beastsmp:seared_shark_steak_smelting",
+   "beastsmp:seared_shark_steak_smoking",
+   "beastsmp:shark_fin_soup",
+   "beastsmp:shark_sword",
+   "beastsmp:stalker_boots",
+   "beastsmp:stalker_chestplate",
+   "beastsmp:stalker_helmet",
+   "beastsmp:stalker_leggings",
+   "beastsmp:stinger_arrows",
+   "beastsmp:tusk_maul",
+   "beastsmp:venom_fang"
+  ]
+ }
+}

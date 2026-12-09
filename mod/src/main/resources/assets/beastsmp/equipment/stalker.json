@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "beastsmp:stalker"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "beastsmp:stalker"
+   }
+  ]
+ }
+}

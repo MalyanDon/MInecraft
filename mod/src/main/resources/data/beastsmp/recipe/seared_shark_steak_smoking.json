@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smoking",
+ "category": "food",
+ "ingredient": "beastsmp:raw_shark_steak",
+ "result": {
+  "id": "beastsmp:seared_shark_steak"
+ },
+ "experience": 0.35,
+ "cookingtime": 100
+}
