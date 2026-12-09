@@ -1,5 +1,5 @@
 # Stormtalon server report
-time: 2026-12-09 16:34:01 UTC  (22:04 IST)
+time: 2026-12-09 22:35:01 UTC  (04:05 IST)
 ## Heartbeat (no other changes)
     2026-12-07 04:41:04 sync run failed at line 220: grep -m3 -iE "Loading Minecraft|Fabric Loader|Loading [0-9]+ mods" "$sroot/logs/latest.log" "$LOG" 2> /dev/null >> "$REPORT"
 ## Status
@@ -9,7 +9,6 @@ installed datapack: v11
 ```
 ## Last stormtalon/error log lines
 ```
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 [10:30:38] [main/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
@@ -49,4 +48,5 @@ com.google.gson.JsonParseException: Multi-version packs cannot support minimum v
 [10:32:08] [Worker-Main-1/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 [13:35:30] [Netty Epoll IO #0/INFO]: [STDERR]: io.netty.channel.unix.Errors$NativeIoException: recvAddress(..) failed with error(-104): Connection reset by peer
 [14:21:24] [Server thread/INFO]: /198.46.182.214:61169 lost connection: Internal Exception: io.netty.handler.codec.DecoderException: java.io.IOException: Packet login/serverbound/minecraft:hello (ServerboundHelloPacket) was larger than I expected, found 1 bytes extra whilst reading packet serverbound/minecraft:hello
+[20:19:36] [Server thread/INFO]: /198.46.182.214:61169 lost connection: Internal Exception: io.netty.handler.codec.DecoderException: java.io.IOException: Packet login/serverbound/minecraft:hello (ServerboundHelloPacket) was larger than I expected, found 1 bytes extra whilst reading packet serverbound/minecraft:hello
 ```
