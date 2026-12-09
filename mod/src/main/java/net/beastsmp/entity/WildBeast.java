@@ -88,6 +88,13 @@ public class WildBeast extends Monster implements GeoEntity {
 	public boolean moveHit;
 	/** direction locked at the start of a charge */
 	public net.minecraft.world.phys.Vec3 moveDir = net.minecraft.world.phys.Vec3.ZERO;
+	/** players already hit by the current move (shockwaves, charges) */
+	public final java.util.Set<Integer> hitIds = new java.util.HashSet<>();
+	/** marked spots for telegraphed attacks (tentacle eruptions, leap landing) */
+	public final java.util.List<Vec3> marks = new java.util.ArrayList<>();
+	/** ticks of spacing (circling / backing off) after a move */
+	public int recover;
+	private boolean raged;
 	private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 	/** filled at registration; the kind must come from the type because Mob's constructor builds the goals before our fields exist */
 	public static final java.util.Map<EntityType<?>, Kind> KIND_BY_TYPE = new java.util.HashMap<>();
@@ -148,6 +155,7 @@ public class WildBeast extends Monster implements GeoEntity {
 		if (this.kind().water == 0) this.goalSelector.addGoal(0, new FloatGoal(this));
 		if (!BeastMoves.movesFor(this.kind()).isEmpty()) this.goalSelector.addGoal(1, new BeastMoves.MovesGoal(this));
 		else if (this.kind().leaps) this.goalSelector.addGoal(2, new LeapAtTargetGoal(this, 0.42f));
+		if (BeastMoves.spacing(this.kind()) != BeastMoves.Spacing.NONE) this.goalSelector.addGoal(2, new BeastMoves.SpacingGoal(this));
 		this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, true));
 		if (this.kind().water > 0) this.goalSelector.addGoal(5, new RandomSwimmingGoal(this, 1.0, 10));
 		if (this.kind().water != 1) this.goalSelector.addGoal(6, this.kind().water == 2 ? new RandomStrollGoal(this, 0.8) : new WaterAvoidingRandomStrollGoal(this, 0.8));
@@ -167,6 +175,13 @@ public class WildBeast extends Monster implements GeoEntity {
 					|| (this.kind() == Kind.GORILLA && this.getTarget() != null && this.tickCount % 100 < 25));
 			if (sp != this.entityData.get(SPECIAL)) this.entityData.set(SPECIAL, sp);
 			boolean aggro = this.getTarget() != null;
+			if (!this.raged && this.getHealth() < this.getMaxHealth() * 0.5f && this.level() instanceof ServerLevel sl) {
+				this.raged = true;   // rage: faster, and the rage-only moves unlock (see BeastMoves)
+				this.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 600, 0));
+				sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, this.getX(), this.getY() + this.getBbHeight(), this.getZ(), 8, 0.6, 0.4, 0.6, 0);
+				SoundEvent hs = this.getHurtSound(this.damageSources().generic());
+				if (hs != null) sl.playSound(null, this.getX(), this.getY(), this.getZ(), hs, net.minecraft.sounds.SoundSource.HOSTILE, 2.0f, 0.5f);
+			}
 			if (aggro != this.entityData.get(AGGRO)) this.entityData.set(AGGRO, aggro);
 		}
 	}
@@ -218,11 +233,12 @@ public class WildBeast extends Monster implements GeoEntity {
 					run = RawAnimation.begin().thenLoop("move.run");
 			controllers.add(new AnimationController<WildBeast>("base", 4, test -> test.isMoving()
 					? test.setAndContinue(test.animatable().entityData.get(AGGRO) ? run : walk) : test.setAndContinue(idle)));
-			AnimationController<WildBeast> mv = new AnimationController<>("moves", 3, test -> PlayState.STOP);
-			for (BeastMoves.Move m : BeastMoves.movesFor(this.kind())) mv.triggerableAnim(m.anim(), RawAnimation.begin().thenPlay("attack." + m.anim()));
-			for (String a : BeastMoves.extraAnims(this.kind())) mv.triggerableAnim(a, RawAnimation.begin().thenPlay("attack." + a));
-			controllers.add(mv);
 		} else controllers.add(DefaultAnimations.genericWalkIdleController());
+		if (!BeastMoves.movesFor(this.kind()).isEmpty()) {
+			AnimationController<WildBeast> mv = new AnimationController<>("moves", 3, test -> PlayState.STOP);
+			for (String a : BeastMoves.animsFor(this.kind())) mv.triggerableAnim(a, RawAnimation.begin().thenPlay("attack." + a));
+			controllers.add(mv);
+		}
 		controllers.add(DefaultAnimations.genericAttackAnimation(DefaultAnimations.ATTACK_SWING));
 		if (this.kind().special != null) {
 			RawAnimation pose = RawAnimation.begin().thenPlayAndHold("pose." + this.kind().special);
