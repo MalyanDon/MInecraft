@@ -697,6 +697,19 @@ schedule function moon:qa/mr_c 3s
 execute store success storage moon:dbg qa.mr.killed byte 1 unless entity @e[type=beastsmp:void_reaver,tag=moon.qa_mr]
 data modify storage moon:dbg qa.mr.done set value 1b
 """)
+    # Beast SMP items: every recipe loads, every loot table drops the new items
+    import os as _os
+    _rd = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "mod", "src", "main", "resources", "data", "beastsmp", "recipe")
+    _rids = sorted(f[:-5] for f in _os.listdir(_rd)) if _os.path.isdir(_rd) else []
+    fn("test/qa_items", "data remove storage moon:dbg qa.items\n" + "\n".join(
+        f"recipe take {B} beastsmp:{r}\nexecute store result storage moon:dbg qa.items.r.{r} int 1 run recipe give {B} beastsmp:{r}" for r in _rids)
+       + "\n" + "\n".join(
+        f"kill @e[type=minecraft:item,tag=moon.qait]\nexecute as {B} at @s run loot spawn ~ ~2 ~ loot wild:entities/{k}\n"
+        f"execute as {B} at @s positioned ~ ~2 ~ run tag @e[type=minecraft:item,distance=..3] add moon.qait\n"
+        f"execute store result storage moon:dbg qa.items.loot.{k} int 1 if entity @e[type=minecraft:item,tag=moon.qait]\n"
+        f"execute as @e[type=minecraft:item,tag=moon.qait,limit=1] run data modify storage moon:dbg qa.items.first.{k} set from entity @s Item.id"
+        for k in ("lion", "tiger", "grizzly", "rhino", "hippo", "gorilla", "cobra", "scorpion", "crocodile", "shark", "kraken"))
+       + "\nkill @e[type=minecraft:item,tag=moon.qait]\ndata modify storage moon:dbg qa.items_done set value 1b")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")
     fn("test/qa_bot_home", f"""

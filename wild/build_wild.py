@@ -44,6 +44,8 @@ BASES = sorted({a["base"] for a in A.values()})
 jdump("wild/tags/entity_type/bases.json", {"values": [f"minecraft:{b}" for b in BASES] + [f"beastsmp:{k}" for k in sorted(MOD)]})
 jdump("wild/tags/entity_type/farm.json", {"values": ["minecraft:" + x for x in ("cow", "sheep", "pig", "chicken", "horse", "donkey", "mule", "goat", "llama", "rabbit", "mooshroom", "camel")]})
 jdump("wild/tags/block/passable.json", {"values": ["#minecraft:replaceable", "minecraft:water", "minecraft:seagrass", "minecraft:tall_seagrass", "minecraft:lily_pad", "#minecraft:small_flowers", "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern"]})
+def _vil(dx, dz): return {"condition": "minecraft:location_check", "offsetX": dx, "offsetZ": dz, "predicate": {"structures": "#minecraft:village"}}
+jdump("wild/predicate/village_near.json", {"condition": "minecraft:any_of", "terms": [_vil(0, 0), _vil(64, 0), _vil(-64, 0), _vil(0, 64), _vil(0, -64)]})
 jdump("wild/tags/entity_type/guarded.json", {"values": ["minecraft:villager", "minecraft:iron_golem"]})
 
 # ---------------------------------------------------------------- loot items (vanilla bases + custom_data)
@@ -87,29 +89,31 @@ TROPHY = {  # rare finished gear dropped directly
           "minecraft:custom_data": {"wild": {"kraken_heart": True}}, "minecraft:enchantment_glint_override": True,
           "minecraft:lore": [{"text": "Still beats, faintly. Builds a conduit.", "color": "gray", "italic": False}]}),
 }
-DROPS = {
- "shark": [("shark_tooth", 2, 5, 1.0), ("shark_fin", 1, 1, 0.5)], "kraken": [("kraken_beak", 1, 1, 1.0)],
- "crocodile": [("croc_scute", 1, 3, 1.0)], "lion": [("lion_pelt", 1, 2, 1.0)], "lioness": [("lion_pelt", 1, 1, 1.0)],
- "tiger": [("tiger_pelt", 1, 2, 1.0)], "hippo": [("hippo_tusk", 1, 2, 1.0)], "rhino": [("rhino_horn", 1, 1, 1.0)],
- "grizzly": [("bear_claw", 1, 3, 1.0)], "gorilla": [("silverback_fur", 1, 2, 1.0)],
- "cobra": [("cobra_fang", 1, 2, 1.0)], "scorpion": [("scorpion_stinger", 1, 1, 1.0)],
+B = "beastsmp:"
+DROPS = {  # (item, min, max, chance)
+ "lion": [(B+"lion_pelt", 1, 2, 1.0), (B+"raw_savanna_meat", 1, 3, 1.0)],
+ "lioness": [(B+"lion_pelt", 1, 1, 1.0), (B+"raw_savanna_meat", 1, 2, 1.0)],
+ "tiger": [(B+"tiger_pelt", 1, 2, 1.0), (B+"raw_savanna_meat", 1, 3, 1.0)],
+ "hippo": [(B+"thick_hide", 1, 2, 1.0), (B+"hippo_tusk", 1, 1, 0.6), (B+"raw_savanna_meat", 2, 4, 1.0)],
+ "rhino": [(B+"thick_hide", 1, 2, 1.0), (B+"rhino_horn", 1, 1, 1.0), (B+"raw_savanna_meat", 2, 3, 1.0)],
+ "grizzly": [(B+"bear_hide", 1, 2, 1.0), (B+"bear_claw", 1, 3, 1.0), (B+"raw_bear_haunch", 1, 3, 1.0)],
+ "gorilla": [(B+"silverback_fur", 1, 2, 1.0)],
+ "cobra": [(B+"cobra_fang", 1, 2, 1.0), (B+"venom_gland", 1, 1, 0.5)],
+ "scorpion": [(B+"scorpion_stinger", 1, 1, 1.0), (B+"chitin_plate", 1, 2, 1.0)],
+ "crocodile": [(B+"croc_scale", 1, 3, 1.0), (B+"raw_croc_tail", 1, 2, 1.0)],
+ "shark": [(B+"shark_tooth", 2, 4, 1.0), (B+"shark_fin", 1, 1, 0.5), (B+"raw_shark_steak", 1, 3, 1.0)],
+ "kraken": [(B+"kraken_beak", 1, 1, 1.0), (B+"kraken_ink", 2, 4, 1.0), (B+"raw_tentacle", 3, 6, 1.0)],
 }
 TROPHY_CH = {"lion": 0.12, "grizzly": 0.10, "kraken": 0.25}
 for kind, drops in DROPS.items():
     pools = []
-    for key, lo, hi, ch in drops:
-        base, c = MAT[key]
-        e = {"type": "minecraft:item", "name": f"minecraft:{base}", "modifier": {"type": "minecraft:sequence", "functions": [
-            {"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}},
-            {"type": "minecraft:set_components", "components": c}]}}
+    for item, lo, hi, ch in drops:
+        e = {"type": "minecraft:item", "name": item, "functions": [
+            {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}},
+            {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}
         p = {"rolls": 1, "entries": [e]}
         if ch < 1: p["condition"] = {"type": "minecraft:random_chance", "chance": ch}
         pools.append(p)
-    if kind in MEAT:
-        base, nm = MEAT[kind]
-        pools.append({"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"minecraft:{base}", "modifier": {"type": "minecraft:sequence", "functions": [
-            {"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}},
-            {"type": "minecraft:set_components", "components": {"minecraft:item_name": {"text": nm}}}]}}]})
     if kind in TROPHY:
         base, c = TROPHY[kind]
         pools.append({"rolls": 1, "condition": {"type": "minecraft:all_of", "terms": [{"type": "minecraft:killed_by_player"}, {"type": "minecraft:random_chance", "chance": TROPHY_CH[kind]}]},
@@ -121,29 +125,7 @@ for kind, drops in DROPS.items():
                           {"type": "minecraft:set_components", "components": {"minecraft:potion_contents": {"potion": "minecraft:strong_poison"}}}]}}]})
     jdump(f"wild/loot_table/entities/{kind}.json", {"type": "minecraft:entity", "pools": pools})
 
-# recipes: bases chosen so they don't collide with vanilla shapes
-def rec(name, obj): jdump(f"wild/recipe/{name}.json", obj)
-rec("shark_tooth_sword", {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["T", "T", "S"],
-    "key": {"T": "minecraft:ghast_tear", "S": "minecraft:stick"}, "result": {"id": "minecraft:iron_sword", "count": 1, "components": {
-        "minecraft:item_name": {"text": "Shark Tooth Sword", "color": "white"}, "minecraft:rarity": "uncommon",
-        "minecraft:custom_data": {"wild": {"tooth_sword": True}},
-        "minecraft:attribute_modifiers": [{"type": "minecraft:attack_damage", "id": "wild:tooth_dmg", "amount": 7, "operation": "add_value", "slot": "mainhand"},
-                                          {"type": "minecraft:attack_speed", "id": "wild:tooth_spd", "amount": -2.2, "operation": "add_value", "slot": "mainhand"}],
-        "minecraft:lore": [{"text": "Serrated edge", "color": "gray", "italic": False}]}}})
-rec("croc_boots", {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["C C", "C C"],
-    "key": {"C": "minecraft:turtle_scute"}, "result": {"id": "minecraft:leather_boots", "count": 1, "components": {
-        "minecraft:item_name": {"text": "Crocodile Boots", "color": "dark_green"}, "minecraft:rarity": "uncommon", "minecraft:dyed_color": 4083238,
-        "minecraft:custom_data": {"wild": {"croc_boots": True}}, "minecraft:enchantments": {"minecraft:depth_strider": 3},
-        "minecraft:attribute_modifiers": [{"type": "minecraft:armor", "id": "wild:croc_a", "amount": 3, "operation": "add_value", "slot": "feet"},
-                                          {"type": "minecraft:water_movement_efficiency", "id": "wild:croc_w", "amount": 0.3, "operation": "add_value", "slot": "feet"}],
-        "minecraft:lore": [{"text": "Swim like a crocodile", "color": "gray", "italic": False}],
-        "minecraft:tooltip_display": {"hidden_components": ["minecraft:dyed_color"]}}}})
-rec("horn_spear", {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["  H", " S ", "S  "],
-    "key": {"H": "minecraft:bone", "S": "minecraft:stick"}, "result": {"id": "minecraft:iron_spear", "count": 1, "components": {
-        "minecraft:item_name": {"text": "Horn Spear", "color": "white"}, "minecraft:rarity": "uncommon",
-        "minecraft:custom_data": {"wild": {"horn_spear": True}}, "minecraft:enchantments": {"minecraft:knockback": 1},
-        "minecraft:lore": [{"text": "Tipped with rhino or hippo ivory", "color": "gray", "italic": False}]}}})
-jdump("wild/advancement/recipes.json", {"criteria": {"c": {"trigger": "minecraft:tick"}}, "rewards": {"recipes": ["wild:shark_tooth_sword", "wild:croc_boots", "wild:horn_spear"]}})
+# recipes live in the Beast SMP mod now (real items: armour sets, weapons, food)
 
 # ======================================================================================  spawning
 # biome -> weighted kinds; land kinds need natural ground, water kinds need water depth
@@ -236,7 +218,8 @@ jdump("wild/tags/block/natural_ground.json", {"values": ["minecraft:" + b for b 
 fn("spawn_here", f"""
 # never near villagers/golems/traders, other players, or farm-animal pens; only natural ground or open water
 scoreboard players add #st_try wild 1
-execute if entity @e[type=#wild:guarded,distance=..48] run return run scoreboard players add #st_village wild 1
+execute if entity @e[type=#wild:guarded,distance=..72] run return run scoreboard players add #st_village wild 1
+execute if predicate wild:village_near run return run scoreboard players add #st_village wild 1
 execute if entity @a[distance=..20] run return run scoreboard players add #st_player wild 1
 # a farm pen = many animals packed tight; natural herds of cows/sheep/pigs (3-4 spread out) do NOT block spawning
 execute store result score #farm wild if entity @e[type=#wild:farm,distance=..8]
@@ -423,8 +406,10 @@ fn("life", f"""
 scoreboard players operation #cur wild.id = @s wild.id
 # despawn if nobody is near, or if it wandered close to a village
 execute unless entity @a[distance=..128] run return run function wild:despawn
-execute if entity @e[type=#wild:guarded,distance=..32] run return run function wild:despawn
+execute if entity @e[type=#wild:guarded,distance=..40] run return run function wild:despawn
+execute if predicate wild:village_near run return run function wild:despawn
 execute unless entity @s[tag=wild.mod] run function wild:unstick
+execute if entity @s[tag=wild.mod] run return 0
 execute if entity @s[tag=wild.shark] run function wild:b/shark
 execute if entity @s[tag=wild.kraken] run function wild:b/kraken
 execute if entity @s[tag=wild.crocodile] run function wild:b/crocodile
@@ -735,7 +720,8 @@ fn("den/check", f"""
 execute if score @s wild.t matches 1.. run return run scoreboard players remove @s wild.t 1
 execute unless entity @a[distance=..64,{ANY_SURV}] run return 0
 execute if entity @a[distance=..16] run return 0
-execute if entity @e[type=#wild:guarded,distance=..48] run return run kill @s
+execute if entity @e[type=#wild:guarded,distance=..72] run return run kill @s
+execute if predicate wild:village_near run return run kill @s
 execute if score #total wild >= #cap_total wild run return 0
 execute if entity @e[tag=wild.animal,distance=..32] run return 0
 scoreboard players set @s wild.t 300

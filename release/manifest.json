@@ -1,32 +1,32 @@
 {
-  "version": 11,
-  "datapack_sha1": "bfad5148ee48f625a835cdc3a709d027b216231a",
-  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
-  "notes": "v11: Stormtalon fight soundtrack",
-  "moon": {
-    "version": 81,
-    "sha1": "4cbf81f048f08249982969422790d15143122d4f",
-    "needs_restart": false,
-    "notes": "v81: Void Reaver QA spawns next to the bot + kite test"
-  },
-  "restart": {
-    "id": 2,
-    "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
-  },
-  "wild": {
-    "version": 17,
-    "sha1": "ce4048203edda4d1ac9129309940f37c52e0ac63",
-    "notes": "v17: shark, kraken and crocodile are Beast SMP creatures too"
-  },
-  "backup": {
-    "id": 4,
-    "reason": "full backup (fixed paths)"
-  },
-  "inventory": {
-    "id": 2
-  },
-  "beastsmp_mod": {
-    "sha1": "bd10c709fd319163bbd1f0030b06f3dc991464cb",
-    "version": "0.17.0"
-  }
+ "version": 11,
+ "datapack_sha1": "bfad5148ee48f625a835cdc3a709d027b216231a",
+ "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
+ "notes": "v11: Stormtalon fight soundtrack",
+ "moon": {
+  "version": 82,
+  "sha1": "4aea13585abd18ed580266f839611692dee5090b",
+  "needs_restart": false,
+  "notes": "v82: QA for Beast SMP items"
+ },
+ "restart": {
+  "id": 2,
+  "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
+ },
+ "wild": {
+  "version": 18,
+  "sha1": "4a9e864b39baba70655218daa5d4f1927e64ccac",
+  "notes": "v18: real Beast SMP drops, mod animals use only the mod move set, wider village buffer + village structure check"
+ },
+ "backup": {
+  "id": 4,
+  "reason": "full backup (fixed paths)"
+ },
+ "inventory": {
+  "id": 2
+ },
+ "beastsmp_mod": {
+  "sha1": "bd10c709fd319163bbd1f0030b06f3dc991464cb",
+  "version": "0.17.0"
+ }
 }

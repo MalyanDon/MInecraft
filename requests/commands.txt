@@ -1,11 +1,16 @@
-# Beast SMP 0.16.0: Void Reaver (blink, pull, triple lance, stagger, boss bar) vs the bot
+# Wild v18 + Moon v82: new drops, recipes, then the animals vs the bot
 sleep 40
 list
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_mod_reaver
-sleep 30
-data get storage moon:dbg qa.mr
+function moon:test/qa_items
+sleep 3
+data get storage moon:dbg qa.items
+data get storage moon:dbg qa.items_done
+function moon:test/qa_wild
+sleep 170
+data get storage moon:dbg qa.wild
+data get storage moon:dbg qa.wild_done
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill
