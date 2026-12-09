@@ -1,18 +1,11 @@
-# Moon v80: Survey Scanner fix + World Bosses with the engagement layer
-sleep 40
+# Beast SMP 0.16.0: Void Reaver (blink, pull, triple lance, stagger, boss bar) vs the bot
+sleep 60
 list
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_scan
-sleep 25
-data get storage moon:dbg qa.scan
-data get storage moon:dbg qa.scan_done
-function moon:test/qa_worldbosses
-sleep 150
-data get storage moon:dbg qa.wb
-sleep 90
-data get storage moon:dbg qa.wb
-data get storage moon:dbg qa.wb_done
+function moon:test/qa_mod_reaver
+sleep 30
+data get storage moon:dbg qa.mr
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill
