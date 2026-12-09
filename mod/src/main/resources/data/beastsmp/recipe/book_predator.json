@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:book",
+  "beastsmp:lion_pelt",
+  "beastsmp:raw_savanna_meat",
+  "beastsmp:raw_savanna_meat"
+ ],
+ "result": {
+  "id": "minecraft:enchanted_book",
+  "count": 1,
+  "components": {
+   "minecraft:stored_enchantments": {
+    "beastsmp:predator": 1
+   }
+  }
+ }
+}

@@ -571,19 +571,72 @@ def build():
             lang[f"item.{NS}.{sid}_{piece}"] = f"{sname} {piece.capitalize()}"
     jdump(os.path.join(D, "tags", "item", "lion_pelts.json"), {"values": [f"{NS}:lion_pelt"]})
     jdump(os.path.join(D, "tags", "item", "heavy_furs.json"), {"values": [f"{NS}:bear_hide", f"{NS}:silverback_fur"]})
-    # ---- custom enchantments (only obtainable on the crafted weapons)
-    def ench(name, desc, items, effects, color):
-        jdump(os.path.join(D, "enchantment", name + ".json"), {
-            "description": {"text": desc, "color": color}, "supported_items": items, "weight": 1, "max_level": 1,
-            "min_cost": {"base": 99, "per_level_above_first": 0}, "max_cost": {"base": 100, "per_level_above_first": 0},
-            "anvil_cost": 8, "slots": ["mainhand"], "effects": {"minecraft:post_attack": effects}})
-    def fx(eff, dur, amp, to="victim"):
+    # ---- custom enchantments: crafted as books from animal parts, put on ANY weapon / armour (netherite too) in an anvil
+    def lin(base, per): return {"type": "minecraft:linear", "base": base, "per_level_above_first": per}
+    def ench(name, desc, items, effects, color, slots=("mainhand",), max_level=2, exclusive=None):
+        e = {"description": {"text": desc, "color": color}, "supported_items": items, "weight": 1, "max_level": max_level,
+             "min_cost": {"base": 99, "per_level_above_first": 0}, "max_cost": {"base": 100, "per_level_above_first": 0},
+             "anvil_cost": 4, "slots": list(slots), "effects": effects}
+        if exclusive: e["exclusive_set"] = exclusive
+        jdump(os.path.join(D, "enchantment", name + ".json"), e)
+    def fx(eff, dur, per, amp, to="victim"):
         return {"enchanted": "attacker", "affected": to, "effect": {"type": "minecraft:apply_mob_effect", "to_apply": eff,
-                "min_duration": dur, "max_duration": dur, "min_amplifier": amp, "max_amplifier": amp}}
-    ench("venom", "Venom", "#minecraft:enchantable/weapon", [fx("minecraft:poison", 5, 1)], "dark_green")
-    ench("bleed", "Serrated", "#minecraft:enchantable/weapon", [fx("minecraft:wither", 3, 0)], "dark_red")
-    ench("abyss", "Abyssal Grip", "#minecraft:enchantable/weapon", [fx("minecraft:slowness", 3, 2), fx("minecraft:darkness", 3, 0)], "dark_purple")
-    ench("maul", "Bone Breaker", "#minecraft:enchantable/weapon", [fx("minecraft:weakness", 4, 0), fx("minecraft:slowness", 2, 1)], "gold")
+                "min_duration": lin(dur, per), "max_duration": lin(dur, per), "min_amplifier": amp, "max_amplifier": amp}}
+    def attr(aid, att, base, per, op="add_value"):
+        return {"id": f"{NS}:enchantment.{aid}", "attribute": att, "amount": lin(base, per), "operation": op}
+    W_ = "#minecraft:enchantable/weapon"
+    ONHIT = f"#{NS}:exclusive_set/on_hit"
+    E = {  # id: (name, colour, book ingredients, writer)
+        "venom": ("Venom", "dark_green", ["cobra_fang", "venom_gland", "venom_gland"],
+                  lambda: ench("venom", "Venom", W_, {"minecraft:post_attack": [fx("minecraft:poison", 4, 3, 1)]}, "dark_green", exclusive=ONHIT)),
+        "bleed": ("Serrated", "dark_red", ["shark_tooth", "shark_tooth", "shark_tooth"],
+                  lambda: ench("bleed", "Serrated", W_, {"minecraft:post_attack": [fx("minecraft:wither", 3, 2, 0)]}, "dark_red", exclusive=ONHIT)),
+        "abyss": ("Abyssal Grip", "dark_purple", ["kraken_beak", "kraken_ink", "kraken_ink"],
+                  lambda: ench("abyss", "Abyssal Grip", W_, {"minecraft:post_attack": [fx("minecraft:slowness", 2, 1, 2), fx("minecraft:darkness", 3, 1, 0)]}, "dark_purple", exclusive=ONHIT)),
+        "maul": ("Bone Breaker", "gold", ["hippo_tusk", "hippo_tusk"],
+                 lambda: ench("maul", "Bone Breaker", W_, {"minecraft:post_attack": [fx("minecraft:weakness", 3, 2, 0), fx("minecraft:slowness", 2, 1, 1)]}, "gold", exclusive=ONHIT)),
+        "predator": ("Predator", "gold", ["lion_pelt", "raw_savanna_meat", "raw_savanna_meat"],
+                     lambda: ench("predator", "Predator", W_, {"minecraft:post_attack": [fx("minecraft:regeneration", 2, 1, 0, to="attacker")]}, "gold", exclusive=ONHIT)),
+        "rending": ("Rending", "red", ["bear_claw", "bear_claw", "bear_claw"],
+                    lambda: ench("rending", "Rending", "#minecraft:enchantable/sharp_weapon", {"minecraft:damage": [{"effect": {"type": "minecraft:add", "value": lin(2.0, 1.5)}}]},
+                                 "red", exclusive="#minecraft:exclusive_set/damage")),
+        "goring": ("Goring", "white", ["rhino_horn"],
+                   lambda: ench("goring", "Goring", "#minecraft:enchantable/melee_weapon", {"minecraft:knockback": [{"effect": {"type": "minecraft:add", "value": lin(1.0, 1.0)}}]}, "white")),
+        "stinger": ("Stinger", "gold", ["scorpion_stinger", "scorpion_stinger"],
+                    lambda: ench("stinger", "Stinger", ["minecraft:bow", "minecraft:crossbow"],
+                                 {"minecraft:post_attack": [fx("minecraft:poison", 4, 2, 1), fx("minecraft:slowness", 3, 1, 1)]}, "gold")),
+        "thick_skin": ("Thick Skin", "gray", ["thick_hide", "thick_hide", "thick_hide"],
+                       lambda: ench("thick_skin", "Thick Skin", "#minecraft:enchantable/armor",
+                                    {"minecraft:damage_protection": [{"effect": {"type": "minecraft:add", "value": lin(2, 2)},
+                                     "requirements": {"type": "minecraft:damage_source_properties", "predicate": {"tags": [{"expected": False, "id": "#minecraft:bypasses_invulnerability"}]}}}]}, "gray",
+                                    slots=("armor",), exclusive="#minecraft:exclusive_set/armor")),
+        "vigor": ("Grizzly Vigor", "gold", ["bear_hide", "bear_hide", "roast_bear_haunch"],
+                  lambda: ench("vigor", "Grizzly Vigor", "#minecraft:enchantable/chest_armor",
+                               {"minecraft:attributes": [attr("vigor", "minecraft:max_health", 4, 2)]}, "gold", slots=("chest",))),
+        "might": ("Silverback Might", "gray", ["silverback_fur", "silverback_fur", "silverback_fur"],
+                  lambda: ench("might", "Silverback Might", "#minecraft:enchantable/leg_armor",
+                               {"minecraft:attributes": [attr("might_kb", "minecraft:knockback_resistance", 0.2, 0.15),
+                                                         attr("might_atk", "minecraft:attack_knockback", 0.5, 0.5)]}, "gray", slots=("legs",))),
+        "prowl": ("Prowl", "gold", ["tiger_pelt", "tiger_pelt"],
+                  lambda: ench("prowl", "Prowl", "#minecraft:enchantable/foot_armor",
+                               {"minecraft:attributes": [attr("prowl", "minecraft:movement_speed", 0.08, 0.06, "add_multiplied_base")]}, "gold", slots=("feet",))),
+        "croc_skin": ("Swamp Stride", "dark_green", ["croc_scale", "croc_scale", "croc_scale"],
+                      lambda: ench("croc_skin", "Swamp Stride", "#minecraft:enchantable/leg_armor",
+                                   {"minecraft:attributes": [attr("croc", "minecraft:water_movement_efficiency", 0.33, 0.33)]}, "dark_green", slots=("legs",))),
+        "gills": ("Kraken Gills", "dark_aqua", ["kraken_ink", "shark_fin"],
+                  lambda: ench("gills", "Kraken Gills", "#minecraft:enchantable/head_armor",
+                               {"minecraft:attributes": [attr("gills", "minecraft:oxygen_bonus", 2, 2),
+                                                         attr("gills_mine", "minecraft:submerged_mining_speed", 0.5, 0.5)]}, "dark_aqua", slots=("head",))),
+    }
+    for eid, (nm, col, ings, write) in E.items():
+        write()
+        jdump(os.path.join(D, "recipe", f"book_{eid}.json"), {
+            "type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ["minecraft:book"] + [f"{NS}:{i}" for i in ings],
+            "result": {"id": "minecraft:enchanted_book", "count": 1, "components": {"minecraft:stored_enchantments": {f"{NS}:{eid}": 1}}}})
+    jdump(os.path.join(D, "tags", "enchantment", "exclusive_set", "on_hit.json"),
+          {"values": [f"{NS}:{e}" for e in ("venom", "bleed", "abyss", "maul", "predator")]})
+    jdump(os.path.join(OUT, "data", "minecraft", "tags", "enchantment", "exclusive_set", "damage.json"), {"replace": False, "values": [f"{NS}:rending"]})
+    jdump(os.path.join(OUT, "data", "minecraft", "tags", "enchantment", "exclusive_set", "armor.json"), {"replace": False, "values": [f"{NS}:thick_skin"]})
     # ---- weapon recipes (vanilla bases + components)
     def weapon(rid, vanilla, pattern, key, name, color, model, dmg, spd, enchants, lore, extra=None, count=1):
         comps = {"minecraft:item_name": {"text": name, "color": color}, "minecraft:rarity": "rare",

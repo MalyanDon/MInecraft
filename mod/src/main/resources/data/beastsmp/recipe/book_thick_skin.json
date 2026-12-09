@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:book",
+  "beastsmp:thick_hide",
+  "beastsmp:thick_hide",
+  "beastsmp:thick_hide"
+ ],
+ "result": {
+  "id": "minecraft:enchanted_book",
+  "count": 1,
+  "components": {
+   "minecraft:stored_enchantments": {
+    "beastsmp:thick_skin": 1
+   }
+  }
+ }
+}

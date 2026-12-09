@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:book",
+  "beastsmp:kraken_beak",
+  "beastsmp:kraken_ink",
+  "beastsmp:kraken_ink"
+ ],
+ "result": {
+  "id": "minecraft:enchanted_book",
+  "count": 1,
+  "components": {
+   "minecraft:stored_enchantments": {
+    "beastsmp:abyss": 1
+   }
+  }
+ }
+}

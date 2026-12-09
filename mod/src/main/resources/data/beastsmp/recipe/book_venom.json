@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:book",
+  "beastsmp:cobra_fang",
+  "beastsmp:venom_gland",
+  "beastsmp:venom_gland"
+ ],
+ "result": {
+  "id": "minecraft:enchanted_book",
+  "count": 1,
+  "components": {
+   "minecraft:stored_enchantments": {
+    "beastsmp:venom": 1
+   }
+  }
+ }
+}

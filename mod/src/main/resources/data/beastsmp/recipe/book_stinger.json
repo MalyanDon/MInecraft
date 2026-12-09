@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:book",
+  "beastsmp:scorpion_stinger",
+  "beastsmp:scorpion_stinger"
+ ],
+ "result": {
+  "id": "minecraft:enchanted_book",
+  "count": 1,
+  "components": {
+   "minecraft:stored_enchantments": {
+    "beastsmp:stinger": 1
+   }
+  }
+ }
+}

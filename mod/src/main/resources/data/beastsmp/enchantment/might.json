@@ -1,0 +1,45 @@
+{
+ "description": {
+  "text": "Silverback Might",
+  "color": "gray"
+ },
+ "supported_items": "#minecraft:enchantable/leg_armor",
+ "weight": 1,
+ "max_level": 2,
+ "min_cost": {
+  "base": 99,
+  "per_level_above_first": 0
+ },
+ "max_cost": {
+  "base": 100,
+  "per_level_above_first": 0
+ },
+ "anvil_cost": 4,
+ "slots": [
+  "legs"
+ ],
+ "effects": {
+  "minecraft:attributes": [
+   {
+    "id": "beastsmp:enchantment.might_kb",
+    "attribute": "minecraft:knockback_resistance",
+    "amount": {
+     "type": "minecraft:linear",
+     "base": 0.2,
+     "per_level_above_first": 0.15
+    },
+    "operation": "add_value"
+   },
+   {
+    "id": "beastsmp:enchantment.might_atk",
+    "attribute": "minecraft:attack_knockback",
+    "amount": {
+     "type": "minecraft:linear",
+     "base": 0.5,
+     "per_level_above_first": 0.5
+    },
+    "operation": "add_value"
+   }
+  ]
+ }
+}
