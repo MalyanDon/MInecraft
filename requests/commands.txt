@@ -1,4 +1,4 @@
-# Moon v79: Survey Scanner + World Bosses with the engagement layer
+# Moon v80: Survey Scanner fix + World Bosses with the engagement layer
 sleep 40
 list
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival

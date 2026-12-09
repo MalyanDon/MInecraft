@@ -19,9 +19,11 @@ scoreboard objectives add moon.scs dummy
 scoreboard objectives add moon.sct dummy
 scoreboard objectives add moon.scg dummy
 scoreboard objectives add moon.sc dummy
-scoreboard players set #128 moon.sc 128
-scoreboard players set #256 moon.sc 256
-scoreboard players set #16384 moon.sc 16384
+scoreboard players set #B moon.sc 24
+scoreboard players set #2B moon.sc 48
+scoreboard players set #BB moon.sc 576
+scoreboard players set #c4 moon.sc 4
+scoreboard players set #m1 moon.sc -1
 """)
     fn("scan/second", f"""
 execute as @a[gamemode=!spectator] at @s if dimension moon:moon unless score @s moon.scg matches 1.. run function moon:scan/give
@@ -48,13 +50,13 @@ execute if score @s moon.scs matches 2.. run function moon:scan/run
 playsound minecraft:block.beacon.activate player @s ~ ~ ~ 0.6 1.8
 execute store result score #d0 moon.sc run locate structure moon:{sid}
 execute if score #d0 moon.sc matches ..0 run return run title @s actionbar {{text:"{name}: no signal in range",color:"gray"}}
-execute positioned ~128 ~ ~ store result score #dx moon.sc run locate structure moon:{sid}
-execute positioned ~ ~ ~128 store result score #dz moon.sc run locate structure moon:{sid}
+execute positioned ~24 ~ ~ store result score #dx moon.sc run locate structure moon:{sid}
+execute positioned ~ ~ ~24 store result score #dz moon.sc run locate structure moon:{sid}
 data modify storage moon:scan s set value {{name:"{name}",hint:"{hint}",color:"{col}"}}
 function moon:scan/solve
 """)
     fn("scan/solve", """
-# x = px + (d0^2 - dx^2 + 128^2) / 256, same for z
+# x = px + (d0^2 - dx^2 + 24^2) / 48, same for z (short baseline: all three probes see the same site)
 execute store result score #px moon.sc run data get entity @s Pos[0]
 execute store result score #pz moon.sc run data get entity @s Pos[2]
 scoreboard players operation #a moon.sc = #d0 moon.sc
@@ -63,20 +65,37 @@ scoreboard players operation #b moon.sc = #dx moon.sc
 scoreboard players operation #b moon.sc *= #dx moon.sc
 scoreboard players operation #tx moon.sc = #a moon.sc
 scoreboard players operation #tx moon.sc -= #b moon.sc
-scoreboard players operation #tx moon.sc += #16384 moon.sc
-scoreboard players operation #tx moon.sc /= #256 moon.sc
+scoreboard players operation #tx moon.sc += #BB moon.sc
+scoreboard players operation #tx moon.sc /= #2B moon.sc
 scoreboard players operation #tx moon.sc += #px moon.sc
 scoreboard players operation #b moon.sc = #dz moon.sc
 scoreboard players operation #b moon.sc *= #dz moon.sc
 scoreboard players operation #tz moon.sc = #a moon.sc
 scoreboard players operation #tz moon.sc -= #b moon.sc
-scoreboard players operation #tz moon.sc += #16384 moon.sc
-scoreboard players operation #tz moon.sc /= #256 moon.sc
+scoreboard players operation #tz moon.sc += #BB moon.sc
+scoreboard players operation #tz moon.sc /= #2B moon.sc
 scoreboard players operation #tz moon.sc += #pz moon.sc
+# sanity: (tx-px)^2 + (tz-pz)^2 must be close to d0^2, otherwise the probes saw different sites
+scoreboard players operation #ex moon.sc = #tx moon.sc
+scoreboard players operation #ex moon.sc -= #px moon.sc
+scoreboard players operation #ex moon.sc *= #ex moon.sc
+scoreboard players operation #ez moon.sc = #tz moon.sc
+scoreboard players operation #ez moon.sc -= #pz moon.sc
+scoreboard players operation #ez moon.sc *= #ez moon.sc
+scoreboard players operation #ex moon.sc += #ez moon.sc
+scoreboard players operation #ex moon.sc -= #a moon.sc
+execute if score #ex moon.sc matches ..-1 run scoreboard players operation #ex moon.sc *= #m1 moon.sc
+scoreboard players operation #tol moon.sc = #a moon.sc
+scoreboard players operation #tol moon.sc /= #c4 moon.sc
+execute if score #ex moon.sc > #tol moon.sc run return run function moon:scan/faint with storage moon:scan s
 execute store result storage moon:scan s.x int 1 run scoreboard players get #tx moon.sc
 execute store result storage moon:scan s.z int 1 run scoreboard players get #tz moon.sc
 execute store result storage moon:scan s.d int 1 run scoreboard players get #d0 moon.sc
 function moon:scan/apply with storage moon:scan s
+""")
+    fn("scan/faint", """
+$title @s actionbar [{text:"$(name) ",color:"$(color)",bold:true},{text:"signal too faint to fix - move a little and scan again",color:"gray"}]
+playsound minecraft:block.note_block.bass player @s ~ ~ ~ 0.8 0.8
 """)
     fn("scan/apply", """
 $item modify entity @s weapon.mainhand {function:"minecraft:set_components",components:{"minecraft:lodestone_tracker":{target:{pos:[I;$(x),80,$(z)],dimension:"moon:moon"},tracked:false},"minecraft:item_name":{text:"Survey Scanner: $(name)",color:"$(color)"}}}
@@ -110,16 +129,21 @@ tellraw @s [{{text:"[Beast SMP] ",color:"gold"}},{{text:"Hunter's Codex added: e
     fn("test/qa_scan", f"""
 data remove storage moon:dbg qa.scan
 execute as {B} in moon:moon run tp @s 2000 200 2000
+effect give {B} minecraft:slow_falling 60 0 true
+effect give {B} minecraft:resistance 60 4 true
+function moon:test/sim_equip
 execute as {B} run item replace entity @s weapon.mainhand with {SCANNER}
 schedule function moon:test/qa_scan_b 3s
 """)
     fn("test/qa_scan_b", f"\n".join(
         f"execute as {B} at @s run function moon:scan/site_{sid}\n"
         f"data modify storage moon:dbg qa.scan.{sid} set from storage moon:scan s\n"
+        f"execute store result storage moon:dbg qa.scan.{sid}.err int 1 run scoreboard players get #ex moon.sc\n"
+        f"execute store result storage moon:dbg qa.scan.{sid}.tol int 1 run scoreboard players get #tol moon.sc\n"
         f"execute store result storage moon:dbg qa.scan.{sid}.dx int 1 run scoreboard players get #dx moon.sc\n"
         f"execute store result storage moon:dbg qa.scan.{sid}.dz int 1 run scoreboard players get #dz moon.sc\n"
         f"data modify storage moon:scan s set value {{}}" for sid, *_r in SITES)
-        + f"\nexecute as {B} run data modify storage moon:dbg qa.scan.item set from entity @s SelectedItem.components\ndata modify storage moon:dbg qa.scan_done set value 1b")
+        + f"\nexecute as {B} run data modify storage moon:dbg qa.scan.item set from entity @s SelectedItem.components\nexecute as {B} run data modify storage moon:dbg qa.scan.bot set from entity @s Pos\nexecute as {B} in moon:moon run tp @s 3000 150 2990\ndata modify storage moon:dbg qa.scan_done set value 1b")
 
 _stage_scan()
 FILES["load"] = FILES["load"] + "function moon:scan/load\n"
