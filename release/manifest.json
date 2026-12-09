@@ -4,10 +4,10 @@
  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
  "notes": "v11: Stormtalon fight soundtrack",
  "moon": {
-  "version": 80,
-  "sha1": "d991ce50cb6cd775997e90dd9ec63fb2db48b599",
+  "version": 81,
+  "sha1": "4cbf81f048f08249982969422790d15143122d4f",
   "needs_restart": false,
-  "notes": "v80: Survey Scanner uses a short baseline + consistency check (no wrong fixes); QA keeps the bot alive"
+  "notes": "v81: Void Reaver QA spawns next to the bot + kite test"
  },
  "restart": {
   "id": 2,

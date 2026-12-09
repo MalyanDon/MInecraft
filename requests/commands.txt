@@ -1,5 +1,5 @@
 # Beast SMP 0.16.0: Void Reaver (blink, pull, triple lance, stagger, boss bar) vs the bot
-sleep 60
+sleep 40
 list
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5

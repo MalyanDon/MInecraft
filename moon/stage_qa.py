@@ -668,10 +668,16 @@ execute as {B} in moon:moon run tp @s 3000 150 2990 0 0
 function moon:test/sim_equip
 {reset}
 {tough}
-execute in moon:moon run summon beastsmp:void_reaver 3000 150 3002 {{Tags:["moon.qa_mr"]}}
+execute as {B} at @s run summon beastsmp:void_reaver ~ ~ ~12 {{Tags:["moon.qa_mr"]}}
+schedule function moon:qa/mr_far 8s
 schedule function moon:qa/mr_b 15s
 """)
+    fn("qa/mr_far", f"""
+# kite test: the bot steps 20 blocks away; a Void Blink should bring the Reaver right behind it within ~4 s
+execute as {B} at @s run tp @s ~ ~ ~-20
+""")
     fn("qa/mr_b", f"""
+execute as {B} at @s store result storage moon:dbg qa.mr.reaver_within_6_after_kite int 1 if entity @e[type=beastsmp:void_reaver,tag=moon.qa_mr,distance=..6]
 execute store result storage moon:dbg qa.mr.exists int 1 if entity @e[type=beastsmp:void_reaver,tag=moon.qa_mr]
 execute as @e[type=beastsmp:void_reaver,tag=moon.qa_mr,limit=1] store result storage moon:dbg qa.mr.hp float 1 run data get entity @s Health
 execute as @e[type=beastsmp:void_reaver,tag=moon.qa_mr,limit=1] run data modify storage moon:dbg qa.mr.pos set from entity @s Pos
