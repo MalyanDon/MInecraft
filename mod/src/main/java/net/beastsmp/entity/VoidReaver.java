@@ -63,7 +63,7 @@ public class VoidReaver extends Monster implements GeoEntity {
 	private Vec3 blinkTo = Vec3.ZERO;
 	private int stagger = 0, staggerImmune = 0, windowTicks = 0;
 	private float windowDamage = 0;
-	private final ServerBossEvent bossEvent = (ServerBossEvent) new ServerBossEvent(
+	private final ServerBossEvent bossEvent = (ServerBossEvent) new ServerBossEvent(java.util.UUID.randomUUID(),
 			net.minecraft.network.chat.Component.literal("Void Reaver").withStyle(net.minecraft.ChatFormatting.DARK_PURPLE),
 			BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10).setDarkenScreen(true);
 
