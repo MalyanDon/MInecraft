@@ -1,32 +1,32 @@
 {
-  "version": 10,
-  "datapack_sha1": "8d1543c1031599c189a44e8cb18fa77023eec076",
-  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
-  "notes": "v10: Stormtalon body is the Beast SMP GeckoLib entity (original model + animations)",
-  "moon": {
-    "version": 77,
-    "sha1": "cc6872685b688dc1faa305f0411153cc6ba120bc",
-    "needs_restart": false,
-    "notes": "v77: remove the broken A/B test functions"
-  },
-  "restart": {
-    "id": 2,
-    "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
-  },
-  "wild": {
-    "version": 17,
-    "sha1": "ce4048203edda4d1ac9129309940f37c52e0ac63",
-    "notes": "v17: shark, kraken and crocodile are Beast SMP creatures too"
-  },
-  "backup": {
-    "id": 4,
-    "reason": "full backup (fixed paths)"
-  },
-  "inventory": {
-    "id": 2
-  },
-  "beastsmp_mod": {
-    "sha1": "7e32f79eb2765f280e4bcd768f7438d761e74a35",
-    "version": "0.15.0"
-  }
+ "version": 10,
+ "datapack_sha1": "8d1543c1031599c189a44e8cb18fa77023eec076",
+ "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
+ "notes": "v10: Stormtalon body is the Beast SMP GeckoLib entity (original model + animations)",
+ "moon": {
+  "version": 78,
+  "sha1": "0e47c4b5d2f56e2bf9d291f368f309f0e2c437ff",
+  "needs_restart": false,
+  "notes": "v78: boss engagement layer - soundtrack, aggro rotation, stagger, phase roar, gap-closer leap, anti-hiding drag"
+ },
+ "restart": {
+  "id": 2,
+  "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
+ },
+ "wild": {
+  "version": 17,
+  "sha1": "ce4048203edda4d1ac9129309940f37c52e0ac63",
+  "notes": "v17: shark, kraken and crocodile are Beast SMP creatures too"
+ },
+ "backup": {
+  "id": 4,
+  "reason": "full backup (fixed paths)"
+ },
+ "inventory": {
+  "id": 2
+ },
+ "beastsmp_mod": {
+  "sha1": "7e32f79eb2765f280e4bcd768f7438d761e74a35",
+  "version": "0.15.0"
+ }
 }

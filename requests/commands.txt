@@ -1,12 +1,14 @@
-# Beast SMP 0.14.0: attack patterns v4 vs the bot
-sleep 5
+# Moon v78: boss engagement layer - Moon bosses vs the bot
+sleep 40
 list
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
 sleep 5
-function moon:test/qa_wild
-sleep 180
-data get storage moon:dbg qa.wild
-data get storage moon:dbg qa.wild_done
+function moon:test/qa_bosses
+sleep 170
+data get storage moon:dbg qa.bosses
+sleep 120
+data get storage moon:dbg qa.bosses
+data get storage moon:dbg qa.bosses_done
 function moon:test/qa_bot_home
 sleep 2
 player MoonTester kill

@@ -52,6 +52,16 @@ scoreboard objectives add moon.fhit dummy
 scoreboard objectives add moon.fage dummy
 scoreboard objectives add moon.fhc dummy
 scoreboard objectives add moon.fneed dummy
+scoreboard objectives add moon.fgap dummy
+scoreboard objectives add moon.fstg dummy
+scoreboard objectives add moon.fstw dummy
+scoreboard objectives add moon.fsw dummy
+scoreboard objectives add moon.fsc dummy
+scoreboard objectives add moon.fmus dummy
+scoreboard objectives add moon.frt dummy
+scoreboard objectives add moon.fpt dummy
+scoreboard players set #c3 moon.fv 3
+scoreboard players set #c2 moon.fv 2
 scoreboard players set #c10 moon.fv 10
 scoreboard players set #c20 moon.fv 20
 scoreboard players set #c100 moon.fv 100
@@ -114,6 +124,10 @@ scoreboard players set #d moon.fv 10240
 scoreboard players operation #d moon.fv -= #h moon.fv
 execute if score #d moon.fv matches 1.. run data modify entity @s Health set value 1024f
 execute if entity @s[tag=moon.finv] run scoreboard players set #d moon.fv 0
+execute if entity @s[tag=moon.fptinv] run scoreboard players set #d moon.fv 0
+execute if entity @s[tag=moon.fstag] if score #d moon.fv matches 1.. run scoreboard players operation #d moon.fv *= #c3 moon.fv
+execute if entity @s[tag=moon.fstag] if score #d moon.fv matches 1.. run scoreboard players operation #d moon.fv /= #c2 moon.fv
+execute if score #d moon.fv matches 1.. run scoreboard players operation @s moon.fstg += #d moon.fv
 execute if score @s moon.fst matches 9 run scoreboard players set #d moon.fv 0
 scoreboard players operation @s moon.fhp -= #d moon.fv
 execute if score #d moon.fv matches 1.. run particle minecraft:damage_indicator ~ ~3 ~ 1 1 1 0.1 4 force
@@ -135,6 +149,32 @@ $execute store result bossbar moon:fb$(uid) value run scoreboard players get @s 
 $bossbar set moon:fb$(uid) players @a[tag=moon.fin,distance=..$(r)]
 """)
     fn("boss/bar_del", "$bossbar remove moon:fb$(uid)")
+    fn("boss/bar_red", "$bossbar set moon:fb$(uid) color red")
+    fn("boss/music_on", """
+stopsound @s music
+stopsound @s record minecraft:music.dragon
+playsound minecraft:music.dragon record @s ~ ~ ~ 1 1
+""")
+    fn("boss/stagger", """
+# hit hard enough in a short window: it reels for 2.5 s and takes +50 % damage (once per 20 s)
+tag @s add moon.fstag
+scoreboard players set @s moon.fsw 50
+scoreboard players set @s moon.fsc 400
+scoreboard players set @s moon.fstg 0
+playsound minecraft:block.anvil.land hostile @a[distance=..48] ~ ~ ~ 1.2 0.5
+playsound minecraft:entity.iron_golem.damage hostile @a[distance=..48] ~ ~ ~ 1.6 0.5
+""")
+    fn("boss/stagger_tick", """
+scoreboard players remove @s moon.fsw 1
+particle minecraft:crit ~ ~3 ~ 1.2 0.8 1.2 0.2 6 force
+particle minecraft:dust{color:[1.0,0.9,0.2],scale:1.5} ~ ~4 ~ 0.8 0.3 0.8 0 3 force
+execute if score @s moon.fsw matches ..0 run tag @s remove moon.fstag
+""")
+    fn("boss/drag_one", """
+particle minecraft:reverse_portal ~ ~1 ~ 0.4 0.8 0.4 0.05 40 force
+execute at @e[type=minecraft:ravager,tag=moon.fbase,sort=nearest,limit=1] positioned ^ ^ ^4 run tp @s ~ ~0.5 ~
+playsound minecraft:entity.enderman.teleport hostile @s ~ ~ ~ 1 0.6
+""")
     fn("boss/bar_call", """
 execute store result storage moon:boss b.uid int 1 run scoreboard players get @s moon.fuid
 function moon:boss/bar_upd with storage moon:boss b
@@ -421,6 +461,62 @@ scoreboard players set @s moon.fst 2
 scoreboard players set @s moon.ft 0
 """)
         cd = {1: 34, 2: 24, 3: 14}
+        # ---- engagement layer helpers (per boss)
+        GAP = max(9, int(R * 0.5)) if (speed > 0 and hover == 0) else 0
+        gap_lines = (f"""execute if score @s moon.fst matches 1 if entity @p[tag=moon.ftgt,distance={GAP}..] run scoreboard players add @s moon.fgap 1
+execute if score @s moon.fst matches 1 unless entity @p[tag=moon.ftgt,distance={GAP}..] run scoreboard players set @s moon.fgap 0
+execute if score @s moon.fst matches 1 if score @s moon.fgap matches 50.. run function moon:boss/{bid}/gap_start
+execute if score @s moon.fst matches 5 run return run function moon:boss/{bid}/gap""" if GAP else "")
+        fn(f"boss/{bid}/to2", f"function moon:boss/{bid}/phase2\nfunction moon:boss/{bid}/ptrans")
+        fn(f"boss/{bid}/to3", f"function moon:boss/{bid}/phase3\nfunction moon:boss/{bid}/ptrans\nexecute store result storage moon:boss b.uid int 1 run scoreboard players get @s moon.fuid\nfunction moon:boss/bar_red with storage moon:boss b")
+        fn(f"boss/{bid}/ptrans", f"""
+# phase change: a roar that blasts everyone back, 2 s of invulnerability, the fight gets faster
+tag @s add moon.fptinv
+scoreboard players set @s moon.fpt 40
+scoreboard players set @s moon.fstg 0
+playsound minecraft:entity.ender_dragon.growl hostile @a[distance=..80] ~ ~ ~ 2 0.55
+playsound minecraft:entity.warden.sonic_boom hostile @a[distance=..80] ~ ~ ~ 1.4 0.6
+particle minecraft:explosion_emitter ~ ~{rig.height / 2:.1f} ~ 0 0 0 0 1 force
+particle minecraft:sonic_boom ~ ~{rig.height / 2:.1f} ~ 2 1 2 0 6 force
+execute as @a[tag=moon.fin,distance=..{max(8, int(scale * 3))}] run {DMG(3)}
+""")
+        fn(f"boss/{bid}/retarget", f"""
+scoreboard players set @s moon.frt 0
+tag @a[distance=..{2 * R + 40}] remove moon.ftgt
+tag @r[tag=moon.fin,distance=..{2 * R + 12}] add moon.ftgt
+""")
+        fn(f"boss/{bid}/drag", f"""
+# nobody has hurt it for 30 s (hiding, pillaring, waiting out the cooldowns): it drags everyone back in
+scoreboard players set @s moon.fnd 0
+playsound minecraft:entity.enderman.teleport hostile @a[distance=..64] ~ ~ ~ 2 0.5
+particle minecraft:reverse_portal ~ ~2 ~ 3 2 3 0.1 200 force
+execute as {V} at @s unless entity @e[type=minecraft:ravager,tag=moon.fbase,distance=..7] run function moon:boss/drag_one
+""")
+        if GAP:
+            fn(f"boss/{bid}/gap_start", f"""
+# the target keeps its distance: the boss leaps at it (red ring marks the landing spot)
+scoreboard players set @s moon.fst 5
+scoreboard players set @s moon.ft 0
+scoreboard players set @s moon.fgap 0
+playsound minecraft:entity.ravager.roar hostile @a[distance=..64] ~ ~ ~ 2 0.6
+""")
+            fn(f"boss/{bid}/gap", f"""
+execute if score @s moon.ft matches 1..12 at @p[tag=moon.ftgt] run particle minecraft:dust{{color:[1.0,0.15,0.1],scale:2.0}} ~ ~0.1 ~ 1.4 0 1.4 0 14 force
+execute if score @s moon.ft matches 12 at @p[tag=moon.ftgt] run summon minecraft:marker ~ ~ ~ {{Tags:["moon.fgapm"]}}
+execute if score @s moon.ft matches 13..26 at @e[type=minecraft:marker,tag=moon.fgapm,sort=nearest,limit=1] run particle minecraft:dust{{color:[1.0,0.15,0.1],scale:2.0}} ~ ~0.1 ~ 2 0 2 0 10 force
+execute if score @s moon.ft matches 13..26 if entity @e[type=minecraft:marker,tag=moon.fgapm,distance=..1.6] run scoreboard players set @s moon.ft 27
+execute if score @s moon.ft matches 13..26 facing entity @e[type=minecraft:marker,tag=moon.fgapm,sort=nearest,limit=1] feet rotated ~ 0 positioned ^ ^ ^1.4 run tp @s ~ ~ ~ ~ 0
+execute if score @s moon.ft matches 13..26 run particle minecraft:cloud ~ ~0.3 ~ 0.6 0.1 0.6 0.02 6 force
+execute if score @s moon.ft matches 27.. run function moon:boss/{bid}/gap_land
+""")
+            fn(f"boss/{bid}/gap_land", f"""
+kill @e[type=minecraft:marker,tag=moon.fgapm]
+scoreboard players set @s moon.fst 1
+scoreboard players set @s moon.fcd 12
+particle minecraft:explosion ~ ~0.5 ~ 2 0.2 2 0 6 force
+playsound minecraft:entity.generic.explode hostile @a[distance=..48] ~ ~ ~ 1.4 0.7
+execute as @a[tag=moon.fin,distance=..{max(4.5, scale * 1.8):.1f}] run {DMG(6)}
+""")
         fn(f"boss/{bid}/tick", f"""
 scoreboard players add @s moon.fnd 1
 execute if score @s moon.fhp matches ..0 unless score @s moon.fst matches 9 run function moon:boss/{bid}/die
@@ -439,9 +535,31 @@ execute if score @s moon.fst matches 0 run return 0
 scoreboard players operation #pct moon.fv = @s moon.fhp
 scoreboard players operation #pct moon.fv *= #c100 moon.fv
 scoreboard players operation #pct moon.fv /= @s moon.fmax
-execute if score @s moon.fph matches 1 if score #pct moon.fv matches ..{phase_hp[0]} run function moon:boss/{bid}/phase2
-execute if score @s moon.fph matches 2 if score #pct moon.fv matches ..{phase_hp[1]} run function moon:boss/{bid}/phase3
+execute if score @s moon.fph matches 1 if score #pct moon.fv matches ..{phase_hp[0]} run function moon:boss/{bid}/to2
+execute if score @s moon.fph matches 2 if score #pct moon.fv matches ..{phase_hp[1]} run function moon:boss/{bid}/to3
 {tick_extra}
+# ---- engagement layer (every boss): soundtrack, aggro rotation, stagger, phase roar, gap-closer, anti-hiding
+scoreboard players add @s moon.fmus 1
+execute if score @s moon.fmus matches 1 as {V} at @s run function moon:boss/music_on
+execute if score @s moon.fmus matches 1800.. run scoreboard players set @s moon.fmus 0
+scoreboard players add @s moon.frt 1
+execute if score @s moon.frt matches 140.. run function moon:boss/{bid}/retarget
+execute unless entity @a[tag=moon.ftgt,tag=moon.fin,distance=..{2 * R + 12}] run function moon:boss/{bid}/retarget
+execute if score @s moon.fpt matches 1.. run scoreboard players remove @s moon.fpt 1
+execute if score @s moon.fpt matches 0 run tag @s remove moon.fptinv
+execute if score @s moon.fpt matches 1.. if score @s moon.fst matches 1 run return 0
+scoreboard players add @s moon.fstw 1
+execute if score @s moon.fstw matches 60.. run scoreboard players set @s moon.fstg 0
+execute if score @s moon.fstw matches 60.. run scoreboard players set @s moon.fstw 0
+execute if score @s moon.fsc matches 1.. run scoreboard players remove @s moon.fsc 1
+scoreboard players operation #thr moon.fv = @s moon.fmax
+scoreboard players set #c6 moon.fv 6
+scoreboard players operation #thr moon.fv *= #c6 moon.fv
+scoreboard players operation #thr moon.fv /= #c100 moon.fv
+execute if score @s moon.fst matches 1 unless score @s moon.fsc matches 1.. if score @s moon.fstg >= #thr moon.fv run function moon:boss/stagger
+execute if entity @s[tag=moon.fstag] run return run function moon:boss/stagger_tick
+execute if score @s moon.fst matches 1 if score @s moon.fnd matches 600.. if entity {V} run function moon:boss/{bid}/drag
+{gap_lines}
 # leash: never leave the arena
 execute if entity {MARK.replace("limit=1]", f"limit=1,distance={R - 2}..]")} facing entity {MARK} feet rotated ~ 0 positioned ^ ^ ^0.8 run tp @s ~ ~ ~
 # idle -> move + pick an attack
@@ -457,10 +575,10 @@ tag @s remove moon.finv
 playsound minecraft:entity.ender_dragon.growl hostile @a[distance=..64] ~ ~ ~ 1.6 0.7
 """)
         fn(f"boss/{bid}/move", (f"""
-execute if entity {V} facing entity @p[tag=moon.fin] feet rotated ~ 0 run rotate @s ~ 0
-execute if entity {V} unless entity @p[tag=moon.fin,distance=..{max(3, int(scale * 1.6))}] facing entity @p[tag=moon.fin] feet rotated ~ 0 positioned ^ ^ ^{speed} run tp @s ~ ~ ~
+execute if entity {V} facing entity @p[tag=moon.ftgt] feet rotated ~ 0 run rotate @s ~ 0
+execute if entity {V} unless entity @p[tag=moon.ftgt,distance=..{max(3, int(scale * 1.6))}] facing entity @p[tag=moon.ftgt] feet rotated ~ 0 positioned ^ ^ ^{speed} run tp @s ~ ~ ~
 """ if speed > 0 else f"""
-execute if entity {V} facing entity @p[tag=moon.fin] feet rotated ~ 0 run rotate @s ~ 0
+execute if entity {V} facing entity @p[tag=moon.ftgt] feet rotated ~ 0 run rotate @s ~ 0
 """))
         fn(f"boss/{bid}/attack", "\n".join(f"execute if score @s moon.fatk matches {a[0]} run return run function moon:boss/{bid}/a/{a[1]}" for a in attacks))
         fn(f"boss/{bid}/end_attack", f"""
@@ -505,6 +623,9 @@ scoreboard players operation #uid moon.fv = @s moon.fuid
 execute as @e[tag=moon.fpm,distance=..48] if score @s moon.fuid = #uid moon.fv run kill @s
 kill @e[tag=moon.fmin,distance=..{R + 24}]
 kill @e[tag=moon.ffx,distance=..{R + 24}]
+kill @e[type=minecraft:marker,tag=moon.fgapm,distance=..{2 * R + 24}]
+stopsound @a[distance=..{2 * R + 40}] record minecraft:music.dragon
+tag @a[distance=..{2 * R + 40}] remove moon.ftgt
 tag @a[distance=..{R + 30}] remove moon.fin
 kill @s
 """)
