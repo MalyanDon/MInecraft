@@ -14,9 +14,9 @@
   "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
  },
  "wild": {
-  "version": 18,
-  "sha1": "4a9e864b39baba70655218daa5d4f1927e64ccac",
-  "notes": "v18: real Beast SMP drops, mod animals use only the mod move set, wider village buffer + village structure check"
+  "version": 19,
+  "sha1": "f460fe88ce12c91b5cadd24f1f68dc16415ed5c4",
+  "notes": "v19: 26.3 predicate/loot formats; real Beast SMP drops, village buffer, mod animals use only the mod move set"
  },
  "backup": {
   "id": 4,

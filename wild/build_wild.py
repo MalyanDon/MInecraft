@@ -44,8 +44,16 @@ BASES = sorted({a["base"] for a in A.values()})
 jdump("wild/tags/entity_type/bases.json", {"values": [f"minecraft:{b}" for b in BASES] + [f"beastsmp:{k}" for k in sorted(MOD)]})
 jdump("wild/tags/entity_type/farm.json", {"values": ["minecraft:" + x for x in ("cow", "sheep", "pig", "chicken", "horse", "donkey", "mule", "goat", "llama", "rabbit", "mooshroom", "camel")]})
 jdump("wild/tags/block/passable.json", {"values": ["#minecraft:replaceable", "minecraft:water", "minecraft:seagrass", "minecraft:tall_seagrass", "minecraft:lily_pad", "#minecraft:small_flowers", "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern"]})
-def _vil(dx, dz): return {"condition": "minecraft:location_check", "offsetX": dx, "offsetZ": dz, "predicate": {"structures": "#minecraft:village"}}
-jdump("wild/predicate/village_near.json", {"condition": "minecraft:any_of", "terms": [_vil(0, 0), _vil(64, 0), _vil(-64, 0), _vil(0, 64), _vil(0, -64)]})
+jdump("wild/predicate/in_village.json", {"type": "minecraft:location_check", "predicate": {"structures": "#minecraft:village"}})
+fn("village_near", """
+# 1 if this spot, or any spot 64 blocks away, is inside a village
+execute if predicate wild:in_village run return 1
+execute positioned ~64 ~ ~ if predicate wild:in_village run return 1
+execute positioned ~-64 ~ ~ if predicate wild:in_village run return 1
+execute positioned ~ ~ ~64 if predicate wild:in_village run return 1
+execute positioned ~ ~ ~-64 if predicate wild:in_village run return 1
+return 0
+""")
 jdump("wild/tags/entity_type/guarded.json", {"values": ["minecraft:villager", "minecraft:iron_golem"]})
 
 # ---------------------------------------------------------------- loot items (vanilla bases + custom_data)
@@ -108,9 +116,9 @@ TROPHY_CH = {"lion": 0.12, "grizzly": 0.10, "kraken": 0.25}
 for kind, drops in DROPS.items():
     pools = []
     for item, lo, hi, ch in drops:
-        e = {"type": "minecraft:item", "name": item, "functions": [
-            {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}},
-            {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}
+        e = {"type": "minecraft:item", "name": item, "modifier": {"type": "minecraft:sequence", "functions": [
+            {"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}},
+            {"type": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}}
         p = {"rolls": 1, "entries": [e]}
         if ch < 1: p["condition"] = {"type": "minecraft:random_chance", "chance": ch}
         pools.append(p)
@@ -219,7 +227,7 @@ fn("spawn_here", f"""
 # never near villagers/golems/traders, other players, or farm-animal pens; only natural ground or open water
 scoreboard players add #st_try wild 1
 execute if entity @e[type=#wild:guarded,distance=..72] run return run scoreboard players add #st_village wild 1
-execute if predicate wild:village_near run return run scoreboard players add #st_village wild 1
+execute if function wild:village_near run return run scoreboard players add #st_village wild 1
 execute if entity @a[distance=..20] run return run scoreboard players add #st_player wild 1
 # a farm pen = many animals packed tight; natural herds of cows/sheep/pigs (3-4 spread out) do NOT block spawning
 execute store result score #farm wild if entity @e[type=#wild:farm,distance=..8]
@@ -407,7 +415,7 @@ scoreboard players operation #cur wild.id = @s wild.id
 # despawn if nobody is near, or if it wandered close to a village
 execute unless entity @a[distance=..128] run return run function wild:despawn
 execute if entity @e[type=#wild:guarded,distance=..40] run return run function wild:despawn
-execute if predicate wild:village_near run return run function wild:despawn
+execute if function wild:village_near run return run function wild:despawn
 execute unless entity @s[tag=wild.mod] run function wild:unstick
 execute if entity @s[tag=wild.mod] run return 0
 execute if entity @s[tag=wild.shark] run function wild:b/shark
@@ -721,7 +729,7 @@ execute if score @s wild.t matches 1.. run return run scoreboard players remove 
 execute unless entity @a[distance=..64,{ANY_SURV}] run return 0
 execute if entity @a[distance=..16] run return 0
 execute if entity @e[type=#wild:guarded,distance=..72] run return run kill @s
-execute if predicate wild:village_near run return run kill @s
+execute if function wild:village_near run return run kill @s
 execute if score #total wild >= #cap_total wild run return 0
 execute if entity @e[tag=wild.animal,distance=..32] run return 0
 scoreboard players set @s wild.t 300

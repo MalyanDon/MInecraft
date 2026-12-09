@@ -1,4 +1,4 @@
-# Wild v18 + Moon v82: new drops, recipes, then the animals vs the bot
+# Wild v19 (fixed formats): new drops, recipes, then the animals vs the bot
 sleep 40
 list
 player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
