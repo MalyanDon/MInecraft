@@ -709,6 +709,10 @@ data modify storage moon:dbg qa.mr.done set value 1b
         f"execute store result storage moon:dbg qa.items.loot.{k} int 1 if entity @e[type=minecraft:item,tag=moon.qait]\n"
         f"execute as @e[type=minecraft:item,tag=moon.qait,limit=1] run data modify storage moon:dbg qa.items.first.{k} set from entity @s Item.id"
         for k in ("lion", "tiger", "grizzly", "rhino", "hippo", "gorilla", "cobra", "scorpion", "crocodile", "shark", "kraken"))
+       + "\n" + "\n".join(
+        f"execute store result storage moon:dbg qa.items.ench.{e} int 1 run item replace entity {B} hotbar.8 with minecraft:enchanted_book[stored_enchantments={{\"beastsmp:{e}\":2}}]"
+        for e in sorted(f[:-5] for f in _os.listdir(_os.path.join(_rd, "..", "enchantment"))))
+       + f"\nitem replace entity {B} hotbar.8 with minecraft:air"
        + "\nkill @e[type=minecraft:item,tag=moon.qait]\ndata modify storage moon:dbg qa.items_done set value 1b")
     for sec in ("mobs", "bosses", "wild", "storm", "rocket"):
         fn(f"test/qa_{sec}", f"function moon:qa/{sec}")

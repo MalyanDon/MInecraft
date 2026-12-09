@@ -1,32 +1,32 @@
 {
-  "version": 11,
-  "datapack_sha1": "bfad5148ee48f625a835cdc3a709d027b216231a",
-  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
-  "notes": "v11: Stormtalon fight soundtrack",
-  "moon": {
-    "version": 82,
-    "sha1": "4aea13585abd18ed580266f839611692dee5090b",
-    "needs_restart": false,
-    "notes": "v82: QA for Beast SMP items"
-  },
-  "restart": {
-    "id": 2,
-    "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
-  },
-  "wild": {
-    "version": 19,
-    "sha1": "f460fe88ce12c91b5cadd24f1f68dc16415ed5c4",
-    "notes": "v19: 26.3 predicate/loot formats; real Beast SMP drops, village buffer, mod animals use only the mod move set"
-  },
-  "backup": {
-    "id": 4,
-    "reason": "full backup (fixed paths)"
-  },
-  "inventory": {
-    "id": 2
-  },
-  "beastsmp_mod": {
-    "sha1": "0cabaf21c1f96cfe5ee82524b7b8bfe7dd7f965a",
-    "version": "0.18.0"
-  }
+ "version": 11,
+ "datapack_sha1": "bfad5148ee48f625a835cdc3a709d027b216231a",
+ "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
+ "notes": "v11: Stormtalon fight soundtrack",
+ "moon": {
+  "version": 83,
+  "sha1": "64103f5f09f0583647d3a8f6ec85d631b46b6d26",
+  "needs_restart": false,
+  "notes": "v83: items QA covers enchantments + book recipes"
+ },
+ "restart": {
+  "id": 2,
+  "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
+ },
+ "wild": {
+  "version": 19,
+  "sha1": "f460fe88ce12c91b5cadd24f1f68dc16415ed5c4",
+  "notes": "v19: 26.3 predicate/loot formats; real Beast SMP drops, village buffer, mod animals use only the mod move set"
+ },
+ "backup": {
+  "id": 4,
+  "reason": "full backup (fixed paths)"
+ },
+ "inventory": {
+  "id": 2
+ },
+ "beastsmp_mod": {
+  "sha1": "0cabaf21c1f96cfe5ee82524b7b8bfe7dd7f965a",
+  "version": "0.18.0"
+ }
 }
