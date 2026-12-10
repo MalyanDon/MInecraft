@@ -264,6 +264,7 @@ tellraw @s [{text:"Waystone attuned! ",color:"aqua"},{text:"Right-click it to tr
 fn("ws/defname", '$data modify storage wild:wsui ent.name set value "Waystone #$(id)"\n$data modify entity @e[type=minecraft:text_display,tag=ws.new,distance=..2,limit=1] text set value {text:"Waystone #$(id)",color:"aqua"}')
 fn("ws/discover", '$execute unless entity @s[tag=ws.k.$(id)] run tellraw @s {text:"Waystone discovered - you can now travel here from any waystone.",color:"aqua"}\n$execute unless entity @s[tag=ws.k.$(id)] run playsound minecraft:block.amethyst_block.resonate player @s ~ ~ ~ 1 1.4\n$tag @s add ws.k.$(id)')
 fn("ws/use", """
+scoreboard players add #ws_uses wild 1
 scoreboard players operation #ws wild = @s wild.wsid
 data remove entity @s interaction
 execute on target run function wild:ws/use_p
@@ -491,11 +492,18 @@ execute in minecraft:overworld as @e[type=minecraft:interaction,tag=ws.hit,x=503
 execute in minecraft:overworld as @e[type=minecraft:interaction,tag=ws.hit,x=5030,y=221,z=5030,distance=..2] run data modify entity @s interaction.player set from entity {QB} UUID
 effect give {QB} minecraft:resistance 30 4 true
 execute in minecraft:overworld run summon beastsmp:rhino 5025 221 5025 {{Tags:["qa.h","beast.tamed"],PersistenceRequired:1b}}
+data modify storage wild:dbg qr.ia set from entity @e[type=minecraft:interaction,tag=ws.hit,x=5030,y=221,z=5030,distance=..2,limit=1] interaction
+execute store result storage wild:dbg qr.uses0 int 1 run scoreboard players get #ws_uses wild
 schedule function wild:test/qa_rename2 2s
 """)
 fn("test/qa_rename2", f"""
 execute in minecraft:overworld as @e[type=minecraft:text_display,tag=ws.txt,x=5030,y=222,z=5030,distance=..2] run data modify storage wild:dbg qr.label set from entity @s text
 data modify storage wild:dbg qr.list set from storage wild:ws list
+execute store result storage wild:dbg qr.uses1 int 1 run scoreboard players get #ws_uses wild
+execute in minecraft:overworld positioned 5030.5 221 5030.5 run scoreboard players operation #ws wild = @e[type=minecraft:marker,tag=ws.m,distance=..1,limit=1] wild.wsid
+execute in minecraft:overworld positioned 5030.5 221 5030.5 store result storage wild:dbg qr.owner int 1 as {QB} run function wild:ws/is_owner
+execute in minecraft:overworld positioned 5030.5 221 5030.5 as {QB} run function wild:ws/use_p
+execute in minecraft:overworld as @e[type=minecraft:text_display,tag=ws.txt,x=5030,y=222,z=5030,distance=..2] run data modify storage wild:dbg qr.label2 set from entity @s text
 execute store result storage wild:dbg qr.tags_left int 1 if items entity {QB} weapon.mainhand minecraft:name_tag
 execute in minecraft:overworld run ride {QB} mount @e[type=beastsmp:rhino,tag=qa.h,limit=1]
 execute store success storage wild:dbg qr.riding int 1 as {QB} on vehicle if entity @s[type=beastsmp:rhino]

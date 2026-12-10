@@ -1,1 +1,3 @@
-data get storage wild:dbg
+list
+player MoonTester spawn at 0 120 0 facing 0 0 in moon:moon in survival
+function wild:test/qa_rename
