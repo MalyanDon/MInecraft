@@ -1,17 +1,14 @@
 # Stormtalon server report
-time: 2026-12-10 07:27:01 UTC  (12:57 IST)
+time: 2026-12-10 07:29:01 UTC  (12:59 IST)
 ## Commands from requests/commands.txt
-> REFUSED (not on the Stormtalon allowlist): data get storage wild:dbg qr
-> player MoonTester kill
+> data get storage wild:dbg
 ```
-
+Storage wild:dbg has the following contents: {qa: {ws2: 2, list_after_break: 1, bot_health: 20.0f, b_pelts_left: 0, done: 1b, ws_markers: 1, ws1_drop: 1, cobra_kill_counted: 1, b_prog: 3, ws2_label: {color: "aqua", text: "Waystone #2"}, levels_after: 7, menu_buttons: 2, after_tp: [5030.5d, 222.0d, 5030.5d], b_state: 2, rhino_has_target: 0, ws1: 1, b_need: 3, b_emeralds: 10, list: [{name: "Waystone #1", dim: "minecraft:overworld", y: 221, id: 1, z: 5010, x: 5008, ty: 222}, {name: "Waystone #2", dim: "minecraft:overworld", y: 221, id: 2, z: 5030, x: 5030, ty: 222}]}, b: {n4: 1, n3: 5, n2: 3, day: 10, n1: 3, s2: 11, s4: 5, s3: 14, s1: 8, s5: 2, week: 1, n5: 5}, now: {parts: 701, animals: 12, config: {rate: 100, spawning: 0b}}, qr: {riding: 1, held: {id: "minecraft:name_tag", count: 1, components: {"minecraft:custom_name": "Bot Base"}}, label: {color: "aqua", text: "Waystone #3"}, tags_left: 1, list: [{name: "Waystone #3", dim: "minecraft:overworld", y: 221, id: 3, z: 5030, x: 5030, ty: 222}]}, later: {parts: 0, animals: 0, config: {rate: 100, spawning: 0b}}, hb_last: "8", va: {total: 0, near_count: 0, players: [], villagers: 98, near: []}, s: {parts: 0, config: {rate: 100, spawning: 1b}, st: {crowd: 67, den_pops: 1, village: 434, ground: 93, land_ok: 496, farm: 6, try: 1719, player: 0}, hb: {do: 18, seen: 18, attacker: 18}, animals: 0, dens_loaded: 0}}
 ```
 ### log lines during these commands
 ```
-[07:27:04] [Server thread/INFO]: MoonTester lost connection: Killed
-[07:27:04] [Server thread/INFO]: System chat: MoonTester left the game
-[07:27:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:27:04] [RCON Client /127.0.0.1 #33/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:29:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:29:04] [RCON Client /127.0.0.1 #35/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
