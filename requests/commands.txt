@@ -1,7 +1,5 @@
-# Wild v20: where are animals near villages coming from?
-sleep 20
-list
+# Wild v20: where are animals near villages coming from? (full dbg dump)
+sleep 5
 function wild:test/status
-data get storage wild:dbg s
 function wild:test/village_audit
-data get storage wild:dbg va
+data get storage wild:dbg
