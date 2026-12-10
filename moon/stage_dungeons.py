@@ -874,3 +874,8 @@ clear {Q}
 execute in minecraft:overworld run forceload remove 6000 6000 6080 6120
 """)
 _stage_dungeons_dbg()
+fn("test/dng_ladder", "data modify storage moon:dbg dl set value {}\n" + "\n".join(
+    f"execute in minecraft:overworld store result storage moon:dbg dl.y{y if y >= 0 else 'm' + str(-y)} int 1 if block 6038 {y} 6008 minecraft:ladder" for y in (-15, -12, -8, 0, 20, 50, 62)) +
+    "\nexecute in minecraft:overworld store result storage moon:dbg dl.support int 1 if block 6038 -8 6009 minecraft:stone_bricks"
+    "\nexecute in minecraft:overworld run data modify storage moon:dbg dl.b set value 0"
+    "\nexecute in minecraft:overworld store result storage moon:dbg dl.room int 1 if block 6038 -18 6008 minecraft:ladder")
