@@ -4,10 +4,10 @@
  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
  "notes": "v11: Stormtalon fight soundtrack",
  "moon": {
-  "version": 87,
-  "sha1": "cb9c63fbe23e1a6c8ce056907137c925dc1016f2",
+  "version": 88,
+  "sha1": "6432dc0518dd02d01ba2374cacf980b3d58bedf6",
   "needs_restart": false,
-  "notes": "v87: dungeon debug tests"
+  "notes": "v88: dungeon gate fill fix"
  },
  "restart": {
   "id": 2,

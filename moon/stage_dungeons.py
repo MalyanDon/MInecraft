@@ -564,7 +564,7 @@ execute if entity @s[tag=dng.t.keep] run loot spawn ~ ~1 ~ loot moon:dng/boss_ke
 execute if entity @s[tag=dng.t.lunar] run loot spawn ~ ~1 ~ loot moon:dng/boss_lunar
 scoreboard players operation #id dng.id = @s dng.id
 execute as @e[tag=dng.add] if score @s dng.id = #id dng.id run kill @s
-fill ~-30 ~-3 ~-30 ~30 ~6 ~30 minecraft:air replace minecraft:iron_bars
+fill ~-20 ~-2 ~-20 ~20 ~5 ~20 minecraft:air replace minecraft:iron_bars
 title @a[distance=..56] times 10 60 20
 title @a[distance=..56] subtitle {text:"The vault gate is open. Each of you holds a key.",color:"gray"}
 title @a[distance=..56] title {text:"VICTORY",color:"gold",bold:true}
@@ -865,6 +865,9 @@ schedule function moon:test/dng_dbg4 3s
 execute in minecraft:overworld as @e[type=minecraft:marker,tag=dng.boss,x=6038,y=-34,z=6080,distance=..3] store result storage moon:dbg dd.st_after int 1 run scoreboard players get @s dng.st
 execute store result storage moon:dbg dd.keys int 1 run clear {Q} minecraft:trial_key 0
 execute in minecraft:overworld store result storage moon:dbg dd.gate int 1 if block 6038 -34 6096 minecraft:iron_bars
+execute in minecraft:overworld store result storage moon:dbg dd.ladder int 1 if block 6038 -8 6008 minecraft:ladder
+execute in minecraft:overworld store result storage moon:dbg dd.shaft int 1 if block 6038 -8 6007 minecraft:air
+execute in minecraft:overworld store result storage moon:dbg dd.shrine int 1 if block 6034 63 6003 minecraft:mud_bricks
 execute in minecraft:overworld run kill @e[type=minecraft:marker,tag=dng.m,x=6038,y=-30,z=6040,distance=..150]
 execute in minecraft:overworld run kill @e[tag=dng.add]
 clear {Q}
