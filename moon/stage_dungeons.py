@@ -442,8 +442,7 @@ def _stage_dungeons():
     LT("boss_lunar", [P([I("diamond", 1, 4, 8)]), P(lunar_mats or [I("ender_pearl", 1, 4, 8)], 2, 3)], "minecraft:chest")
     # chart item modifiers (crafted charts become real explorer maps when held in the right world)
     for k in ("warren", "keep", "lunar"):
-        e = chart(k)["modifier"]["functions"]
-        jdump(f"moon/item_modifier/dng/chart_{k}.json", e)
+        jdump(f"moon/item_modifier/dng/chart_{k}.json", chart(k)["modifier"])     # one JSON object (a sequence)
     jdump("moon/item_modifier/dng/chart_done.json", {"type": "minecraft:set_components", "components": {"!minecraft:custom_data": {}}})
     CH_ING = {"warren": ["minecraft:map", "minecraft:compass", BE + "lion_pelt", BE + "venom_gland"],
               "keep": ["minecraft:map", "minecraft:compass", "minecraft:soul_lantern", "minecraft:bone_block"],

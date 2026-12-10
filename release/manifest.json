@@ -4,10 +4,10 @@
  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
  "notes": "v11: Stormtalon fight soundtrack",
  "moon": {
-  "version": 85,
-  "sha1": "743f036ea25a28ebf0396e45af1074cb55a67478",
+  "version": 86,
+  "sha1": "ccd737b81ca86f1ea0ad8c0b0a10ee3ae1893edc",
   "needs_restart": true,
-  "notes": "v85: dungeons - Beast Warren, Hollow Crypt (Overworld), Lunar Vault (Moon); bosses, vaults, charts"
+  "notes": "v86: fix chart item modifiers (must be JSON objects); dungeons"
  },
  "restart": {
   "id": 2,
