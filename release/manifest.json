@@ -1,32 +1,32 @@
 {
- "version": 11,
- "datapack_sha1": "bfad5148ee48f625a835cdc3a709d027b216231a",
- "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
- "notes": "v11: Stormtalon fight soundtrack",
- "moon": {
-  "version": 84,
-  "sha1": "87f3bff0ac71ddb24ba219a2c5f3f0eceeb4c4c2",
-  "needs_restart": false,
-  "notes": "v84: Hunter's Codex pages for bounties, waystones and mounts"
- },
- "restart": {
-  "id": 2,
-  "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
- },
- "wild": {
-  "version": 27,
-  "sha1": "fe13c464a5cfc4893d969eb5f1e4e5e5d2e6b5a4",
-  "notes": "v27: Bounty Board (/trigger bounty, 3 daily + 2 weekly), craftable Waystones (fast travel), QA"
- },
- "backup": {
-  "id": 4,
-  "reason": "full backup (fixed paths)"
- },
- "inventory": {
-  "id": 2
- },
- "beastsmp_mod": {
-  "sha1": "e2cd19c29e6226e3e0a15973ae8e740ecf480566",
-  "version": "0.19.0"
- }
+  "version": 11,
+  "datapack_sha1": "bfad5148ee48f625a835cdc3a709d027b216231a",
+  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
+  "notes": "v11: Stormtalon fight soundtrack",
+  "moon": {
+    "version": 84,
+    "sha1": "87f3bff0ac71ddb24ba219a2c5f3f0eceeb4c4c2",
+    "needs_restart": false,
+    "notes": "v84: Hunter's Codex pages for bounties, waystones and mounts"
+  },
+  "restart": {
+    "id": 2,
+    "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
+  },
+  "wild": {
+    "version": 27,
+    "sha1": "fe13c464a5cfc4893d969eb5f1e4e5e5d2e6b5a4",
+    "notes": "v27: Bounty Board (/trigger bounty, 3 daily + 2 weekly), craftable Waystones (fast travel), QA"
+  },
+  "backup": {
+    "id": 4,
+    "reason": "full backup (fixed paths)"
+  },
+  "inventory": {
+    "id": 2
+  },
+  "beastsmp_mod": {
+    "sha1": "177abd20f4cdfbc3f91dd319afdef09bfb34033a",
+    "version": "0.20.0"
+  }
 }
