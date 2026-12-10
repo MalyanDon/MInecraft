@@ -478,3 +478,32 @@ xp set {QB} 0 levels
 execute in minecraft:overworld run forceload remove 4990 4990 5050 5050
 data modify storage wild:dbg qa.done set value 1b
 """)
+fn("test/qa_rename", f"""
+data modify storage wild:dbg qr set value {{}}
+execute in minecraft:overworld run forceload add 4990 4990 5050 5050
+execute in minecraft:overworld run fill 5000 220 5000 5040 220 5040 minecraft:glass
+execute in minecraft:overworld run tp {QB} 5028.5 221 5030.5
+execute in minecraft:overworld run setblock 5030 221 5030 minecraft:lodestone
+execute in minecraft:overworld as {QB} positioned 5030.5 221 5030.5 run function wild:ws/create
+item replace entity {QB} weapon.mainhand with minecraft:name_tag[minecraft:custom_name="Bot Base"]
+data modify storage wild:dbg qr.held set from entity {QB} SelectedItem
+execute in minecraft:overworld as @e[type=minecraft:interaction,tag=ws.hit,x=5030,y=221,z=5030,distance=..2] run data modify entity @s interaction set value {{player:[I;0,0,0,0],timestamp:1L}}
+execute in minecraft:overworld as @e[type=minecraft:interaction,tag=ws.hit,x=5030,y=221,z=5030,distance=..2] run data modify entity @s interaction.player set from entity {QB} UUID
+effect give {QB} minecraft:resistance 30 4 true
+execute in minecraft:overworld run summon beastsmp:rhino 5025 221 5025 {{Tags:["qa.h","beast.tamed"],PersistenceRequired:1b}}
+schedule function wild:test/qa_rename2 2s
+""")
+fn("test/qa_rename2", f"""
+execute in minecraft:overworld as @e[type=minecraft:text_display,tag=ws.txt,x=5030,y=222,z=5030,distance=..2] run data modify storage wild:dbg qr.label set from entity @s text
+data modify storage wild:dbg qr.list set from storage wild:ws list
+execute store result storage wild:dbg qr.tags_left int 1 if items entity {QB} weapon.mainhand minecraft:name_tag
+execute in minecraft:overworld run ride {QB} mount @e[type=beastsmp:rhino,tag=qa.h,limit=1]
+execute store success storage wild:dbg qr.riding int 1 as {QB} on vehicle if entity @s[type=beastsmp:rhino]
+ride {QB} dismount
+execute in minecraft:overworld run kill @e[tag=qa.h]
+execute in minecraft:overworld positioned 5030.5 221 5030.5 run scoreboard players operation #ws wild = @e[type=minecraft:marker,tag=ws.m,distance=..1,limit=1] wild.wsid
+execute in minecraft:overworld positioned 5030.5 221 5030.5 run function wild:ws/remove
+execute in minecraft:overworld run fill 5000 220 5000 5040 220 5040 minecraft:air
+clear {QB}
+execute in minecraft:overworld run forceload remove 4990 4990 5050 5050
+""")
