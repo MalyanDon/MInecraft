@@ -1,132 +1,16 @@
 # Stormtalon server report
-time: 2026-12-10 17:56:01 UTC  (23:26 IST)
+time: 2026-12-10 17:59:01 UTC  (23:29 IST)
 ## Commands from requests/commands.txt
 > list
 ```
 connect failed: [Errno 111] Connection refused
 ```
+> function moon:test/dng_place
+```
+connect failed: [Errno 111] Connection refused
+```
 ### log lines during these commands
 ```
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModNioPackResources.getMetadataSection(ModNioPackResources.java:286)
-	at knot//net.minecraft.server.packs.repository.Pack.readPackMetadata(Pack.java:58)
-	at knot//net.minecraft.server.packs.repository.Pack.readMetaAndCreate(Pack.java:43)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.registerModPack(ModResourcePackCreator.java:122)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.loadPacks(ModResourcePackCreator.java:106)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil.createDefaultDataConfiguration(ModPackResourcesUtil.java:240)
-	at knot//net.minecraft.server.dedicated.DedicatedServerProperties.redirect$cad000$fabric-resource-loader-v1$replaceDefaultDataConfiguration(DedicatedServerProperties.java:533)
-	at knot//net.minecraft.server.dedicated.DedicatedServerProperties.<init>(DedicatedServerProperties.java:149)
-	at knot//net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:156)
-	at knot//net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12)
-	at knot//net.minecraft.server.Main.main(Main.java:117)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23)
-	at net.fabricmc.loader.impl.launch.server.FabricServerLauncher.main(FabricServerLauncher.java:69)
-[17:56:06] [main/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModNioPackResources.getMetadataSection(ModNioPackResources.java:286)
-	at knot//net.minecraft.server.packs.repository.Pack.readPackMetadata(Pack.java:58)
-	at knot//net.minecraft.server.packs.repository.Pack.readMetaAndCreate(Pack.java:43)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.registerModPack(ModResourcePackCreator.java:122)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.loadPacks(ModResourcePackCreator.java:106)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil.createDefaultDataConfiguration(ModPackResourcesUtil.java:240)
-	at knot//net.minecraft.server.dedicated.DedicatedServerProperties.redirect$cad000$fabric-resource-loader-v1$replaceDefaultDataConfiguration(DedicatedServerProperties.java:533)
-	at knot//net.minecraft.server.dedicated.DedicatedServerProperties.<init>(DedicatedServerProperties.java:150)
-	at knot//net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:156)
-	at knot//net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12)
-	at knot//net.minecraft.server.Main.main(Main.java:117)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23)
-	at net.fabricmc.loader.impl.launch.server.FabricServerLauncher.main(FabricServerLauncher.java:69)
-[17:56:06] [main/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModNioPackResources.getMetadataSection(ModNioPackResources.java:286)
-	at knot//net.minecraft.server.packs.repository.Pack.readPackMetadata(Pack.java:58)
-	at knot//net.minecraft.server.packs.repository.Pack.readMetaAndCreate(Pack.java:43)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.registerModPack(ModResourcePackCreator.java:122)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.loadPacks(ModResourcePackCreator.java:106)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil.createDefaultDataConfiguration(ModPackResourcesUtil.java:240)
-	at knot//net.minecraft.server.dedicated.DedicatedServerProperties.redirect$cad000$fabric-resource-loader-v1$replaceDefaultDataConfiguration(DedicatedServerProperties.java:533)
-	at knot//net.minecraft.server.dedicated.DedicatedServerProperties.<init>(DedicatedServerProperties.java:150)
-	at knot//net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:156)
-	at knot//net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12)
-	at knot//net.minecraft.server.Main.main(Main.java:117)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23)
-	at net.fabricmc.loader.impl.launch.server.FabricServerLauncher.main(FabricServerLauncher.java:69)
-[17:56:06] [main/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
-[17:56:07] [main/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
-	at knot//net.minecraft.server.packs.AbstractPackMetadataResources.getMetadataSection(AbstractPackMetadataResources.java:26)
-	at knot//net.minecraft.server.packs.repository.Pack.readPackMetadata(Pack.java:58)
-	at knot//net.minecraft.server.packs.repository.Pack.readMetaAndCreate(Pack.java:43)
-	at knot//net.minecraft.server.packs.repository.FolderRepositorySource.lambda$loadPacks$0(FolderRepositorySource.java:63)
-	at knot//net.minecraft.server.packs.repository.FolderRepositorySource.discoverPacks(FolderRepositorySource.java:94)
-	at knot//net.minecraft.server.packs.repository.FolderRepositorySource.loadPacks(FolderRepositorySource.java:59)
-	at knot//net.minecraft.server.packs.repository.PackRepository.discoverAvailable(PackRepository.java:43)
-	at knot//net.minecraft.server.packs.repository.PackRepository.reload(PackRepository.java:36)
-	at knot//net.minecraft.server.MinecraftServer.configurePackRepository(MinecraftServer.java:1561)
-	at knot//net.minecraft.server.WorldLoader$PackConfig.createResourceManager(WorldLoader.java:87)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
-	at knot//net.minecraft.util.Util.blockUntilDone(Util.java:1118)
-	at knot//net.minecraft.util.Util.blockUntilDone(Util.java:1106)
-	at knot//net.minecraft.server.Main.main(Main.java:177)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23)
-	at net.fabricmc.loader.impl.launch.server.FabricServerLauncher.main(FabricServerLauncher.java:69)
-[17:56:07] [main/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModNioPackResources.getMetadataSection(ModNioPackResources.java:286)
-	at knot//net.minecraft.server.packs.repository.Pack.readPackMetadata(Pack.java:58)
-	at knot//net.minecraft.server.packs.repository.Pack.readMetaAndCreate(Pack.java:43)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.registerModPack(ModResourcePackCreator.java:122)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.loadPacks(ModResourcePackCreator.java:106)
-	at knot//net.minecraft.server.packs.repository.PackRepository.discoverAvailable(PackRepository.java:43)
-	at knot//net.minecraft.server.packs.repository.PackRepository.reload(PackRepository.java:36)
-	at knot//net.minecraft.server.MinecraftServer.configurePackRepository(MinecraftServer.java:1561)
-	at knot//net.minecraft.server.WorldLoader$PackConfig.createResourceManager(WorldLoader.java:87)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
-	at knot//net.minecraft.util.Util.blockUntilDone(Util.java:1118)
-	at knot//net.minecraft.util.Util.blockUntilDone(Util.java:1106)
-	at knot//net.minecraft.server.Main.main(Main.java:177)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23)
-	at net.fabricmc.loader.impl.launch.server.FabricServerLauncher.main(FabricServerLauncher.java:69)
-[17:56:07] [main/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-	at knot//net.minecraft.server.packs.resources.ResourceMetadata$2.getSection(ResourceMetadata.java:40)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModNioPackResources.getMetadataSection(ModNioPackResources.java:286)
-	at knot//net.minecraft.server.packs.repository.Pack.readPackMetadata(Pack.java:58)
-	at knot//net.minecraft.server.packs.repository.Pack.readMetaAndCreate(Pack.java:43)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.registerModPack(ModResourcePackCreator.java:122)
-	at knot//net.fabricmc.fabric.impl.resource.pack.ModResourcePackCreator.loadPacks(ModResourcePackCreator.java:106)
-	at knot//net.minecraft.server.packs.repository.PackRepository.discoverAvailable(PackRepository.java:43)
-	at knot//net.minecraft.server.packs.repository.PackRepository.reload(PackRepository.java:36)
-	at knot//net.minecraft.server.MinecraftServer.configurePackRepository(MinecraftServer.java:1561)
-	at knot//net.minecraft.server.WorldLoader$PackConfig.createResourceManager(WorldLoader.java:87)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
-	at knot//net.minecraft.util.Util.blockUntilDone(Util.java:1118)
-	at knot//net.minecraft.util.Util.blockUntilDone(Util.java:1106)
-	at knot//net.minecraft.server.Main.main(Main.java:177)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23)
-	at net.fabricmc.loader.impl.launch.server.FabricServerLauncher.main(FabricServerLauncher.java:69)
 ```
 ## Status
 ```
@@ -135,26 +19,44 @@ installed datapack: v11
 ```
 ## Last stormtalon/error log lines
 ```
-[17:55:52] [main/WARN]: Error loading class: com/simibubi/create/content/kinetics/base/BlockBreakingKineticBlockEntity (java.lang.ClassNotFoundException: com/simibubi/create/content/kinetics/base/BlockBreakingKineticBlockEntity)
-[17:56:06] [main/WARN]: Error reading pack metadata, attempting fallback type
+[17:58:57] [main/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:56:06] [main/WARN]: Error reading pack metadata, attempting fallback type
+[17:58:57] [main/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:56:06] [main/WARN]: Error reading pack metadata, attempting fallback type
+[17:58:57] [main/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:56:06] [main/WARN]: Error reading pack metadata, attempting fallback type
+[17:58:57] [main/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:56:07] [main/WARN]: Error reading pack metadata, attempting fallback type
+[17:58:57] [main/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:56:07] [main/WARN]: Error reading pack metadata, attempting fallback type
+[17:58:57] [main/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[17:56:07] [main/WARN]: Error reading pack metadata, attempting fallback type
+[17:58:57] [main/WARN]: Error reading pack metadata, attempting fallback type
 com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
 	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[17:59:03] [Worker-Main-1/ERROR]: Registry loading errors:
+> Errors in registry minecraft:item_modifier:
+>> Errors in element moon:dng/chart_keep:
+java.lang.IllegalStateException: Failed to parse moon:dng/chart_keep from pack file/Moon_Datapack.zip
+Caused by: java.lang.IllegalStateException: Not a JSON object: [{"type":"minecraft:exploration_map","decoration":"minecraft:red_x","destination":"#wild:on_hollow_crypt_maps","search_radius":100,"skip_existing_chunks":true,"zoom":2},{"type":"minecraft:set_components","components":{"minecraft:item_name":{"text":"Hollow Crypt Chart","color":"dark_aqua"}}}]
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+>> Errors in element moon:dng/chart_lunar:
+java.lang.IllegalStateException: Failed to parse moon:dng/chart_lunar from pack file/Moon_Datapack.zip
+Caused by: java.lang.IllegalStateException: Not a JSON object: [{"type":"minecraft:exploration_map","decoration":"minecraft:red_x","destination":"#moon:on_lunar_vault_maps","search_radius":100,"skip_existing_chunks":true,"zoom":2},{"type":"minecraft:set_components","components":{"minecraft:item_name":{"text":"Lunar Vault Chart","color":"light_purple"}}}]
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+>> Errors in element moon:dng/chart_warren:
+java.lang.IllegalStateException: Failed to parse moon:dng/chart_warren from pack file/Moon_Datapack.zip
+Caused by: java.lang.IllegalStateException: Not a JSON object: [{"type":"minecraft:exploration_map","decoration":"minecraft:red_x","destination":"#wild:on_beast_warren_maps","search_radius":100,"skip_existing_chunks":true,"zoom":2},{"type":"minecraft:set_components","components":{"minecraft:item_name":{"text":"Beast Warren Chart","color":"gold"}}}]
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+java.util.concurrent.ExecutionException: net.minecraft.ReportedException: Registry Loading
+	at java.base/java.util.concurrent.CompletableFuture.wrapInExecutionException(CompletableFuture.java:345)
+Caused by: net.minecraft.ReportedException: Registry Loading
+	at knot//net.minecraft.resources.RegistryDataLoader.logErrors(RegistryDataLoader.java:294)
+Caused by: java.lang.IllegalStateException: Failed to load registries due to errors
 ```
