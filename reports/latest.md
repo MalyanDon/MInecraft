@@ -1,42 +1,105 @@
 # Stormtalon server report
-time: 2026-12-10 07:29:01 UTC  (12:59 IST)
-## Commands from requests/commands.txt
-> data get storage wild:dbg
+time: 2026-12-10 07:30:01 UTC  (13:00 IST)
+## Installed Wild v26 (sha1 c8fe689195b538d55870068bab6416b8312c6218)
 ```
-Storage wild:dbg has the following contents: {qa: {ws2: 2, list_after_break: 1, bot_health: 20.0f, b_pelts_left: 0, done: 1b, ws_markers: 1, ws1_drop: 1, cobra_kill_counted: 1, b_prog: 3, ws2_label: {color: "aqua", text: "Waystone #2"}, levels_after: 7, menu_buttons: 2, after_tp: [5030.5d, 222.0d, 5030.5d], b_state: 2, rhino_has_target: 0, ws1: 1, b_need: 3, b_emeralds: 10, list: [{name: "Waystone #1", dim: "minecraft:overworld", y: 221, id: 1, z: 5010, x: 5008, ty: 222}, {name: "Waystone #2", dim: "minecraft:overworld", y: 221, id: 2, z: 5030, x: 5030, ty: 222}]}, b: {n4: 1, n3: 5, n2: 3, day: 10, n1: 3, s2: 11, s4: 5, s3: 14, s1: 8, s5: 2, week: 1, n5: 5}, now: {parts: 701, animals: 12, config: {rate: 100, spawning: 0b}}, qr: {riding: 1, held: {id: "minecraft:name_tag", count: 1, components: {"minecraft:custom_name": "Bot Base"}}, label: {color: "aqua", text: "Waystone #3"}, tags_left: 1, list: [{name: "Waystone #3", dim: "minecraft:overworld", y: 221, id: 3, z: 5030, x: 5030, ty: 222}]}, later: {parts: 0, animals: 0, config: {rate: 100, spawning: 0b}}, hb_last: "8", va: {total: 0, near_count: 0, players: [], villagers: 98, near: []}, s: {parts: 0, config: {rate: 100, spawning: 1b}, st: {crowd: 67, den_pops: 1, village: 434, ground: 93, land_ok: 496, farm: 6, try: 1719, player: 0}, hb: {do: 18, seen: 18, attacker: 18}, animals: 0, dens_loaded: 0}}
+Traceback (most recent call last):
+  File "/usr/local/bin/mcrcon", line 86, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "/usr/local/bin/mcrcon", line 75, in main
+    _, out = rcon_packet(sock, 2, 2, cmd)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
+    raw_len = sock.recv(4)
+              ^^^^^^^^^^^^
+TimeoutError: timed out
+```
+### log after /reload
+```
+[07:30:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[07:30:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[07:30:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+```
+## Commands from requests/commands.txt
+> list
+```
+There are 1 of a max of 10 players online: Farmbot
+```
+> player MoonTester spawn at 0 120 0 facing 0 0 in moon:moon in survival
+```
+
+```
+> function wild:test/qa_rename
+```
+Running function wild:test/qa_rename
 ```
 ### log lines during these commands
 ```
-[07:29:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:29:04] [RCON Client /127.0.0.1 #35/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:30:22] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:30:22] [RCON Client /127.0.0.1 #38/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:30:22] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:30:22] [RCON Client /127.0.0.1 #39/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:30:23] [Server thread/INFO]: MoonTester[local] logged in with entity id 2667 at (0.5, 120.0, 0.5)
+[07:30:23] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[07:30:23] [Server thread/INFO]: System chat: MoonTester joined the game
+[07:30:23] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[07:30:23] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
+[07:30:23] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:30:23] [RCON Client /127.0.0.1 #40/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:30:23] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[07:30:23] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+java.lang.IllegalStateException
+	at knot//eu.pb4.polymer.core.impl.PolymerImplUtils.warnMissingContextChunkPacket(PolymerImplUtils.java:283)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.modifyExpressionValue$dah000$polymer-core$changeNbt(ClientboundLevelChunkPacketData.java:1026)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo.create(ClientboundLevelChunkPacketData.java:132)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData.<init>(ClientboundLevelChunkPacketData.java:58)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.mixinextras$bridge$newClientboundLevelChunkPacketData$24(ClientboundLevelChunkWithLightPacket.java)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.mda8fde3$antixray$lambda$setChunkPacketInfoArgument$0$1(ClientboundLevelChunkWithLightPacket.java:566)
+	at java.base/jdk.internal.vm.ScopedValueContainer.callWithoutScope(ScopedValueContainer.java:162)
+	at java.base/jdk.internal.vm.ScopedValueContainer.call(ScopedValueContainer.java:147)
+	at java.base/java.lang.ScopedValue$Carrier.call(ScopedValue.java:419)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.wrapOperation$zzi000$antixray$setChunkPacketInfoArgument(ClientboundLevelChunkWithLightPacket.java:566)
+	at knot//net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.<init>(ClientboundLevelChunkWithLightPacket.java:31)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$newClientboundLevelChunkWithLightPacket$26(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mda8fde3$polymer-core$lambda$addContext$0$1(PlayerChunkSender.java:2526)
+	at java.base/jdk.internal.vm.ScopedValueContainer.callWithoutScope(ScopedValueContainer.java:162)
+	at java.base/jdk.internal.vm.ScopedValueContainer.call(ScopedValueContainer.java:147)
+	at java.base/java.lang.ScopedValue$Carrier.call(ScopedValue.java:419)
+	at knot//net.fabricmc.fabric.api.networking.v1.context.PacketContext.supplyWithContext(PacketContext.java:175)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$dae000$polymer-core$addContext(PlayerChunkSender.java:2526)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$dae000$polymer-core$addContext$mixinextras$bridge$23(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.sendChunk(PlayerChunkSender.java:87)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$sendChunk$24(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mda8fde3$antixray$lambda$setBatchStartPacketArgument$0$0(PlayerChunkSender.java:557)
+	at java.base/jdk.internal.vm.ScopedValueContainer.runWithoutScope(ScopedValueContainer.java:112)
+	at java.base/jdk.internal.vm.ScopedValueContainer.run(ScopedValueContainer.java:98)
+	at java.base/java.lang.ScopedValue$Carrier.run(ScopedValue.java:466)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$zzo000$antixray$setBatchStartPacketArgument(PlayerChunkSender.java:557)
+	at knot//net.minecraft.server.network.PlayerChunkSender.mixinextras$bridge$wrapOperation$zzo000$antixray$setBatchStartPacketArgument$25(PlayerChunkSender.java)
+	at knot//net.minecraft.server.network.PlayerChunkSender.wrapOperation$bhe000$fabric-data-attachment-api-v1$sendInitialAttachmentData(PlayerChunkSender.java:1047)
+	at knot//net.minecraft.server.network.PlayerChunkSender.sendNextChunks(PlayerChunkSender.java:80)
+	at knot//net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1143)
+	at knot//net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:980)
+	at knot//net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:278)
+	at knot//net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1013)
+	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:752)
+	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[07:30:23] [Server thread/INFO]: Locating element #minecraft:village (minecraft:village_desert) took 0 ms
 ```
 ## Status
 ```
-There are 1 of a max of 10 players online: Farmbot
+There are 2 of a max of 10 players online: Farmbot, MoonTester
 installed datapack: v11
 ```
 ## Last stormtalon/error log lines
 ```
-Caused by: net.minecraft.ReportedException: Registry Loading
-	at knot//net.minecraft.resources.RegistryDataLoader.logErrors(RegistryDataLoader.java:294)
-Caused by: java.lang.IllegalStateException: Failed to load registries due to errors
-[07:22:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:22:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:22:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:22:08] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
-[07:22:08] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
-[07:22:08] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
-[07:22:08] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
-[07:22:08] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
-[07:22:08] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
-[07:22:08] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
-[07:22:08] [Worker-Main-4/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 [07:22:23] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
 [07:22:23] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
 java.lang.IllegalStateException
@@ -57,4 +120,24 @@ com.google.gson.JsonParseException: Multi-version packs cannot support minimum v
 [07:26:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
 [07:26:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
 [07:26:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[07:30:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[07:30:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[07:30:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[07:30:07] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[07:30:07] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[07:30:07] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[07:30:07] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[07:30:07] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[07:30:07] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[07:30:07] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[07:30:07] [Worker-Main-6/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
+[07:30:23] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
+[07:30:23] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
+java.lang.IllegalStateException
 ```
