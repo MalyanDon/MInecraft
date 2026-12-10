@@ -1,35 +1,24 @@
 # Stormtalon server report
-time: 2026-12-10 18:14:01 UTC  (23:44 IST)
+time: 2026-12-10 18:16:01 UTC  (23:46 IST)
 ## Commands from requests/commands.txt
-> list
+> data get storage moon:dbg dng
 ```
-There are 1 of a max of 10 players online: Farmbot
+Storage moon:dbg has the following contents: {boss_hp: 420, gate_after: 1b, locate_w: -49b, done: 1b, locate_l: -58b, entry_opened: 0, gate_before: 1b, markers_w: 2, spawner_hub: 1b, keys: 0, shaft_air: 0b, placed_w: 1b, boss_max: 420, ladder: 0b, chart_map: 0b, locate_c: 87b, vault: 1b, boss_spawned: 1, boss_state: 0}
 ```
-> player MoonTester spawn at 0 120 0 facing 0 0 in moon:moon in survival
+> player MoonTester kill
 ```
-
-```
-> function moon:test/dng_qa1
-```
-Running function moon:test/dng_qa1
+Can only manipulate existing players
 ```
 ### log lines during these commands
 ```
-[18:14:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[18:14:04] [RCON Client /127.0.0.1 #9/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[18:14:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[18:14:04] [RCON Client /127.0.0.1 #10/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[18:14:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[18:14:05] [RCON Client /127.0.0.1 #11/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[18:14:05] [Server thread/INFO]: MoonTester[local] logged in with entity id 828 at (0.5, 120.0, 0.5)
-[18:14:05] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
-[18:14:05] [Server thread/INFO]: System chat: MoonTester joined the game
-[18:14:05] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
-[18:14:05] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
+[18:16:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[18:16:04] [RCON Client /127.0.0.1 #13/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[18:16:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[18:16:04] [RCON Client /127.0.0.1 #14/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
-There are 2 of a max of 10 players online: Farmbot, MoonTester
+There are 1 of a max of 10 players online: Farmbot
 installed datapack: v11
 ```
 ## Last stormtalon/error log lines
