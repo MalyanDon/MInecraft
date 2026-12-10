@@ -1,46 +1,14 @@
 # Stormtalon server report
-time: 2026-12-10 18:25:01 UTC  (23:55 IST)
-## Installed Moon v90 (sha1 9be748649f6f0572dc39ddc192918bd6384f3817), previous one backed up as Moon_Datapack-20261210-182505.zip
-```
-Traceback (most recent call last):
-  File "/usr/local/bin/mcrcon", line 86, in <module>
-    sys.exit(main(sys.argv))
-             ^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 75, in main
-    _, out = rcon_packet(sock, 2, 2, cmd)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
-    raw_len = sock.recv(4)
-              ^^^^^^^^^^^^
-TimeoutError: timed out
-```
-### log after /reload
-```
-[18:25:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:25:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[18:25:05] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-```
+time: 2026-12-10 18:26:01 UTC  (23:56 IST)
 ## Commands from requests/commands.txt
-> list
+> data get storage moon:dbg dl
 ```
-There are 1 of a max of 10 players online: Farmbot
-```
-> function moon:test/dng_ladder
-```
-Running function moon:test/dng_ladder
+Storage moon:dbg has the following contents: {b: 0, y20: 1, y50: 1, ym12: 0, support: 0, ym15: 1, ym8: 0, y62: 1, room: 1, y0: 1}
 ```
 ### log lines during these commands
 ```
-[18:25:23] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[18:25:23] [RCON Client /127.0.0.1 #38/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[18:25:23] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[18:25:23] [RCON Client /127.0.0.1 #39/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[18:26:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[18:26:04] [RCON Client /127.0.0.1 #41/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
