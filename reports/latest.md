@@ -1,47 +1,65 @@
 # Stormtalon server report
-time: 2026-12-10 07:24:01 UTC  (12:54 IST)
+time: 2026-12-10 07:26:01 UTC  (12:56 IST)
+## Installed Wild v25 (sha1 0ee21e772d070ea31b50fd49e29b670bd8655e70)
+```
+Traceback (most recent call last):
+  File "/usr/local/bin/mcrcon", line 86, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "/usr/local/bin/mcrcon", line 75, in main
+    _, out = rcon_packet(sock, 2, 2, cmd)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
+    raw_len = sock.recv(4)
+              ^^^^^^^^^^^^
+TimeoutError: timed out
+```
+### log after /reload
+```
+[07:26:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[07:26:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[07:26:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+```
 ## Commands from requests/commands.txt
-> data get storage wild:dbg
+> list
 ```
-Storage wild:dbg has the following contents: {qa: {ws2: 2, list_after_break: 1, bot_health: 20.0f, b_pelts_left: 0, done: 1b, ws_markers: 1, ws1_drop: 1, cobra_kill_counted: 1, b_prog: 3, ws2_label: {color: "aqua", text: "Waystone #2"}, levels_after: 7, menu_buttons: 2, after_tp: [5030.5d, 222.0d, 5030.5d], b_state: 2, rhino_has_target: 0, ws1: 1, b_need: 3, b_emeralds: 10, list: [{name: "Waystone #1", dim: "minecraft:overworld", y: 221, id: 1, z: 5010, x: 5008, ty: 222}, {name: "Waystone #2", dim: "minecraft:overworld", y: 221, id: 2, z: 5030, x: 5030, ty: 222}]}, b: {n4: 1, n3: 5, n2: 3, day: 10, n1: 3, s2: 11, s4: 5, s3: 14, s1: 8, s5: 2, week: 1, n5: 5}, now: {parts: 701, animals: 12, config: {rate: 100, spawning: 0b}}, later: {parts: 0, animals: 0, config: {rate: 100, spawning: 0b}}, hb_last: "8", va: {total: 0, near_count: 0, players: [], villagers: 98, near: []}, s: {parts: 0, config: {rate: 100, spawning: 1b}, st: {crowd: 67, den_pops: 1, village: 434, ground: 93, land_ok: 496, farm: 6, try: 1719, player: 0}, hb: {do: 18, seen: 18, attacker: 18}, animals: 0, dens_loaded: 0}}
+There are 1 of a max of 10 players online: Farmbot
 ```
-> player MoonTester kill
+> player MoonTester spawn at 0 120 0 facing 0 0 in moon:moon in survival
 ```
 
 ```
+> function wild:test/qa_rename
+```
+Running function wild:test/qa_rename
+```
 ### log lines during these commands
 ```
-[07:24:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:24:04] [RCON Client /127.0.0.1 #25/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[07:24:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[07:24:04] [Server thread/INFO]: MoonTester lost connection: Killed
-[07:24:04] [Server thread/INFO]: System chat: MoonTester left the game
-[07:24:04] [RCON Client /127.0.0.1 #26/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:26:22] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:26:22] [RCON Client /127.0.0.1 #29/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:26:22] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:26:22] [RCON Client /127.0.0.1 #30/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[07:26:22] [Server thread/INFO]: MoonTester[local] logged in with entity id 2084 at (0.5, 120.0, 0.5)
+[07:26:22] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[07:26:22] [Server thread/INFO]: System chat: MoonTester joined the game
+[07:26:22] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[07:26:22] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
+[07:26:22] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[07:26:22] [RCON Client /127.0.0.1 #31/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
-There are 1 of a max of 10 players online: Farmbot
+There are 2 of a max of 10 players online: Farmbot, MoonTester
 installed datapack: v11
 ```
 ## Last stormtalon/error log lines
 ```
-[07:20:16] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:20:16] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:20:16] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[07:20:19] [Worker-Main-2/ERROR]: Registry loading errors:
-> Errors in registry minecraft:advancement:
->> Errors in element wild:ws/place:
-java.lang.IllegalStateException: Failed to parse wild:ws/place from pack file/Wild_Datapack.zip
-Caused by: java.lang.IllegalStateException: Not a JSON object: [{"type":"minecraft:location_check","predicate":{"block":{"blocks":"minecraft:lodestone"}}},{"type":"minecraft:match_tool","predicate":{"items":"minecraft:lodestone","predicates":{"minecraft:custom_data":{"waystone":true}}}}] missed input: {"c":{"trigger":"minecraft:placed_block","conditions":{"location":[{"type":"minecraft:location_check","predicate":{"block":{"blocks":"minecraft:lodestone"}}},{"type":"minecraft:match_tool","predicate":{"items":"minecraft:lodestone","predicates":{"minecraft:custom_data":{"waystone":true}}}}]}}}
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-java.util.concurrent.CompletionException: net.minecraft.ReportedException: Registry Loading
-	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
 Caused by: net.minecraft.ReportedException: Registry Loading
 	at knot//net.minecraft.resources.RegistryDataLoader.logErrors(RegistryDataLoader.java:294)
 Caused by: java.lang.IllegalStateException: Failed to load registries due to errors
@@ -65,4 +83,21 @@ com.google.gson.JsonParseException: Multi-version packs cannot support minimum v
 [07:22:23] [Server thread/ERROR]: Some mod tried to create a chunk update packet, without the packet context present! This will cause issues!
 [07:22:23] [Server thread/ERROR]: Please report this to mods in the stack-trace below!
 java.lang.IllegalStateException
+[07:26:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[07:26:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[07:26:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
+com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
+	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+[07:26:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/stairs.mcfunction, ignoring
+[07:26:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/slab.mcfunction, ignoring
+[07:26:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/click_effects.mcfunction, ignoring
+[07:26:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/switch_blocks/both.mcfunction, ignoring
+[07:26:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/global_sitting.mcfunction, ignoring
+[07:26:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/enable/block_sitting.mcfunction, ignoring
+[07:26:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/global_sitting.mcfunction, ignoring
+[07:26:07] [Worker-Main-5/ERROR]: Invalid path in mod resource-pack mr_sit_anywhere: sitanywhere:function/settings-DISABLE/disable/block_sitting.mcfunction, ignoring
 ```
