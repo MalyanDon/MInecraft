@@ -799,6 +799,8 @@ FILES["second"] += "execute if data storage wild:config {spawning:1b} as @e[type
 FILES["test/status"] += ("execute store result storage wild:dbg s.dens_loaded int 1 if entity @e[type=minecraft:marker,tag=wild.den]\n"
                          "execute store result storage wild:dbg s.st.den_pops int 1 run scoreboard players get #st_den wild\n")
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage_hunt.py")).read())
+
 for path, body in FILES.items():
     p = os.path.join(D, "wild", "function", path + ".mcfunction"); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w").write(body)

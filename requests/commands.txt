@@ -1,4 +1,2 @@
-# Wild v21: village zone check - audit again
-sleep 30
-function wild:test/village_audit
+list
 data get storage wild:dbg
