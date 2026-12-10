@@ -218,9 +218,9 @@ jdump("wild/recipe/waystone.json", {"type": "minecraft:crafting_shaped", "catego
           "minecraft:custom_data": {"waystone": True}, "minecraft:item_name": {"text": "Waystone", "color": "aqua"}, "minecraft:enchantment_glint_override": True,
           "minecraft:lore": [{"text": "Place it, then right-click it to travel", "color": "gray", "italic": False},
                              {"text": "between the waystones you have found.", "color": "gray", "italic": False}]}}})
-jdump("wild/advancement/ws/place.json", {"criteria": {"c": {"trigger": "minecraft:placed_block", "conditions": {"location": [
+jdump("wild/advancement/ws/place.json", {"criteria": {"c": {"trigger": "minecraft:placed_block", "conditions": {"location": {"type": "minecraft:all_of", "terms": [
     {"type": "minecraft:location_check", "predicate": {"block": {"blocks": "minecraft:lodestone"}}},
-    {"type": "minecraft:match_tool", "predicate": {"items": "minecraft:lodestone", "predicates": {"minecraft:custom_data": {"waystone": True}}}}]}}},
+    {"type": "minecraft:match_tool", "predicate": {"items": "minecraft:lodestone", "predicates": {"minecraft:custom_data": {"waystone": True}}}}]}}}},
     "rewards": {"function": "wild:ws/placed"}})
 fn("ws/placed", """
 advancement revoke @s only wild:ws/place
