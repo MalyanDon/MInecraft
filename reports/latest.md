@@ -1,18 +1,35 @@
 # Stormtalon server report
-time: 2026-12-10 18:13:01 UTC  (23:43 IST)
+time: 2026-12-10 18:14:01 UTC  (23:44 IST)
 ## Commands from requests/commands.txt
 > list
 ```
 There are 1 of a max of 10 players online: Farmbot
 ```
+> player MoonTester spawn at 0 120 0 facing 0 0 in moon:moon in survival
+```
+
+```
+> function moon:test/dng_qa1
+```
+Running function moon:test/dng_qa1
+```
 ### log lines during these commands
 ```
-[18:13:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[18:13:04] [RCON Client /127.0.0.1 #7/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[18:14:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[18:14:04] [RCON Client /127.0.0.1 #9/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[18:14:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[18:14:04] [RCON Client /127.0.0.1 #10/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[18:14:04] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[18:14:05] [RCON Client /127.0.0.1 #11/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[18:14:05] [Server thread/INFO]: MoonTester[local] logged in with entity id 828 at (0.5, 120.0, 0.5)
+[18:14:05] [Server thread/INFO]: [Essential Commands] Loading PlayerData for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[18:14:05] [Server thread/INFO]: System chat: MoonTester joined the game
+[18:14:05] [Server thread/INFO]: [Essential Commands] Loading PlayerProfile for player with uuid '85096a39-3837-3873-855f-0609cf53b0b7'.
+[18:14:05] [Server thread/INFO]: Not sending network capabilities to MoonTester as JamLib is not installed
 ```
 ## Status
 ```
-There are 1 of a max of 10 players online: Farmbot
+There are 2 of a max of 10 players online: Farmbot, MoonTester
 installed datapack: v11
 ```
 ## Last stormtalon/error log lines
