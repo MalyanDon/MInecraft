@@ -825,3 +825,49 @@ execute in minecraft:overworld run forceload remove 6000 6000 6080 6120
 data modify storage moon:dbg dng.done set value 1b
 """)
 _stage_dungeons_qa()
+
+def _stage_dungeons_dbg():
+    Q = "@a[name=MoonTester,limit=1]"
+    fn("test/dng_dbg1", f"""
+data modify storage moon:dbg dd set value {{}}
+execute in minecraft:overworld run forceload add 6000 6000 6080 6120
+execute in minecraft:overworld run place template moon:dng/warren 6000 -40 6000
+execute in minecraft:overworld positioned 6038 0 6007 positioned over motion_blocking_no_leaves run tp {Q} ~ ~ ~
+effect give {Q} minecraft:resistance 120 4 true
+execute in minecraft:overworld positioned 6038 0 6007 positioned over motion_blocking_no_leaves run summon minecraft:marker ~ ~ ~ {{Tags:["dng.probe"]}}
+execute in minecraft:overworld run data modify storage moon:dbg dd.probe set from entity @e[type=minecraft:marker,tag=dng.probe,limit=1] Pos
+execute in minecraft:overworld run kill @e[type=minecraft:marker,tag=dng.probe]
+data modify storage moon:dbg dd.bot set from entity {Q} Pos
+execute in minecraft:overworld as @e[type=minecraft:marker,tag=dng.entry,x=6038,y=-16,z=6007,distance=..3] at @s store result storage moon:dbg dd.near40 int 1 positioned over motion_blocking_no_leaves if entity @a[distance=..40,gamemode=!spectator]
+execute in minecraft:overworld store result storage moon:dbg dd.entry_markers int 1 if entity @e[type=minecraft:marker,tag=dng.entry,x=6038,y=-16,z=6007,distance=..3]
+item replace entity {Q} weapon.mainhand with minecraft:buried_trial_chambers_map[minecraft:custom_data={{dng_chart:"warren"}}]
+execute in minecraft:overworld positioned as {Q} store success storage moon:dbg dd.modify byte 1 run item modify entity {Q} weapon.mainhand moon:dng/chart_warren
+data modify storage moon:dbg dd.item set from entity {Q} SelectedItem
+schedule function moon:test/dng_dbg2 3s
+""")
+    fn("test/dng_dbg2", f"""
+execute in minecraft:overworld store result storage moon:dbg dd.opened int 1 if entity @e[type=minecraft:marker,tag=dng.entry,tag=dng.open,x=6038,y=-16,z=6007,distance=..3]
+execute in minecraft:overworld run tp {Q} 6038 -34 6074
+schedule function moon:test/dng_dbg3 3s
+""")
+    fn("test/dng_dbg3", f"""
+execute in minecraft:overworld as @e[type=minecraft:marker,tag=dng.boss,x=6038,y=-34,z=6080,distance=..3] run data modify storage moon:dbg dd.m1 set value {{}}
+execute in minecraft:overworld as @e[type=minecraft:marker,tag=dng.boss,x=6038,y=-34,z=6080,distance=..3] store result storage moon:dbg dd.m1.st int 1 run scoreboard players get @s dng.st
+execute in minecraft:overworld as @e[type=minecraft:marker,tag=dng.boss,x=6038,y=-34,z=6080,distance=..3] store result storage moon:dbg dd.m1.id int 1 run scoreboard players get @s dng.id
+execute in minecraft:overworld as @e[tag=dng.bossmob,limit=1] store result storage moon:dbg dd.m1.bid int 1 run scoreboard players get @s dng.id
+execute in minecraft:overworld as @e[type=minecraft:marker,tag=dng.boss,x=6038,y=-34,z=6080,distance=..3] at @s store result storage moon:dbg dd.m1.pl int 1 if entity @a[distance=..56,gamemode=!spectator]
+data modify storage moon:dbg dd.bot3 set from entity {Q} Pos
+execute store result storage moon:dbg dd.bothp float 1 run data get entity {Q} Health
+execute in minecraft:overworld run kill @e[tag=dng.bossmob]
+schedule function moon:test/dng_dbg4 3s
+""")
+    fn("test/dng_dbg4", f"""
+execute in minecraft:overworld as @e[type=minecraft:marker,tag=dng.boss,x=6038,y=-34,z=6080,distance=..3] store result storage moon:dbg dd.st_after int 1 run scoreboard players get @s dng.st
+execute store result storage moon:dbg dd.keys int 1 run clear {Q} minecraft:trial_key 0
+execute in minecraft:overworld store result storage moon:dbg dd.gate int 1 if block 6038 -34 6096 minecraft:iron_bars
+execute in minecraft:overworld run kill @e[type=minecraft:marker,tag=dng.m,x=6038,y=-30,z=6040,distance=..150]
+execute in minecraft:overworld run kill @e[tag=dng.add]
+clear {Q}
+execute in minecraft:overworld run forceload remove 6000 6000 6080 6120
+""")
+_stage_dungeons_dbg()

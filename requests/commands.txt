@@ -1,2 +1,3 @@
-data get storage moon:dbg dng
-player MoonTester kill
+list
+player MoonTester spawn at 0 120 0 facing 0 0 in moon:moon in survival
+function moon:test/dng_dbg1
