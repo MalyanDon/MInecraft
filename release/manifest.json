@@ -4,10 +4,10 @@
  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
  "notes": "v11: Stormtalon fight soundtrack",
  "moon": {
-  "version": 89,
-  "sha1": "d9dd7d1af616198f4e4ecd2e5514633e1c19315f",
+  "version": 90,
+  "sha1": "9be748649f6f0572dc39ddc192918bd6384f3817",
   "needs_restart": false,
-  "notes": "v89: ladder probe"
+  "notes": "v90: ladder probe"
  },
  "restart": {
   "id": 2,
