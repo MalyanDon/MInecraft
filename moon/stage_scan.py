@@ -116,6 +116,7 @@ playsound minecraft:block.note_block.chime player @s ~ ~ ~ 0.8 1.6
         page("THE PRIMORDIAL", "WORLDBREAKER", "Crying Obsidian.", "Carry: Heartwood", "Trophy, Sovereign's", "Crown, Colossus", "Heart, Reaver Heart.", "", "VOID REAVER", "Hunts the Moon's", "surface at lunar", "night. Drops the", "Reaver Heart."),
         page("STORMTALON", "The End - the storm", "altar. Drop on it:", "1 Totem of Undying,", "1 Enchanted Golden", "Apple, 8 Breeze Rods,", "16 Phantom", "Membranes.", "", "Its feathers fuel", "the Moon rocket."),
         page("BOUNTY BOARD", "/trigger bounty", "3 daily and 2 weekly", "hunts. Finish one,", "then claim it there.", "", "WAYSTONES", "Craft: ender pearl,", "2 croc scales, rhino", "horn, 3 chiseled", "stone bricks. Click", "to travel (3 lvls)."),
+        page("DUNGEONS", "Beast Warren (hot", "lands) & Hollow", "Crypt lie deep under", "the Overworld; the", "Lunar Vault under", "the Moon. Charts", "show the way: craft", "map+compass+relic", "or win bounties.", "Beat the boss for a", "Key - open a Vault."),
         page("MOUNTS", "Feed until tamed:", "Rhino - hay bale", "Grizzly - honey,", "  salmon, berries", "Shark - raw fish", "  (in the water)", "", "Right-click: ride", "Sneak + right-click:", "stay / follow", "Fed food heals them."),
     ]
     CODEX = ('minecraft:written_book[minecraft:written_book_content={title:"Hunter\'s Codex",author:"Beast SMP",pages:['

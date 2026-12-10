@@ -193,16 +193,23 @@ ENCH = ["venom", "bleed", "abyss", "maul", "predator", "rending", "thick_skin", 
 def ent(item, lo, hi, w=1, extra=None):
     fs = [{"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}] + (extra or [])
     return {"type": "minecraft:item", "name": item, "weight": w, "modifier": {"type": "minecraft:sequence", "functions": fs}}
+def CHART(k):
+    dest, nm, col = {"warren": ("#wild:on_beast_warren_maps", "Beast Warren Chart", "gold"), "keep": ("#wild:on_hollow_crypt_maps", "Hollow Crypt Chart", "dark_aqua")}[k]
+    return {"type": "minecraft:item", "name": "minecraft:buried_trial_chambers_map", "weight": 1, "modifier": {"type": "minecraft:sequence", "functions": [
+        {"type": "minecraft:exploration_map", "decoration": "minecraft:red_x", "destination": dest, "search_radius": 100, "skip_existing_chunks": True, "zoom": 2},
+        {"type": "minecraft:set_components", "components": {"minecraft:item_name": {"text": nm, "color": col}}}]}}
 jdump("wild/loot_table/bounty/daily.json", {"type": "minecraft:command", "pools": [
     {"rolls": 1, "entries": [ent("minecraft:emerald", 6, 10)]},
     {"rolls": 1, "entries": [ent("minecraft:golden_carrot", 6, 10, 3), ent("minecraft:iron_ingot", 5, 9, 3), ent("minecraft:arrow", 16, 24, 2),
                              ent(B + "seared_shark_steak", 3, 5, 2), ent(B + "savanna_steak", 3, 5, 2), ent("minecraft:diamond", 1, 1, 1),
-                             ent("minecraft:experience_bottle", 4, 8, 2)]}]})
+                             ent("minecraft:experience_bottle", 4, 8, 2)]},
+    {"rolls": 1, "condition": {"type": "minecraft:random_chance", "chance": 0.1}, "entries": [CHART("warren"), CHART("keep")]}]})
 jdump("wild/loot_table/bounty/weekly.json", {"type": "minecraft:command", "pools": [
     {"rolls": 1, "entries": [ent("minecraft:diamond", 2, 3)]},
     {"rolls": 1, "entries": [ent("minecraft:emerald", 16, 24)]},
     {"rolls": 1, "entries": [ent("minecraft:book", 1, 1, 1, [{"type": "minecraft:enchant_randomly", "options": [B + e for e in ENCH]}])]},
-    {"rolls": 1, "condition": {"type": "minecraft:random_chance", "chance": 0.5}, "entries": [ent("minecraft:netherite_scrap", 1, 1)]}]})
+    {"rolls": 1, "condition": {"type": "minecraft:random_chance", "chance": 0.5}, "entries": [ent("minecraft:netherite_scrap", 1, 1)]},
+    {"rolls": 1, "condition": {"type": "minecraft:random_chance", "chance": 0.6}, "entries": [CHART("warren"), CHART("keep")]}]})
 
 # ======================================================================================  WAYSTONES
 # Craft a Waystone (ender pearl, croc scales, rhino horn, chiseled stone bricks), place it anywhere.

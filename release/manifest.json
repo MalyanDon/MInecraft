@@ -1,32 +1,32 @@
 {
-  "version": 11,
-  "datapack_sha1": "bfad5148ee48f625a835cdc3a709d027b216231a",
-  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
-  "notes": "v11: Stormtalon fight soundtrack",
-  "moon": {
-    "version": 84,
-    "sha1": "87f3bff0ac71ddb24ba219a2c5f3f0eceeb4c4c2",
-    "needs_restart": false,
-    "notes": "v84: Hunter's Codex pages for bounties, waystones and mounts"
-  },
-  "restart": {
-    "id": 2,
-    "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
-  },
-  "wild": {
-    "version": 27,
-    "sha1": "fe13c464a5cfc4893d969eb5f1e4e5e5d2e6b5a4",
-    "notes": "v27: Bounty Board (/trigger bounty, 3 daily + 2 weekly), craftable Waystones (fast travel), QA"
-  },
-  "backup": {
-    "id": 4,
-    "reason": "full backup (fixed paths)"
-  },
-  "inventory": {
-    "id": 2
-  },
-  "beastsmp_mod": {
-    "sha1": "177abd20f4cdfbc3f91dd319afdef09bfb34033a",
-    "version": "0.20.0"
-  }
+ "version": 11,
+ "datapack_sha1": "bfad5148ee48f625a835cdc3a709d027b216231a",
+ "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
+ "notes": "v11: Stormtalon fight soundtrack",
+ "moon": {
+  "version": 85,
+  "sha1": "743f036ea25a28ebf0396e45af1074cb55a67478",
+  "needs_restart": true,
+  "notes": "v85: dungeons - Beast Warren, Hollow Crypt (Overworld), Lunar Vault (Moon); bosses, vaults, charts"
+ },
+ "restart": {
+  "id": 2,
+  "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
+ },
+ "wild": {
+  "version": 28,
+  "sha1": "5653f44749e8aa50c89e9d4ae6a0b7cd6027bfe5",
+  "notes": "v28: dungeon charts in bounty rewards"
+ },
+ "backup": {
+  "id": 4,
+  "reason": "full backup (fixed paths)"
+ },
+ "inventory": {
+  "id": 2
+ },
+ "beastsmp_mod": {
+  "sha1": "177abd20f4cdfbc3f91dd319afdef09bfb34033a",
+  "version": "0.20.0"
+ }
 }
