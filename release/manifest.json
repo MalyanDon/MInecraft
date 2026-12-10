@@ -4,10 +4,10 @@
  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
  "notes": "v11: Stormtalon fight soundtrack",
  "moon": {
-  "version": 83,
-  "sha1": "64103f5f09f0583647d3a8f6ec85d631b46b6d26",
+  "version": 84,
+  "sha1": "87f3bff0ac71ddb24ba219a2c5f3f0eceeb4c4c2",
   "needs_restart": false,
-  "notes": "v83: items QA covers enchantments + book recipes"
+  "notes": "v84: Hunter's Codex pages for bounties, waystones and mounts"
  },
  "restart": {
   "id": 2,
