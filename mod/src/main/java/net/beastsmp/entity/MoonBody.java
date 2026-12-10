@@ -19,6 +19,7 @@ import net.minecraft.world.level.Level;
 public class MoonBody extends BossModel {
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("misc.idle");
 	private static final RawAnimation WALK = RawAnimation.begin().thenLoop("move.walk");
+	private static final RawAnimation RUN = RawAnimation.begin().thenLoop("move.run");
 	private static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack.swing");
 
 	public MoonBody(EntityType<? extends Mob> type, Level level) {
@@ -50,7 +51,9 @@ public class MoonBody extends BossModel {
 			if (v instanceof LivingEntity le && le.isSwinging()) return test.setAndContinue(ATTACK);
 			if (v != null) {
 				double dx = v.getX() - v.xo, dz = v.getZ() - v.zo;
-				if (dx * dx + dz * dz > 0.0004) return test.setAndContinue(WALK);
+				double sp = dx * dx + dz * dz;
+				if (sp > 0.03) return test.setAndContinue(RUN);   // > ~0.17 blocks/tick: charging / fleeing
+				if (sp > 0.0004) return test.setAndContinue(WALK);
 			}
 			return test.setAndContinue(IDLE);
 		}));

@@ -62,7 +62,7 @@ public class WildBeast extends Monster implements GeoEntity {
 		COBRA("cobra", 16, 4, 0.30, 0.0, 7, 0, "hood", false, false, false),
 		SCORPION("scorpion", 30, 5, 0.32, 0.2, 9, 0, null, false, false, false),
 		// water: 1 = water only, 2 = amphibious
-		SHARK("shark", 60, 9, 1.2, 0.6, 20, 0, null, false, false, false, 1),
+		SHARK("shark", 60, 9, 1.6, 1.0, 20, 0, null, false, false, false, 1),
 		KRAKEN("kraken", 400, 14, 1.15, 1.0, 32, 0, null, false, false, false, 1),
 		CROCODILE("crocodile", 50, 8, 0.48, 0.5, 10, 0, "lurk", false, false, false, 2);
 
@@ -83,8 +83,9 @@ public class WildBeast extends Monster implements GeoEntity {
 
 	private static final EntityDataAccessor<Boolean> SPECIAL = SynchedEntityData.defineId(WildBeast.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> AGGRO = SynchedEntityData.defineId(WildBeast.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Boolean> SITTING = SynchedEntityData.defineId(WildBeast.class, EntityDataSerializers.BOOLEAN);
 	/** redesigned (v2) models: own run, signature moves and attack animations */
-	public static final java.util.Set<String> V2 = java.util.Set.of("lion", "lioness", "tiger", "hippo", "rhino", "grizzly", "gorilla", "cobra", "scorpion", "crocodile", "kraken");
+	public static final java.util.Set<String> V2 = java.util.Set.of("lion", "lioness", "tiger", "hippo", "rhino", "grizzly", "gorilla", "cobra", "scorpion", "crocodile", "kraken", "shark");
 	/** set by a move once it has landed its hit (pounce) */
 	public boolean moveHit;
 	/** direction locked at the start of a charge */
@@ -190,6 +191,7 @@ public class WildBeast extends Monster implements GeoEntity {
 			if (!player.getUUID().equals(ownerId())) { say(player, "This " + title(this.kind().id) + " only answers to its owner", 0xFF7755); return net.minecraft.world.InteractionResult.FAIL; }
 			if (isFood(stack) && this.getHealth() < this.getMaxHealth()) {
 				stack.consume(1, player);
+				this.triggerAnim("eat", "eat");
 				this.heal(8f);
 				sl.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, this.getX(), this.getY() + this.getBbHeight(), this.getZ(), 3, 0.4, 0.3, 0.4, 0);
 				return net.minecraft.world.InteractionResult.SUCCESS;
@@ -216,6 +218,7 @@ public class WildBeast extends Monster implements GeoEntity {
 		this.calmFor = player.getUUID();
 		if (this.getTarget() == player) this.setTarget(null);
 		this.heal(4f);
+		this.triggerAnim("eat", "eat");
 		this.playSound(SoundEvents.FOX_EAT, 1.0f, 0.7f);
 		if (this.getRandom().nextInt(tameOdds(stack)) == 0) {
 			this.addTag("beast.tamed");
@@ -297,6 +300,8 @@ public class WildBeast extends Monster implements GeoEntity {
 	/** server tick for tamed beasts: follow / stay, defend the owner, rider perks */
 	private void tamedTick(ServerLevel sl) {
 		if (this.getTarget() instanceof Player) this.setTarget(null);
+		boolean sitting = this.entityTags().contains("beast.stay") && !this.isVehicle() && this.getTarget() == null && !this.isInWater();
+		if (sitting != this.entityData.get(SITTING)) this.entityData.set(SITTING, sitting);
 		Player owner = owner();
 		if (this.isVehicle()) {
 			this.getNavigation().stop();
@@ -339,6 +344,7 @@ public class WildBeast extends Monster implements GeoEntity {
 		super.defineSynchedData(builder);
 		builder.define(SPECIAL, false);
 		builder.define(AGGRO, false);
+		builder.define(SITTING, false);
 	}
 
 	@Override
@@ -424,9 +430,19 @@ public class WildBeast extends Monster implements GeoEntity {
 	public void registerControllers(final AnimatableManager.ControllerRegistrar controllers) {
 		if (V2.contains(this.kind().id)) {
 			RawAnimation idle = RawAnimation.begin().thenLoop("misc.idle"), walk = RawAnimation.begin().thenLoop("move.walk"),
-					run = RawAnimation.begin().thenLoop("move.run");
-			controllers.add(new AnimationController<WildBeast>("base", 4, test -> test.isMoving()
-					? test.setAndContinue(test.animatable().entityData.get(AGGRO) ? run : walk) : test.setAndContinue(idle)));
+					run = RawAnimation.begin().thenLoop("move.run"), swim = RawAnimation.begin().thenLoop("misc.swim"),
+					sit = RawAnimation.begin().thenPlay("misc.sit_down").thenLoop("misc.sit");
+			boolean swims = this.kind() != Kind.SHARK && this.kind() != Kind.KRAKEN && this.kind() != Kind.COBRA && this.kind() != Kind.SCORPION;
+			controllers.add(new AnimationController<WildBeast>("base", 4, test -> {
+				WildBeast b = test.animatable();
+				if (swims && b.isInWater() && !b.onGround()) return test.setAndContinue(swim);
+				if (b.entityData.get(SITTING)) return test.setAndContinue(sit);
+				if (!test.isMoving()) return test.setAndContinue(idle);
+				return test.setAndContinue(b.entityData.get(AGGRO) || b.isVehicle() ? run : walk);
+			}));
+			AnimationController<WildBeast> eat = new AnimationController<>("eat", 2, test -> PlayState.STOP);
+			eat.triggerableAnim("eat", RawAnimation.begin().thenPlay("misc.eat"));
+			controllers.add(eat);
 		} else controllers.add(DefaultAnimations.genericWalkIdleController());
 		if (!BeastMoves.movesFor(this.kind()).isEmpty()) {
 			AnimationController<WildBeast> mv = new AnimationController<>("moves", 3, test -> PlayState.STOP);

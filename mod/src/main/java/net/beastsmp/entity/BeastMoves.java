@@ -615,7 +615,7 @@ public final class BeastMoves {
 			sound(self, level, SoundEvents.GENERIC_SPLASH, 1.8f, 0.5f); }
 		lungeHit(self, level, target, t, 11, 2.4, 1.8, new MobEffectInstance(MobEffects.SLOWNESS, 40, 2));
 	}).then("roll", 0.8f, ON_HIT).water(1);
-	static final Move RAM = mv("ram", "swing", 2.0, 9.0, 60, 18, 1.2f, (self, level, target, t, m) -> {
+	static final Move RAM = mv("ram", "ram", 2.0, 9.0, 60, 18, 1.2f, (self, level, target, t, m) -> {
 		if (t == 6) { Vec3 d = target.position().add(0, 0.5, 0).subtract(self.position()).normalize().scale(1.4);
 			self.setDeltaMovement(d); self.syncVelocity = true; sound(self, level, SoundEvents.GENERIC_SPLASH, 1.2f, 0.7f); }
 		if (t > 6 && !self.moveHit && near(self, target, 2.0)) {
@@ -624,10 +624,10 @@ public final class BeastMoves {
 		}
 	}).then("frenzy", 0.5f, ON_HIT).water(1);
 	/** smells blood: a whirl of bites */
-	static final Move FRENZY = mv("frenzy", "swing", 0.0, 99, 0, 30, 0f, (self, level, target, t, m) -> {
+	static final Move FRENZY = mv("frenzy", "frenzy", 0.0, 99, 0, 30, 0f, (self, level, target, t, m) -> {
 		if (!near(self, target, 3.0) || t > 26) return;
 		hold(self, target, 0.7);
-		if (t % 7 == 3) { hurt(self, level, target, dmg(self, 0.45)); self.triggerAnim("moves", "swing");
+		if (t % 7 == 3) { hurt(self, level, target, dmg(self, 0.45)); self.triggerAnim("moves", "frenzy");
 			level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, target.getX(), target.getY() + 0.8, target.getZ(), 4, 0.3, 0.3, 0.3, 0.1); }
 	});
 
