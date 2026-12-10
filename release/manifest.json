@@ -4,10 +4,10 @@
  "resourcepack_sha1": "f97419eaec443038c11d1ce8e949bf0321c45e63",
  "notes": "v11: Stormtalon fight soundtrack",
  "moon": {
-  "version": 90,
-  "sha1": "9be748649f6f0572dc39ddc192918bd6384f3817",
+  "version": 91,
+  "sha1": "f6ce849e4a0731d8d733cb4e1e1152add72399df",
   "needs_restart": false,
-  "notes": "v90: ladder probe"
+  "notes": "v91: shaft ladder support, lunar vault QA"
  },
  "restart": {
   "id": 2,

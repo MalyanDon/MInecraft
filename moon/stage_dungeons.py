@@ -498,6 +498,7 @@ execute store result score #y dng.y run data get entity @s Pos[1]
 execute if score #y dng.y >= #top dng.y run return run function moon:dng/dig_top
 fill ~-2 ~ ~-2 ~2 ~ ~2 minecraft:stone_bricks hollow
 fill ~-1 ~ ~-1 ~1 ~ ~1 minecraft:air
+setblock ~ ~ ~2 minecraft:stone_bricks
 setblock ~ ~ ~1 minecraft:ladder[facing=north]
 execute if score #y dng.y matches 0.. if predicate {type:"minecraft:random_chance",chance:0.12} run setblock ~1 ~ ~-1 minecraft:lantern
 tp @s ~ ~1 ~
@@ -879,3 +880,32 @@ fn("test/dng_ladder", "data modify storage moon:dbg dl set value {}\nexecute in 
     "\nexecute in minecraft:overworld store result storage moon:dbg dl.support int 1 if block 6038 -8 6009 minecraft:stone_bricks"
     "\nexecute in minecraft:overworld run data modify storage moon:dbg dl.b set value 0"
     "\nexecute in minecraft:overworld store result storage moon:dbg dl.room int 1 if block 6038 -18 6008 minecraft:ladder")
+
+fn("test/dng_lunar1", """
+data modify storage moon:dbg dl2 set value {}
+execute in moon:moon run forceload add 6000 6000 6070 6116
+execute in moon:moon store success storage moon:dbg dl2.placed byte 1 run place template moon:dng/lunar 6000 0 6000
+execute in moon:moon run tp @a[name=MoonTester,limit=1] 6035 7 6042
+effect give @a[name=MoonTester,limit=1] minecraft:resistance 60 4 true
+effect give @a[name=MoonTester,limit=1] minecraft:water_breathing 60 0 true
+schedule function moon:test/dng_lunar2 3s
+""")
+fn("test/dng_lunar2", """
+execute in moon:moon store result storage moon:dbg dl2.wave_mobs int 1 if entity @e[tag=moon.mob,type=!minecraft:block_display,type=!minecraft:item_display,type=!minecraft:marker,x=6035,y=7,z=6046,distance=..24]
+execute in moon:moon as @e[type=minecraft:marker,tag=dng.wave,x=6035,y=7,z=6046,distance=..3] store result storage moon:dbg dl2.wave_state int 1 run scoreboard players get @s dng.st
+execute in moon:moon run tp @a[name=MoonTester,limit=1] 6035 6 6076
+schedule function moon:test/dng_lunar3 3s
+""")
+fn("test/dng_lunar3", """
+execute in moon:moon store result storage moon:dbg dl2.reaver int 1 if entity @e[type=beastsmp:void_reaver,tag=dng.bossmob]
+execute in moon:moon run kill @e[tag=dng.bossmob]
+execute in moon:moon run kill @e[tag=moon.mob,x=6035,y=7,z=6046,distance=..40]
+schedule function moon:test/dng_lunar4 3s
+""")
+fn("test/dng_lunar4", """
+execute store result storage moon:dbg dl2.keys int 1 run clear @a[name=MoonTester,limit=1] minecraft:trial_key 0
+execute in moon:moon store result storage moon:dbg dl2.gate int 1 if block 6035 6 6098 minecraft:iron_bars
+execute in moon:moon run kill @e[type=minecraft:marker,tag=dng.m,x=6035,y=10,z=6040,distance=..150]
+clear @a[name=MoonTester,limit=1]
+execute in moon:moon run forceload remove 6000 6000 6070 6116
+""")
