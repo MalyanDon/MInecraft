@@ -14,9 +14,9 @@
   "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
  },
  "wild": {
-  "version": 26,
-  "sha1": "c8fe689195b538d55870068bab6416b8312c6218",
-  "notes": "v26: Bounty Board (/trigger bounty, 3 daily + 2 weekly), craftable Waystones (fast travel), QA"
+  "version": 27,
+  "sha1": "fe13c464a5cfc4893d969eb5f1e4e5e5d2e6b5a4",
+  "notes": "v27: Bounty Board (/trigger bounty, 3 daily + 2 weekly), craftable Waystones (fast travel), QA"
  },
  "backup": {
   "id": 4,

@@ -266,8 +266,8 @@ fn("ws/discover", '$execute unless entity @s[tag=ws.k.$(id)] run tellraw @s {tex
 fn("ws/use", """
 scoreboard players add #ws_uses wild 1
 scoreboard players operation #ws wild = @s wild.wsid
-data remove entity @s interaction
 execute on target run function wild:ws/use_p
+data remove entity @s interaction
 """)
 fn("ws/use_p", """
 execute store result storage wild:wsui me.id int 1 run scoreboard players get #ws wild
@@ -351,8 +351,8 @@ execute at @s run playsound minecraft:block.respawn_anchor.deplete player @a[dis
 fn("ws/tp", "$execute in $(dim) positioned $(x) $(ty) $(z) align xyz run tp @s ~0.5 ~ ~0.5")
 fn("ws/hit", """
 scoreboard players operation #ws wild = @s wild.wsid
-data remove entity @s attack
 execute on attacker run function wild:ws/hit_p
+data remove entity @s attack
 """)
 fn("ws/hit_p", """
 execute unless predicate wild:sneaking run return run title @s actionbar {text:"Sneak + punch to pick up this waystone (owner only)",color:"gray"}
