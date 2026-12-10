@@ -394,3 +394,87 @@ fn("test/bounty_status", "data modify storage wild:dbg b set value {}\n" + "\n".
     f"execute store result storage wild:dbg b.s{s} int 1 run scoreboard players get #b{s} wild\nexecute store result storage wild:dbg b.n{s} int 1 run scoreboard players get #n{s} wild" for s, _ in SLOTS)
     + "\nexecute store result storage wild:dbg b.day int 1 run scoreboard players get #day wild\nexecute store result storage wild:dbg b.week int 1 run scoreboard players get #week wild")
 print("hunt: bounty board (%d daily, %d weekly) + waystones" % (len(DAILY), len(WEEKLY)))
+
+# ======================================================================================  QA (MoonTester bot, far away at 5000/5000 on a glass platform)
+QB = "@a[name=MoonTester,limit=1]"
+fn("test/qa_hunt", f"""
+data modify storage wild:dbg qa set value {{}}
+execute in minecraft:overworld run forceload add 4990 4990 5050 5050
+execute in minecraft:overworld run fill 5000 220 5000 5040 220 5040 minecraft:glass
+execute in minecraft:overworld run tp {QB} 5010.5 221 5010.5
+execute in minecraft:overworld run setblock 5008 221 5010 minecraft:lodestone
+execute in minecraft:overworld run setblock 5030 221 5030 minecraft:lodestone
+execute in minecraft:overworld as {QB} positioned 5008.5 221 5010.5 run function wild:ws/create
+execute store result storage wild:dbg qa.ws1 int 1 run scoreboard players get #wsnext wild
+execute in minecraft:overworld as {QB} positioned 5030.5 221 5030.5 run function wild:ws/create
+execute store result storage wild:dbg qa.ws2 int 1 run scoreboard players get #wsnext wild
+effect give {QB} minecraft:resistance 60 4 true
+xp set {QB} 10 levels
+scoreboard players operation #ws wild = #wsnext wild
+scoreboard players remove #ws wild 1
+execute in minecraft:overworld as {QB} at @s run function wild:ws/menu
+execute store result storage wild:dbg qa.menu_buttons int 1 run data get storage wild:wsui ui.acts
+scoreboard players operation {QB} waystone = #wsnext wild
+schedule function wild:test/qa_hunt2 3s
+""")
+fn("test/qa_hunt2", f"""
+data modify storage wild:dbg qa.after_tp set from entity {QB} Pos
+execute store result storage wild:dbg qa.levels_after int 1 run xp query {QB} levels
+data modify storage wild:dbg qa.list set from storage wild:ws list
+# rename ws2 with a name tag (simulated right-click: the interaction remembers the bot)
+item replace entity {QB} weapon.mainhand with minecraft:name_tag[minecraft:custom_name="Bot Base"]
+execute in minecraft:overworld as @e[type=minecraft:interaction,tag=ws.hit,x=5030,y=221,z=5030,distance=..2] run data modify entity @s interaction set value {{player:[I;0,0,0,0],timestamp:1L}}
+execute in minecraft:overworld as @e[type=minecraft:interaction,tag=ws.hit,x=5030,y=221,z=5030,distance=..2] run data modify entity @s interaction.player set from entity {QB} UUID
+# bounty: borrow daily slot 3 for a bring-bounty test (restored right after)
+scoreboard players operation #sv wild = #b3 wild
+scoreboard players set #b3 wild 11
+function wild:bounty/needs
+scoreboard players set {QB} wild.bc3 0
+clear {QB}
+give {QB} beastsmp:lion_pelt 3
+execute as {QB} run function wild:bounty/prog
+execute store result storage wild:dbg qa.b_prog int 1 run scoreboard players get {QB} wild.bp3
+execute store result storage wild:dbg qa.b_need int 1 run scoreboard players get #n3 wild
+execute as {QB} at @s run function wild:bounty/claim3
+execute store result storage wild:dbg qa.b_pelts_left int 1 run clear {QB} beastsmp:lion_pelt 0
+execute store result storage wild:dbg qa.b_emeralds int 1 run clear {QB} minecraft:emerald 0
+execute store result storage wild:dbg qa.b_state int 1 run scoreboard players get {QB} wild.bc3
+scoreboard players operation #b3 wild = #sv wild
+function wild:bounty/needs
+execute store success storage wild:dbg qa.board_shown int 1 as {QB} run function wild:bounty/open
+# kill bounty stat: kill a cobra as the bot
+execute store result score #k0 wild run scoreboard players get {QB} wild.k.cobra
+execute in minecraft:overworld run summon beastsmp:cobra 5020 221 5020 {{Tags:["qa.h"]}}
+execute in minecraft:overworld run damage @e[type=beastsmp:cobra,tag=qa.h,limit=1] 200 minecraft:player_attack by {QB}
+# mounts: a tamed rhino must leave its player alone, and can be ridden
+execute in minecraft:overworld run summon beastsmp:rhino 5025 221 5025 {{Tags:["qa.h","beast.tamed"],PersistenceRequired:1b}}
+schedule function wild:test/qa_hunt3 4s
+""")
+fn("test/qa_hunt3", f"""
+execute store result score #k1 wild run scoreboard players get {QB} wild.k.cobra
+scoreboard players operation #k1 wild -= #k0 wild
+execute store result storage wild:dbg qa.cobra_kill_counted int 1 run scoreboard players get #k1 wild
+execute in minecraft:overworld as @e[type=minecraft:text_display,tag=ws.txt,x=5030,y=222,z=5030,distance=..2] run data modify storage wild:dbg qa.ws2_label set from entity @s text
+execute store result storage wild:dbg qa.bot_health float 1 run data get entity {QB} Health
+execute in minecraft:overworld store success storage wild:dbg qa.rhino_has_target int 1 if data entity @e[type=beastsmp:rhino,tag=qa.h,limit=1] AngryAt
+execute in minecraft:overworld run ride {QB} mount @e[type=beastsmp:rhino,tag=qa.h,limit=1]
+execute store success storage wild:dbg qa.riding int 1 if entity {QB} on vehicle if entity @s[type=beastsmp:rhino]
+# break ws1 the hard way: it must drop a Waystone item and leave the list
+execute in minecraft:overworld run setblock 5008 221 5010 minecraft:air destroy
+schedule function wild:test/qa_hunt4 3s
+""")
+fn("test/qa_hunt4", f"""
+execute in minecraft:overworld store result storage wild:dbg qa.ws1_drop int 1 if entity @e[type=minecraft:item,x=5008,y=221,z=5010,distance=..3,nbt={{Item:{{components:{{"minecraft:custom_data":{{waystone:1b}}}}}}}}]
+execute store result storage wild:dbg qa.list_after_break int 1 run data get storage wild:ws list
+execute store result storage wild:dbg qa.ws_markers int 1 if entity @e[type=minecraft:marker,tag=ws.m]
+ride {QB} dismount
+execute in minecraft:overworld run kill @e[tag=qa.h]
+execute in minecraft:overworld run kill @e[type=minecraft:item,x=5008,y=221,z=5010,distance=..4]
+execute in minecraft:overworld positioned 5030.5 221 5030.5 run scoreboard players operation #ws wild = @e[type=minecraft:marker,tag=ws.m,distance=..1,limit=1] wild.wsid
+execute in minecraft:overworld positioned 5030.5 221 5030.5 run function wild:ws/remove
+execute in minecraft:overworld run fill 5000 220 5000 5040 220 5040 minecraft:air
+clear {QB}
+xp set {QB} 0 levels
+execute in minecraft:overworld run forceload remove 4990 4990 5050 5050
+data modify storage wild:dbg qa.done set value 1b
+""")

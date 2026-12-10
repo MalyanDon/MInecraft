@@ -1,2 +1,5 @@
 list
-data get storage wild:dbg
+reload
+player MoonTester spawn at 0 120 0 facing 0 0 in moon:moon in survival
+function wild:test/qa_hunt
+function wild:test/bounty_status

@@ -725,7 +725,7 @@ data modify storage wild:dbg tmp set value {}
 data modify storage wild:dbg tmp.name set from entity @s Pos
 execute store result storage wild:dbg tmp.villagers_48 int 1 if entity @e[type=#wild:guarded,distance=..48]
 execute store result storage wild:dbg tmp.animals_96 int 1 if entity @e[type=#wild:bases,tag=wild.animal,distance=..96]
-execute store result storage wild:dbg tmp.in_village int 1 if function wild:village_near
+execute store result storage wild:dbg tmp.in_village int 1 run function wild:village_near
 execute store result storage wild:dbg tmp.village_dist int 1 run locate structure #minecraft:village
 data modify storage wild:dbg va.players append from storage wild:dbg tmp
 """)
