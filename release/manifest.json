@@ -14,9 +14,9 @@
   "reason": "load the new Dubai dimension (Moon v75) + Beast SMP 0.9.0"
  },
  "wild": {
-  "version": 20,
-  "sha1": "de6ab4aad539c84f1795c9b536f0826d96eab277",
-  "notes": "v20: village audit test"
+  "version": 21,
+  "sha1": "df2187bd6b4a63365a78a1b75663809613289d41",
+  "notes": "v21: no spawns/dens within 144 blocks of a village centre (/locate), idle animals in village zones leave"
  },
  "backup": {
   "id": 4,

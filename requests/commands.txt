@@ -1,5 +1,4 @@
-# Wild v20: where are animals near villages coming from? (full dbg dump)
-sleep 5
-function wild:test/status
+# Wild v21: village zone check - audit again
+sleep 30
 function wild:test/village_audit
 data get storage wild:dbg

@@ -45,6 +45,23 @@ jdump("wild/tags/entity_type/bases.json", {"values": [f"minecraft:{b}" for b in 
 jdump("wild/tags/entity_type/farm.json", {"values": ["minecraft:" + x for x in ("cow", "sheep", "pig", "chicken", "horse", "donkey", "mule", "goat", "llama", "rabbit", "mooshroom", "camel")]})
 jdump("wild/tags/block/passable.json", {"values": ["#minecraft:replaceable", "minecraft:water", "minecraft:seagrass", "minecraft:tall_seagrass", "minecraft:lily_pad", "#minecraft:small_flowers", "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern"]})
 jdump("wild/predicate/in_village.json", {"type": "minecraft:location_check", "predicate": {"structures": "#minecraft:village"}})
+fn("village_zone", """
+# 1 if the centre of a village is within 144 blocks (villages are ~100 blocks across; their fields and paths count too).
+# /locate finds the village start even when no villager is loaded; failure (none in range) = not a village zone.
+execute unless dimension minecraft:overworld run return 0
+execute store success score #vf wild store result score #vd wild run locate structure #minecraft:village
+execute if score #vf wild matches 1 if score #vd wild matches ..144 run return 1
+return 0
+""")
+fn("zone_check", """
+# every 20 s: an animal standing in a village zone with nobody around leaves quietly (old spawns, wanderers)
+scoreboard players set @s wild.vz 0
+execute if entity @a[distance=..24] run return 0
+execute if function wild:village_ring run function wild:despawn
+""")
+fn("village_ring", "\n".join(f"execute positioned ~{dx} ~ ~{dz} if predicate wild:in_village run return 1"
+    for dx, dz in ((0, 0), (64, 0), (-64, 0), (0, 64), (0, -64), (112, 0), (-112, 0), (0, 112), (0, -112),
+                   (80, 80), (-80, 80), (80, -80), (-80, -80))) + "\nreturn 0")
 fn("village_near", """
 # 1 if this spot, or any spot 64 blocks away, is inside a village
 execute if predicate wild:in_village run return 1
@@ -232,6 +249,7 @@ execute if entity @a[distance=..20] run return run scoreboard players add #st_pl
 # a farm pen = many animals packed tight; natural herds of cows/sheep/pigs (3-4 spread out) do NOT block spawning
 execute store result score #farm wild if entity @e[type=#wild:farm,distance=..8]
 execute if score #farm wild matches 8.. run return run scoreboard players add #st_farm wild 1
+execute if function wild:village_zone run return run scoreboard players add #st_village wild 1
 execute if block ~ ~-1 ~ minecraft:water run return run function wild:spawn_water
 execute unless block ~ ~-1 ~ {LAND} run return run scoreboard players add #st_ground wild 1
 execute if entity @e[tag=wild.animal,distance=..16] run return run scoreboard players add #st_crowd wild 1
@@ -320,6 +338,7 @@ scoreboard objectives add wild.t dummy
 scoreboard objectives add wild.dry dummy
 scoreboard objectives add wild.hurt minecraft.custom:minecraft.damage_taken
 scoreboard objectives add wild.kills dummy
+scoreboard objectives add wild.vz dummy
 execute unless data storage wild:config spawning run data modify storage wild:config spawning set value 1b
 execute unless data storage wild:config rate run data modify storage wild:config rate set value 100
 scoreboard players set #cap_player wild 6
@@ -416,6 +435,8 @@ scoreboard players operation #cur wild.id = @s wild.id
 execute unless entity @a[distance=..128] run return run function wild:despawn
 execute if entity @e[type=#wild:guarded,distance=..40] run return run function wild:despawn
 execute if function wild:village_near run return run function wild:despawn
+scoreboard players add @s wild.vz 1
+execute if score @s wild.vz matches 20.. run function wild:zone_check
 execute unless entity @s[tag=wild.mod] run function wild:unstick
 execute if entity @s[tag=wild.mod] run return 0
 execute if entity @s[tag=wild.shark] run function wild:b/shark
@@ -688,6 +709,7 @@ fn("test/va_one", """
 scoreboard players set #va wild 0
 execute if entity @e[type=#wild:guarded,distance=..72] run scoreboard players set #va wild 1
 execute if function wild:village_near run scoreboard players add #va wild 2
+execute if function wild:village_zone run scoreboard players add #va wild 4
 execute if score #va wild matches 0 run return 0
 data modify storage wild:dbg tmp set value {}
 data modify storage wild:dbg tmp.pos set from entity @s Pos
@@ -704,6 +726,7 @@ data modify storage wild:dbg tmp.name set from entity @s Pos
 execute store result storage wild:dbg tmp.villagers_48 int 1 if entity @e[type=#wild:guarded,distance=..48]
 execute store result storage wild:dbg tmp.animals_96 int 1 if entity @e[type=#wild:bases,tag=wild.animal,distance=..96]
 execute store result storage wild:dbg tmp.in_village int 1 if function wild:village_near
+execute store result storage wild:dbg tmp.village_dist int 1 run locate structure #minecraft:village
 data modify storage wild:dbg va.players append from storage wild:dbg tmp
 """)
 fn("test/status", """
@@ -761,6 +784,7 @@ execute unless entity @a[distance=..64,{ANY_SURV}] run return 0
 execute if entity @a[distance=..16] run return 0
 execute if entity @e[type=#wild:guarded,distance=..72] run return run kill @s
 execute if function wild:village_near run return run kill @s
+execute if function wild:village_zone run return run kill @s
 execute if score #total wild >= #cap_total wild run return 0
 execute if entity @e[tag=wild.animal,distance=..32] run return 0
 scoreboard players set @s wild.t 300
