@@ -1,12 +1,7 @@
-# Beast SMP 0.18.0: enchantment books + recipes load check
-sleep 60
+# Wild v20: where are animals near villages coming from?
+sleep 20
 list
-player MoonTester spawn at 3000 150 2990 facing 0 0 in moon:moon in survival
-sleep 5
-function moon:test/qa_items
-sleep 3
-data get storage moon:dbg qa.items.ench
-data get storage moon:dbg qa.items.r
-function moon:test/qa_bot_home
-sleep 2
-player MoonTester kill
+function wild:test/status
+data get storage wild:dbg s
+function wild:test/village_audit
+data get storage wild:dbg va

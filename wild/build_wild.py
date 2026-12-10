@@ -675,6 +675,37 @@ kill @e[type=minecraft:interaction,tag=wild.hit]
 """)
 fn("config/on", 'data modify storage wild:config spawning set value 1b\ntellraw @s {text:"Wild Earth spawning ON",color:"green"}')
 fn("config/off", 'data modify storage wild:config spawning set value 0b\ntellraw @s {text:"Wild Earth spawning OFF",color:"red"}')
+fn("test/village_audit", """
+# every loaded wild animal that is near villagers or inside/near a village: where, what, why it is still there
+data modify storage wild:dbg va set value {near: [], total: 0, near_count: 0, villagers: 0, players: []}
+execute store result storage wild:dbg va.total int 1 if entity @e[type=#wild:bases,tag=wild.animal]
+execute store result storage wild:dbg va.villagers int 1 if entity @e[type=#wild:guarded]
+execute as @e[type=#wild:bases,tag=wild.animal] at @s run function wild:test/va_one
+execute store result storage wild:dbg va.near_count int 1 run data get storage wild:dbg va.near
+execute as @a at @s run function wild:test/va_player
+""")
+fn("test/va_one", """
+scoreboard players set #va wild 0
+execute if entity @e[type=#wild:guarded,distance=..72] run scoreboard players set #va wild 1
+execute if function wild:village_near run scoreboard players add #va wild 2
+execute if score #va wild matches 0 run return 0
+data modify storage wild:dbg tmp set value {}
+data modify storage wild:dbg tmp.pos set from entity @s Pos
+data modify storage wild:dbg tmp.tags set from entity @s Tags
+data modify storage wild:dbg tmp.type set from entity @s id
+execute store result storage wild:dbg tmp.why int 1 run scoreboard players get #va wild
+execute store result storage wild:dbg tmp.villager_dist int 1 if entity @e[type=#wild:guarded,distance=..40]
+execute store result storage wild:dbg tmp.player_near int 1 if entity @a[distance=..64]
+data modify storage wild:dbg va.near append from storage wild:dbg tmp
+""")
+fn("test/va_player", """
+data modify storage wild:dbg tmp set value {}
+data modify storage wild:dbg tmp.name set from entity @s Pos
+execute store result storage wild:dbg tmp.villagers_48 int 1 if entity @e[type=#wild:guarded,distance=..48]
+execute store result storage wild:dbg tmp.animals_96 int 1 if entity @e[type=#wild:bases,tag=wild.animal,distance=..96]
+execute store result storage wild:dbg tmp.in_village int 1 if function wild:village_near
+data modify storage wild:dbg va.players append from storage wild:dbg tmp
+""")
 fn("test/status", """
 data modify storage wild:dbg s set value {}
 execute store result storage wild:dbg s.st.try int 1 run scoreboard players get #st_try wild
