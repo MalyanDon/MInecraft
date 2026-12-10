@@ -1,76 +1,27 @@
 # Stormtalon server report
-time: 2026-12-10 04:42:01 UTC  (10:12 IST)
-## Installed Wild v20 (sha1 de6ab4aad539c84f1795c9b536f0826d96eab277)
-```
-Traceback (most recent call last):
-  File "/usr/local/bin/mcrcon", line 86, in <module>
-    sys.exit(main(sys.argv))
-             ^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 75, in main
-    _, out = rcon_packet(sock, 2, 2, cmd)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/bin/mcrcon", line 18, in rcon_packet
-    raw_len = sock.recv(4)
-              ^^^^^^^^^^^^
-TimeoutError: timed out
-```
-### log after /reload
-```
-[04:42:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[04:42:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Pack declares support for version newer than 81, but is missing mandatory fields min_format and max_format
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-[04:42:04] [Server thread/WARN]: Error reading pack metadata, attempting fallback type
-com.google.gson.JsonParseException: Multi-version packs cannot support minimum version of less than 15, since this will leave versions in range unable to load pack.
-	at knot//com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
-```
+time: 2026-12-10 04:44:01 UTC  (10:14 IST)
 ## Commands from requests/commands.txt
-(waited 20 s)
-> list
-```
-There are 1 of a max of 10 players online: [AFK] Farmbot
-```
+(waited 5 s)
 > function wild:test/status
 ```
 Running function wild:test/status
 ```
-> REFUSED (not on the Stormtalon allowlist): data get storage wild:dbg s
 > function wild:test/village_audit
 ```
 Running function wild:test/village_audit
 ```
-> REFUSED (not on the Stormtalon allowlist): data get storage wild:dbg va
+> data get storage wild:dbg
+```
+Storage wild:dbg has the following contents: {later: {parts: 0, animals: 0, config: {rate: 100, spawning: 0b}}, hb_last: "8", va: {total: 0, near_count: 0, villagers: 93, players: [], near: []}, now: {parts: 701, animals: 12, config: {rate: 100, spawning: 0b}}, s: {parts: 0, config: {rate: 100, spawning: 1b}, st: {village: 434, land_ok: 496, farm: 6, player: 0, crowd: 67, den_pops: 1, ground: 93, try: 1719}, hb: {attacker: 18, seen: 18, do: 18}, dens_loaded: 0, animals: 0}}
+```
 ### log lines during these commands
 ```
-[04:42:26] [Server thread/ERROR]: Failed to load function wild:test/va_player
-java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 5: Unknown or incomplete command. See below for error at position 88: ...llage_near<--[HERE]
-	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
-	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359)
-	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1791)
-	at knot//net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$1(SimpleReloadInstance.java:51)
-	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753)
-	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745)
-	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662)
-	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
-	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
-	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
-	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
-Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 5: Unknown or incomplete command. See below for error at position 88: ...llage_near<--[HERE]
-	at knot//net.minecraft.commands.functions.CommandFunction.fromLines(CommandFunction.java:81)
-	at knot//net.minecraft.server.ServerFunctionLibrary.lambda$reload$3(ServerFunctionLibrary.java:85)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
-	... 8 more
-[04:42:26] [ForkJoinPool.commonPool-worker-3/INFO]: Loaded 261 translation keys
-[04:42:26] [RCON Client /127.0.0.1 #22/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[04:42:43] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[04:42:43] [RCON Client /127.0.0.1 #23/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[04:42:43] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[04:42:43] [RCON Client /127.0.0.1 #24/INFO]: Thread RCON Client /127.0.0.1 shutting down
-[04:42:43] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
-[04:42:43] [RCON Client /127.0.0.1 #25/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[04:44:09] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[04:44:09] [RCON Client /127.0.0.1 #27/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[04:44:09] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[04:44:09] [RCON Client /127.0.0.1 #28/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[04:44:09] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[04:44:09] [RCON Client /127.0.0.1 #29/INFO]: Thread RCON Client /127.0.0.1 shutting down
 ```
 ## Status
 ```
