@@ -694,6 +694,7 @@ public final class BeastMoves {
 		public boolean canUse() {
 			cool();
 			LivingEntity target = this.self.getTarget();
+			if (this.self.isTamed() || this.self.isVehicle()) return false;   // area moves would hit the owner
 			if (this.moves.isEmpty() || target == null || !target.isAlive() || this.self.tickCount % 4 != 0) return false;
 			if (this.self.kind().water == 1 && !this.self.isInWater()) return false;
 			boolean rage = rage();
@@ -775,7 +776,7 @@ public final class BeastMoves {
 
 		@Override
 		public boolean canUse() {
-			if (this.style == Spacing.NONE) return false;
+			if (this.style == Spacing.NONE || this.self.isTamed()) return false;
 			LivingEntity target = this.self.getTarget();
 			if (target == null || !target.isAlive()) return false;
 			if (this.self.kind().water == 1 && !this.self.isInWater()) return false;

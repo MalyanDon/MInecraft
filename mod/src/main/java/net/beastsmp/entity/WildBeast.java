@@ -134,6 +134,196 @@ public class WildBeast extends Monster implements GeoEntity {
 
 	public Kind kind() { return KIND_BY_TYPE.get(this.getType()); }
 
+	// ================================================================ taming & riding (rhino, grizzly, shark)
+	// Owner and state live in entity tags (saved with the entity, no extra save code):
+	//   beast.tamed, beast.owner.<uuid>, beast.stay. Tamed beasts lose "wild.animal" so the Wild datapack never despawns them.
+	public static boolean tameable(Kind k) { return k == Kind.RHINO || k == Kind.GRIZZLY || k == Kind.SHARK; }
+	private int calm;
+	private java.util.UUID calmFor, ownerCache;
+
+	public boolean isTamed() { return this.entityTags().contains("beast.tamed"); }
+
+	public java.util.UUID ownerId() {
+		if (this.ownerCache == null) for (String t : this.entityTags())
+			if (t.startsWith("beast.owner.")) { try { this.ownerCache = java.util.UUID.fromString(t.substring(12)); } catch (IllegalArgumentException ignored) { } }
+		return this.ownerCache;
+	}
+
+	public Player owner() {
+		java.util.UUID id = ownerId();
+		return id == null ? null : this.level().getPlayerByUUID(id);
+	}
+
+	private boolean isFood(net.minecraft.world.item.ItemStack s) {
+		return switch (this.kind()) {
+			case RHINO -> s.is(net.minecraft.world.item.Items.HAY_BLOCK) || s.is(net.minecraft.world.item.Items.WHEAT);
+			case GRIZZLY -> s.is(net.minecraft.world.item.Items.HONEY_BOTTLE) || s.is(net.minecraft.world.item.Items.SALMON)
+					|| s.is(net.minecraft.world.item.Items.SWEET_BERRIES) || s.is(net.minecraft.world.item.Items.HONEYCOMB);
+			case SHARK -> s.is(net.minecraft.world.item.Items.COD) || s.is(net.minecraft.world.item.Items.SALMON)
+					|| s.is(net.minecraft.world.item.Items.TROPICAL_FISH);
+			default -> false;
+		};
+	}
+
+	/** 1 in N per feed; the rhino likes hay blocks best */
+	private int tameOdds(net.minecraft.world.item.ItemStack s) {
+		return switch (this.kind()) {
+			case RHINO -> s.is(net.minecraft.world.item.Items.HAY_BLOCK) ? 4 : 10;
+			case GRIZZLY -> s.is(net.minecraft.world.item.Items.HONEY_BOTTLE) || s.is(net.minecraft.world.item.Items.HONEYCOMB) ? 4 : 6;
+			default -> 6;
+		};
+	}
+
+	private static String title(String id) { return Character.toUpperCase(id.charAt(0)) + id.substring(1); }
+
+	private void say(Player p, String text, int color) {
+		if (p instanceof net.minecraft.server.level.ServerPlayer sp)
+			sp.sendSystemMessage(net.minecraft.network.chat.Component.literal(text).withColor(color), true);
+	}
+
+	@Override
+	protected net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+		net.minecraft.world.item.ItemStack stack = player.getItemInHand(hand);
+		if (!tameable(this.kind())) return super.mobInteract(player, hand);
+		if (!(this.level() instanceof ServerLevel sl)) return isFood(stack) || this.isTamed() ? net.minecraft.world.InteractionResult.SUCCESS : super.mobInteract(player, hand);
+		if (this.isTamed()) {
+			if (!player.getUUID().equals(ownerId())) { say(player, "This " + title(this.kind().id) + " only answers to its owner", 0xFF7755); return net.minecraft.world.InteractionResult.FAIL; }
+			if (isFood(stack) && this.getHealth() < this.getMaxHealth()) {
+				stack.consume(1, player);
+				this.heal(8f);
+				sl.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, this.getX(), this.getY() + this.getBbHeight(), this.getZ(), 3, 0.4, 0.3, 0.4, 0);
+				return net.minecraft.world.InteractionResult.SUCCESS;
+			}
+			if (player.isShiftKeyDown()) {
+				boolean stay = !this.entityTags().contains("beast.stay");
+				if (stay) this.addTag("beast.stay"); else this.removeTag("beast.stay");
+				this.getNavigation().stop();
+				say(player, title(this.kind().id) + (stay ? ": staying here" : ": following you"), 0x9FE07A);
+				return net.minecraft.world.InteractionResult.SUCCESS;
+			}
+			if (!this.isVehicle() && !player.isPassenger()) {
+				this.setTarget(null);
+				this.getNavigation().stop();
+				player.startRiding(this);
+				return net.minecraft.world.InteractionResult.SUCCESS;
+			}
+			return net.minecraft.world.InteractionResult.PASS;
+		}
+		if (!isFood(stack)) return super.mobInteract(player, hand);
+		if (this.kind() == Kind.SHARK && !this.isInWater()) return net.minecraft.world.InteractionResult.PASS;
+		stack.consume(1, player);
+		this.calm = 200;
+		this.calmFor = player.getUUID();
+		if (this.getTarget() == player) this.setTarget(null);
+		this.heal(4f);
+		this.playSound(SoundEvents.FOX_EAT, 1.0f, 0.7f);
+		if (this.getRandom().nextInt(tameOdds(stack)) == 0) {
+			this.addTag("beast.tamed");
+			this.addTag("beast.owner." + player.getUUID());
+			this.ownerCache = player.getUUID();
+			this.removeTag("wild.animal");
+			this.removeTag("wild.new");
+			this.setPersistenceRequired();
+			this.setTarget(null);
+			this.setCustomName(net.minecraft.network.chat.Component.literal(player.getName().getString() + "'s " + title(this.kind().id)).withColor(0xFFD27A));
+			sl.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, this.getX(), this.getY() + this.getBbHeight(), this.getZ(), 12, 0.6, 0.4, 0.6, 0);
+			this.playSound(SoundEvents.PLAYER_LEVELUP, 1.0f, 0.8f);
+			say(player, "Tamed! Right-click to ride, sneak + right-click to make it stay or follow", 0x9FE07A);
+		} else {
+			sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, this.getX(), this.getY() + this.getBbHeight(), this.getZ(), 6, 0.4, 0.3, 0.4, 0.02);
+			say(player, "The " + title(this.kind().id) + " calms down for a moment... keep feeding it", 0xD8C48A);
+		}
+		return net.minecraft.world.InteractionResult.SUCCESS;
+	}
+
+	@Override
+	public boolean canAttack(LivingEntity target) {
+		if (target instanceof Player p) {
+			if (this.isTamed()) return false;
+			if (this.calm > 0 && p.getUUID().equals(this.calmFor)) return false;
+		}
+		if (target instanceof WildBeast wb && this.isTamed() && wb.isTamed() && java.util.Objects.equals(wb.ownerId(), this.ownerId())) return false;
+		return super.canAttack(target);
+	}
+
+	@Override
+	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+		if (source.getEntity() instanceof Player p) {
+			if (p.getUUID().equals(this.calmFor)) this.calm = 0;   // hitting it while it eats breaks the calm
+			if (this.isTamed() && p.getUUID().equals(ownerId()) && !p.isCreative()) return false;   // no friendly fire from the owner
+		}
+		if (this.isTamed() && this.getFirstPassenger() != null && source.getEntity() == this.getFirstPassenger()) return false;
+		return super.hurtServer(level, source, amount);
+	}
+
+	@Override
+	public LivingEntity getControllingPassenger() {
+		if (this.getFirstPassenger() instanceof Player p) return p;
+		return super.getControllingPassenger();
+	}
+
+	@Override
+	protected void tickRidden(Player player, Vec3 input) {
+		super.tickRidden(player, input);
+		this.setRot(player.getYRot(), this.kind() == Kind.SHARK ? player.getXRot() * 0.5f : 0f);
+		this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
+	}
+
+	@Override
+	protected Vec3 getRiddenInput(Player player, Vec3 input) {
+		float side = player.xxa * 0.5f, fwd = player.zza;
+		if (fwd <= 0f) fwd *= 0.3f;
+		if (this.kind() == Kind.SHARK && this.isInWater()) {
+			// steer up and down by looking: the shark dives where you look
+			double pitch = Math.toRadians(player.getXRot());
+			return new Vec3(side, -Math.sin(pitch) * fwd, Math.cos(pitch) * fwd);
+		}
+		return new Vec3(side, 0.0, fwd);
+	}
+
+	@Override
+	protected float getRiddenSpeed(Player player) {
+		float base = (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED);
+		if (this.kind() == Kind.SHARK) return this.isInWater() ? base * 0.03f : base * 0.05f;
+		return base * (this.kind() == Kind.RHINO ? 1.05f : 1.0f);
+	}
+
+	@Override
+	public boolean isPreventingPlayerRest(ServerLevel level, Player player) { return !this.isTamed() && super.isPreventingPlayerRest(level, player); }
+
+	@Override
+	public boolean removeWhenFarAway(double distance) { return !this.isTamed() && super.removeWhenFarAway(distance); }
+
+	/** server tick for tamed beasts: follow / stay, defend the owner, rider perks */
+	private void tamedTick(ServerLevel sl) {
+		if (this.getTarget() instanceof Player) this.setTarget(null);
+		Player owner = owner();
+		if (this.isVehicle()) {
+			this.getNavigation().stop();
+			this.setTarget(null);
+			if (this.kind() == Kind.SHARK && this.getFirstPassenger() instanceof Player rider && this.tickCount % 20 == 0)
+				rider.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 60, 0, true, false, true));
+			return;
+		}
+		if (this.entityTags().contains("beast.stay")) { this.getNavigation().stop(); return; }
+		if (owner == null || owner.level() != this.level() || owner.isSpectator()) return;
+		if (this.tickCount % 20 == 0) {
+			LivingEntity foe = owner.getLastHurtByMob();
+			if (foe == null || foe == this || !foe.isAlive()) foe = owner.getLastHurtMob();
+			if (foe != null && foe != this && foe.isAlive() && !(foe instanceof Player) && this.canAttack(foe) && foe.distanceToSqr(this) < 24 * 24
+					&& foe.getType().getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
+				this.setTarget(foe);
+		}
+		if (this.getTarget() != null) return;
+		double d = this.distanceToSqr(owner);
+		boolean ownerOk = this.kind() == Kind.SHARK ? owner.isInWater() : owner.onGround();
+		if (d > 28 * 28 && ownerOk) {
+			this.teleportTo(owner.getX(), owner.getY(), owner.getZ());
+			this.getNavigation().stop();
+		} else if (d > 7 * 7 && this.tickCount % 10 == 0) this.getNavigation().moveTo(owner, 1.15);
+		else if (d < 3 * 3) this.getNavigation().stop();
+	}
+
 	public static AttributeSupplier.Builder attributes(Kind k) {
 		AttributeSupplier.Builder b = Monster.createMonsterAttributes()
 				.add(Attributes.MAX_HEALTH, k.hp).add(Attributes.ATTACK_DAMAGE, k.dmg).add(Attributes.MOVEMENT_SPEED, k.speed)
@@ -171,6 +361,9 @@ public class WildBeast extends Monster implements GeoEntity {
 	@Override
 	public void tick() {
 		super.tick();
+		if (this.calm > 0) this.calm--;
+		if (this.level() instanceof ServerLevel tsl && this.isTamed()) tamedTick(tsl);
+		else if (this.calm > 0 && this.getTarget() instanceof Player p && p.getUUID().equals(this.calmFor)) this.setTarget(null);
 		if (this.level() instanceof ServerLevel && this.tickCount % 5 == 0) {
 			boolean sp = this.kind().special != null && (this.entityTags().contains("wild.sp")
 					|| (this.kind() == Kind.GORILLA && this.getTarget() != null && this.tickCount % 100 < 25));
