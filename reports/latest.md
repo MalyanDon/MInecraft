@@ -1,5 +1,5 @@
 # Stormtalon server report
-time: 2027-01-02 01:56:01 UTC  (07:26 IST)
+time: 2027-01-02 07:57:01 UTC  (13:27 IST)
 ## Heartbeat (no other changes)
     2026-12-07 04:41:04 sync run failed at line 220: grep -m3 -iE "Loading Minecraft|Fabric Loader|Loading [0-9]+ mods" "$sroot/logs/latest.log" "$LOG" 2> /dev/null >> "$REPORT"
 ## Status
@@ -17,4 +17,5 @@ io.netty.handler.codec.EncoderException: Sending unknown packet 'clientbound/min
 	at knot//io.netty.channel.DefaultChannelPipeline$HeadContext.exceptionCaught(DefaultChannelPipeline.java:1396)
 	at knot//io.netty.channel.DefaultChannelPipeline.fireExceptionCaught(DefaultChannelPipeline.java:890)
 	at knot//io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.handleReadException(AbstractEpollStreamChannel.java:732)
+[06:23:41] [Netty Epoll IO #3/INFO]: [STDERR]: io.netty.channel.unix.Errors$NativeIoException: recvAddress(..) failed with error(-104): Connection reset by peer
 ```
